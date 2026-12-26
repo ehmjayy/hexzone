@@ -1,6 +1,6 @@
-# Hexzone Specification (v1.0)
+# Hexzone Specification (v0.1.0)
 
-> **Status:** v1.0 — all 11 v1 design decisions from [REQUIREMENTS.md](REQUIREMENTS.md) are resolved and reflected here; implemented in [implementations/python/](implementations/python/README.md) with canonical test vectors in [test-vectors/](test-vectors/README.md).
+> **Status:** v0.1.0 — all 11 v1 design decisions from [REQUIREMENTS.md](REQUIREMENTS.md) are resolved and reflected here; implemented in [implementations/python/](implementations/python/README.md) with canonical test vectors in [test-vectors/](test-vectors/README.md) (`v1.0.0` is reserved until stability is proven).
 
 ## 1. Overview
 

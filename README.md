@@ -12,18 +12,18 @@ A layered base-16 (hexadecimal) coordinate system built on a spherical octahedro
 hexzone/
 ├── README.md               # Project overview, quick start, and verification
 ├── REQUIREMENTS.md         # Functional/non-functional requirements and decisions log
-├── SPEC.md                 # Formal v1.0 specification (geometry, encoding, conversions)
+├── SPEC.md                 # Formal v0.1.0 specification (geometry, encoding, conversions)
 ├── docs/
 │   ├── COMPARISONS.md      # Prior art (HTM, QTM, S2, H3, etc.) and scale estimates
 │   └── CONCEPTS.md         # Illustrative diagrams and conceptual examples
-├── test-vectors/           # Shared canonical JSON test vectors (v1.0 schema)
+├── test-vectors/           # Shared canonical JSON test vectors (schema 1.0)
 └── implementations/
     └── python/             # Zero-dependency Python 3.10+ reference implementation
 ```
 
 ## Status
 
-**v1.0 specification and Python reference implementation complete.**
+**v0.1.0 specification and Python reference implementation complete.** *(Reserving `v1.0.0` until stability is proven.)*
 
 - All 11 v1 design decisions are resolved in [REQUIREMENTS.md](REQUIREMENTS.md) and codified in [SPEC.md](SPEC.md).
 - Canonical language-agnostic test vectors live in [test-vectors/](test-vectors/README.md).
