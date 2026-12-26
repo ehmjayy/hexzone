@@ -1,0 +1,1587 @@
+{
+  "schema_version": "1.0",
+  "spec_ref": "SPEC.md \u00a75",
+  "description": "Canonical invalid-input vectors across all APIs. Non-finite floats use {\"special\": ...}; integers in from_int use {\"bigint\": \"...\"}.",
+  "code_accepting_apis": [
+    "to_lat_lon",
+    "decode",
+    "to_xyz",
+    "bounds",
+    "bounds_xyz",
+    "boundary",
+    "boundary_xyz",
+    "parent",
+    "children",
+    "edge_neighbors",
+    "vertex_neighbors",
+    "all_neighbors",
+    "format",
+    "normalize",
+    "to_int"
+  ],
+  "from_lat_lon": [
+    {
+      "lat": 90.0001,
+      "lon": 0.0,
+      "precision": 4,
+      "error": "value_error",
+      "description": "lat > 90"
+    },
+    {
+      "lat": -90.0001,
+      "lon": 0.0,
+      "precision": 4,
+      "error": "value_error",
+      "description": "lat < -90"
+    },
+    {
+      "lat": 91.0,
+      "lon": 0.0,
+      "precision": 4,
+      "error": "value_error",
+      "description": "lat = 91"
+    },
+    {
+      "lat": -91.0,
+      "lon": 0.0,
+      "precision": 4,
+      "error": "value_error",
+      "description": "lat = -91"
+    },
+    {
+      "lat": 0.0,
+      "lon": 180.0001,
+      "precision": 4,
+      "error": "value_error",
+      "description": "lon > 180"
+    },
+    {
+      "lat": 0.0,
+      "lon": -180.0001,
+      "precision": 4,
+      "error": "value_error",
+      "description": "lon < -180"
+    },
+    {
+      "lat": 0.0,
+      "lon": 360.0,
+      "precision": 4,
+      "error": "value_error",
+      "description": "lon = 360 (not wrapped)"
+    },
+    {
+      "lat": 1e+300,
+      "lon": 0.0,
+      "precision": 4,
+      "error": "value_error",
+      "description": "huge finite lat"
+    },
+    {
+      "lat": {
+        "special": "nan"
+      },
+      "lon": 0.0,
+      "precision": 4,
+      "error": "value_error",
+      "description": "lat = NaN"
+    },
+    {
+      "lat": 0.0,
+      "lon": {
+        "special": "nan"
+      },
+      "precision": 4,
+      "error": "value_error",
+      "description": "lon = NaN"
+    },
+    {
+      "lat": {
+        "special": "inf"
+      },
+      "lon": 0.0,
+      "precision": 4,
+      "error": "value_error",
+      "description": "lat = +Inf"
+    },
+    {
+      "lat": {
+        "special": "-inf"
+      },
+      "lon": 0.0,
+      "precision": 4,
+      "error": "value_error",
+      "description": "lat = -Inf"
+    },
+    {
+      "lat": 0.0,
+      "lon": {
+        "special": "inf"
+      },
+      "precision": 4,
+      "error": "value_error",
+      "description": "lon = +Inf"
+    },
+    {
+      "lat": 0.0,
+      "lon": {
+        "special": "-inf"
+      },
+      "precision": 4,
+      "error": "value_error",
+      "description": "lon = -Inf"
+    },
+    {
+      "lat": true,
+      "lon": 0.0,
+      "precision": 4,
+      "error": "type_error",
+      "description": "lat = true"
+    },
+    {
+      "lat": false,
+      "lon": 0.0,
+      "precision": 4,
+      "error": "type_error",
+      "description": "lat = false"
+    },
+    {
+      "lat": 0.0,
+      "lon": true,
+      "precision": 4,
+      "error": "type_error",
+      "description": "lon = true"
+    },
+    {
+      "lat": 0.0,
+      "lon": false,
+      "precision": 4,
+      "error": "type_error",
+      "description": "lon = false"
+    },
+    {
+      "lat": "0",
+      "lon": 0.0,
+      "precision": 4,
+      "error": "type_error",
+      "description": "lat = string"
+    },
+    {
+      "lat": 0.0,
+      "lon": null,
+      "precision": 4,
+      "error": "type_error",
+      "description": "lon = null"
+    },
+    {
+      "lat": 0.0,
+      "lon": 0.0,
+      "precision": 0,
+      "error": "value_error",
+      "description": "precision = 0"
+    },
+    {
+      "lat": 0.0,
+      "lon": 0.0,
+      "precision": -1,
+      "error": "value_error",
+      "description": "precision = -1"
+    },
+    {
+      "lat": 0.0,
+      "lon": 0.0,
+      "precision": -10,
+      "error": "value_error",
+      "description": "precision = -10"
+    },
+    {
+      "lat": 0.0,
+      "lon": 0.0,
+      "precision": 1.5,
+      "error": "type_error",
+      "description": "precision = 1.5"
+    },
+    {
+      "lat": 0.0,
+      "lon": 0.0,
+      "precision": true,
+      "error": "type_error",
+      "description": "precision = true"
+    },
+    {
+      "lat": 0.0,
+      "lon": 0.0,
+      "precision": false,
+      "error": "type_error",
+      "description": "precision = false"
+    },
+    {
+      "lat": 0.0,
+      "lon": 0.0,
+      "precision": "2",
+      "error": "type_error",
+      "description": "precision = string"
+    },
+    {
+      "lat": 0.0,
+      "lon": 0.0,
+      "precision": null,
+      "error": "type_error",
+      "description": "precision = null"
+    },
+    {
+      "lat": 0.0,
+      "lon": 0.0,
+      "precision": [],
+      "error": "type_error",
+      "description": "precision = array"
+    },
+    {
+      "lat": 0.0,
+      "lon": 0.0,
+      "precision": {},
+      "error": "type_error",
+      "description": "precision = object"
+    }
+  ],
+  "from_xyz": [
+    {
+      "x": 0.0,
+      "y": 0.0,
+      "z": 0.0,
+      "precision": 4,
+      "error": "value_error",
+      "description": "Zero vector"
+    },
+    {
+      "x": {
+        "special": "-0.0"
+      },
+      "y": {
+        "special": "-0.0"
+      },
+      "z": {
+        "special": "-0.0"
+      },
+      "precision": 4,
+      "error": "value_error",
+      "description": "Negative zero vector"
+    },
+    {
+      "x": {
+        "special": "nan"
+      },
+      "y": 0.0,
+      "z": 0.0,
+      "precision": 4,
+      "error": "value_error",
+      "description": "x = NaN"
+    },
+    {
+      "x": 0.0,
+      "y": {
+        "special": "nan"
+      },
+      "z": 0.0,
+      "precision": 4,
+      "error": "value_error",
+      "description": "y = NaN"
+    },
+    {
+      "x": 0.0,
+      "y": 0.0,
+      "z": {
+        "special": "nan"
+      },
+      "precision": 4,
+      "error": "value_error",
+      "description": "z = NaN"
+    },
+    {
+      "x": {
+        "special": "inf"
+      },
+      "y": 0.0,
+      "z": 0.0,
+      "precision": 4,
+      "error": "value_error",
+      "description": "x = +Inf"
+    },
+    {
+      "x": 0.0,
+      "y": {
+        "special": "-inf"
+      },
+      "z": 0.0,
+      "precision": 4,
+      "error": "value_error",
+      "description": "y = -Inf"
+    },
+    {
+      "x": 0.0,
+      "y": 0.0,
+      "z": {
+        "special": "inf"
+      },
+      "precision": 4,
+      "error": "value_error",
+      "description": "z = +Inf"
+    },
+    {
+      "x": true,
+      "y": 0.0,
+      "z": 0.0,
+      "precision": 4,
+      "error": "type_error",
+      "description": "x = true"
+    },
+    {
+      "x": 0.0,
+      "y": false,
+      "z": 0.0,
+      "precision": 4,
+      "error": "type_error",
+      "description": "y = false"
+    },
+    {
+      "x": 0.0,
+      "y": 0.0,
+      "z": "1",
+      "precision": 4,
+      "error": "type_error",
+      "description": "z = string"
+    },
+    {
+      "x": null,
+      "y": 0.0,
+      "z": 1.0,
+      "precision": 4,
+      "error": "type_error",
+      "description": "x = null"
+    },
+    {
+      "x": 1.0,
+      "y": 0.0,
+      "z": 0.0,
+      "precision": 0,
+      "error": "value_error",
+      "description": "precision = 0"
+    },
+    {
+      "x": 1.0,
+      "y": 0.0,
+      "z": 0.0,
+      "precision": -1,
+      "error": "value_error",
+      "description": "precision = -1"
+    },
+    {
+      "x": 1.0,
+      "y": 0.0,
+      "z": 0.0,
+      "precision": 1.5,
+      "error": "type_error",
+      "description": "precision = 1.5"
+    },
+    {
+      "x": 1.0,
+      "y": 0.0,
+      "z": 0.0,
+      "precision": true,
+      "error": "type_error",
+      "description": "precision = true"
+    },
+    {
+      "x": 1.0,
+      "y": 0.0,
+      "z": 0.0,
+      "precision": false,
+      "error": "type_error",
+      "description": "precision = false"
+    },
+    {
+      "x": 1.0,
+      "y": 0.0,
+      "z": 0.0,
+      "precision": "2",
+      "error": "type_error",
+      "description": "precision = string"
+    },
+    {
+      "x": 1.0,
+      "y": 0.0,
+      "z": 0.0,
+      "precision": null,
+      "error": "type_error",
+      "description": "precision = null"
+    }
+  ],
+  "boundary_segments": [
+    {
+      "code": "1",
+      "segments_per_edge": 0,
+      "error": "value_error",
+      "description": "segments_per_edge = 0"
+    },
+    {
+      "code": "1",
+      "segments_per_edge": -1,
+      "error": "value_error",
+      "description": "segments_per_edge = -1"
+    },
+    {
+      "code": "1",
+      "segments_per_edge": -5,
+      "error": "value_error",
+      "description": "segments_per_edge = -5"
+    },
+    {
+      "code": "1",
+      "segments_per_edge": 1.5,
+      "error": "type_error",
+      "description": "segments_per_edge = 1.5"
+    },
+    {
+      "code": "1",
+      "segments_per_edge": true,
+      "error": "type_error",
+      "description": "segments_per_edge = true"
+    },
+    {
+      "code": "1",
+      "segments_per_edge": false,
+      "error": "type_error",
+      "description": "segments_per_edge = false"
+    },
+    {
+      "code": "1",
+      "segments_per_edge": "2",
+      "error": "type_error",
+      "description": "segments_per_edge = string"
+    },
+    {
+      "code": "1",
+      "segments_per_edge": null,
+      "error": "type_error",
+      "description": "segments_per_edge = null"
+    },
+    {
+      "code": "1",
+      "segments_per_edge": [],
+      "error": "type_error",
+      "description": "segments_per_edge = array"
+    },
+    {
+      "code": "1",
+      "segments_per_edge": {},
+      "error": "type_error",
+      "description": "segments_per_edge = object"
+    }
+  ],
+  "code_inputs": [
+    {
+      "code": "",
+      "error": "value_error",
+      "description": "Empty string"
+    },
+    {
+      "code": "   ",
+      "error": "value_error",
+      "description": "Spaces only"
+    },
+    {
+      "code": "---",
+      "error": "value_error",
+      "description": "Hyphens only"
+    },
+    {
+      "code": "0",
+      "error": "value_error",
+      "description": "Invalid octant 0"
+    },
+    {
+      "code": "9",
+      "error": "value_error",
+      "description": "Invalid octant 9"
+    },
+    {
+      "code": "a",
+      "error": "value_error",
+      "description": "Invalid octant a"
+    },
+    {
+      "code": "0x1a",
+      "error": "value_error",
+      "description": "0x prefix"
+    },
+    {
+      "code": "1a_2b",
+      "error": "value_error",
+      "description": "Underscore"
+    },
+    {
+      "code": "1a.2b",
+      "error": "value_error",
+      "description": "Dot"
+    },
+    {
+      "code": "1a/2b",
+      "error": "value_error",
+      "description": "Slash"
+    },
+    {
+      "code": "1a\t2b",
+      "error": "value_error",
+      "description": "Tab"
+    },
+    {
+      "code": "1a\n",
+      "error": "value_error",
+      "description": "Trailing newline"
+    },
+    {
+      "code": "1a\u20132b",
+      "error": "value_error",
+      "description": "Unicode en dash"
+    },
+    {
+      "code": "1a\u00a02b",
+      "error": "value_error",
+      "description": "Unicode NBSP"
+    },
+    {
+      "code": "1\uff41",
+      "error": "value_error",
+      "description": "Fullwidth 'a'"
+    },
+    {
+      "code": "1\u212a",
+      "error": "value_error",
+      "description": "Kelvin sign"
+    },
+    {
+      "code": null,
+      "error": "type_error",
+      "description": "JSON null"
+    },
+    {
+      "code": true,
+      "error": "type_error",
+      "description": "JSON true"
+    },
+    {
+      "code": 123,
+      "error": "type_error",
+      "description": "JSON integer"
+    },
+    {
+      "code": 1.5,
+      "error": "type_error",
+      "description": "JSON float"
+    },
+    {
+      "code": [],
+      "error": "type_error",
+      "description": "JSON array"
+    },
+    {
+      "code": {},
+      "error": "type_error",
+      "description": "JSON object"
+    }
+  ],
+  "to_int": [
+    {
+      "code": "10000000000000000",
+      "error": "value_error",
+      "description": "Precision 17 exceeds uint64"
+    },
+    {
+      "code": "8fffffffffffffffffff",
+      "error": "value_error",
+      "description": "Precision 20 exceeds uint64"
+    },
+    {
+      "code": "1A4C9-E2B70-F3-84D2-A",
+      "error": "value_error",
+      "description": "Formatted precision 17 exceeds uint64"
+    }
+  ],
+  "from_int": [
+    {
+      "input": {
+        "bigint": "0"
+      },
+      "error": "value_error",
+      "description": "Zero"
+    },
+    {
+      "input": {
+        "bigint": "-1"
+      },
+      "error": "value_error",
+      "description": "Negative -1"
+    },
+    {
+      "input": {
+        "bigint": "-291"
+      },
+      "error": "value_error",
+      "description": "Negative -0x123"
+    },
+    {
+      "input": {
+        "bigint": "18446744073709551616"
+      },
+      "hex": "0x10000000000000000",
+      "error": "value_error",
+      "description": "2^64 (exceeds uint64)"
+    },
+    {
+      "input": {
+        "bigint": "18446744073709551615"
+      },
+      "hex": "0xffffffffffffffff",
+      "error": "value_error",
+      "description": "2^64 - 1 (leading nibble f)"
+    },
+    {
+      "input": {
+        "bigint": "17375808098319191535"
+      },
+      "hex": "0xf123456789abcdef",
+      "error": "value_error",
+      "description": "Leading nibble f with non-zero trailing digits"
+    },
+    {
+      "input": true,
+      "error": "type_error",
+      "description": "JSON true"
+    },
+    {
+      "input": false,
+      "error": "type_error",
+      "description": "JSON false"
+    },
+    {
+      "input": 1.5,
+      "error": "type_error",
+      "description": "Non-integer float (note: 1.0 is also invalid in Python/typed languages, omitted because JSON cannot distinguish 1.0 from 1)"
+    },
+    {
+      "input": "1",
+      "error": "type_error",
+      "description": "Raw JSON string (not tagged bigint)"
+    },
+    {
+      "input": null,
+      "error": "type_error",
+      "description": "JSON null"
+    },
+    {
+      "input": [],
+      "error": "type_error",
+      "description": "JSON array"
+    },
+    {
+      "input": {},
+      "error": "type_error",
+      "description": "JSON object"
+    },
+    {
+      "input": {
+        "bigint": "9"
+      },
+      "hex": "0x9",
+      "error": "value_error",
+      "description": "Leading nibble 9 at length 1"
+    },
+    {
+      "input": {
+        "bigint": "10"
+      },
+      "hex": "0xa",
+      "error": "value_error",
+      "description": "Leading nibble a at length 1"
+    },
+    {
+      "input": {
+        "bigint": "11"
+      },
+      "hex": "0xb",
+      "error": "value_error",
+      "description": "Leading nibble b at length 1"
+    },
+    {
+      "input": {
+        "bigint": "12"
+      },
+      "hex": "0xc",
+      "error": "value_error",
+      "description": "Leading nibble c at length 1"
+    },
+    {
+      "input": {
+        "bigint": "13"
+      },
+      "hex": "0xd",
+      "error": "value_error",
+      "description": "Leading nibble d at length 1"
+    },
+    {
+      "input": {
+        "bigint": "14"
+      },
+      "hex": "0xe",
+      "error": "value_error",
+      "description": "Leading nibble e at length 1"
+    },
+    {
+      "input": {
+        "bigint": "15"
+      },
+      "hex": "0xf",
+      "error": "value_error",
+      "description": "Leading nibble f at length 1"
+    },
+    {
+      "input": {
+        "bigint": "144"
+      },
+      "hex": "0x90",
+      "error": "value_error",
+      "description": "Leading nibble 9 at length 2"
+    },
+    {
+      "input": {
+        "bigint": "160"
+      },
+      "hex": "0xa0",
+      "error": "value_error",
+      "description": "Leading nibble a at length 2"
+    },
+    {
+      "input": {
+        "bigint": "176"
+      },
+      "hex": "0xb0",
+      "error": "value_error",
+      "description": "Leading nibble b at length 2"
+    },
+    {
+      "input": {
+        "bigint": "192"
+      },
+      "hex": "0xc0",
+      "error": "value_error",
+      "description": "Leading nibble c at length 2"
+    },
+    {
+      "input": {
+        "bigint": "208"
+      },
+      "hex": "0xd0",
+      "error": "value_error",
+      "description": "Leading nibble d at length 2"
+    },
+    {
+      "input": {
+        "bigint": "224"
+      },
+      "hex": "0xe0",
+      "error": "value_error",
+      "description": "Leading nibble e at length 2"
+    },
+    {
+      "input": {
+        "bigint": "240"
+      },
+      "hex": "0xf0",
+      "error": "value_error",
+      "description": "Leading nibble f at length 2"
+    },
+    {
+      "input": {
+        "bigint": "2304"
+      },
+      "hex": "0x900",
+      "error": "value_error",
+      "description": "Leading nibble 9 at length 3"
+    },
+    {
+      "input": {
+        "bigint": "2560"
+      },
+      "hex": "0xa00",
+      "error": "value_error",
+      "description": "Leading nibble a at length 3"
+    },
+    {
+      "input": {
+        "bigint": "2816"
+      },
+      "hex": "0xb00",
+      "error": "value_error",
+      "description": "Leading nibble b at length 3"
+    },
+    {
+      "input": {
+        "bigint": "3072"
+      },
+      "hex": "0xc00",
+      "error": "value_error",
+      "description": "Leading nibble c at length 3"
+    },
+    {
+      "input": {
+        "bigint": "3328"
+      },
+      "hex": "0xd00",
+      "error": "value_error",
+      "description": "Leading nibble d at length 3"
+    },
+    {
+      "input": {
+        "bigint": "3584"
+      },
+      "hex": "0xe00",
+      "error": "value_error",
+      "description": "Leading nibble e at length 3"
+    },
+    {
+      "input": {
+        "bigint": "3840"
+      },
+      "hex": "0xf00",
+      "error": "value_error",
+      "description": "Leading nibble f at length 3"
+    },
+    {
+      "input": {
+        "bigint": "36864"
+      },
+      "hex": "0x9000",
+      "error": "value_error",
+      "description": "Leading nibble 9 at length 4"
+    },
+    {
+      "input": {
+        "bigint": "40960"
+      },
+      "hex": "0xa000",
+      "error": "value_error",
+      "description": "Leading nibble a at length 4"
+    },
+    {
+      "input": {
+        "bigint": "45056"
+      },
+      "hex": "0xb000",
+      "error": "value_error",
+      "description": "Leading nibble b at length 4"
+    },
+    {
+      "input": {
+        "bigint": "49152"
+      },
+      "hex": "0xc000",
+      "error": "value_error",
+      "description": "Leading nibble c at length 4"
+    },
+    {
+      "input": {
+        "bigint": "53248"
+      },
+      "hex": "0xd000",
+      "error": "value_error",
+      "description": "Leading nibble d at length 4"
+    },
+    {
+      "input": {
+        "bigint": "57344"
+      },
+      "hex": "0xe000",
+      "error": "value_error",
+      "description": "Leading nibble e at length 4"
+    },
+    {
+      "input": {
+        "bigint": "61440"
+      },
+      "hex": "0xf000",
+      "error": "value_error",
+      "description": "Leading nibble f at length 4"
+    },
+    {
+      "input": {
+        "bigint": "589824"
+      },
+      "hex": "0x90000",
+      "error": "value_error",
+      "description": "Leading nibble 9 at length 5"
+    },
+    {
+      "input": {
+        "bigint": "655360"
+      },
+      "hex": "0xa0000",
+      "error": "value_error",
+      "description": "Leading nibble a at length 5"
+    },
+    {
+      "input": {
+        "bigint": "720896"
+      },
+      "hex": "0xb0000",
+      "error": "value_error",
+      "description": "Leading nibble b at length 5"
+    },
+    {
+      "input": {
+        "bigint": "786432"
+      },
+      "hex": "0xc0000",
+      "error": "value_error",
+      "description": "Leading nibble c at length 5"
+    },
+    {
+      "input": {
+        "bigint": "851968"
+      },
+      "hex": "0xd0000",
+      "error": "value_error",
+      "description": "Leading nibble d at length 5"
+    },
+    {
+      "input": {
+        "bigint": "917504"
+      },
+      "hex": "0xe0000",
+      "error": "value_error",
+      "description": "Leading nibble e at length 5"
+    },
+    {
+      "input": {
+        "bigint": "983040"
+      },
+      "hex": "0xf0000",
+      "error": "value_error",
+      "description": "Leading nibble f at length 5"
+    },
+    {
+      "input": {
+        "bigint": "9437184"
+      },
+      "hex": "0x900000",
+      "error": "value_error",
+      "description": "Leading nibble 9 at length 6"
+    },
+    {
+      "input": {
+        "bigint": "10485760"
+      },
+      "hex": "0xa00000",
+      "error": "value_error",
+      "description": "Leading nibble a at length 6"
+    },
+    {
+      "input": {
+        "bigint": "11534336"
+      },
+      "hex": "0xb00000",
+      "error": "value_error",
+      "description": "Leading nibble b at length 6"
+    },
+    {
+      "input": {
+        "bigint": "12582912"
+      },
+      "hex": "0xc00000",
+      "error": "value_error",
+      "description": "Leading nibble c at length 6"
+    },
+    {
+      "input": {
+        "bigint": "13631488"
+      },
+      "hex": "0xd00000",
+      "error": "value_error",
+      "description": "Leading nibble d at length 6"
+    },
+    {
+      "input": {
+        "bigint": "14680064"
+      },
+      "hex": "0xe00000",
+      "error": "value_error",
+      "description": "Leading nibble e at length 6"
+    },
+    {
+      "input": {
+        "bigint": "15728640"
+      },
+      "hex": "0xf00000",
+      "error": "value_error",
+      "description": "Leading nibble f at length 6"
+    },
+    {
+      "input": {
+        "bigint": "150994944"
+      },
+      "hex": "0x9000000",
+      "error": "value_error",
+      "description": "Leading nibble 9 at length 7"
+    },
+    {
+      "input": {
+        "bigint": "167772160"
+      },
+      "hex": "0xa000000",
+      "error": "value_error",
+      "description": "Leading nibble a at length 7"
+    },
+    {
+      "input": {
+        "bigint": "184549376"
+      },
+      "hex": "0xb000000",
+      "error": "value_error",
+      "description": "Leading nibble b at length 7"
+    },
+    {
+      "input": {
+        "bigint": "201326592"
+      },
+      "hex": "0xc000000",
+      "error": "value_error",
+      "description": "Leading nibble c at length 7"
+    },
+    {
+      "input": {
+        "bigint": "218103808"
+      },
+      "hex": "0xd000000",
+      "error": "value_error",
+      "description": "Leading nibble d at length 7"
+    },
+    {
+      "input": {
+        "bigint": "234881024"
+      },
+      "hex": "0xe000000",
+      "error": "value_error",
+      "description": "Leading nibble e at length 7"
+    },
+    {
+      "input": {
+        "bigint": "251658240"
+      },
+      "hex": "0xf000000",
+      "error": "value_error",
+      "description": "Leading nibble f at length 7"
+    },
+    {
+      "input": {
+        "bigint": "2415919104"
+      },
+      "hex": "0x90000000",
+      "error": "value_error",
+      "description": "Leading nibble 9 at length 8"
+    },
+    {
+      "input": {
+        "bigint": "2684354560"
+      },
+      "hex": "0xa0000000",
+      "error": "value_error",
+      "description": "Leading nibble a at length 8"
+    },
+    {
+      "input": {
+        "bigint": "2952790016"
+      },
+      "hex": "0xb0000000",
+      "error": "value_error",
+      "description": "Leading nibble b at length 8"
+    },
+    {
+      "input": {
+        "bigint": "3221225472"
+      },
+      "hex": "0xc0000000",
+      "error": "value_error",
+      "description": "Leading nibble c at length 8"
+    },
+    {
+      "input": {
+        "bigint": "3489660928"
+      },
+      "hex": "0xd0000000",
+      "error": "value_error",
+      "description": "Leading nibble d at length 8"
+    },
+    {
+      "input": {
+        "bigint": "3758096384"
+      },
+      "hex": "0xe0000000",
+      "error": "value_error",
+      "description": "Leading nibble e at length 8"
+    },
+    {
+      "input": {
+        "bigint": "4026531840"
+      },
+      "hex": "0xf0000000",
+      "error": "value_error",
+      "description": "Leading nibble f at length 8"
+    },
+    {
+      "input": {
+        "bigint": "38654705664"
+      },
+      "hex": "0x900000000",
+      "error": "value_error",
+      "description": "Leading nibble 9 at length 9"
+    },
+    {
+      "input": {
+        "bigint": "42949672960"
+      },
+      "hex": "0xa00000000",
+      "error": "value_error",
+      "description": "Leading nibble a at length 9"
+    },
+    {
+      "input": {
+        "bigint": "47244640256"
+      },
+      "hex": "0xb00000000",
+      "error": "value_error",
+      "description": "Leading nibble b at length 9"
+    },
+    {
+      "input": {
+        "bigint": "51539607552"
+      },
+      "hex": "0xc00000000",
+      "error": "value_error",
+      "description": "Leading nibble c at length 9"
+    },
+    {
+      "input": {
+        "bigint": "55834574848"
+      },
+      "hex": "0xd00000000",
+      "error": "value_error",
+      "description": "Leading nibble d at length 9"
+    },
+    {
+      "input": {
+        "bigint": "60129542144"
+      },
+      "hex": "0xe00000000",
+      "error": "value_error",
+      "description": "Leading nibble e at length 9"
+    },
+    {
+      "input": {
+        "bigint": "64424509440"
+      },
+      "hex": "0xf00000000",
+      "error": "value_error",
+      "description": "Leading nibble f at length 9"
+    },
+    {
+      "input": {
+        "bigint": "618475290624"
+      },
+      "hex": "0x9000000000",
+      "error": "value_error",
+      "description": "Leading nibble 9 at length 10"
+    },
+    {
+      "input": {
+        "bigint": "687194767360"
+      },
+      "hex": "0xa000000000",
+      "error": "value_error",
+      "description": "Leading nibble a at length 10"
+    },
+    {
+      "input": {
+        "bigint": "755914244096"
+      },
+      "hex": "0xb000000000",
+      "error": "value_error",
+      "description": "Leading nibble b at length 10"
+    },
+    {
+      "input": {
+        "bigint": "824633720832"
+      },
+      "hex": "0xc000000000",
+      "error": "value_error",
+      "description": "Leading nibble c at length 10"
+    },
+    {
+      "input": {
+        "bigint": "893353197568"
+      },
+      "hex": "0xd000000000",
+      "error": "value_error",
+      "description": "Leading nibble d at length 10"
+    },
+    {
+      "input": {
+        "bigint": "962072674304"
+      },
+      "hex": "0xe000000000",
+      "error": "value_error",
+      "description": "Leading nibble e at length 10"
+    },
+    {
+      "input": {
+        "bigint": "1030792151040"
+      },
+      "hex": "0xf000000000",
+      "error": "value_error",
+      "description": "Leading nibble f at length 10"
+    },
+    {
+      "input": {
+        "bigint": "9895604649984"
+      },
+      "hex": "0x90000000000",
+      "error": "value_error",
+      "description": "Leading nibble 9 at length 11"
+    },
+    {
+      "input": {
+        "bigint": "10995116277760"
+      },
+      "hex": "0xa0000000000",
+      "error": "value_error",
+      "description": "Leading nibble a at length 11"
+    },
+    {
+      "input": {
+        "bigint": "12094627905536"
+      },
+      "hex": "0xb0000000000",
+      "error": "value_error",
+      "description": "Leading nibble b at length 11"
+    },
+    {
+      "input": {
+        "bigint": "13194139533312"
+      },
+      "hex": "0xc0000000000",
+      "error": "value_error",
+      "description": "Leading nibble c at length 11"
+    },
+    {
+      "input": {
+        "bigint": "14293651161088"
+      },
+      "hex": "0xd0000000000",
+      "error": "value_error",
+      "description": "Leading nibble d at length 11"
+    },
+    {
+      "input": {
+        "bigint": "15393162788864"
+      },
+      "hex": "0xe0000000000",
+      "error": "value_error",
+      "description": "Leading nibble e at length 11"
+    },
+    {
+      "input": {
+        "bigint": "16492674416640"
+      },
+      "hex": "0xf0000000000",
+      "error": "value_error",
+      "description": "Leading nibble f at length 11"
+    },
+    {
+      "input": {
+        "bigint": "158329674399744"
+      },
+      "hex": "0x900000000000",
+      "error": "value_error",
+      "description": "Leading nibble 9 at length 12"
+    },
+    {
+      "input": {
+        "bigint": "175921860444160"
+      },
+      "hex": "0xa00000000000",
+      "error": "value_error",
+      "description": "Leading nibble a at length 12"
+    },
+    {
+      "input": {
+        "bigint": "193514046488576"
+      },
+      "hex": "0xb00000000000",
+      "error": "value_error",
+      "description": "Leading nibble b at length 12"
+    },
+    {
+      "input": {
+        "bigint": "211106232532992"
+      },
+      "hex": "0xc00000000000",
+      "error": "value_error",
+      "description": "Leading nibble c at length 12"
+    },
+    {
+      "input": {
+        "bigint": "228698418577408"
+      },
+      "hex": "0xd00000000000",
+      "error": "value_error",
+      "description": "Leading nibble d at length 12"
+    },
+    {
+      "input": {
+        "bigint": "246290604621824"
+      },
+      "hex": "0xe00000000000",
+      "error": "value_error",
+      "description": "Leading nibble e at length 12"
+    },
+    {
+      "input": {
+        "bigint": "263882790666240"
+      },
+      "hex": "0xf00000000000",
+      "error": "value_error",
+      "description": "Leading nibble f at length 12"
+    },
+    {
+      "input": {
+        "bigint": "2533274790395904"
+      },
+      "hex": "0x9000000000000",
+      "error": "value_error",
+      "description": "Leading nibble 9 at length 13"
+    },
+    {
+      "input": {
+        "bigint": "2814749767106560"
+      },
+      "hex": "0xa000000000000",
+      "error": "value_error",
+      "description": "Leading nibble a at length 13"
+    },
+    {
+      "input": {
+        "bigint": "3096224743817216"
+      },
+      "hex": "0xb000000000000",
+      "error": "value_error",
+      "description": "Leading nibble b at length 13"
+    },
+    {
+      "input": {
+        "bigint": "3377699720527872"
+      },
+      "hex": "0xc000000000000",
+      "error": "value_error",
+      "description": "Leading nibble c at length 13"
+    },
+    {
+      "input": {
+        "bigint": "3659174697238528"
+      },
+      "hex": "0xd000000000000",
+      "error": "value_error",
+      "description": "Leading nibble d at length 13"
+    },
+    {
+      "input": {
+        "bigint": "3940649673949184"
+      },
+      "hex": "0xe000000000000",
+      "error": "value_error",
+      "description": "Leading nibble e at length 13"
+    },
+    {
+      "input": {
+        "bigint": "4222124650659840"
+      },
+      "hex": "0xf000000000000",
+      "error": "value_error",
+      "description": "Leading nibble f at length 13"
+    },
+    {
+      "input": {
+        "bigint": "40532396646334464"
+      },
+      "hex": "0x90000000000000",
+      "error": "value_error",
+      "description": "Leading nibble 9 at length 14"
+    },
+    {
+      "input": {
+        "bigint": "45035996273704960"
+      },
+      "hex": "0xa0000000000000",
+      "error": "value_error",
+      "description": "Leading nibble a at length 14"
+    },
+    {
+      "input": {
+        "bigint": "49539595901075456"
+      },
+      "hex": "0xb0000000000000",
+      "error": "value_error",
+      "description": "Leading nibble b at length 14"
+    },
+    {
+      "input": {
+        "bigint": "54043195528445952"
+      },
+      "hex": "0xc0000000000000",
+      "error": "value_error",
+      "description": "Leading nibble c at length 14"
+    },
+    {
+      "input": {
+        "bigint": "58546795155816448"
+      },
+      "hex": "0xd0000000000000",
+      "error": "value_error",
+      "description": "Leading nibble d at length 14"
+    },
+    {
+      "input": {
+        "bigint": "63050394783186944"
+      },
+      "hex": "0xe0000000000000",
+      "error": "value_error",
+      "description": "Leading nibble e at length 14"
+    },
+    {
+      "input": {
+        "bigint": "67553994410557440"
+      },
+      "hex": "0xf0000000000000",
+      "error": "value_error",
+      "description": "Leading nibble f at length 14"
+    },
+    {
+      "input": {
+        "bigint": "648518346341351424"
+      },
+      "hex": "0x900000000000000",
+      "error": "value_error",
+      "description": "Leading nibble 9 at length 15"
+    },
+    {
+      "input": {
+        "bigint": "720575940379279360"
+      },
+      "hex": "0xa00000000000000",
+      "error": "value_error",
+      "description": "Leading nibble a at length 15"
+    },
+    {
+      "input": {
+        "bigint": "792633534417207296"
+      },
+      "hex": "0xb00000000000000",
+      "error": "value_error",
+      "description": "Leading nibble b at length 15"
+    },
+    {
+      "input": {
+        "bigint": "864691128455135232"
+      },
+      "hex": "0xc00000000000000",
+      "error": "value_error",
+      "description": "Leading nibble c at length 15"
+    },
+    {
+      "input": {
+        "bigint": "936748722493063168"
+      },
+      "hex": "0xd00000000000000",
+      "error": "value_error",
+      "description": "Leading nibble d at length 15"
+    },
+    {
+      "input": {
+        "bigint": "1008806316530991104"
+      },
+      "hex": "0xe00000000000000",
+      "error": "value_error",
+      "description": "Leading nibble e at length 15"
+    },
+    {
+      "input": {
+        "bigint": "1080863910568919040"
+      },
+      "hex": "0xf00000000000000",
+      "error": "value_error",
+      "description": "Leading nibble f at length 15"
+    },
+    {
+      "input": {
+        "bigint": "10376293541461622784"
+      },
+      "hex": "0x9000000000000000",
+      "error": "value_error",
+      "description": "Leading nibble 9 at length 16"
+    },
+    {
+      "input": {
+        "bigint": "11529215046068469760"
+      },
+      "hex": "0xa000000000000000",
+      "error": "value_error",
+      "description": "Leading nibble a at length 16"
+    },
+    {
+      "input": {
+        "bigint": "12682136550675316736"
+      },
+      "hex": "0xb000000000000000",
+      "error": "value_error",
+      "description": "Leading nibble b at length 16"
+    },
+    {
+      "input": {
+        "bigint": "13835058055282163712"
+      },
+      "hex": "0xc000000000000000",
+      "error": "value_error",
+      "description": "Leading nibble c at length 16"
+    },
+    {
+      "input": {
+        "bigint": "14987979559889010688"
+      },
+      "hex": "0xd000000000000000",
+      "error": "value_error",
+      "description": "Leading nibble d at length 16"
+    },
+    {
+      "input": {
+        "bigint": "16140901064495857664"
+      },
+      "hex": "0xe000000000000000",
+      "error": "value_error",
+      "description": "Leading nibble e at length 16"
+    },
+    {
+      "input": {
+        "bigint": "17293822569102704640"
+      },
+      "hex": "0xf000000000000000",
+      "error": "value_error",
+      "description": "Leading nibble f at length 16"
+    }
+  ]
+}

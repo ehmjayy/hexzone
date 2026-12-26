@@ -1,0 +1,4701 @@
+{
+  "schema_version": "1.0",
+  "spec_ref": "SPEC.md \u00a75",
+  "description": "Canonical coordinate conversion vectors (from_lat_lon, from_xyz, to_lat_lon, to_xyz).",
+  "tolerances": {
+    "lat_lon_deg": 1e-12,
+    "xyz": 1e-14
+  },
+  "from_lat_lon": [
+    {
+      "category": "pole",
+      "description": "North pole at lon=-180.0",
+      "lat": 90.0,
+      "lon": -180.0,
+      "precision": 1,
+      "expected": "1"
+    },
+    {
+      "category": "pole",
+      "description": "South pole at lon=-180.0",
+      "lat": -90.0,
+      "lon": -180.0,
+      "precision": 1,
+      "expected": "5"
+    },
+    {
+      "category": "pole",
+      "description": "North pole at lon=-135.0",
+      "lat": 90.0,
+      "lon": -135.0,
+      "precision": 1,
+      "expected": "1"
+    },
+    {
+      "category": "pole",
+      "description": "South pole at lon=-135.0",
+      "lat": -90.0,
+      "lon": -135.0,
+      "precision": 1,
+      "expected": "5"
+    },
+    {
+      "category": "pole",
+      "description": "North pole at lon=-90.0",
+      "lat": 90.0,
+      "lon": -90.0,
+      "precision": 1,
+      "expected": "1"
+    },
+    {
+      "category": "pole",
+      "description": "South pole at lon=-90.0",
+      "lat": -90.0,
+      "lon": -90.0,
+      "precision": 1,
+      "expected": "5"
+    },
+    {
+      "category": "pole",
+      "description": "North pole at lon=-45.0",
+      "lat": 90.0,
+      "lon": -45.0,
+      "precision": 1,
+      "expected": "1"
+    },
+    {
+      "category": "pole",
+      "description": "South pole at lon=-45.0",
+      "lat": -90.0,
+      "lon": -45.0,
+      "precision": 1,
+      "expected": "5"
+    },
+    {
+      "category": "pole",
+      "description": "North pole at lon=0.0",
+      "lat": 90.0,
+      "lon": 0.0,
+      "precision": 1,
+      "expected": "1"
+    },
+    {
+      "category": "pole",
+      "description": "South pole at lon=0.0",
+      "lat": -90.0,
+      "lon": 0.0,
+      "precision": 1,
+      "expected": "5"
+    },
+    {
+      "category": "pole",
+      "description": "North pole at lon=45.0",
+      "lat": 90.0,
+      "lon": 45.0,
+      "precision": 1,
+      "expected": "1"
+    },
+    {
+      "category": "pole",
+      "description": "South pole at lon=45.0",
+      "lat": -90.0,
+      "lon": 45.0,
+      "precision": 1,
+      "expected": "5"
+    },
+    {
+      "category": "pole",
+      "description": "North pole at lon=90.0",
+      "lat": 90.0,
+      "lon": 90.0,
+      "precision": 1,
+      "expected": "1"
+    },
+    {
+      "category": "pole",
+      "description": "South pole at lon=90.0",
+      "lat": -90.0,
+      "lon": 90.0,
+      "precision": 1,
+      "expected": "5"
+    },
+    {
+      "category": "pole",
+      "description": "North pole at lon=135.0",
+      "lat": 90.0,
+      "lon": 135.0,
+      "precision": 1,
+      "expected": "1"
+    },
+    {
+      "category": "pole",
+      "description": "South pole at lon=135.0",
+      "lat": -90.0,
+      "lon": 135.0,
+      "precision": 1,
+      "expected": "5"
+    },
+    {
+      "category": "pole",
+      "description": "North pole at lon=180.0",
+      "lat": 90.0,
+      "lon": 180.0,
+      "precision": 1,
+      "expected": "1"
+    },
+    {
+      "category": "pole",
+      "description": "South pole at lon=180.0",
+      "lat": -90.0,
+      "lon": 180.0,
+      "precision": 1,
+      "expected": "5"
+    },
+    {
+      "category": "pole",
+      "description": "North pole at lon=-180.0",
+      "lat": 90.0,
+      "lon": -180.0,
+      "precision": 4,
+      "expected": "1000"
+    },
+    {
+      "category": "pole",
+      "description": "South pole at lon=-180.0",
+      "lat": -90.0,
+      "lon": -180.0,
+      "precision": 4,
+      "expected": "5000"
+    },
+    {
+      "category": "pole",
+      "description": "North pole at lon=-135.0",
+      "lat": 90.0,
+      "lon": -135.0,
+      "precision": 4,
+      "expected": "1000"
+    },
+    {
+      "category": "pole",
+      "description": "South pole at lon=-135.0",
+      "lat": -90.0,
+      "lon": -135.0,
+      "precision": 4,
+      "expected": "5000"
+    },
+    {
+      "category": "pole",
+      "description": "North pole at lon=-90.0",
+      "lat": 90.0,
+      "lon": -90.0,
+      "precision": 4,
+      "expected": "1000"
+    },
+    {
+      "category": "pole",
+      "description": "South pole at lon=-90.0",
+      "lat": -90.0,
+      "lon": -90.0,
+      "precision": 4,
+      "expected": "5000"
+    },
+    {
+      "category": "pole",
+      "description": "North pole at lon=-45.0",
+      "lat": 90.0,
+      "lon": -45.0,
+      "precision": 4,
+      "expected": "1000"
+    },
+    {
+      "category": "pole",
+      "description": "South pole at lon=-45.0",
+      "lat": -90.0,
+      "lon": -45.0,
+      "precision": 4,
+      "expected": "5000"
+    },
+    {
+      "category": "pole",
+      "description": "North pole at lon=0.0",
+      "lat": 90.0,
+      "lon": 0.0,
+      "precision": 4,
+      "expected": "1000"
+    },
+    {
+      "category": "pole",
+      "description": "South pole at lon=0.0",
+      "lat": -90.0,
+      "lon": 0.0,
+      "precision": 4,
+      "expected": "5000"
+    },
+    {
+      "category": "pole",
+      "description": "North pole at lon=45.0",
+      "lat": 90.0,
+      "lon": 45.0,
+      "precision": 4,
+      "expected": "1000"
+    },
+    {
+      "category": "pole",
+      "description": "South pole at lon=45.0",
+      "lat": -90.0,
+      "lon": 45.0,
+      "precision": 4,
+      "expected": "5000"
+    },
+    {
+      "category": "pole",
+      "description": "North pole at lon=90.0",
+      "lat": 90.0,
+      "lon": 90.0,
+      "precision": 4,
+      "expected": "1000"
+    },
+    {
+      "category": "pole",
+      "description": "South pole at lon=90.0",
+      "lat": -90.0,
+      "lon": 90.0,
+      "precision": 4,
+      "expected": "5000"
+    },
+    {
+      "category": "pole",
+      "description": "North pole at lon=135.0",
+      "lat": 90.0,
+      "lon": 135.0,
+      "precision": 4,
+      "expected": "1000"
+    },
+    {
+      "category": "pole",
+      "description": "South pole at lon=135.0",
+      "lat": -90.0,
+      "lon": 135.0,
+      "precision": 4,
+      "expected": "5000"
+    },
+    {
+      "category": "pole",
+      "description": "North pole at lon=180.0",
+      "lat": 90.0,
+      "lon": 180.0,
+      "precision": 4,
+      "expected": "1000"
+    },
+    {
+      "category": "pole",
+      "description": "South pole at lon=180.0",
+      "lat": -90.0,
+      "lon": 180.0,
+      "precision": 4,
+      "expected": "5000"
+    },
+    {
+      "category": "pole",
+      "description": "North pole at lon=-180.0",
+      "lat": 90.0,
+      "lon": -180.0,
+      "precision": 8,
+      "expected": "10000000"
+    },
+    {
+      "category": "pole",
+      "description": "South pole at lon=-180.0",
+      "lat": -90.0,
+      "lon": -180.0,
+      "precision": 8,
+      "expected": "50000000"
+    },
+    {
+      "category": "pole",
+      "description": "North pole at lon=-135.0",
+      "lat": 90.0,
+      "lon": -135.0,
+      "precision": 8,
+      "expected": "10000000"
+    },
+    {
+      "category": "pole",
+      "description": "South pole at lon=-135.0",
+      "lat": -90.0,
+      "lon": -135.0,
+      "precision": 8,
+      "expected": "50000000"
+    },
+    {
+      "category": "pole",
+      "description": "North pole at lon=-90.0",
+      "lat": 90.0,
+      "lon": -90.0,
+      "precision": 8,
+      "expected": "10000000"
+    },
+    {
+      "category": "pole",
+      "description": "South pole at lon=-90.0",
+      "lat": -90.0,
+      "lon": -90.0,
+      "precision": 8,
+      "expected": "50000000"
+    },
+    {
+      "category": "pole",
+      "description": "North pole at lon=-45.0",
+      "lat": 90.0,
+      "lon": -45.0,
+      "precision": 8,
+      "expected": "10000000"
+    },
+    {
+      "category": "pole",
+      "description": "South pole at lon=-45.0",
+      "lat": -90.0,
+      "lon": -45.0,
+      "precision": 8,
+      "expected": "50000000"
+    },
+    {
+      "category": "pole",
+      "description": "North pole at lon=0.0",
+      "lat": 90.0,
+      "lon": 0.0,
+      "precision": 8,
+      "expected": "10000000"
+    },
+    {
+      "category": "pole",
+      "description": "South pole at lon=0.0",
+      "lat": -90.0,
+      "lon": 0.0,
+      "precision": 8,
+      "expected": "50000000"
+    },
+    {
+      "category": "pole",
+      "description": "North pole at lon=45.0",
+      "lat": 90.0,
+      "lon": 45.0,
+      "precision": 8,
+      "expected": "10000000"
+    },
+    {
+      "category": "pole",
+      "description": "South pole at lon=45.0",
+      "lat": -90.0,
+      "lon": 45.0,
+      "precision": 8,
+      "expected": "50000000"
+    },
+    {
+      "category": "pole",
+      "description": "North pole at lon=90.0",
+      "lat": 90.0,
+      "lon": 90.0,
+      "precision": 8,
+      "expected": "10000000"
+    },
+    {
+      "category": "pole",
+      "description": "South pole at lon=90.0",
+      "lat": -90.0,
+      "lon": 90.0,
+      "precision": 8,
+      "expected": "50000000"
+    },
+    {
+      "category": "pole",
+      "description": "North pole at lon=135.0",
+      "lat": 90.0,
+      "lon": 135.0,
+      "precision": 8,
+      "expected": "10000000"
+    },
+    {
+      "category": "pole",
+      "description": "South pole at lon=135.0",
+      "lat": -90.0,
+      "lon": 135.0,
+      "precision": 8,
+      "expected": "50000000"
+    },
+    {
+      "category": "pole",
+      "description": "North pole at lon=180.0",
+      "lat": 90.0,
+      "lon": 180.0,
+      "precision": 8,
+      "expected": "10000000"
+    },
+    {
+      "category": "pole",
+      "description": "South pole at lon=180.0",
+      "lat": -90.0,
+      "lon": 180.0,
+      "precision": 8,
+      "expected": "50000000"
+    },
+    {
+      "category": "pole",
+      "description": "North pole at lon=-180.0",
+      "lat": 90.0,
+      "lon": -180.0,
+      "precision": 12,
+      "expected": "100000000000"
+    },
+    {
+      "category": "pole",
+      "description": "South pole at lon=-180.0",
+      "lat": -90.0,
+      "lon": -180.0,
+      "precision": 12,
+      "expected": "500000000000"
+    },
+    {
+      "category": "pole",
+      "description": "North pole at lon=-135.0",
+      "lat": 90.0,
+      "lon": -135.0,
+      "precision": 12,
+      "expected": "100000000000"
+    },
+    {
+      "category": "pole",
+      "description": "South pole at lon=-135.0",
+      "lat": -90.0,
+      "lon": -135.0,
+      "precision": 12,
+      "expected": "500000000000"
+    },
+    {
+      "category": "pole",
+      "description": "North pole at lon=-90.0",
+      "lat": 90.0,
+      "lon": -90.0,
+      "precision": 12,
+      "expected": "100000000000"
+    },
+    {
+      "category": "pole",
+      "description": "South pole at lon=-90.0",
+      "lat": -90.0,
+      "lon": -90.0,
+      "precision": 12,
+      "expected": "500000000000"
+    },
+    {
+      "category": "pole",
+      "description": "North pole at lon=-45.0",
+      "lat": 90.0,
+      "lon": -45.0,
+      "precision": 12,
+      "expected": "100000000000"
+    },
+    {
+      "category": "pole",
+      "description": "South pole at lon=-45.0",
+      "lat": -90.0,
+      "lon": -45.0,
+      "precision": 12,
+      "expected": "500000000000"
+    },
+    {
+      "category": "pole",
+      "description": "North pole at lon=0.0",
+      "lat": 90.0,
+      "lon": 0.0,
+      "precision": 12,
+      "expected": "100000000000"
+    },
+    {
+      "category": "pole",
+      "description": "South pole at lon=0.0",
+      "lat": -90.0,
+      "lon": 0.0,
+      "precision": 12,
+      "expected": "500000000000"
+    },
+    {
+      "category": "pole",
+      "description": "North pole at lon=45.0",
+      "lat": 90.0,
+      "lon": 45.0,
+      "precision": 12,
+      "expected": "100000000000"
+    },
+    {
+      "category": "pole",
+      "description": "South pole at lon=45.0",
+      "lat": -90.0,
+      "lon": 45.0,
+      "precision": 12,
+      "expected": "500000000000"
+    },
+    {
+      "category": "pole",
+      "description": "North pole at lon=90.0",
+      "lat": 90.0,
+      "lon": 90.0,
+      "precision": 12,
+      "expected": "100000000000"
+    },
+    {
+      "category": "pole",
+      "description": "South pole at lon=90.0",
+      "lat": -90.0,
+      "lon": 90.0,
+      "precision": 12,
+      "expected": "500000000000"
+    },
+    {
+      "category": "pole",
+      "description": "North pole at lon=135.0",
+      "lat": 90.0,
+      "lon": 135.0,
+      "precision": 12,
+      "expected": "100000000000"
+    },
+    {
+      "category": "pole",
+      "description": "South pole at lon=135.0",
+      "lat": -90.0,
+      "lon": 135.0,
+      "precision": 12,
+      "expected": "500000000000"
+    },
+    {
+      "category": "pole",
+      "description": "North pole at lon=180.0",
+      "lat": 90.0,
+      "lon": 180.0,
+      "precision": 12,
+      "expected": "100000000000"
+    },
+    {
+      "category": "pole",
+      "description": "South pole at lon=180.0",
+      "lat": -90.0,
+      "lon": 180.0,
+      "precision": 12,
+      "expected": "500000000000"
+    },
+    {
+      "category": "pole",
+      "description": "North pole at lon=-180.0",
+      "lat": 90.0,
+      "lon": -180.0,
+      "precision": 16,
+      "expected": "1000000000000000"
+    },
+    {
+      "category": "pole",
+      "description": "South pole at lon=-180.0",
+      "lat": -90.0,
+      "lon": -180.0,
+      "precision": 16,
+      "expected": "5000000000000000"
+    },
+    {
+      "category": "pole",
+      "description": "North pole at lon=-135.0",
+      "lat": 90.0,
+      "lon": -135.0,
+      "precision": 16,
+      "expected": "1000000000000000"
+    },
+    {
+      "category": "pole",
+      "description": "South pole at lon=-135.0",
+      "lat": -90.0,
+      "lon": -135.0,
+      "precision": 16,
+      "expected": "5000000000000000"
+    },
+    {
+      "category": "pole",
+      "description": "North pole at lon=-90.0",
+      "lat": 90.0,
+      "lon": -90.0,
+      "precision": 16,
+      "expected": "1000000000000000"
+    },
+    {
+      "category": "pole",
+      "description": "South pole at lon=-90.0",
+      "lat": -90.0,
+      "lon": -90.0,
+      "precision": 16,
+      "expected": "5000000000000000"
+    },
+    {
+      "category": "pole",
+      "description": "North pole at lon=-45.0",
+      "lat": 90.0,
+      "lon": -45.0,
+      "precision": 16,
+      "expected": "1000000000000000"
+    },
+    {
+      "category": "pole",
+      "description": "South pole at lon=-45.0",
+      "lat": -90.0,
+      "lon": -45.0,
+      "precision": 16,
+      "expected": "5000000000000000"
+    },
+    {
+      "category": "pole",
+      "description": "North pole at lon=0.0",
+      "lat": 90.0,
+      "lon": 0.0,
+      "precision": 16,
+      "expected": "1000000000000000"
+    },
+    {
+      "category": "pole",
+      "description": "South pole at lon=0.0",
+      "lat": -90.0,
+      "lon": 0.0,
+      "precision": 16,
+      "expected": "5000000000000000"
+    },
+    {
+      "category": "pole",
+      "description": "North pole at lon=45.0",
+      "lat": 90.0,
+      "lon": 45.0,
+      "precision": 16,
+      "expected": "1000000000000000"
+    },
+    {
+      "category": "pole",
+      "description": "South pole at lon=45.0",
+      "lat": -90.0,
+      "lon": 45.0,
+      "precision": 16,
+      "expected": "5000000000000000"
+    },
+    {
+      "category": "pole",
+      "description": "North pole at lon=90.0",
+      "lat": 90.0,
+      "lon": 90.0,
+      "precision": 16,
+      "expected": "1000000000000000"
+    },
+    {
+      "category": "pole",
+      "description": "South pole at lon=90.0",
+      "lat": -90.0,
+      "lon": 90.0,
+      "precision": 16,
+      "expected": "5000000000000000"
+    },
+    {
+      "category": "pole",
+      "description": "North pole at lon=135.0",
+      "lat": 90.0,
+      "lon": 135.0,
+      "precision": 16,
+      "expected": "1000000000000000"
+    },
+    {
+      "category": "pole",
+      "description": "South pole at lon=135.0",
+      "lat": -90.0,
+      "lon": 135.0,
+      "precision": 16,
+      "expected": "5000000000000000"
+    },
+    {
+      "category": "pole",
+      "description": "North pole at lon=180.0",
+      "lat": 90.0,
+      "lon": 180.0,
+      "precision": 16,
+      "expected": "1000000000000000"
+    },
+    {
+      "category": "pole",
+      "description": "South pole at lon=180.0",
+      "lat": -90.0,
+      "lon": 180.0,
+      "precision": 16,
+      "expected": "5000000000000000"
+    },
+    {
+      "category": "equator_meridian",
+      "description": "Equator (+0.0) at lon=-180.0",
+      "lat": 0.0,
+      "lon": -180.0,
+      "precision": 1,
+      "expected": "1"
+    },
+    {
+      "category": "equator_meridian",
+      "description": "Equator (-0.0) at lon=-180.0",
+      "lat": {
+        "special": "-0.0"
+      },
+      "lon": -180.0,
+      "precision": 1,
+      "expected": "1"
+    },
+    {
+      "category": "equator_meridian",
+      "description": "Just south of equator at lon=-180.0",
+      "lat": -0.1,
+      "lon": -180.0,
+      "precision": 1,
+      "expected": "5"
+    },
+    {
+      "category": "equator_meridian",
+      "description": "Equator (+0.0) at lon=-90.0",
+      "lat": 0.0,
+      "lon": -90.0,
+      "precision": 1,
+      "expected": "2"
+    },
+    {
+      "category": "equator_meridian",
+      "description": "Equator (-0.0) at lon=-90.0",
+      "lat": {
+        "special": "-0.0"
+      },
+      "lon": -90.0,
+      "precision": 1,
+      "expected": "2"
+    },
+    {
+      "category": "equator_meridian",
+      "description": "Just south of equator at lon=-90.0",
+      "lat": -0.1,
+      "lon": -90.0,
+      "precision": 1,
+      "expected": "6"
+    },
+    {
+      "category": "equator_meridian",
+      "description": "Equator (+0.0) at lon=0.0",
+      "lat": 0.0,
+      "lon": 0.0,
+      "precision": 1,
+      "expected": "3"
+    },
+    {
+      "category": "equator_meridian",
+      "description": "Equator (-0.0) at lon=0.0",
+      "lat": {
+        "special": "-0.0"
+      },
+      "lon": 0.0,
+      "precision": 1,
+      "expected": "3"
+    },
+    {
+      "category": "equator_meridian",
+      "description": "Just south of equator at lon=0.0",
+      "lat": -0.1,
+      "lon": 0.0,
+      "precision": 1,
+      "expected": "7"
+    },
+    {
+      "category": "equator_meridian",
+      "description": "Equator (+0.0) at lon=90.0",
+      "lat": 0.0,
+      "lon": 90.0,
+      "precision": 1,
+      "expected": "4"
+    },
+    {
+      "category": "equator_meridian",
+      "description": "Equator (-0.0) at lon=90.0",
+      "lat": {
+        "special": "-0.0"
+      },
+      "lon": 90.0,
+      "precision": 1,
+      "expected": "4"
+    },
+    {
+      "category": "equator_meridian",
+      "description": "Just south of equator at lon=90.0",
+      "lat": -0.1,
+      "lon": 90.0,
+      "precision": 1,
+      "expected": "8"
+    },
+    {
+      "category": "equator_meridian",
+      "description": "Equator (+0.0) at lon=180.0",
+      "lat": 0.0,
+      "lon": 180.0,
+      "precision": 1,
+      "expected": "1"
+    },
+    {
+      "category": "equator_meridian",
+      "description": "Equator (-0.0) at lon=180.0",
+      "lat": {
+        "special": "-0.0"
+      },
+      "lon": 180.0,
+      "precision": 1,
+      "expected": "1"
+    },
+    {
+      "category": "equator_meridian",
+      "description": "Just south of equator at lon=180.0",
+      "lat": -0.1,
+      "lon": 180.0,
+      "precision": 1,
+      "expected": "5"
+    },
+    {
+      "category": "meridian",
+      "description": "Meridian point lat=45.0, lon=-180.0",
+      "lat": 45.0,
+      "lon": -180.0,
+      "precision": 6,
+      "expected": "140444"
+    },
+    {
+      "category": "meridian",
+      "description": "Meridian point lat=45.0, lon=-90.0",
+      "lat": 45.0,
+      "lon": -90.0,
+      "precision": 6,
+      "expected": "240444"
+    },
+    {
+      "category": "meridian",
+      "description": "Meridian point lat=45.0, lon=0.0",
+      "lat": 45.0,
+      "lon": 0.0,
+      "precision": 6,
+      "expected": "340444"
+    },
+    {
+      "category": "meridian",
+      "description": "Meridian point lat=45.0, lon=90.0",
+      "lat": 45.0,
+      "lon": 90.0,
+      "precision": 6,
+      "expected": "440444"
+    },
+    {
+      "category": "antimeridian_wrap",
+      "description": "Meridian point lat=45.0, lon=180.0",
+      "lat": 45.0,
+      "lon": 180.0,
+      "precision": 6,
+      "expected": "140444"
+    },
+    {
+      "category": "meridian",
+      "description": "Meridian point lat=-45.0, lon=-180.0",
+      "lat": -45.0,
+      "lon": -180.0,
+      "precision": 6,
+      "expected": "540444"
+    },
+    {
+      "category": "meridian",
+      "description": "Meridian point lat=-45.0, lon=-90.0",
+      "lat": -45.0,
+      "lon": -90.0,
+      "precision": 6,
+      "expected": "640444"
+    },
+    {
+      "category": "meridian",
+      "description": "Meridian point lat=-45.0, lon=0.0",
+      "lat": -45.0,
+      "lon": 0.0,
+      "precision": 6,
+      "expected": "740444"
+    },
+    {
+      "category": "meridian",
+      "description": "Meridian point lat=-45.0, lon=90.0",
+      "lat": -45.0,
+      "lon": 90.0,
+      "precision": 6,
+      "expected": "840444"
+    },
+    {
+      "category": "antimeridian_wrap",
+      "description": "Meridian point lat=-45.0, lon=180.0",
+      "lat": -45.0,
+      "lon": 180.0,
+      "precision": 6,
+      "expected": "540444"
+    },
+    {
+      "category": "meridian",
+      "description": "Meridian point lat=0.001, lon=-180.0",
+      "lat": 0.001,
+      "lon": -180.0,
+      "precision": 6,
+      "expected": "199999"
+    },
+    {
+      "category": "meridian",
+      "description": "Meridian point lat=0.001, lon=-90.0",
+      "lat": 0.001,
+      "lon": -90.0,
+      "precision": 6,
+      "expected": "299999"
+    },
+    {
+      "category": "meridian",
+      "description": "Meridian point lat=0.001, lon=0.0",
+      "lat": 0.001,
+      "lon": 0.0,
+      "precision": 6,
+      "expected": "399999"
+    },
+    {
+      "category": "meridian",
+      "description": "Meridian point lat=0.001, lon=90.0",
+      "lat": 0.001,
+      "lon": 90.0,
+      "precision": 6,
+      "expected": "499999"
+    },
+    {
+      "category": "antimeridian_wrap",
+      "description": "Meridian point lat=0.001, lon=180.0",
+      "lat": 0.001,
+      "lon": 180.0,
+      "precision": 6,
+      "expected": "199999"
+    },
+    {
+      "category": "meridian",
+      "description": "Meridian point lat=-0.001, lon=-180.0",
+      "lat": -0.001,
+      "lon": -180.0,
+      "precision": 6,
+      "expected": "599999"
+    },
+    {
+      "category": "meridian",
+      "description": "Meridian point lat=-0.001, lon=-90.0",
+      "lat": -0.001,
+      "lon": -90.0,
+      "precision": 6,
+      "expected": "699999"
+    },
+    {
+      "category": "meridian",
+      "description": "Meridian point lat=-0.001, lon=0.0",
+      "lat": -0.001,
+      "lon": 0.0,
+      "precision": 6,
+      "expected": "799999"
+    },
+    {
+      "category": "meridian",
+      "description": "Meridian point lat=-0.001, lon=90.0",
+      "lat": -0.001,
+      "lon": 90.0,
+      "precision": 6,
+      "expected": "899999"
+    },
+    {
+      "category": "antimeridian_wrap",
+      "description": "Meridian point lat=-0.001, lon=180.0",
+      "lat": -0.001,
+      "lon": 180.0,
+      "precision": 6,
+      "expected": "599999"
+    },
+    {
+      "category": "antimeridian_wrap",
+      "description": "+180 wrap to -180 at lat=0.0, p=4",
+      "lat": 0.0,
+      "lon": 180.0,
+      "precision": 4,
+      "expected": "1999"
+    },
+    {
+      "category": "antimeridian_wrap",
+      "description": "+180 wrap to -180 at lat=0.0, p=16",
+      "lat": 0.0,
+      "lon": 180.0,
+      "precision": 16,
+      "expected": "1999999999999999"
+    },
+    {
+      "category": "antimeridian_wrap",
+      "description": "+180 wrap to -180 at lat=35.0, p=12",
+      "lat": 35.0,
+      "lon": 180.0,
+      "precision": 12,
+      "expected": "144190449499"
+    },
+    {
+      "category": "antimeridian_wrap",
+      "description": "+180 wrap to -180 at lat=-35.0, p=12",
+      "lat": -35.0,
+      "lon": 180.0,
+      "precision": 12,
+      "expected": "544190449499"
+    },
+    {
+      "category": "dyadic_boundary",
+      "description": "t=1/8, exact u+v=1",
+      "lat": 0.0,
+      "lon": -168.75,
+      "precision": 4,
+      "expected": "19d9"
+    },
+    {
+      "category": "dyadic_boundary",
+      "description": "t=1/4, exact u+v=1",
+      "lat": 0.0,
+      "lon": -157.5,
+      "precision": 3,
+      "expected": "1b9"
+    },
+    {
+      "category": "dyadic_boundary",
+      "description": "t=1/2, exact u+v=1",
+      "lat": 0.0,
+      "lon": -135.0,
+      "precision": 1,
+      "expected": "1"
+    },
+    {
+      "category": "dyadic_boundary",
+      "description": "t=1/2, exact u+v=1",
+      "lat": 0.0,
+      "lon": -135.0,
+      "precision": 2,
+      "expected": "1d"
+    },
+    {
+      "category": "dyadic_boundary",
+      "description": "t=1/2, exact u+v=1",
+      "lat": 0.0,
+      "lon": -135.0,
+      "precision": 4,
+      "expected": "1d99"
+    },
+    {
+      "category": "dyadic_boundary",
+      "description": "t=1/2, exact u+v=1",
+      "lat": 0.0,
+      "lon": -135.0,
+      "precision": 8,
+      "expected": "1d999999"
+    },
+    {
+      "category": "dyadic_boundary",
+      "description": "t=1/2, exact u+v=1",
+      "lat": 0.0,
+      "lon": -135.0,
+      "precision": 16,
+      "expected": "1d99999999999999"
+    },
+    {
+      "category": "dyadic_boundary",
+      "description": "t=3/4, exact u+v=1",
+      "lat": 0.0,
+      "lon": -112.5,
+      "precision": 3,
+      "expected": "1f9"
+    },
+    {
+      "category": "dyadic_boundary",
+      "description": "t=7/8, exact u+v=1",
+      "lat": 0.0,
+      "lon": -101.25,
+      "precision": 4,
+      "expected": "1fd9"
+    },
+    {
+      "category": "dyadic_boundary",
+      "description": "octant 2 t=1/8",
+      "lat": 0.0,
+      "lon": -78.75,
+      "precision": 4,
+      "expected": "29d9"
+    },
+    {
+      "category": "dyadic_boundary",
+      "description": "octant 2 t=1/2",
+      "lat": 0.0,
+      "lon": -45.0,
+      "precision": 4,
+      "expected": "2d99"
+    },
+    {
+      "category": "dyadic_boundary",
+      "description": "octant 3 t=1/4",
+      "lat": 0.0,
+      "lon": 22.5,
+      "precision": 4,
+      "expected": "3b99"
+    },
+    {
+      "category": "dyadic_boundary",
+      "description": "octant 3 t=1/2",
+      "lat": 0.0,
+      "lon": 45.0,
+      "precision": 4,
+      "expected": "3d99"
+    },
+    {
+      "category": "dyadic_boundary",
+      "description": "octant 4 t=1/4",
+      "lat": 0.0,
+      "lon": 112.5,
+      "precision": 4,
+      "expected": "4b99"
+    },
+    {
+      "category": "dyadic_boundary",
+      "description": "octant 4 t=1/2",
+      "lat": 0.0,
+      "lon": 135.0,
+      "precision": 4,
+      "expected": "4d99"
+    },
+    {
+      "category": "dyadic_boundary",
+      "description": "octant 4 t=3/4",
+      "lat": 0.0,
+      "lon": 157.5,
+      "precision": 4,
+      "expected": "4f99"
+    },
+    {
+      "category": "dyadic_boundary",
+      "description": "octant 4 t=7/8",
+      "lat": 0.0,
+      "lon": 168.75,
+      "precision": 4,
+      "expected": "4fd9"
+    },
+    {
+      "category": "landmark",
+      "description": "Null Island",
+      "lat": 0.0,
+      "lon": 0.0,
+      "precision": 1,
+      "expected": "3"
+    },
+    {
+      "category": "landmark",
+      "description": "Null Island",
+      "lat": 0.0,
+      "lon": 0.0,
+      "precision": 4,
+      "expected": "3999"
+    },
+    {
+      "category": "landmark",
+      "description": "Null Island",
+      "lat": 0.0,
+      "lon": 0.0,
+      "precision": 8,
+      "expected": "39999999"
+    },
+    {
+      "category": "landmark",
+      "description": "Null Island",
+      "lat": 0.0,
+      "lon": 0.0,
+      "precision": 12,
+      "expected": "399999999999"
+    },
+    {
+      "category": "landmark",
+      "description": "Null Island",
+      "lat": 0.0,
+      "lon": 0.0,
+      "precision": 16,
+      "expected": "3999999999999999"
+    },
+    {
+      "category": "landmark",
+      "description": "New York City",
+      "lat": 40.7128,
+      "lon": -74.006,
+      "precision": 1,
+      "expected": "2"
+    },
+    {
+      "category": "landmark",
+      "description": "New York City",
+      "lat": 40.7128,
+      "lon": -74.006,
+      "precision": 4,
+      "expected": "2545"
+    },
+    {
+      "category": "landmark",
+      "description": "New York City",
+      "lat": 40.7128,
+      "lon": -74.006,
+      "precision": 8,
+      "expected": "25458fb2"
+    },
+    {
+      "category": "landmark",
+      "description": "New York City",
+      "lat": 40.7128,
+      "lon": -74.006,
+      "precision": 12,
+      "expected": "25458fb27f0d"
+    },
+    {
+      "category": "landmark",
+      "description": "New York City",
+      "lat": 40.7128,
+      "lon": -74.006,
+      "precision": 16,
+      "expected": "25458fb27f0dd2e9"
+    },
+    {
+      "category": "landmark",
+      "description": "London",
+      "lat": 51.5074,
+      "lon": -0.1278,
+      "precision": 1,
+      "expected": "2"
+    },
+    {
+      "category": "landmark",
+      "description": "London",
+      "lat": 51.5074,
+      "lon": -0.1278,
+      "precision": 4,
+      "expected": "23f3"
+    },
+    {
+      "category": "landmark",
+      "description": "London",
+      "lat": 51.5074,
+      "lon": -0.1278,
+      "precision": 8,
+      "expected": "23f3f266"
+    },
+    {
+      "category": "landmark",
+      "description": "London",
+      "lat": 51.5074,
+      "lon": -0.1278,
+      "precision": 12,
+      "expected": "23f3f26626b2"
+    },
+    {
+      "category": "landmark",
+      "description": "London",
+      "lat": 51.5074,
+      "lon": -0.1278,
+      "precision": 16,
+      "expected": "23f3f26626b2d5eb"
+    },
+    {
+      "category": "landmark",
+      "description": "Tokyo",
+      "lat": 35.6762,
+      "lon": 139.6503,
+      "precision": 1,
+      "expected": "4"
+    },
+    {
+      "category": "landmark",
+      "description": "Tokyo",
+      "lat": 35.6762,
+      "lon": 139.6503,
+      "precision": 4,
+      "expected": "4676"
+    },
+    {
+      "category": "landmark",
+      "description": "Tokyo",
+      "lat": 35.6762,
+      "lon": 139.6503,
+      "precision": 8,
+      "expected": "467672d7"
+    },
+    {
+      "category": "landmark",
+      "description": "Tokyo",
+      "lat": 35.6762,
+      "lon": 139.6503,
+      "precision": 12,
+      "expected": "467672d7397b"
+    },
+    {
+      "category": "landmark",
+      "description": "Tokyo",
+      "lat": 35.6762,
+      "lon": 139.6503,
+      "precision": 16,
+      "expected": "467672d7397b8acf"
+    },
+    {
+      "category": "landmark",
+      "description": "Sydney",
+      "lat": -33.8688,
+      "lon": 151.2093,
+      "precision": 1,
+      "expected": "8"
+    },
+    {
+      "category": "landmark",
+      "description": "Sydney",
+      "lat": -33.8688,
+      "lon": 151.2093,
+      "precision": 4,
+      "expected": "8725"
+    },
+    {
+      "category": "landmark",
+      "description": "Sydney",
+      "lat": -33.8688,
+      "lon": 151.2093,
+      "precision": 8,
+      "expected": "87253845"
+    },
+    {
+      "category": "landmark",
+      "description": "Sydney",
+      "lat": -33.8688,
+      "lon": 151.2093,
+      "precision": 12,
+      "expected": "87253845104c"
+    },
+    {
+      "category": "landmark",
+      "description": "Sydney",
+      "lat": -33.8688,
+      "lon": 151.2093,
+      "precision": 16,
+      "expected": "87253845104c3195"
+    },
+    {
+      "category": "landmark",
+      "description": "Sao Paulo",
+      "lat": -23.5505,
+      "lon": -46.6333,
+      "precision": 1,
+      "expected": "6"
+    },
+    {
+      "category": "landmark",
+      "description": "Sao Paulo",
+      "lat": -23.5505,
+      "lon": -46.6333,
+      "precision": 4,
+      "expected": "6cb8"
+    },
+    {
+      "category": "landmark",
+      "description": "Sao Paulo",
+      "lat": -23.5505,
+      "lon": -46.6333,
+      "precision": 8,
+      "expected": "6cb8353b"
+    },
+    {
+      "category": "landmark",
+      "description": "Sao Paulo",
+      "lat": -23.5505,
+      "lon": -46.6333,
+      "precision": 12,
+      "expected": "6cb8353b7290"
+    },
+    {
+      "category": "landmark",
+      "description": "Sao Paulo",
+      "lat": -23.5505,
+      "lon": -46.6333,
+      "precision": 16,
+      "expected": "6cb8353b72907984"
+    },
+    {
+      "category": "landmark",
+      "description": "Reykjavik",
+      "lat": 64.1466,
+      "lon": -21.9426,
+      "precision": 1,
+      "expected": "2"
+    },
+    {
+      "category": "landmark",
+      "description": "Reykjavik",
+      "lat": 64.1466,
+      "lon": -21.9426,
+      "precision": 4,
+      "expected": "228f"
+    },
+    {
+      "category": "landmark",
+      "description": "Reykjavik",
+      "lat": 64.1466,
+      "lon": -21.9426,
+      "precision": 8,
+      "expected": "228faa00"
+    },
+    {
+      "category": "landmark",
+      "description": "Reykjavik",
+      "lat": 64.1466,
+      "lon": -21.9426,
+      "precision": 12,
+      "expected": "228faa006465"
+    },
+    {
+      "category": "landmark",
+      "description": "Reykjavik",
+      "lat": 64.1466,
+      "lon": -21.9426,
+      "precision": 16,
+      "expected": "228faa006465d6c3"
+    },
+    {
+      "category": "landmark",
+      "description": "Cape Town",
+      "lat": -33.9249,
+      "lon": 18.4241,
+      "precision": 1,
+      "expected": "7"
+    },
+    {
+      "category": "landmark",
+      "description": "Cape Town",
+      "lat": -33.9249,
+      "lon": 18.4241,
+      "precision": 4,
+      "expected": "7485"
+    },
+    {
+      "category": "landmark",
+      "description": "Cape Town",
+      "lat": -33.9249,
+      "lon": 18.4241,
+      "precision": 8,
+      "expected": "74851e6c"
+    },
+    {
+      "category": "landmark",
+      "description": "Cape Town",
+      "lat": -33.9249,
+      "lon": 18.4241,
+      "precision": 12,
+      "expected": "74851e6c6a60"
+    },
+    {
+      "category": "landmark",
+      "description": "Cape Town",
+      "lat": -33.9249,
+      "lon": 18.4241,
+      "precision": 16,
+      "expected": "74851e6c6a60a834"
+    },
+    {
+      "category": "landmark",
+      "description": "Singapore",
+      "lat": 1.3521,
+      "lon": 103.8198,
+      "precision": 1,
+      "expected": "4"
+    },
+    {
+      "category": "landmark",
+      "description": "Singapore",
+      "lat": 1.3521,
+      "lon": 103.8198,
+      "precision": 4,
+      "expected": "49dc"
+    },
+    {
+      "category": "landmark",
+      "description": "Singapore",
+      "lat": 1.3521,
+      "lon": 103.8198,
+      "precision": 8,
+      "expected": "49dccfc4"
+    },
+    {
+      "category": "landmark",
+      "description": "Singapore",
+      "lat": 1.3521,
+      "lon": 103.8198,
+      "precision": 12,
+      "expected": "49dccfc43e6c"
+    },
+    {
+      "category": "landmark",
+      "description": "Singapore",
+      "lat": 1.3521,
+      "lon": 103.8198,
+      "precision": 16,
+      "expected": "49dccfc43e6c4487"
+    },
+    {
+      "category": "landmark",
+      "description": "Quito",
+      "lat": -0.1807,
+      "lon": -78.4678,
+      "precision": 1,
+      "expected": "6"
+    },
+    {
+      "category": "landmark",
+      "description": "Quito",
+      "lat": -0.1807,
+      "lon": -78.4678,
+      "precision": 4,
+      "expected": "69d9"
+    },
+    {
+      "category": "landmark",
+      "description": "Quito",
+      "lat": -0.1807,
+      "lon": -78.4678,
+      "precision": 8,
+      "expected": "69d9a214"
+    },
+    {
+      "category": "landmark",
+      "description": "Quito",
+      "lat": -0.1807,
+      "lon": -78.4678,
+      "precision": 12,
+      "expected": "69d9a214058e"
+    },
+    {
+      "category": "landmark",
+      "description": "Quito",
+      "lat": -0.1807,
+      "lon": -78.4678,
+      "precision": 16,
+      "expected": "69d9a214058eca10"
+    },
+    {
+      "category": "landmark",
+      "description": "McMurdo Station",
+      "lat": -77.8463,
+      "lon": 166.6682,
+      "precision": 1,
+      "expected": "8"
+    },
+    {
+      "category": "landmark",
+      "description": "McMurdo Station",
+      "lat": -77.8463,
+      "lon": 166.6682,
+      "precision": 4,
+      "expected": "8081"
+    },
+    {
+      "category": "landmark",
+      "description": "McMurdo Station",
+      "lat": -77.8463,
+      "lon": 166.6682,
+      "precision": 8,
+      "expected": "8081566a"
+    },
+    {
+      "category": "landmark",
+      "description": "McMurdo Station",
+      "lat": -77.8463,
+      "lon": 166.6682,
+      "precision": 12,
+      "expected": "8081566ad5c1"
+    },
+    {
+      "category": "landmark",
+      "description": "McMurdo Station",
+      "lat": -77.8463,
+      "lon": 166.6682,
+      "precision": 16,
+      "expected": "8081566ad5c12fb0"
+    },
+    {
+      "category": "landmark",
+      "description": "San Francisco",
+      "lat": 37.7749,
+      "lon": -122.4194,
+      "precision": 1,
+      "expected": "1"
+    },
+    {
+      "category": "landmark",
+      "description": "San Francisco",
+      "lat": 37.7749,
+      "lon": -122.4194,
+      "precision": 4,
+      "expected": "175b"
+    },
+    {
+      "category": "landmark",
+      "description": "San Francisco",
+      "lat": 37.7749,
+      "lon": -122.4194,
+      "precision": 8,
+      "expected": "175bc875"
+    },
+    {
+      "category": "landmark",
+      "description": "San Francisco",
+      "lat": 37.7749,
+      "lon": -122.4194,
+      "precision": 12,
+      "expected": "175bc875c73f"
+    },
+    {
+      "category": "landmark",
+      "description": "San Francisco",
+      "lat": 37.7749,
+      "lon": -122.4194,
+      "precision": 16,
+      "expected": "175bc875c73faad9"
+    },
+    {
+      "category": "random",
+      "description": "Seeded random point #1 at p=1",
+      "lat": 42.85053041700428,
+      "lon": 23.0277301044286,
+      "precision": 1,
+      "expected": "3"
+    },
+    {
+      "category": "random",
+      "description": "Seeded random point #2 at p=1",
+      "lat": 25.94402093531766,
+      "lon": -60.15634402014976,
+      "precision": 1,
+      "expected": "2"
+    },
+    {
+      "category": "random",
+      "description": "Seeded random point #3 at p=1",
+      "lat": -10.662779648382394,
+      "lon": -98.7683411934189,
+      "precision": 1,
+      "expected": "5"
+    },
+    {
+      "category": "random",
+      "description": "Seeded random point #4 at p=1",
+      "lat": 55.3294622852617,
+      "lon": -94.24269498931962,
+      "precision": 1,
+      "expected": "1"
+    },
+    {
+      "category": "random",
+      "description": "Seeded random point #5 at p=1",
+      "lat": 20.456521143488303,
+      "lon": 146.15566043169852,
+      "precision": 1,
+      "expected": "4"
+    },
+    {
+      "category": "random",
+      "description": "Seeded random point #1 at p=2",
+      "lat": -24.396565298259944,
+      "lon": 105.30897995786128,
+      "precision": 2,
+      "expected": "8a"
+    },
+    {
+      "category": "random",
+      "description": "Seeded random point #2 at p=2",
+      "lat": 81.32085097820844,
+      "lon": -109.90467160306417,
+      "precision": 2,
+      "expected": "10"
+    },
+    {
+      "category": "random",
+      "description": "Seeded random point #3 at p=2",
+      "lat": -6.723871701868126,
+      "lon": 158.6317159724646,
+      "precision": 2,
+      "expected": "8e"
+    },
+    {
+      "category": "random",
+      "description": "Seeded random point #4 at p=2",
+      "lat": 18.05311318357244,
+      "lon": 90.85071835060305,
+      "precision": 2,
+      "expected": "49"
+    },
+    {
+      "category": "random",
+      "description": "Seeded random point #5 at p=2",
+      "lat": -26.431556234896615,
+      "lon": 62.8243150324646,
+      "precision": 2,
+      "expected": "78"
+    },
+    {
+      "category": "random",
+      "description": "Seeded random point #1 at p=3",
+      "lat": -8.536127705282311,
+      "lon": 153.7741234348118,
+      "precision": 3,
+      "expected": "8d8"
+    },
+    {
+      "category": "random",
+      "description": "Seeded random point #2 at p=3",
+      "lat": 12.219879886974933,
+      "lon": -39.1416415990135,
+      "precision": 3,
+      "expected": "2d4"
+    },
+    {
+      "category": "random",
+      "description": "Seeded random point #3 at p=3",
+      "lat": -8.411427650496357,
+      "lon": 137.48596983905938,
+      "precision": 3,
+      "expected": "8c3"
+    },
+    {
+      "category": "random",
+      "description": "Seeded random point #4 at p=3",
+      "lat": -56.70021625707452,
+      "lon": -37.35524609449118,
+      "precision": 3,
+      "expected": "623"
+    },
+    {
+      "category": "random",
+      "description": "Seeded random point #5 at p=3",
+      "lat": -32.03430989592746,
+      "lon": 168.65970675040174,
+      "precision": 3,
+      "expected": "886"
+    },
+    {
+      "category": "random",
+      "description": "Seeded random point #1 at p=4",
+      "lat": -27.008836121940533,
+      "lon": -113.63834616590046,
+      "precision": 4,
+      "expected": "589e"
+    },
+    {
+      "category": "random",
+      "description": "Seeded random point #2 at p=4",
+      "lat": 57.02529768425818,
+      "lon": 26.751275362260998,
+      "precision": 4,
+      "expected": "3177"
+    },
+    {
+      "category": "random",
+      "description": "Seeded random point #3 at p=4",
+      "lat": 37.396896269483555,
+      "lon": 160.67564471986285,
+      "precision": 4,
+      "expected": "473f"
+    },
+    {
+      "category": "random",
+      "description": "Seeded random point #4 at p=4",
+      "lat": -6.5188427853451385,
+      "lon": -168.85597881639669,
+      "precision": 4,
+      "expected": "59cf"
+    },
+    {
+      "category": "random",
+      "description": "Seeded random point #5 at p=4",
+      "lat": -6.50831154930701,
+      "lon": 172.66302446851287,
+      "precision": 4,
+      "expected": "8fcf"
+    },
+    {
+      "category": "random",
+      "description": "Seeded random point #1 at p=5",
+      "lat": -4.5558768172361335,
+      "lon": 11.938785275654709,
+      "precision": 5,
+      "expected": "79d11"
+    },
+    {
+      "category": "random",
+      "description": "Seeded random point #2 at p=5",
+      "lat": -11.154241827943256,
+      "lon": -166.18519512817167,
+      "precision": 5,
+      "expected": "59827"
+    },
+    {
+      "category": "random",
+      "description": "Seeded random point #3 at p=5",
+      "lat": 7.823361410810067,
+      "lon": -58.66866083070208,
+      "precision": 5,
+      "expected": "2b6a5"
+    },
+    {
+      "category": "random",
+      "description": "Seeded random point #4 at p=5",
+      "lat": -49.74220786115148,
+      "lon": 3.2927315849321417,
+      "precision": 5,
+      "expected": "719b0"
+    },
+    {
+      "category": "random",
+      "description": "Seeded random point #5 at p=5",
+      "lat": 27.370145296006818,
+      "lon": 156.80781429709563,
+      "precision": 5,
+      "expected": "489ef"
+    },
+    {
+      "category": "random",
+      "description": "Seeded random point #1 at p=6",
+      "lat": 33.275936709351704,
+      "lon": 179.3262799196019,
+      "precision": 6,
+      "expected": "4888dd"
+    },
+    {
+      "category": "random",
+      "description": "Seeded random point #2 at p=6",
+      "lat": -47.76803976249253,
+      "lon": 38.14094608381018,
+      "precision": 6,
+      "expected": "75fb23"
+    },
+    {
+      "category": "random",
+      "description": "Seeded random point #3 at p=6",
+      "lat": 19.72298397581361,
+      "lon": 61.50984394434619,
+      "precision": 6,
+      "expected": "3d2fd4"
+    },
+    {
+      "category": "random",
+      "description": "Seeded random point #4 at p=6",
+      "lat": 11.426669934450858,
+      "lon": -13.621833646750844,
+      "precision": 6,
+      "expected": "2f426c"
+    },
+    {
+      "category": "random",
+      "description": "Seeded random point #5 at p=6",
+      "lat": 20.453187708136554,
+      "lon": 37.89541334147776,
+      "precision": 6,
+      "expected": "3cac17"
+    },
+    {
+      "category": "random",
+      "description": "Seeded random point #1 at p=7",
+      "lat": 21.862000885227527,
+      "lon": -98.55665051429125,
+      "precision": 7,
+      "expected": "1ee72d0"
+    },
+    {
+      "category": "random",
+      "description": "Seeded random point #2 at p=7",
+      "lat": -29.353813831239247,
+      "lon": 129.19641108321431,
+      "precision": 7,
+      "expected": "86a82eb"
+    },
+    {
+      "category": "random",
+      "description": "Seeded random point #3 at p=7",
+      "lat": 10.327391694796814,
+      "lon": -24.048624506871647,
+      "precision": 7,
+      "expected": "2e15c02"
+    },
+    {
+      "category": "random",
+      "description": "Seeded random point #4 at p=7",
+      "lat": 65.79437680682038,
+      "lon": 177.87393169643147,
+      "precision": 7,
+      "expected": "4308d97"
+    },
+    {
+      "category": "random",
+      "description": "Seeded random point #5 at p=7",
+      "lat": 44.126648554476496,
+      "lon": 119.7866681486453,
+      "precision": 7,
+      "expected": "45d06d7"
+    },
+    {
+      "category": "random",
+      "description": "Seeded random point #1 at p=8",
+      "lat": 72.75689309853337,
+      "lon": 172.20291389693134,
+      "precision": 8,
+      "expected": "40f176a2"
+    },
+    {
+      "category": "random",
+      "description": "Seeded random point #2 at p=8",
+      "lat": 25.849666999356696,
+      "lon": 26.54029465188421,
+      "precision": 8,
+      "expected": "3afd96f9"
+    },
+    {
+      "category": "random",
+      "description": "Seeded random point #3 at p=8",
+      "lat": -13.991125250368892,
+      "lon": -78.00758038778159,
+      "precision": 8,
+      "expected": "693f6e26"
+    },
+    {
+      "category": "random",
+      "description": "Seeded random point #4 at p=8",
+      "lat": -38.724194907646314,
+      "lon": 33.4816262639838,
+      "precision": 8,
+      "expected": "757ec654"
+    },
+    {
+      "category": "random",
+      "description": "Seeded random point #5 at p=8",
+      "lat": 56.07768379314995,
+      "lon": -80.29813129118618,
+      "precision": 8,
+      "expected": "2151775a"
+    },
+    {
+      "category": "random",
+      "description": "Seeded random point #1 at p=9",
+      "lat": -67.40831307570313,
+      "lon": 99.5573625193808,
+      "precision": 9,
+      "expected": "82942d473"
+    },
+    {
+      "category": "random",
+      "description": "Seeded random point #2 at p=9",
+      "lat": -17.253987530104123,
+      "lon": -175.9375606424798,
+      "precision": 9,
+      "expected": "592568f29"
+    },
+    {
+      "category": "random",
+      "description": "Seeded random point #3 at p=9",
+      "lat": 56.7079624374203,
+      "lon": 104.3803194812696,
+      "precision": 9,
+      "expected": "416198b25"
+    },
+    {
+      "category": "random",
+      "description": "Seeded random point #4 at p=9",
+      "lat": 15.618911484030226,
+      "lon": -150.20451888661725,
+      "precision": 9,
+      "expected": "1b184c71f"
+    },
+    {
+      "category": "random",
+      "description": "Seeded random point #5 at p=9",
+      "lat": 50.79876143895045,
+      "lon": -174.6176431648178,
+      "precision": 9,
+      "expected": "119773a90"
+    },
+    {
+      "category": "random",
+      "description": "Seeded random point #1 at p=10",
+      "lat": -0.26601144334214205,
+      "lon": -94.10305228368448,
+      "precision": 10,
+      "expected": "5ffa0741e2"
+    },
+    {
+      "category": "random",
+      "description": "Seeded random point #2 at p=10",
+      "lat": 27.75827798008103,
+      "lon": 154.94665491170426,
+      "precision": 10,
+      "expected": "4896f01c3c"
+    },
+    {
+      "category": "random",
+      "description": "Seeded random point #3 at p=10",
+      "lat": -7.153069009157817,
+      "lon": -72.86539970868728,
+      "precision": 10,
+      "expected": "698fc1b1db"
+    },
+    {
+      "category": "random",
+      "description": "Seeded random point #4 at p=10",
+      "lat": -8.644922392690292,
+      "lon": -157.36762896657444,
+      "precision": 10,
+      "expected": "5a28fbb73a"
+    },
+    {
+      "category": "random",
+      "description": "Seeded random point #5 at p=10",
+      "lat": 8.356043909220864,
+      "lon": 80.67902879525931,
+      "precision": 10,
+      "expected": "3f6b0488aa"
+    },
+    {
+      "category": "random",
+      "description": "Seeded random point #1 at p=11",
+      "lat": 1.172887611600623,
+      "lon": 116.67672621208928,
+      "precision": 11,
+      "expected": "4b9e713d3e9"
+    },
+    {
+      "category": "random",
+      "description": "Seeded random point #2 at p=11",
+      "lat": 25.720483972161944,
+      "lon": 6.236779959038927,
+      "precision": 11,
+      "expected": "3a9fa638279"
+    },
+    {
+      "category": "random",
+      "description": "Seeded random point #3 at p=11",
+      "lat": 27.505661482964786,
+      "lon": 110.06280570989927,
+      "precision": 11,
+      "expected": "44d8c0b0abb"
+    },
+    {
+      "category": "random",
+      "description": "Seeded random point #4 at p=11",
+      "lat": 37.84935309650548,
+      "lon": -116.54563772249455,
+      "precision": 11,
+      "expected": "1779a93911c"
+    },
+    {
+      "category": "random",
+      "description": "Seeded random point #5 at p=11",
+      "lat": -53.58448458648496,
+      "lon": -131.31376560407148,
+      "precision": 11,
+      "expected": "520f4979c30"
+    },
+    {
+      "category": "random",
+      "description": "Seeded random point #1 at p=12",
+      "lat": 50.50179515405206,
+      "lon": -147.2018180401883,
+      "precision": 12,
+      "expected": "11e255332761"
+    },
+    {
+      "category": "random",
+      "description": "Seeded random point #2 at p=12",
+      "lat": -20.35481522202875,
+      "lon": -60.13723143235484,
+      "precision": 12,
+      "expected": "6b0b48be906c"
+    },
+    {
+      "category": "random",
+      "description": "Seeded random point #3 at p=12",
+      "lat": 32.958486597259615,
+      "lon": -73.73282184272267,
+      "precision": 12,
+      "expected": "2470ea8065de"
+    },
+    {
+      "category": "random",
+      "description": "Seeded random point #4 at p=12",
+      "lat": -4.377702014431473,
+      "lon": 148.89320309789613,
+      "precision": 12,
+      "expected": "8dd15ff38c54"
+    },
+    {
+      "category": "random",
+      "description": "Seeded random point #5 at p=12",
+      "lat": -46.86065686136564,
+      "lon": -76.51502332890085,
+      "precision": 12,
+      "expected": "65a28f75aa80"
+    },
+    {
+      "category": "random",
+      "description": "Seeded random point #1 at p=13",
+      "lat": 54.92510615176952,
+      "lon": 115.47998715005386,
+      "precision": 13,
+      "expected": "41706f51d8dbe"
+    },
+    {
+      "category": "random",
+      "description": "Seeded random point #2 at p=13",
+      "lat": -33.643962738891,
+      "lon": -129.9302155962872,
+      "precision": 13,
+      "expected": "567329c71569d"
+    },
+    {
+      "category": "random",
+      "description": "Seeded random point #3 at p=13",
+      "lat": 61.01356776989267,
+      "lon": -127.92429128907747,
+      "precision": 13,
+      "expected": "12764762c94d7"
+    },
+    {
+      "category": "random",
+      "description": "Seeded random point #4 at p=13",
+      "lat": -12.070865685093226,
+      "lon": 104.04769261397914,
+      "precision": 13,
+      "expected": "8980f8485fee3"
+    },
+    {
+      "category": "random",
+      "description": "Seeded random point #5 at p=13",
+      "lat": -17.64072097588769,
+      "lon": -159.5675721536571,
+      "precision": 13,
+      "expected": "5a711893b939d"
+    },
+    {
+      "category": "random",
+      "description": "Seeded random point #1 at p=14",
+      "lat": 1.5377954363244504,
+      "lon": 32.045402080760255,
+      "precision": 14,
+      "expected": "3bbeb3d128426c"
+    },
+    {
+      "category": "random",
+      "description": "Seeded random point #2 at p=14",
+      "lat": -46.441479695656234,
+      "lon": -98.3936373154718,
+      "precision": 14,
+      "expected": "57f5772e9f6a92"
+    },
+    {
+      "category": "random",
+      "description": "Seeded random point #3 at p=14",
+      "lat": 5.214919412973323,
+      "lon": -75.5636967349258,
+      "precision": 14,
+      "expected": "29e4f96424b3ab"
+    },
+    {
+      "category": "random",
+      "description": "Seeded random point #4 at p=14",
+      "lat": -52.83294787462195,
+      "lon": 119.15322263062623,
+      "precision": 14,
+      "expected": "81eab37ff5bdc8"
+    },
+    {
+      "category": "random",
+      "description": "Seeded random point #5 at p=14",
+      "lat": 33.51095558438952,
+      "lon": -17.5143939148561,
+      "precision": 14,
+      "expected": "2848c888987aa2"
+    },
+    {
+      "category": "random",
+      "description": "Seeded random point #1 at p=15",
+      "lat": -48.05419331575482,
+      "lon": -35.446329425926905,
+      "precision": 15,
+      "expected": "679f58271290d75"
+    },
+    {
+      "category": "random",
+      "description": "Seeded random point #2 at p=15",
+      "lat": 10.455919123213256,
+      "lon": 56.062937142370146,
+      "precision": 15,
+      "expected": "3d619616da64ff7"
+    },
+    {
+      "category": "random",
+      "description": "Seeded random point #3 at p=15",
+      "lat": 81.81973662714317,
+      "lon": -5.829431279903872,
+      "precision": 15,
+      "expected": "20381a6a8761eae"
+    },
+    {
+      "category": "random",
+      "description": "Seeded random point #4 at p=15",
+      "lat": -29.603479384402398,
+      "lon": -139.88694680460804,
+      "precision": 15,
+      "expected": "56b17958777161b"
+    },
+    {
+      "category": "random",
+      "description": "Seeded random point #5 at p=15",
+      "lat": 30.799646669653782,
+      "lon": 175.70760696513778,
+      "precision": 15,
+      "expected": "48ec8b2e96b7be3"
+    },
+    {
+      "category": "random",
+      "description": "Seeded random point #1 at p=16",
+      "lat": 21.466802478181297,
+      "lon": 169.3560745705772,
+      "precision": 16,
+      "expected": "4ee4fe839bd8767b"
+    },
+    {
+      "category": "random",
+      "description": "Seeded random point #2 at p=16",
+      "lat": 28.15029172917992,
+      "lon": 99.10373358392573,
+      "precision": 16,
+      "expected": "44b51fa977f5c983"
+    },
+    {
+      "category": "random",
+      "description": "Seeded random point #3 at p=16",
+      "lat": -47.66788860718087,
+      "lon": -21.081087493138966,
+      "precision": 16,
+      "expected": "67da44c1ca825175"
+    },
+    {
+      "category": "random",
+      "description": "Seeded random point #4 at p=16",
+      "lat": -52.27481364770204,
+      "lon": 122.641360630739,
+      "precision": 16,
+      "expected": "81e66beafbd5aa9a"
+    },
+    {
+      "category": "random",
+      "description": "Seeded random point #5 at p=16",
+      "lat": 72.49152342502384,
+      "lon": -147.59928778422855,
+      "precision": 16,
+      "expected": "10b20e375a7e96d2"
+    }
+  ],
+  "from_xyz": [
+    {
+      "category": "pole",
+      "description": "North pole unit",
+      "x": 0.0,
+      "y": 0.0,
+      "z": 1.0,
+      "precision": 1,
+      "expected": "1"
+    },
+    {
+      "category": "pole",
+      "description": "South pole unit",
+      "x": 0.0,
+      "y": 0.0,
+      "z": -1.0,
+      "precision": 1,
+      "expected": "5"
+    },
+    {
+      "category": "pole_non_unit",
+      "description": "North pole scaled (z=5)",
+      "x": 0.0,
+      "y": 0.0,
+      "z": 5.0,
+      "precision": 1,
+      "expected": "1"
+    },
+    {
+      "category": "pole_non_unit",
+      "description": "South pole scaled (z=-42.5)",
+      "x": 0.0,
+      "y": 0.0,
+      "z": -42.5,
+      "precision": 1,
+      "expected": "5"
+    },
+    {
+      "category": "pole",
+      "description": "North pole unit",
+      "x": 0.0,
+      "y": 0.0,
+      "z": 1.0,
+      "precision": 4,
+      "expected": "1000"
+    },
+    {
+      "category": "pole",
+      "description": "South pole unit",
+      "x": 0.0,
+      "y": 0.0,
+      "z": -1.0,
+      "precision": 4,
+      "expected": "5000"
+    },
+    {
+      "category": "pole_non_unit",
+      "description": "North pole scaled (z=5)",
+      "x": 0.0,
+      "y": 0.0,
+      "z": 5.0,
+      "precision": 4,
+      "expected": "1000"
+    },
+    {
+      "category": "pole_non_unit",
+      "description": "South pole scaled (z=-42.5)",
+      "x": 0.0,
+      "y": 0.0,
+      "z": -42.5,
+      "precision": 4,
+      "expected": "5000"
+    },
+    {
+      "category": "pole",
+      "description": "North pole unit",
+      "x": 0.0,
+      "y": 0.0,
+      "z": 1.0,
+      "precision": 8,
+      "expected": "10000000"
+    },
+    {
+      "category": "pole",
+      "description": "South pole unit",
+      "x": 0.0,
+      "y": 0.0,
+      "z": -1.0,
+      "precision": 8,
+      "expected": "50000000"
+    },
+    {
+      "category": "pole_non_unit",
+      "description": "North pole scaled (z=5)",
+      "x": 0.0,
+      "y": 0.0,
+      "z": 5.0,
+      "precision": 8,
+      "expected": "10000000"
+    },
+    {
+      "category": "pole_non_unit",
+      "description": "South pole scaled (z=-42.5)",
+      "x": 0.0,
+      "y": 0.0,
+      "z": -42.5,
+      "precision": 8,
+      "expected": "50000000"
+    },
+    {
+      "category": "pole",
+      "description": "North pole unit",
+      "x": 0.0,
+      "y": 0.0,
+      "z": 1.0,
+      "precision": 12,
+      "expected": "100000000000"
+    },
+    {
+      "category": "pole",
+      "description": "South pole unit",
+      "x": 0.0,
+      "y": 0.0,
+      "z": -1.0,
+      "precision": 12,
+      "expected": "500000000000"
+    },
+    {
+      "category": "pole_non_unit",
+      "description": "North pole scaled (z=5)",
+      "x": 0.0,
+      "y": 0.0,
+      "z": 5.0,
+      "precision": 12,
+      "expected": "100000000000"
+    },
+    {
+      "category": "pole_non_unit",
+      "description": "South pole scaled (z=-42.5)",
+      "x": 0.0,
+      "y": 0.0,
+      "z": -42.5,
+      "precision": 12,
+      "expected": "500000000000"
+    },
+    {
+      "category": "pole",
+      "description": "North pole unit",
+      "x": 0.0,
+      "y": 0.0,
+      "z": 1.0,
+      "precision": 16,
+      "expected": "1000000000000000"
+    },
+    {
+      "category": "pole",
+      "description": "South pole unit",
+      "x": 0.0,
+      "y": 0.0,
+      "z": -1.0,
+      "precision": 16,
+      "expected": "5000000000000000"
+    },
+    {
+      "category": "pole_non_unit",
+      "description": "North pole scaled (z=5)",
+      "x": 0.0,
+      "y": 0.0,
+      "z": 5.0,
+      "precision": 16,
+      "expected": "1000000000000000"
+    },
+    {
+      "category": "pole_non_unit",
+      "description": "South pole scaled (z=-42.5)",
+      "x": 0.0,
+      "y": 0.0,
+      "z": -42.5,
+      "precision": 16,
+      "expected": "5000000000000000"
+    },
+    {
+      "category": "pole_tiny",
+      "description": "South pole with -0.0 x/y and tiny -z",
+      "x": {
+        "special": "-0.0"
+      },
+      "y": {
+        "special": "-0.0"
+      },
+      "z": -1e-300,
+      "precision": 12,
+      "expected": "500000000000"
+    },
+    {
+      "category": "pole_tiny",
+      "description": "North pole with -0.0 x/y and tiny +z",
+      "x": {
+        "special": "-0.0"
+      },
+      "y": {
+        "special": "-0.0"
+      },
+      "z": 1e-300,
+      "precision": 12,
+      "expected": "100000000000"
+    },
+    {
+      "category": "axis_meridian",
+      "description": "octant 1 equator axis (-x)",
+      "x": -1.0,
+      "y": 0.0,
+      "z": 0.0,
+      "precision": 1,
+      "expected": "1"
+    },
+    {
+      "category": "axis_meridian",
+      "description": "octant 2 equator axis (-y)",
+      "x": 0.0,
+      "y": -1.0,
+      "z": 0.0,
+      "precision": 1,
+      "expected": "2"
+    },
+    {
+      "category": "axis_meridian",
+      "description": "octant 3 equator axis (+x)",
+      "x": 1.0,
+      "y": 0.0,
+      "z": 0.0,
+      "precision": 1,
+      "expected": "3"
+    },
+    {
+      "category": "axis_meridian",
+      "description": "octant 4 equator axis (+y)",
+      "x": 0.0,
+      "y": 1.0,
+      "z": 0.0,
+      "precision": 1,
+      "expected": "4"
+    },
+    {
+      "category": "axis_meridian",
+      "description": "octant 1 equator axis with z=-0.0",
+      "x": -1.0,
+      "y": 0.0,
+      "z": {
+        "special": "-0.0"
+      },
+      "precision": 1,
+      "expected": "1"
+    },
+    {
+      "category": "axis_meridian",
+      "description": "octant 2 equator axis with z=-0.0",
+      "x": 0.0,
+      "y": -1.0,
+      "z": {
+        "special": "-0.0"
+      },
+      "precision": 1,
+      "expected": "2"
+    },
+    {
+      "category": "axis_meridian",
+      "description": "octant 3 equator axis with z=-0.0",
+      "x": 1.0,
+      "y": 0.0,
+      "z": {
+        "special": "-0.0"
+      },
+      "precision": 1,
+      "expected": "3"
+    },
+    {
+      "category": "axis_meridian",
+      "description": "octant 4 equator axis with z=-0.0",
+      "x": 0.0,
+      "y": 1.0,
+      "z": {
+        "special": "-0.0"
+      },
+      "precision": 1,
+      "expected": "4"
+    },
+    {
+      "category": "axis_meridian",
+      "description": "octant 5 just south of -x axis",
+      "x": -1.0,
+      "y": 0.0,
+      "z": -1e-06,
+      "precision": 1,
+      "expected": "5"
+    },
+    {
+      "category": "axis_meridian",
+      "description": "octant 6 just south of -y axis",
+      "x": 0.0,
+      "y": -1.0,
+      "z": -1e-06,
+      "precision": 1,
+      "expected": "6"
+    },
+    {
+      "category": "axis_meridian",
+      "description": "octant 7 just south of +x axis",
+      "x": 1.0,
+      "y": 0.0,
+      "z": -1e-06,
+      "precision": 1,
+      "expected": "7"
+    },
+    {
+      "category": "axis_meridian",
+      "description": "octant 8 just south of +y axis",
+      "x": 0.0,
+      "y": 1.0,
+      "z": -1e-06,
+      "precision": 1,
+      "expected": "8"
+    },
+    {
+      "category": "axis_meridian",
+      "description": "octant 1 just north of -x axis",
+      "x": -1.0,
+      "y": 0.0,
+      "z": 1e-06,
+      "precision": 4,
+      "expected": "1999"
+    },
+    {
+      "category": "axis_meridian",
+      "description": "octant 2 just north of -y axis",
+      "x": 0.0,
+      "y": -1.0,
+      "z": 1e-06,
+      "precision": 4,
+      "expected": "2999"
+    },
+    {
+      "category": "axis_meridian",
+      "description": "octant 3 just north of +x axis",
+      "x": 1.0,
+      "y": 0.0,
+      "z": 1e-06,
+      "precision": 4,
+      "expected": "3999"
+    },
+    {
+      "category": "axis_meridian",
+      "description": "octant 4 just north of +y axis",
+      "x": 0.0,
+      "y": 1.0,
+      "z": 1e-06,
+      "precision": 4,
+      "expected": "4999"
+    },
+    {
+      "category": "dyadic_diagonal",
+      "description": "Matches from_lat_lon(0, -135, 8)",
+      "x": -1.0,
+      "y": -1.0,
+      "z": 0.0,
+      "precision": 8,
+      "expected": "1d999999"
+    },
+    {
+      "category": "diagonal",
+      "description": "Octant 2 unit-cube diagonal",
+      "x": 1.0,
+      "y": -1.0,
+      "z": 1.0,
+      "precision": 12,
+      "expected": "2662222c600c"
+    },
+    {
+      "category": "extreme_large",
+      "description": "Large finite scale invariance",
+      "x": 1e+300,
+      "y": -1e+300,
+      "z": 1e+300,
+      "precision": 12,
+      "expected": "2662222c600c"
+    },
+    {
+      "category": "extreme_small",
+      "description": "Small finite scale invariance",
+      "x": 1e-300,
+      "y": -1e-300,
+      "z": 1e-300,
+      "precision": 12,
+      "expected": "2662222c600c"
+    },
+    {
+      "category": "non_unit",
+      "description": "Arbitrary non-unit vector in octant 3",
+      "x": 3.0,
+      "y": 4.0,
+      "z": 5.0,
+      "precision": 10,
+      "expected": "37a47208c0"
+    },
+    {
+      "category": "non_unit",
+      "description": "Arbitrary non-unit vector in octant 8",
+      "x": -2.5,
+      "y": 1.25,
+      "z": -0.75,
+      "precision": 10,
+      "expected": "8d3ee323da"
+    },
+    {
+      "category": "extreme_small",
+      "description": "Small non-unit vector in octant 7",
+      "x": 1e-150,
+      "y": 2e-150,
+      "z": -3e-150,
+      "precision": 12,
+      "expected": "73b01bb63636"
+    },
+    {
+      "category": "extreme_large",
+      "description": "Large non-unit vector in octant 8",
+      "x": -1e+150,
+      "y": 2e+150,
+      "z": -3e+150,
+      "precision": 12,
+      "expected": "81d03dd61616"
+    },
+    {
+      "category": "meridian_diagonal",
+      "description": "Prime meridian 45 deg north",
+      "x": 10.0,
+      "y": 0.0,
+      "z": 10.0,
+      "precision": 6,
+      "expected": "340444"
+    },
+    {
+      "category": "meridian_diagonal",
+      "description": "-90 meridian 45 deg south",
+      "x": 0.0,
+      "y": -7.5,
+      "z": -7.5,
+      "precision": 6,
+      "expected": "640444"
+    },
+    {
+      "category": "random",
+      "description": "Seeded random non-unit xyz #1 at p=1",
+      "x": 0.019442767904311778,
+      "y": 0.12131138139635847,
+      "z": -0.09135296471266004,
+      "precision": 1,
+      "expected": "7"
+    },
+    {
+      "category": "random",
+      "description": "Seeded random non-unit xyz #2 at p=1",
+      "x": 4729.566318605032,
+      "y": -1090.9168230109187,
+      "z": 1320.1138512931552,
+      "precision": 1,
+      "expected": "2"
+    },
+    {
+      "category": "random",
+      "description": "Seeded random non-unit xyz #3 at p=1",
+      "x": -34.139709953611835,
+      "y": 728.8106012204777,
+      "z": -14.54532708605001,
+      "precision": 1,
+      "expected": "8"
+    },
+    {
+      "category": "random",
+      "description": "Seeded random non-unit xyz #4 at p=1",
+      "x": 2738.834289984128,
+      "y": -450.7939651255231,
+      "z": 1243.413062160081,
+      "precision": 1,
+      "expected": "2"
+    },
+    {
+      "category": "random",
+      "description": "Seeded random non-unit xyz #5 at p=1",
+      "x": -7.401717119346446e-06,
+      "y": 3.5422887908709978e-06,
+      "z": -1.5094362724833047e-06,
+      "precision": 1,
+      "expected": "8"
+    },
+    {
+      "category": "random",
+      "description": "Seeded random non-unit xyz #1 at p=2",
+      "x": 0.030169582830960398,
+      "y": 0.01240392776512996,
+      "z": 0.00033636086658762844,
+      "precision": 2,
+      "expected": "3a"
+    },
+    {
+      "category": "random",
+      "description": "Seeded random non-unit xyz #2 at p=2",
+      "x": -1.207777032847906e-05,
+      "y": 6.398115276831824e-06,
+      "z": 1.472023605402131e-05,
+      "precision": 2,
+      "expected": "47"
+    },
+    {
+      "category": "random",
+      "description": "Seeded random non-unit xyz #3 at p=2",
+      "x": -1.8151139293917193e-06,
+      "y": -2.8635463028199244e-07,
+      "z": -8.313410089647707e-07,
+      "precision": 2,
+      "expected": "5a"
+    },
+    {
+      "category": "random",
+      "description": "Seeded random non-unit xyz #4 at p=2",
+      "x": 0.015211923015231379,
+      "y": -0.011881388748228427,
+      "z": -0.032405911376428155,
+      "precision": 2,
+      "expected": "62"
+    },
+    {
+      "category": "random",
+      "description": "Seeded random non-unit xyz #5 at p=2",
+      "x": -40.74589737180743,
+      "y": 56.737402390060545,
+      "z": -14.885740773934423,
+      "precision": 2,
+      "expected": "8b"
+    },
+    {
+      "category": "random",
+      "description": "Seeded random non-unit xyz #1 at p=3",
+      "x": -38.038970430801236,
+      "y": -188.16480854697704,
+      "z": -232.0280460247196,
+      "precision": 3,
+      "expected": "53e"
+    },
+    {
+      "category": "random",
+      "description": "Seeded random non-unit xyz #2 at p=3",
+      "x": -184043.5343239999,
+      "y": -1268229.4305611823,
+      "z": -1033409.8379108519,
+      "precision": 3,
+      "expected": "582"
+    },
+    {
+      "category": "random",
+      "description": "Seeded random non-unit xyz #3 at p=3",
+      "x": -95596.26026703959,
+      "y": -312245.60974116635,
+      "z": -324931.7788915695,
+      "precision": 3,
+      "expected": "57e"
+    },
+    {
+      "category": "random",
+      "description": "Seeded random non-unit xyz #4 at p=3",
+      "x": -0.0009528509208212739,
+      "y": 0.0018447842018970595,
+      "z": 0.00041342029550459346,
+      "precision": 3,
+      "expected": "4b5"
+    },
+    {
+      "category": "random",
+      "description": "Seeded random non-unit xyz #5 at p=3",
+      "x": 47060.38947165858,
+      "y": -29192.836375305542,
+      "z": -16220.979051412025,
+      "precision": 3,
+      "expected": "6d2"
+    },
+    {
+      "category": "random",
+      "description": "Seeded random non-unit xyz #1 at p=4",
+      "x": 0.003462892084060546,
+      "y": -0.004310420678017565,
+      "z": -0.0029599352078127526,
+      "precision": 4,
+      "expected": "66b4"
+    },
+    {
+      "category": "random",
+      "description": "Seeded random non-unit xyz #2 at p=4",
+      "x": 19501.509765824758,
+      "y": -25086.095769517135,
+      "z": 26448.519537705466,
+      "precision": 4,
+      "expected": "2614"
+    },
+    {
+      "category": "random",
+      "description": "Seeded random non-unit xyz #3 at p=4",
+      "x": 5.980755733982872e-07,
+      "y": 2.185159152662709e-06,
+      "z": 3.5871924375920397e-06,
+      "precision": 4,
+      "expected": "3362"
+    },
+    {
+      "category": "random",
+      "description": "Seeded random non-unit xyz #4 at p=4",
+      "x": -1.603382821443013,
+      "y": -4.085359013400992,
+      "z": 0.5878476889349125,
+      "precision": 4,
+      "expected": "1e2b"
+    },
+    {
+      "category": "random",
+      "description": "Seeded random non-unit xyz #5 at p=4",
+      "x": 0.0008728918276768658,
+      "y": 0.0007193806866622847,
+      "z": -0.0004142012472667995,
+      "precision": 4,
+      "expected": "7cad"
+    },
+    {
+      "category": "random",
+      "description": "Seeded random non-unit xyz #1 at p=5",
+      "x": 3.7684136182135874e-05,
+      "y": -6.446087040175848e-05,
+      "z": 4.491341012000176e-06,
+      "precision": 5,
+      "expected": "2bb5f"
+    },
+    {
+      "category": "random",
+      "description": "Seeded random non-unit xyz #2 at p=5",
+      "x": 0.008896190973135782,
+      "y": 0.01574781994899109,
+      "z": -0.029653783412215803,
+      "precision": 5,
+      "expected": "73403"
+    },
+    {
+      "category": "random",
+      "description": "Seeded random non-unit xyz #3 at p=5",
+      "x": -34318.77958044141,
+      "y": -27303.6577913161,
+      "z": 7337.4922665551585,
+      "precision": 5,
+      "expected": "1b861"
+    },
+    {
+      "category": "random",
+      "description": "Seeded random non-unit xyz #4 at p=5",
+      "x": 8.460653441354276,
+      "y": -10.417066218961603,
+      "z": -5.175918087212767,
+      "precision": 5,
+      "expected": "6cae9"
+    },
+    {
+      "category": "random",
+      "description": "Seeded random non-unit xyz #5 at p=5",
+      "x": 110119.4314361686,
+      "y": -73604.00489559812,
+      "z": -128709.19313824111,
+      "precision": 5,
+      "expected": "67ad0"
+    },
+    {
+      "category": "random",
+      "description": "Seeded random non-unit xyz #1 at p=6",
+      "x": -11351.140184108117,
+      "y": 10005.113855628957,
+      "z": -30252.90852802038,
+      "precision": 6,
+      "expected": "826eae"
+    },
+    {
+      "category": "random",
+      "description": "Seeded random non-unit xyz #2 at p=6",
+      "x": -0.0018243456614105535,
+      "y": 0.016982477955991414,
+      "z": 0.02217373739352414,
+      "precision": 6,
+      "expected": "41a4f3"
+    },
+    {
+      "category": "random",
+      "description": "Seeded random non-unit xyz #3 at p=6",
+      "x": -0.7025417538307309,
+      "y": -0.13182915991632418,
+      "z": 0.2745946315041419,
+      "precision": 6,
+      "expected": "1aad29"
+    },
+    {
+      "category": "random",
+      "description": "Seeded random non-unit xyz #4 at p=6",
+      "x": 0.0008146759250478476,
+      "y": -0.0013597434325198492,
+      "z": -0.0008316637541996289,
+      "precision": 6,
+      "expected": "6694a4"
+    },
+    {
+      "category": "random",
+      "description": "Seeded random non-unit xyz #5 at p=6",
+      "x": -0.00015591638662572785,
+      "y": -3.6691891299664335e-05,
+      "z": 0.00019140898307164528,
+      "precision": 6,
+      "expected": "11b4d5"
+    },
+    {
+      "category": "random",
+      "description": "Seeded random non-unit xyz #1 at p=7",
+      "x": 0.0005602408353970517,
+      "y": 0.01738818681528628,
+      "z": -0.006867142462547267,
+      "precision": 7,
+      "expected": "7f06f73"
+    },
+    {
+      "category": "random",
+      "description": "Seeded random non-unit xyz #2 at p=7",
+      "x": 1009.2594009288238,
+      "y": -1916.0497639479504,
+      "z": 1503.6261669504008,
+      "precision": 7,
+      "expected": "2521ff0"
+    },
+    {
+      "category": "random",
+      "description": "Seeded random non-unit xyz #3 at p=7",
+      "x": -3.349399897415451e-05,
+      "y": -0.00015921567243038577,
+      "z": -2.5256683642631844e-05,
+      "precision": 7,
+      "expected": "5f5297e"
+    },
+    {
+      "category": "random",
+      "description": "Seeded random non-unit xyz #4 at p=7",
+      "x": 0.10535751450906113,
+      "y": 0.041494910951480606,
+      "z": -0.011153064068962463,
+      "precision": 7,
+      "expected": "7a0cd07"
+    },
+    {
+      "category": "random",
+      "description": "Seeded random non-unit xyz #5 at p=7",
+      "x": 23.708351465697124,
+      "y": 1.9046765279963744,
+      "z": 34.725148097928155,
+      "precision": 7,
+      "expected": "3146cb8"
+    },
+    {
+      "category": "random",
+      "description": "Seeded random non-unit xyz #1 at p=8",
+      "x": -2.6354883577446584e-06,
+      "y": 1.1971829911065513e-05,
+      "z": -6.377413321167147e-06,
+      "precision": 8,
+      "expected": "84b8c058"
+    },
+    {
+      "category": "random",
+      "description": "Seeded random non-unit xyz #2 at p=8",
+      "x": -1.4242562293387848e-05,
+      "y": -2.4937230723652635e-05,
+      "z": 2.2600844175823307e-05,
+      "precision": 8,
+      "expected": "175d7f1a"
+    },
+    {
+      "category": "random",
+      "description": "Seeded random non-unit xyz #3 at p=8",
+      "x": 1.0899858305832845e-06,
+      "y": 2.475557812412548e-06,
+      "z": -7.598095049659122e-06,
+      "precision": 8,
+      "expected": "70df3636"
+    },
+    {
+      "category": "random",
+      "description": "Seeded random non-unit xyz #4 at p=8",
+      "x": 0.0006588318038206574,
+      "y": -6.543980830318486e-05,
+      "z": 0.0015099132378257284,
+      "precision": 8,
+      "expected": "230676b4"
+    },
+    {
+      "category": "random",
+      "description": "Seeded random non-unit xyz #5 at p=8",
+      "x": -10.830511223398853,
+      "y": -0.4818576552863757,
+      "z": -10.076942164661864,
+      "precision": 8,
+      "expected": "542a047c"
+    },
+    {
+      "category": "random",
+      "description": "Seeded random non-unit xyz #1 at p=9",
+      "x": -1.368563540582882e-05,
+      "y": -6.513928769852776e-06,
+      "z": -3.385022149035317e-08,
+      "precision": 9,
+      "expected": "5b9d96b16"
+    },
+    {
+      "category": "random",
+      "description": "Seeded random non-unit xyz #2 at p=9",
+      "x": 0.016085368491213017,
+      "y": 0.0007204558678867412,
+      "z": 0.025706266409629436,
+      "precision": 9,
+      "expected": "3140dfb86"
+    },
+    {
+      "category": "random",
+      "description": "Seeded random non-unit xyz #3 at p=9",
+      "x": -0.00013337900699509687,
+      "y": 1.1662882082445732e-05,
+      "z": 0.0003733752816026457,
+      "precision": 9,
+      "expected": "40fe1da2e"
+    },
+    {
+      "category": "random",
+      "description": "Seeded random non-unit xyz #4 at p=9",
+      "x": -1069.9781489634186,
+      "y": 243.20471532399586,
+      "z": 659.5715399361725,
+      "precision": 9,
+      "expected": "48cc5ed9e"
+    },
+    {
+      "category": "random",
+      "description": "Seeded random non-unit xyz #5 at p=9",
+      "x": -2712.6771071048756,
+      "y": -2049.2766974031765,
+      "z": 1443.6160351457413,
+      "precision": 9,
+      "expected": "1ca1db0e7"
+    },
+    {
+      "category": "random",
+      "description": "Seeded random non-unit xyz #1 at p=10",
+      "x": 2113.1387519536224,
+      "y": -3532.848676066392,
+      "z": -3047.7945837989455,
+      "precision": 10,
+      "expected": "653b2f878f"
+    },
+    {
+      "category": "random",
+      "description": "Seeded random non-unit xyz #2 at p=10",
+      "x": -3.1915058816305533e-06,
+      "y": -1.9706541105108573e-05,
+      "z": -3.7998838428560046e-06,
+      "precision": 10,
+      "expected": "5f582a86ff"
+    },
+    {
+      "category": "random",
+      "description": "Seeded random non-unit xyz #3 at p=10",
+      "x": 0.0011789916524541622,
+      "y": 0.0007435790579478947,
+      "z": -9.04417155905968e-05,
+      "precision": 10,
+      "expected": "7bc5a16f2a"
+    },
+    {
+      "category": "random",
+      "description": "Seeded random non-unit xyz #4 at p=10",
+      "x": 3221.222811249428,
+      "y": -5973.941537499366,
+      "z": 1312.9618460485424,
+      "precision": 10,
+      "expected": "2b555551af"
+    },
+    {
+      "category": "random",
+      "description": "Seeded random non-unit xyz #5 at p=10",
+      "x": -14726.399542010773,
+      "y": -7750.3817121601705,
+      "z": -25832.57888771311,
+      "precision": 10,
+      "expected": "51783c4b99"
+    },
+    {
+      "category": "random",
+      "description": "Seeded random non-unit xyz #1 at p=11",
+      "x": 16919.23173533386,
+      "y": 28955.837457442514,
+      "z": -122345.6869564176,
+      "precision": 11,
+      "expected": "70d001078e6"
+    },
+    {
+      "category": "random",
+      "description": "Seeded random non-unit xyz #2 at p=11",
+      "x": 0.0007977345782601209,
+      "y": -0.0005452234452325962,
+      "z": 0.0002086755874371481,
+      "precision": 11,
+      "expected": "2d5ea57b8ed"
+    },
+    {
+      "category": "random",
+      "description": "Seeded random non-unit xyz #3 at p=11",
+      "x": -2225.583408666286,
+      "y": -2274.40923595549,
+      "z": 1028.994960038626,
+      "precision": 11,
+      "expected": "1c668ffc3d3"
+    },
+    {
+      "category": "random",
+      "description": "Seeded random non-unit xyz #4 at p=11",
+      "x": -0.6472820732248342,
+      "y": 0.3241339293396455,
+      "z": -0.6844363863129844,
+      "precision": 11,
+      "expected": "87cbaed1fec"
+    },
+    {
+      "category": "random",
+      "description": "Seeded random non-unit xyz #5 at p=11",
+      "x": 4.1989187675234823e-07,
+      "y": 6.69917530655911e-07,
+      "z": -5.048789583799424e-07,
+      "precision": 11,
+      "expected": "77107ff3c5e"
+    },
+    {
+      "category": "random",
+      "description": "Seeded random non-unit xyz #1 at p=12",
+      "x": -0.0004841340371000897,
+      "y": -0.00030968731248214634,
+      "z": -0.001153863550305096,
+      "precision": 12,
+      "expected": "524e8951a371"
+    },
+    {
+      "category": "random",
+      "description": "Seeded random non-unit xyz #2 at p=12",
+      "x": -8.031529148919178e-07,
+      "y": 2.9255580351039393e-06,
+      "z": 2.1375034681556484e-06,
+      "precision": 12,
+      "expected": "447746eefacd"
+    },
+    {
+      "category": "random",
+      "description": "Seeded random non-unit xyz #3 at p=12",
+      "x": 0.0001280224391528169,
+      "y": 3.9753033080626634e-05,
+      "z": 0.00020975125737937884,
+      "precision": 12,
+      "expected": "316277ec04a9"
+    },
+    {
+      "category": "random",
+      "description": "Seeded random non-unit xyz #4 at p=12",
+      "x": 1.2625457835625487,
+      "y": 0.29398859508650377,
+      "z": -1.422095400933777,
+      "precision": 12,
+      "expected": "75b92a979024"
+    },
+    {
+      "category": "random",
+      "description": "Seeded random non-unit xyz #5 at p=12",
+      "x": -1.0936249546744903,
+      "y": 0.13859415760147303,
+      "z": -0.6240704350371434,
+      "precision": 12,
+      "expected": "88e43677c289"
+    },
+    {
+      "category": "random",
+      "description": "Seeded random non-unit xyz #1 at p=13",
+      "x": -0.7379633892667055,
+      "y": -16.18283398610328,
+      "z": -6.743159303082864,
+      "precision": 13,
+      "expected": "5f05e95f9ada0"
+    },
+    {
+      "category": "random",
+      "description": "Seeded random non-unit xyz #2 at p=13",
+      "x": -0.011756551261688994,
+      "y": 0.16939460759108615,
+      "z": -0.026382401295465634,
+      "precision": 13,
+      "expected": "8948d7c2025f2"
+    },
+    {
+      "category": "random",
+      "description": "Seeded random non-unit xyz #3 at p=13",
+      "x": -544.3608229632482,
+      "y": -155.7701731919327,
+      "z": -87.81376676006636,
+      "precision": 13,
+      "expected": "5988c22d88c76"
+    },
+    {
+      "category": "random",
+      "description": "Seeded random non-unit xyz #4 at p=13",
+      "x": 8.79389381536676e-05,
+      "y": 0.00012794302652350165,
+      "z": -2.2164385660821685e-05,
+      "precision": 13,
+      "expected": "7d6a6a97f7fe4"
+    },
+    {
+      "category": "random",
+      "description": "Seeded random non-unit xyz #5 at p=13",
+      "x": 0.07273705167358047,
+      "y": -0.06339276087215177,
+      "z": -0.09611962182270269,
+      "precision": 13,
+      "expected": "67912c80ad9c5"
+    },
+    {
+      "category": "random",
+      "description": "Seeded random non-unit xyz #1 at p=14",
+      "x": -1282.9288475873345,
+      "y": 352.97228804680543,
+      "z": 801.7563396860862,
+      "precision": 14,
+      "expected": "48c93d53072099"
+    },
+    {
+      "category": "random",
+      "description": "Seeded random non-unit xyz #2 at p=14",
+      "x": 102.0056601349723,
+      "y": -11.468847147409999,
+      "z": 48.33972427551974,
+      "precision": 14,
+      "expected": "2efa19cf601f8a"
+    },
+    {
+      "category": "random",
+      "description": "Seeded random non-unit xyz #3 at p=14",
+      "x": -0.0003452006734129171,
+      "y": 0.0021721476578774363,
+      "z": -0.0053283145966974005,
+      "precision": 14,
+      "expected": "8294216418313e"
+    },
+    {
+      "category": "random",
+      "description": "Seeded random non-unit xyz #4 at p=14",
+      "x": 1208.5071937589337,
+      "y": 197.1302373821455,
+      "z": -12125.502832780607,
+      "precision": 14,
+      "expected": "70107ec87f85f9"
+    },
+    {
+      "category": "random",
+      "description": "Seeded random non-unit xyz #5 at p=14",
+      "x": -78670.74169135286,
+      "y": 61100.70858806112,
+      "z": 182975.50412463,
+      "precision": 14,
+      "expected": "4275870b997ec4"
+    },
+    {
+      "category": "random",
+      "description": "Seeded random non-unit xyz #1 at p=15",
+      "x": 0.07882149542013345,
+      "y": 0.08104531566914532,
+      "z": -0.11839155017664506,
+      "precision": 15,
+      "expected": "7603484d54e5e2d"
+    },
+    {
+      "category": "random",
+      "description": "Seeded random non-unit xyz #2 at p=15",
+      "x": 2.172621003686048,
+      "y": -3.1400765069022856,
+      "z": -1.789472594986069,
+      "precision": 15,
+      "expected": "6c9d1eb70d4fa3b"
+    },
+    {
+      "category": "random",
+      "description": "Seeded random non-unit xyz #3 at p=15",
+      "x": -2.7920929060296676e-05,
+      "y": 1.860949413492391e-05,
+      "z": -1.1787099776579328e-05,
+      "precision": 15,
+      "expected": "8d29688d18bef96"
+    },
+    {
+      "category": "random",
+      "description": "Seeded random non-unit xyz #4 at p=15",
+      "x": 7.26935009703627e-07,
+      "y": 4.151896854344978e-07,
+      "z": 3.1950908197795177e-07,
+      "precision": 15,
+      "expected": "3b0a8737d0399ff"
+    },
+    {
+      "category": "random",
+      "description": "Seeded random non-unit xyz #5 at p=15",
+      "x": 38756.10358639395,
+      "y": 7875.177424796234,
+      "z": 4293.937779283717,
+      "precision": 15,
+      "expected": "39cf60b13da36be"
+    },
+    {
+      "category": "random",
+      "description": "Seeded random non-unit xyz #1 at p=16",
+      "x": -0.17297225377479203,
+      "y": -0.18094938587297316,
+      "z": -0.013367983418350046,
+      "precision": 16,
+      "expected": "5d942948a48145b3"
+    },
+    {
+      "category": "random",
+      "description": "Seeded random non-unit xyz #2 at p=16",
+      "x": -0.003654894267689908,
+      "y": 0.0061134119492501585,
+      "z": 0.0036367339148358647,
+      "precision": 16,
+      "expected": "46992fa80c541d28"
+    },
+    {
+      "category": "random",
+      "description": "Seeded random non-unit xyz #3 at p=16",
+      "x": -6.405112284691492e-06,
+      "y": -4.93778203085892e-06,
+      "z": 3.4182689291567187e-06,
+      "precision": 16,
+      "expected": "1ca5fdcb1d6d9b4e"
+    },
+    {
+      "category": "random",
+      "description": "Seeded random non-unit xyz #4 at p=16",
+      "x": 8312.429823313401,
+      "y": 4912.767199914461,
+      "z": 8312.93134691745,
+      "precision": 16,
+      "expected": "35722b48bad213a4"
+    },
+    {
+      "category": "random",
+      "description": "Seeded random non-unit xyz #5 at p=16",
+      "x": -1909.7231430751183,
+      "y": -10765.202279317744,
+      "z": 20602.830350909117,
+      "precision": 16,
+      "expected": "1327c5ed72f213bd"
+    }
+  ],
+  "to_lat_lon": [
+    {
+      "category": "octant",
+      "description": "Octant 1 centroid",
+      "code": "1",
+      "expected": [
+        33.74898859588859,
+        -135.0
+      ],
+      "assert_no_negative_zero": true
+    },
+    {
+      "category": "octant",
+      "description": "Octant 2 centroid",
+      "code": "2",
+      "expected": [
+        33.74898859588859,
+        -45.0
+      ],
+      "assert_no_negative_zero": true
+    },
+    {
+      "category": "octant",
+      "description": "Octant 3 centroid",
+      "code": "3",
+      "expected": [
+        33.74898859588859,
+        45.0
+      ],
+      "assert_no_negative_zero": true
+    },
+    {
+      "category": "octant",
+      "description": "Octant 4 centroid",
+      "code": "4",
+      "expected": [
+        33.74898859588859,
+        135.0
+      ],
+      "assert_no_negative_zero": true
+    },
+    {
+      "category": "octant",
+      "description": "Octant 5 centroid",
+      "code": "5",
+      "expected": [
+        -33.74898859588859,
+        -135.0
+      ],
+      "assert_no_negative_zero": true
+    },
+    {
+      "category": "octant",
+      "description": "Octant 6 centroid",
+      "code": "6",
+      "expected": [
+        -33.74898859588859,
+        -45.0
+      ],
+      "assert_no_negative_zero": true
+    },
+    {
+      "category": "octant",
+      "description": "Octant 7 centroid",
+      "code": "7",
+      "expected": [
+        -33.74898859588859,
+        45.0
+      ],
+      "assert_no_negative_zero": true
+    },
+    {
+      "category": "octant",
+      "description": "Octant 8 centroid",
+      "code": "8",
+      "expected": [
+        -33.74898859588859,
+        135.0
+      ],
+      "assert_no_negative_zero": true
+    },
+    {
+      "category": "pole_touching",
+      "description": "North pole-touching p=4",
+      "code": "1000",
+      "expected": [
+        89.15594582134041,
+        -135.0
+      ],
+      "assert_no_negative_zero": true
+    },
+    {
+      "category": "pole_touching",
+      "description": "North pole-touching octant 4 p=4",
+      "code": "4000",
+      "expected": [
+        89.15594582134041,
+        135.0
+      ],
+      "assert_no_negative_zero": true
+    },
+    {
+      "category": "pole_touching",
+      "description": "South pole-touching p=4",
+      "code": "5000",
+      "expected": [
+        -89.15594582134041,
+        -135.0
+      ],
+      "assert_no_negative_zero": true
+    },
+    {
+      "category": "pole_touching",
+      "description": "South pole-touching octant 8 p=4",
+      "code": "8000",
+      "expected": [
+        -89.15594582134041,
+        135.0
+      ],
+      "assert_no_negative_zero": true
+    },
+    {
+      "category": "pole_touching",
+      "description": "North pole-touching p=16",
+      "code": "1000000000000000",
+      "expected": [
+        89.99999994969092,
+        -135.0
+      ],
+      "assert_no_negative_zero": true
+    },
+    {
+      "category": "pole_touching",
+      "description": "South pole-touching p=16",
+      "code": "5000000000000000",
+      "expected": [
+        -89.99999994969092,
+        -135.0
+      ],
+      "assert_no_negative_zero": true
+    },
+    {
+      "category": "equator_touching",
+      "description": "Equator-touching west corner p=2",
+      "code": "19",
+      "expected": [
+        9.19077337943871,
+        -171.8181818181818
+      ],
+      "assert_no_negative_zero": true
+    },
+    {
+      "category": "equator_touching",
+      "description": "Equator-touching upright p=2",
+      "code": "1b",
+      "expected": [
+        9.19077337943871,
+        -147.27272727272728
+      ],
+      "assert_no_negative_zero": true
+    },
+    {
+      "category": "equator_touching",
+      "description": "Equator-touching upright p=2",
+      "code": "1d",
+      "expected": [
+        9.19077337943871,
+        -122.72727272727272
+      ],
+      "assert_no_negative_zero": true
+    },
+    {
+      "category": "equator_touching",
+      "description": "Equator-touching east corner p=2",
+      "code": "1f",
+      "expected": [
+        9.19077337943871,
+        -98.18181818181819
+      ],
+      "assert_no_negative_zero": true
+    },
+    {
+      "category": "equator_touching",
+      "description": "South equator-touching west corner p=2",
+      "code": "59",
+      "expected": [
+        -9.19077337943871,
+        -171.8181818181818
+      ],
+      "assert_no_negative_zero": true
+    },
+    {
+      "category": "equator_touching",
+      "description": "South equator-touching upright p=2",
+      "code": "5b",
+      "expected": [
+        -9.19077337943871,
+        -147.27272727272728
+      ],
+      "assert_no_negative_zero": true
+    },
+    {
+      "category": "equator_touching",
+      "description": "South equator-touching upright p=2",
+      "code": "5d",
+      "expected": [
+        -9.19077337943871,
+        -122.72727272727272
+      ],
+      "assert_no_negative_zero": true
+    },
+    {
+      "category": "equator_touching",
+      "description": "South equator-touching east corner p=2",
+      "code": "5f",
+      "expected": [
+        -9.19077337943871,
+        -98.18181818181819
+      ],
+      "assert_no_negative_zero": true
+    },
+    {
+      "category": "equator_touching",
+      "description": "Antimeridian + equator touching p=2",
+      "code": "4f",
+      "expected": [
+        9.19077337943871,
+        171.8181818181818
+      ],
+      "assert_no_negative_zero": true
+    },
+    {
+      "category": "equator_touching",
+      "description": "Antimeridian + south equator touching p=2",
+      "code": "8f",
+      "expected": [
+        -9.19077337943871,
+        171.8181818181818
+      ],
+      "assert_no_negative_zero": true
+    },
+    {
+      "category": "equator_touching",
+      "description": "Equator-touching p=4",
+      "code": "3999",
+      "expected": [
+        0.5952874989051254,
+        0.47120418848167533
+      ],
+      "assert_no_negative_zero": true
+    },
+    {
+      "category": "equator_touching",
+      "description": "South equator-touching p=4",
+      "code": "7999",
+      "expected": [
+        -0.5952874989051254,
+        0.47120418848167533
+      ],
+      "assert_no_negative_zero": true
+    },
+    {
+      "category": "precision_sweep",
+      "description": "Precision 2 sample A",
+      "code": "3a",
+      "expected": [
+        17.791590573007642,
+        18.000000000000004
+      ],
+      "assert_no_negative_zero": true
+    },
+    {
+      "category": "precision_sweep",
+      "description": "Precision 2 sample B",
+      "code": "65",
+      "expected": [
+        -41.27869132055827,
+        -64.28571428571428
+      ],
+      "assert_no_negative_zero": true
+    },
+    {
+      "category": "precision_sweep",
+      "description": "Precision 3 sample A",
+      "code": "3a4",
+      "expected": [
+        17.791590573007642,
+        11.25
+      ],
+      "assert_no_negative_zero": true
+    },
+    {
+      "category": "precision_sweep",
+      "description": "Precision 3 sample B",
+      "code": "651",
+      "expected": [
+        -35.654723797704314,
+        -66.7741935483871
+      ],
+      "assert_no_negative_zero": true
+    },
+    {
+      "category": "precision_sweep",
+      "description": "Precision 4 sample A",
+      "code": "3a4c",
+      "expected": [
+        18.832835772559527,
+        10.822784810126583
+      ],
+      "assert_no_negative_zero": true
+    },
+    {
+      "category": "precision_sweep",
+      "description": "Precision 4 sample B",
+      "code": "6517",
+      "expected": [
+        -35.1798390920999,
+        -65.52000000000001
+      ],
+      "assert_no_negative_zero": true
+    },
+    {
+      "category": "precision_sweep",
+      "description": "Precision 5 sample A",
+      "code": "3a4c9",
+      "expected": [
+        18.44316869328354,
+        10.346456692913385
+      ],
+      "assert_no_negative_zero": true
+    },
+    {
+      "category": "precision_sweep",
+      "description": "Precision 5 sample B",
+      "code": "65173",
+      "expected": [
+        -35.536097698772124,
+        -65.37223340040242
+      ],
+      "assert_no_negative_zero": true
+    },
+    {
+      "category": "precision_sweep",
+      "description": "Precision 6 sample A",
+      "code": "3a4c9e",
+      "expected": [
+        18.37813142610027,
+        10.479937057435091
+      ],
+      "assert_no_negative_zero": true
+    },
+    {
+      "category": "precision_sweep",
+      "description": "Precision 6 sample B",
+      "code": "65173d",
+      "expected": [
+        -35.44708664085375,
+        -65.2737317930688
+      ],
+      "assert_no_negative_zero": true
+    },
+    {
+      "category": "precision_sweep",
+      "description": "Precision 7 sample A",
+      "code": "3a4c9e2",
+      "expected": [
+        18.34560280449062,
+        10.493511600471884
+      ],
+      "assert_no_negative_zero": true
+    },
+    {
+      "category": "precision_sweep",
+      "description": "Precision 7 sample B",
+      "code": "65173d9",
+      "expected": [
+        -35.424828307550435,
+        -65.31693234592694
+      ],
+      "assert_no_negative_zero": true
+    },
+    {
+      "category": "precision_sweep",
+      "description": "Precision 8 sample A",
+      "code": "3a4c9e2b",
+      "expected": [
+        18.339502945846537,
+        10.492737951881251
+      ],
+      "assert_no_negative_zero": true
+    },
+    {
+      "category": "precision_sweep",
+      "description": "Precision 8 sample B",
+      "code": "65173d9f",
+      "expected": [
+        -35.419263375760536,
+        -65.30231244705217
+      ],
+      "assert_no_negative_zero": true
+    },
+    {
+      "category": "precision_sweep",
+      "description": "Precision 9 sample A",
+      "code": "3a4c9e2b7",
+      "expected": [
+        18.340011276354424,
+        10.493355369463575
+      ],
+      "assert_no_negative_zero": true
+    },
+    {
+      "category": "precision_sweep",
+      "description": "Precision 9 sample B",
+      "code": "65173d9f0",
+      "expected": [
+        -35.42204585908311,
+        -65.30326801487315
+      ],
+      "assert_no_negative_zero": true
+    },
+    {
+      "category": "precision_sweep",
+      "description": "Precision 10 sample A",
+      "code": "3a4c9e2b70",
+      "expected": [
+        18.33924877998206,
+        10.493673374722375
+      ],
+      "assert_no_negative_zero": true
+    },
+    {
+      "category": "precision_sweep",
+      "description": "Precision 10 sample B",
+      "code": "65173d9f0e",
+      "expected": [
+        -35.42181398680421,
+        -65.30265887973266
+      ],
+      "assert_no_negative_zero": true
+    },
+    {
+      "category": "precision_sweep",
+      "description": "Precision 11 sample A",
+      "code": "3a4c9e2b70f",
+      "expected": [
+        18.33934409222894,
+        10.493789140663129
+      ],
+      "assert_no_negative_zero": true
+    },
+    {
+      "category": "precision_sweep",
+      "description": "Precision 11 sample B",
+      "code": "65173d9f0e2",
+      "expected": [
+        -35.421698050574,
+        -65.30261906396164
+      ],
+      "assert_no_negative_zero": true
+    },
+    {
+      "category": "precision_sweep",
+      "description": "Precision 12 sample A",
+      "code": "3a4c9e2b70f3",
+      "expected": [
+        18.339320264172592,
+        10.493812037897193
+      ],
+      "assert_no_negative_zero": true
+    },
+    {
+      "category": "precision_sweep",
+      "description": "Precision 12 sample B",
+      "code": "65173d9f0e2c",
+      "expected": [
+        -35.42168355854096,
+        -65.30261408700125
+      ],
+      "assert_no_negative_zero": true
+    },
+    {
+      "category": "precision_sweep",
+      "description": "Precision 13 sample A",
+      "code": "3a4c9e2b70f38",
+      "expected": [
+        18.339320264172592,
+        10.493818517740225
+      ],
+      "assert_no_negative_zero": true
+    },
+    {
+      "category": "precision_sweep",
+      "description": "Precision 13 sample B",
+      "code": "65173d9f0e2c4",
+      "expected": [
+        -35.42168355854096,
+        -65.30262236043694
+      ],
+      "assert_no_negative_zero": true
+    },
+    {
+      "category": "precision_sweep",
+      "description": "Precision 14 sample A",
+      "code": "3a4c9e2b70f384",
+      "expected": [
+        18.339320264172592,
+        10.493816897779467
+      ],
+      "assert_no_negative_zero": true
+    },
+    {
+      "category": "precision_sweep",
+      "description": "Precision 14 sample B",
+      "code": "65173d9f0e2c4b",
+      "expected": [
+        -35.4216849171691,
+        -65.30262386120656
+      ],
+      "assert_no_negative_zero": true
+    },
+    {
+      "category": "precision_sweep",
+      "description": "Precision 15 sample A",
+      "code": "3a4c9e2b70f384d",
+      "expected": [
+        18.339320636485997,
+        10.493816945000502
+      ],
+      "assert_no_negative_zero": true
+    },
+    {
+      "category": "precision_sweep",
+      "description": "Precision 15 sample B",
+      "code": "65173d9f0e2c4b8",
+      "expected": [
+        -35.4216849171691,
+        -65.30262334411681
+      ],
+      "assert_no_negative_zero": true
+    },
+    {
+      "category": "precision_sweep",
+      "description": "Precision 16 sample A",
+      "code": "3a4c9e2b70f384d2",
+      "expected": [
+        18.339320512381512,
+        10.493816996758522
+      ],
+      "assert_no_negative_zero": true
+    },
+    {
+      "category": "precision_sweep",
+      "description": "Precision 16 sample B",
+      "code": "65173d9f0e2c4b8a",
+      "expected": [
+        -35.42168497377861,
+        -65.3026234928305
+      ],
+      "assert_no_negative_zero": true
+    },
+    {
+      "category": "formatted_input",
+      "description": "Hyphenated uppercase input",
+      "code": "1A4C9-E2B70-F3",
+      "expected": [
+        18.339320264172592,
+        -169.5061879621028
+      ],
+      "assert_no_negative_zero": true
+    },
+    {
+      "category": "formatted_input",
+      "description": "Spaced hyphenated uppercase input",
+      "code": "  5-0 0-F  ",
+      "expected": [
+        -85.35647326948754,
+        -98.18181818181819
+      ],
+      "assert_no_negative_zero": true
+    }
+  ],
+  "to_xyz": [
+    {
+      "category": "octant",
+      "description": "Octant 1 centroid",
+      "code": "1",
+      "expected": [
+        -0.5879447357921311,
+        -0.5879447357921312,
+        0.5555555555555556
+      ],
+      "assert_no_negative_zero": true
+    },
+    {
+      "category": "octant",
+      "description": "Octant 2 centroid",
+      "code": "2",
+      "expected": [
+        0.5879447357921312,
+        -0.5879447357921312,
+        0.5555555555555556
+      ],
+      "assert_no_negative_zero": true
+    },
+    {
+      "category": "octant",
+      "description": "Octant 3 centroid",
+      "code": "3",
+      "expected": [
+        0.5879447357921312,
+        0.5879447357921312,
+        0.5555555555555556
+      ],
+      "assert_no_negative_zero": true
+    },
+    {
+      "category": "octant",
+      "description": "Octant 4 centroid",
+      "code": "4",
+      "expected": [
+        -0.5879447357921311,
+        0.5879447357921312,
+        0.5555555555555556
+      ],
+      "assert_no_negative_zero": true
+    },
+    {
+      "category": "octant",
+      "description": "Octant 5 centroid",
+      "code": "5",
+      "expected": [
+        -0.5879447357921311,
+        -0.5879447357921312,
+        -0.5555555555555556
+      ],
+      "assert_no_negative_zero": true
+    },
+    {
+      "category": "octant",
+      "description": "Octant 6 centroid",
+      "code": "6",
+      "expected": [
+        0.5879447357921312,
+        -0.5879447357921312,
+        -0.5555555555555556
+      ],
+      "assert_no_negative_zero": true
+    },
+    {
+      "category": "octant",
+      "description": "Octant 7 centroid",
+      "code": "7",
+      "expected": [
+        0.5879447357921312,
+        0.5879447357921312,
+        -0.5555555555555556
+      ],
+      "assert_no_negative_zero": true
+    },
+    {
+      "category": "octant",
+      "description": "Octant 8 centroid",
+      "code": "8",
+      "expected": [
+        -0.5879447357921311,
+        0.5879447357921312,
+        -0.5555555555555556
+      ],
+      "assert_no_negative_zero": true
+    },
+    {
+      "category": "pole_touching",
+      "description": "North pole-touching p=4",
+      "code": "1000",
+      "expected": [
+        -0.010416384092666134,
+        -0.010416384092666136,
+        0.9998914930555556
+      ],
+      "assert_no_negative_zero": true
+    },
+    {
+      "category": "pole_touching",
+      "description": "North pole-touching octant 4 p=4",
+      "code": "4000",
+      "expected": [
+        -0.010416384092666134,
+        0.010416384092666136,
+        0.9998914930555556
+      ],
+      "assert_no_negative_zero": true
+    },
+    {
+      "category": "pole_touching",
+      "description": "South pole-touching p=4",
+      "code": "5000",
+      "expected": [
+        -0.010416384092666134,
+        -0.010416384092666136,
+        -0.9998914930555556
+      ],
+      "assert_no_negative_zero": true
+    },
+    {
+      "category": "pole_touching",
+      "description": "South pole-touching octant 8 p=4",
+      "code": "8000",
+      "expected": [
+        -0.010416384092666134,
+        0.010416384092666136,
+        -0.9998914930555556
+      ],
+      "assert_no_negative_zero": true
+    },
+    {
+      "category": "pole_touching",
+      "description": "North pole-touching p=16",
+      "code": "1000000000000000",
+      "expected": [
+        -6.20881716410319e-10,
+        -6.208817164103191e-10,
+        1.0
+      ],
+      "assert_no_negative_zero": true
+    },
+    {
+      "category": "pole_touching",
+      "description": "South pole-touching p=16",
+      "code": "5000000000000000",
+      "expected": [
+        -6.20881716410319e-10,
+        -6.208817164103191e-10,
+        -1.0
+      ],
+      "assert_no_negative_zero": true
+    },
+    {
+      "category": "equator_touching",
+      "description": "Equator-touching west corner p=2",
+      "code": "19",
+      "expected": [
+        -0.9771141129488743,
+        -0.14048780019820084,
+        0.1597222222222221
+      ],
+      "assert_no_negative_zero": true
+    },
+    {
+      "category": "equator_touching",
+      "description": "Equator-touching upright p=2",
+      "code": "1b",
+      "expected": [
+        -0.8304535189048029,
+        -0.5337000699522395,
+        0.1597222222222221
+      ],
+      "assert_no_negative_zero": true
+    },
+    {
+      "category": "equator_touching",
+      "description": "Equator-touching upright p=2",
+      "code": "1d",
+      "expected": [
+        -0.5337000699522396,
+        -0.8304535189048027,
+        0.1597222222222221
+      ],
+      "assert_no_negative_zero": true
+    },
+    {
+      "category": "equator_touching",
+      "description": "Equator-touching east corner p=2",
+      "code": "1f",
+      "expected": [
+        -0.1404878001982009,
+        -0.9771141129488743,
+        0.1597222222222221
+      ],
+      "assert_no_negative_zero": true
+    },
+    {
+      "category": "equator_touching",
+      "description": "South equator-touching west corner p=2",
+      "code": "59",
+      "expected": [
+        -0.9771141129488743,
+        -0.14048780019820084,
+        -0.1597222222222221
+      ],
+      "assert_no_negative_zero": true
+    },
+    {
+      "category": "equator_touching",
+      "description": "South equator-touching upright p=2",
+      "code": "5b",
+      "expected": [
+        -0.8304535189048029,
+        -0.5337000699522395,
+        -0.1597222222222221
+      ],
+      "assert_no_negative_zero": true
+    },
+    {
+      "category": "equator_touching",
+      "description": "South equator-touching upright p=2",
+      "code": "5d",
+      "expected": [
+        -0.5337000699522396,
+        -0.8304535189048027,
+        -0.1597222222222221
+      ],
+      "assert_no_negative_zero": true
+    },
+    {
+      "category": "equator_touching",
+      "description": "South equator-touching east corner p=2",
+      "code": "5f",
+      "expected": [
+        -0.1404878001982009,
+        -0.9771141129488743,
+        -0.1597222222222221
+      ],
+      "assert_no_negative_zero": true
+    },
+    {
+      "category": "equator_touching",
+      "description": "Antimeridian + equator touching p=2",
+      "code": "4f",
+      "expected": [
+        -0.9771141129488743,
+        0.14048780019820084,
+        0.1597222222222221
+      ],
+      "assert_no_negative_zero": true
+    },
+    {
+      "category": "equator_touching",
+      "description": "Antimeridian + south equator touching p=2",
+      "code": "8f",
+      "expected": [
+        -0.9771141129488743,
+        0.14048780019820084,
+        -0.1597222222222221
+      ],
+      "assert_no_negative_zero": true
+    },
+    {
+      "category": "equator_touching",
+      "description": "Equator-touching p=4",
+      "code": "3999",
+      "expected": [
+        0.9999122116705473,
+        0.00822352796223105,
+        0.010389539930555358
+      ],
+      "assert_no_negative_zero": true
+    },
+    {
+      "category": "equator_touching",
+      "description": "South equator-touching p=4",
+      "code": "7999",
+      "expected": [
+        0.9999122116705473,
+        0.00822352796223105,
+        -0.010389539930555358
+      ],
+      "assert_no_negative_zero": true
+    },
+    {
+      "category": "precision_sweep",
+      "description": "Precision 2 sample A",
+      "code": "3a",
+      "expected": [
+        0.9055715251639249,
+        0.2942380248734322,
+        0.3055555555555557
+      ],
+      "assert_no_negative_zero": true
+    },
+    {
+      "category": "precision_sweep",
+      "description": "Precision 2 sample B",
+      "code": "65",
+      "expected": [
+        0.3260677694272593,
+        -0.6770866999483187,
+        -0.6597222222222221
+      ],
+      "assert_no_negative_zero": true
+    },
+    {
+      "category": "precision_sweep",
+      "description": "Precision 3 sample A",
+      "code": "3a4",
+      "expected": [
+        0.9338784888336159,
+        0.18575998105883204,
+        0.3055555555555557
+      ],
+      "assert_no_negative_zero": true
+    },
+    {
+      "category": "precision_sweep",
+      "description": "Precision 3 sample B",
+      "code": "651",
+      "expected": [
+        0.32043164109992545,
+        -0.7466940223176155,
+        -0.5828993055555556
+      ],
+      "assert_no_negative_zero": true
+    },
+    {
+      "category": "precision_sweep",
+      "description": "Precision 4 sample A",
+      "code": "3a4c",
+      "expected": [
+        0.9296293295842155,
+        0.17771944630105693,
+        0.3228081597222221
+      ],
+      "assert_no_negative_zero": true
+    },
+    {
+      "category": "precision_sweep",
+      "description": "Precision 4 sample B",
+      "code": "6517",
+      "expected": [
+        0.3386889195318266,
+        -0.7438730031627064,
+        -0.576144748263889
+      ],
+      "assert_no_negative_zero": true
+    },
+    {
+      "category": "precision_sweep",
+      "description": "Precision 5 sample A",
+      "code": "3a4c9",
+      "expected": [
+        0.9332128196412454,
+        0.1703752872684012,
+        0.31636386447482623
+      ],
+      "assert_no_negative_zero": true
+    },
+    {
+      "category": "precision_sweep",
+      "description": "Precision 5 sample B",
+      "code": "65173",
+      "expected": [
+        0.33910681149891936,
+        -0.7397261786944818,
+        -0.5812157524956598
+      ],
+      "assert_no_negative_zero": true
+    },
+    {
+      "category": "precision_sweep",
+      "description": "Precision 6 sample A",
+      "code": "3a4c9e",
+      "expected": [
+        0.9331658867823717,
+        0.1726141102205438,
+        0.31528684828016507
+      ],
+      "assert_no_negative_zero": true
+    },
+    {
+      "category": "precision_sweep",
+      "description": "Precision 6 sample B",
+      "code": "65173d",
+      "expected": [
+        0.3407553041381925,
+        -0.7399613637432817,
+        -0.5799508624606663
+      ],
+      "assert_no_negative_zero": true
+    },
+    {
+      "category": "precision_sweep",
+      "description": "Precision 7 sample A",
+      "code": "3a4c9e2",
+      "expected": [
+        0.9333008190256481,
+        0.17286776353533878,
+        0.3147480222913953
+      ],
+      "assert_no_negative_zero": true
+    },
+    {
+      "category": "precision_sweep",
+      "description": "Precision 7 sample B",
+      "code": "65173d9",
+      "expected": [
+        0.34029134175413867,
+        -0.7404227389701494,
+        -0.579634341928694
+      ],
+      "assert_no_negative_zero": true
+    },
+    {
+      "category": "precision_sweep",
+      "description": "Precision 8 sample A",
+      "code": "3a4c9e2b",
+      "expected": [
+        0.9333360963978552,
+        0.17286126278046174,
+        0.31464696882499577
+      ],
+      "assert_no_negative_zero": true
+    },
+    {
+      "category": "precision_sweep",
+      "description": "Precision 8 sample B",
+      "code": "65173d9f",
+      "expected": [
+        0.34050378223849564,
+        -0.7403870287571447,
+        -0.5795551931692495
+      ],
+      "assert_no_negative_zero": true
+    },
+    {
+      "category": "precision_sweep",
+      "description": "Precision 9 sample A",
+      "code": "3a4c9e2b7",
+      "expected": [
+        0.9333314886843489,
+        0.17287081196185722,
+        0.3146553902317668
+      ],
+      "assert_no_negative_zero": true
+    },
+    {
+      "category": "precision_sweep",
+      "description": "Precision 9 sample B",
+      "code": "65173d9f0",
+      "expected": [
+        0.34047967425464387,
+        -0.7403671357979943,
+        -0.5795947684802943
+      ],
+      "assert_no_negative_zero": true
+    },
+    {
+      "category": "precision_sweep",
+      "description": "Precision 10 sample A",
+      "code": "3a4c9e2b70",
+      "expected": [
+        0.9333346465345854,
+        0.1728767548052544,
+        0.3146427581022081
+      ],
+      "assert_no_negative_zero": true
+    },
+    {
+      "category": "precision_sweep",
+      "description": "Precision 10 sample B",
+      "code": "65173d9f0e",
+      "expected": [
+        0.34048852542466496,
+        -0.7403656469958665,
+        -0.5795914706088499
+      ],
+      "assert_no_negative_zero": true
+    },
+    {
+      "category": "precision_sweep",
+      "description": "Precision 11 sample A",
+      "code": "3a4c9e2b70f",
+      "expected": [
+        0.9333337825765334,
+        0.17287854527585156,
+        0.31464433712476936
+      ],
+      "assert_no_negative_zero": true
+    },
+    {
+      "category": "precision_sweep",
+      "description": "Precision 11 sample B",
+      "code": "65173d9f0e2",
+      "expected": [
+        0.340489529935713,
+        -0.7403664758906172,
+        -0.5795898216682771
+      ],
+      "assert_no_negative_zero": true
+    },
+    {
+      "category": "precision_sweep",
+      "description": "Precision 12 sample A",
+      "code": "3a4c9e2b70f3",
+      "expected": [
+        0.9333338421536452,
+        0.17287894209827623,
+        0.3146439423692996
+      ],
+      "assert_no_negative_zero": true
+    },
+    {
+      "category": "precision_sweep",
+      "description": "Precision 12 sample B",
+      "code": "65173d9f0e2c",
+      "expected": [
+        0.3404896554994645,
+        -0.7403665795022794,
+        -0.579589615550478
+      ],
+      "assert_no_negative_zero": true
+    },
+    {
+      "category": "precision_sweep",
+      "description": "Precision 13 sample A",
+      "code": "3a4c9e2b70f38",
+      "expected": [
+        0.9333338226019653,
+        0.17287904765328888,
+        0.3146439423692996
+      ],
+      "assert_no_negative_zero": true
+    },
+    {
+      "category": "precision_sweep",
+      "description": "Precision 13 sample B",
+      "code": "65173d9f0e2c4",
+      "expected": [
+        0.3404895485914944,
+        -0.740366628668533,
+        -0.579589615550478
+      ],
+      "assert_no_negative_zero": true
+    },
+    {
+      "category": "precision_sweep",
+      "description": "Precision 14 sample A",
+      "code": "3a4c9e2b70f384",
+      "expected": [
+        0.9333338274898864,
+        0.17287902126453594,
+        0.3146439423692996
+      ],
+      "assert_no_negative_zero": true
+    },
+    {
+      "category": "precision_sweep",
+      "description": "Precision 14 sample B",
+      "code": "65173d9f0e2c4b",
+      "expected": [
+        0.34048952345639594,
+        -0.7403666251007214,
+        -0.5795896348740239
+      ],
+      "assert_no_negative_zero": true
+    },
+    {
+      "category": "precision_sweep",
+      "description": "Precision 15 sample A",
+      "code": "3a4c9e2b70f384d",
+      "expected": [
+        0.9333338253370164,
+        0.17287902166137542,
+        0.31464394853735467
+      ],
+      "assert_no_negative_zero": true
+    },
+    {
+      "category": "precision_sweep",
+      "description": "Precision 15 sample B",
+      "code": "65173d9f0e2c4b8",
+      "expected": [
+        0.3404895301381445,
+        -0.7403666220278312,
+        -0.5795896348740239
+      ],
+      "assert_no_negative_zero": true
+    },
+    {
+      "category": "precision_sweep",
+      "description": "Precision 16 sample A",
+      "code": "3a4c9e2b70f384d2",
+      "expected": [
+        0.9333338258509766,
+        0.172879022628627,
+        0.3146439464813361
+      ],
+      "assert_no_negative_zero": true
+    },
+    {
+      "category": "precision_sweep",
+      "description": "Precision 16 sample B",
+      "code": "65173d9f0e2c4b8a",
+      "expected": [
+        0.34048952797722365,
+        -0.7403666223913206,
+        -0.5795896356791717
+      ],
+      "assert_no_negative_zero": true
+    },
+    {
+      "category": "formatted_input",
+      "description": "Hyphenated uppercase input",
+      "code": "1A4C9-E2B70-F3",
+      "expected": [
+        -0.9333338421536452,
+        -0.17287894209827634,
+        0.3146439423692996
+      ],
+      "assert_no_negative_zero": true
+    },
+    {
+      "category": "formatted_input",
+      "description": "Spaced hyphenated uppercase input",
+      "code": "  5-0 0-F  ",
+      "expected": [
+        -0.011521259805804242,
+        -0.08013212207266163,
+        -0.9967176649305556
+      ],
+      "assert_no_negative_zero": true
+    }
+  ]
+}

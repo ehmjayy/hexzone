@@ -1,0 +1,2550 @@
+{
+  "schema_version": "1.0",
+  "spec_ref": "SPEC.md \u00a75",
+  "description": "Canonical hierarchy and neighbor vectors (parent, children, edge_neighbors, vertex_neighbors, all_neighbors).",
+  "parent": [
+    {
+      "code": "1",
+      "expected": null,
+      "description": "Octant 1 has no parent"
+    },
+    {
+      "code": "2",
+      "expected": null,
+      "description": "Octant 2 has no parent"
+    },
+    {
+      "code": "3",
+      "expected": null,
+      "description": "Octant 3 has no parent"
+    },
+    {
+      "code": "4",
+      "expected": null,
+      "description": "Octant 4 has no parent"
+    },
+    {
+      "code": "5",
+      "expected": null,
+      "description": "Octant 5 has no parent"
+    },
+    {
+      "code": "6",
+      "expected": null,
+      "description": "Octant 6 has no parent"
+    },
+    {
+      "code": "7",
+      "expected": null,
+      "description": "Octant 7 has no parent"
+    },
+    {
+      "code": "8",
+      "expected": null,
+      "description": "Octant 8 has no parent"
+    },
+    {
+      "code": "1a",
+      "expected": "1",
+      "description": "Precision 2 parent"
+    },
+    {
+      "code": "1a4",
+      "expected": "1a",
+      "description": "Precision 3 parent"
+    },
+    {
+      "code": "1a4c",
+      "expected": "1a4",
+      "description": "Precision 4 parent"
+    },
+    {
+      "code": "1a4c9",
+      "expected": "1a4c",
+      "description": "Precision 5 parent"
+    },
+    {
+      "code": "1a4c9e",
+      "expected": "1a4c9",
+      "description": "Precision 6 parent"
+    },
+    {
+      "code": "1a4c9e2",
+      "expected": "1a4c9e",
+      "description": "Precision 7 parent"
+    },
+    {
+      "code": "1a4c9e2b",
+      "expected": "1a4c9e2",
+      "description": "Precision 8 parent"
+    },
+    {
+      "code": "1a4c9e2b7",
+      "expected": "1a4c9e2b",
+      "description": "Precision 9 parent"
+    },
+    {
+      "code": "1a4c9e2b70",
+      "expected": "1a4c9e2b7",
+      "description": "Precision 10 parent"
+    },
+    {
+      "code": "1a4c9e2b70f",
+      "expected": "1a4c9e2b70",
+      "description": "Precision 11 parent"
+    },
+    {
+      "code": "1a4c9e2b70f3",
+      "expected": "1a4c9e2b70f",
+      "description": "Precision 12 parent"
+    },
+    {
+      "code": "1a4c9e2b70f38",
+      "expected": "1a4c9e2b70f3",
+      "description": "Precision 13 parent"
+    },
+    {
+      "code": "1a4c9e2b70f384",
+      "expected": "1a4c9e2b70f38",
+      "description": "Precision 14 parent"
+    },
+    {
+      "code": "1a4c9e2b70f384d",
+      "expected": "1a4c9e2b70f384",
+      "description": "Precision 15 parent"
+    },
+    {
+      "code": "1a4c9e2b70f384d2",
+      "expected": "1a4c9e2b70f384d",
+      "description": "Precision 16 parent"
+    },
+    {
+      "code": "1A-4C",
+      "expected": "1a4",
+      "description": "Formatted uppercase input"
+    },
+    {
+      "code": "  1A4C9 - E2B70  F3 ",
+      "expected": "1a4c9e2b70f",
+      "description": "Spaced hyphenated uppercase input"
+    }
+  ],
+  "children": [
+    {
+      "code": "1",
+      "expected": [
+        "10",
+        "11",
+        "12",
+        "13",
+        "14",
+        "15",
+        "16",
+        "17",
+        "18",
+        "19",
+        "1a",
+        "1b",
+        "1c",
+        "1d",
+        "1e",
+        "1f"
+      ],
+      "description": "Octant 1"
+    },
+    {
+      "code": "8",
+      "expected": [
+        "80",
+        "81",
+        "82",
+        "83",
+        "84",
+        "85",
+        "86",
+        "87",
+        "88",
+        "89",
+        "8a",
+        "8b",
+        "8c",
+        "8d",
+        "8e",
+        "8f"
+      ],
+      "description": "Octant 8"
+    },
+    {
+      "code": "36",
+      "expected": [
+        "360",
+        "361",
+        "362",
+        "363",
+        "364",
+        "365",
+        "366",
+        "367",
+        "368",
+        "369",
+        "36a",
+        "36b",
+        "36c",
+        "36d",
+        "36e",
+        "36f"
+      ],
+      "description": "Upright zone"
+    },
+    {
+      "code": "35",
+      "expected": [
+        "350",
+        "351",
+        "352",
+        "353",
+        "354",
+        "355",
+        "356",
+        "357",
+        "358",
+        "359",
+        "35a",
+        "35b",
+        "35c",
+        "35d",
+        "35e",
+        "35f"
+      ],
+      "description": "Inverted zone"
+    },
+    {
+      "code": "1a4c9e2b",
+      "expected": [
+        "1a4c9e2b0",
+        "1a4c9e2b1",
+        "1a4c9e2b2",
+        "1a4c9e2b3",
+        "1a4c9e2b4",
+        "1a4c9e2b5",
+        "1a4c9e2b6",
+        "1a4c9e2b7",
+        "1a4c9e2b8",
+        "1a4c9e2b9",
+        "1a4c9e2ba",
+        "1a4c9e2bb",
+        "1a4c9e2bc",
+        "1a4c9e2bd",
+        "1a4c9e2be",
+        "1a4c9e2bf"
+      ],
+      "description": "Precision 8 zone"
+    },
+    {
+      "code": "1a4c9e2b70f384d2",
+      "expected": [
+        "1a4c9e2b70f384d20",
+        "1a4c9e2b70f384d21",
+        "1a4c9e2b70f384d22",
+        "1a4c9e2b70f384d23",
+        "1a4c9e2b70f384d24",
+        "1a4c9e2b70f384d25",
+        "1a4c9e2b70f384d26",
+        "1a4c9e2b70f384d27",
+        "1a4c9e2b70f384d28",
+        "1a4c9e2b70f384d29",
+        "1a4c9e2b70f384d2a",
+        "1a4c9e2b70f384d2b",
+        "1a4c9e2b70f384d2c",
+        "1a4c9e2b70f384d2d",
+        "1a4c9e2b70f384d2e",
+        "1a4c9e2b70f384d2f"
+      ],
+      "description": "Precision 16 zone (children are p=17)"
+    },
+    {
+      "code": "  3A-5  ",
+      "expected": [
+        "3a50",
+        "3a51",
+        "3a52",
+        "3a53",
+        "3a54",
+        "3a55",
+        "3a56",
+        "3a57",
+        "3a58",
+        "3a59",
+        "3a5a",
+        "3a5b",
+        "3a5c",
+        "3a5d",
+        "3a5e",
+        "3a5f"
+      ],
+      "description": "Formatted uppercase input"
+    }
+  ],
+  "neighbors": [
+    {
+      "category": "octant_p1",
+      "description": "Octant 1 (3 vertex / 6 all)",
+      "code": "1",
+      "edge_neighbors": [
+        "4",
+        "2",
+        "5"
+      ],
+      "vertex_neighbors": [
+        "3",
+        "6",
+        "8"
+      ],
+      "all_neighbors": [
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "8"
+      ]
+    },
+    {
+      "category": "octant_p1",
+      "description": "Octant 2 (3 vertex / 6 all)",
+      "code": "2",
+      "edge_neighbors": [
+        "1",
+        "3",
+        "6"
+      ],
+      "vertex_neighbors": [
+        "4",
+        "5",
+        "7"
+      ],
+      "all_neighbors": [
+        "1",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7"
+      ]
+    },
+    {
+      "category": "octant_p1",
+      "description": "Octant 3 (3 vertex / 6 all)",
+      "code": "3",
+      "edge_neighbors": [
+        "2",
+        "4",
+        "7"
+      ],
+      "vertex_neighbors": [
+        "1",
+        "6",
+        "8"
+      ],
+      "all_neighbors": [
+        "1",
+        "2",
+        "4",
+        "6",
+        "7",
+        "8"
+      ]
+    },
+    {
+      "category": "octant_p1",
+      "description": "Octant 4 (3 vertex / 6 all)",
+      "code": "4",
+      "edge_neighbors": [
+        "3",
+        "1",
+        "8"
+      ],
+      "vertex_neighbors": [
+        "2",
+        "5",
+        "7"
+      ],
+      "all_neighbors": [
+        "1",
+        "2",
+        "3",
+        "5",
+        "7",
+        "8"
+      ]
+    },
+    {
+      "category": "octant_p1",
+      "description": "Octant 5 (3 vertex / 6 all)",
+      "code": "5",
+      "edge_neighbors": [
+        "8",
+        "6",
+        "1"
+      ],
+      "vertex_neighbors": [
+        "2",
+        "4",
+        "7"
+      ],
+      "all_neighbors": [
+        "1",
+        "2",
+        "4",
+        "6",
+        "7",
+        "8"
+      ]
+    },
+    {
+      "category": "octant_p1",
+      "description": "Octant 6 (3 vertex / 6 all)",
+      "code": "6",
+      "edge_neighbors": [
+        "5",
+        "7",
+        "2"
+      ],
+      "vertex_neighbors": [
+        "1",
+        "3",
+        "8"
+      ],
+      "all_neighbors": [
+        "1",
+        "2",
+        "3",
+        "5",
+        "7",
+        "8"
+      ]
+    },
+    {
+      "category": "octant_p1",
+      "description": "Octant 7 (3 vertex / 6 all)",
+      "code": "7",
+      "edge_neighbors": [
+        "6",
+        "8",
+        "3"
+      ],
+      "vertex_neighbors": [
+        "2",
+        "4",
+        "5"
+      ],
+      "all_neighbors": [
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "8"
+      ]
+    },
+    {
+      "category": "octant_p1",
+      "description": "Octant 8 (3 vertex / 6 all)",
+      "code": "8",
+      "edge_neighbors": [
+        "7",
+        "5",
+        "4"
+      ],
+      "vertex_neighbors": [
+        "1",
+        "3",
+        "6"
+      ],
+      "all_neighbors": [
+        "1",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7"
+      ]
+    },
+    {
+      "category": "corner_p2",
+      "description": "Octahedral corner-touching p=2 zone 10",
+      "code": "10",
+      "edge_neighbors": [
+        "40",
+        "20",
+        "12"
+      ],
+      "vertex_neighbors": [
+        "11",
+        "13",
+        "21",
+        "22",
+        "30",
+        "42",
+        "43"
+      ],
+      "all_neighbors": [
+        "11",
+        "12",
+        "13",
+        "20",
+        "21",
+        "22",
+        "30",
+        "40",
+        "42",
+        "43"
+      ]
+    },
+    {
+      "category": "corner_p2",
+      "description": "Octahedral corner-touching p=2 zone 19",
+      "code": "19",
+      "edge_neighbors": [
+        "4f",
+        "1a",
+        "59"
+      ],
+      "vertex_neighbors": [
+        "14",
+        "1b",
+        "48",
+        "4e",
+        "5a",
+        "5b",
+        "8f"
+      ],
+      "all_neighbors": [
+        "14",
+        "1a",
+        "1b",
+        "48",
+        "4e",
+        "4f",
+        "59",
+        "5a",
+        "5b",
+        "8f"
+      ]
+    },
+    {
+      "category": "corner_p2",
+      "description": "Octahedral corner-touching p=2 zone 1f",
+      "code": "1f",
+      "edge_neighbors": [
+        "1e",
+        "29",
+        "5f"
+      ],
+      "vertex_neighbors": [
+        "18",
+        "1d",
+        "24",
+        "2a",
+        "5d",
+        "5e",
+        "69"
+      ],
+      "all_neighbors": [
+        "18",
+        "1d",
+        "1e",
+        "24",
+        "29",
+        "2a",
+        "5d",
+        "5e",
+        "5f",
+        "69"
+      ]
+    },
+    {
+      "category": "corner_p2",
+      "description": "Octahedral corner-touching p=2 zone 20",
+      "code": "20",
+      "edge_neighbors": [
+        "10",
+        "30",
+        "22"
+      ],
+      "vertex_neighbors": [
+        "12",
+        "13",
+        "21",
+        "23",
+        "31",
+        "32",
+        "40"
+      ],
+      "all_neighbors": [
+        "10",
+        "12",
+        "13",
+        "21",
+        "22",
+        "23",
+        "30",
+        "31",
+        "32",
+        "40"
+      ]
+    },
+    {
+      "category": "corner_p2",
+      "description": "Octahedral corner-touching p=2 zone 29",
+      "code": "29",
+      "edge_neighbors": [
+        "1f",
+        "2a",
+        "69"
+      ],
+      "vertex_neighbors": [
+        "18",
+        "1e",
+        "24",
+        "2b",
+        "5f",
+        "6a",
+        "6b"
+      ],
+      "all_neighbors": [
+        "18",
+        "1e",
+        "1f",
+        "24",
+        "2a",
+        "2b",
+        "5f",
+        "69",
+        "6a",
+        "6b"
+      ]
+    },
+    {
+      "category": "corner_p2",
+      "description": "Octahedral corner-touching p=2 zone 2f",
+      "code": "2f",
+      "edge_neighbors": [
+        "2e",
+        "39",
+        "6f"
+      ],
+      "vertex_neighbors": [
+        "28",
+        "2d",
+        "34",
+        "3a",
+        "6d",
+        "6e",
+        "79"
+      ],
+      "all_neighbors": [
+        "28",
+        "2d",
+        "2e",
+        "34",
+        "39",
+        "3a",
+        "6d",
+        "6e",
+        "6f",
+        "79"
+      ]
+    },
+    {
+      "category": "corner_p2",
+      "description": "Octahedral corner-touching p=2 zone 30",
+      "code": "30",
+      "edge_neighbors": [
+        "20",
+        "40",
+        "32"
+      ],
+      "vertex_neighbors": [
+        "10",
+        "22",
+        "23",
+        "31",
+        "33",
+        "41",
+        "42"
+      ],
+      "all_neighbors": [
+        "10",
+        "20",
+        "22",
+        "23",
+        "31",
+        "32",
+        "33",
+        "40",
+        "41",
+        "42"
+      ]
+    },
+    {
+      "category": "corner_p2",
+      "description": "Octahedral corner-touching p=2 zone 39",
+      "code": "39",
+      "edge_neighbors": [
+        "2f",
+        "3a",
+        "79"
+      ],
+      "vertex_neighbors": [
+        "28",
+        "2e",
+        "34",
+        "3b",
+        "6f",
+        "7a",
+        "7b"
+      ],
+      "all_neighbors": [
+        "28",
+        "2e",
+        "2f",
+        "34",
+        "3a",
+        "3b",
+        "6f",
+        "79",
+        "7a",
+        "7b"
+      ]
+    },
+    {
+      "category": "corner_p2",
+      "description": "Octahedral corner-touching p=2 zone 3f",
+      "code": "3f",
+      "edge_neighbors": [
+        "3e",
+        "49",
+        "7f"
+      ],
+      "vertex_neighbors": [
+        "38",
+        "3d",
+        "44",
+        "4a",
+        "7d",
+        "7e",
+        "89"
+      ],
+      "all_neighbors": [
+        "38",
+        "3d",
+        "3e",
+        "44",
+        "49",
+        "4a",
+        "7d",
+        "7e",
+        "7f",
+        "89"
+      ]
+    },
+    {
+      "category": "corner_p2",
+      "description": "Octahedral corner-touching p=2 zone 40",
+      "code": "40",
+      "edge_neighbors": [
+        "30",
+        "10",
+        "42"
+      ],
+      "vertex_neighbors": [
+        "11",
+        "12",
+        "20",
+        "32",
+        "33",
+        "41",
+        "43"
+      ],
+      "all_neighbors": [
+        "10",
+        "11",
+        "12",
+        "20",
+        "30",
+        "32",
+        "33",
+        "41",
+        "42",
+        "43"
+      ]
+    },
+    {
+      "category": "corner_p2",
+      "description": "Octahedral corner-touching p=2 zone 49",
+      "code": "49",
+      "edge_neighbors": [
+        "3f",
+        "4a",
+        "89"
+      ],
+      "vertex_neighbors": [
+        "38",
+        "3e",
+        "44",
+        "4b",
+        "7f",
+        "8a",
+        "8b"
+      ],
+      "all_neighbors": [
+        "38",
+        "3e",
+        "3f",
+        "44",
+        "4a",
+        "4b",
+        "7f",
+        "89",
+        "8a",
+        "8b"
+      ]
+    },
+    {
+      "category": "corner_p2",
+      "description": "Octahedral corner-touching p=2 zone 4f",
+      "code": "4f",
+      "edge_neighbors": [
+        "4e",
+        "19",
+        "8f"
+      ],
+      "vertex_neighbors": [
+        "14",
+        "1a",
+        "48",
+        "4d",
+        "59",
+        "8d",
+        "8e"
+      ],
+      "all_neighbors": [
+        "14",
+        "19",
+        "1a",
+        "48",
+        "4d",
+        "4e",
+        "59",
+        "8d",
+        "8e",
+        "8f"
+      ]
+    },
+    {
+      "category": "corner_p2",
+      "description": "Octahedral corner-touching p=2 zone 50",
+      "code": "50",
+      "edge_neighbors": [
+        "80",
+        "60",
+        "52"
+      ],
+      "vertex_neighbors": [
+        "51",
+        "53",
+        "61",
+        "62",
+        "70",
+        "82",
+        "83"
+      ],
+      "all_neighbors": [
+        "51",
+        "52",
+        "53",
+        "60",
+        "61",
+        "62",
+        "70",
+        "80",
+        "82",
+        "83"
+      ]
+    },
+    {
+      "category": "corner_p2",
+      "description": "Octahedral corner-touching p=2 zone 59",
+      "code": "59",
+      "edge_neighbors": [
+        "8f",
+        "5a",
+        "19"
+      ],
+      "vertex_neighbors": [
+        "1a",
+        "1b",
+        "4f",
+        "54",
+        "5b",
+        "88",
+        "8e"
+      ],
+      "all_neighbors": [
+        "19",
+        "1a",
+        "1b",
+        "4f",
+        "54",
+        "5a",
+        "5b",
+        "88",
+        "8e",
+        "8f"
+      ]
+    },
+    {
+      "category": "corner_p2",
+      "description": "Octahedral corner-touching p=2 zone 5f",
+      "code": "5f",
+      "edge_neighbors": [
+        "5e",
+        "69",
+        "1f"
+      ],
+      "vertex_neighbors": [
+        "1d",
+        "1e",
+        "29",
+        "58",
+        "5d",
+        "64",
+        "6a"
+      ],
+      "all_neighbors": [
+        "1d",
+        "1e",
+        "1f",
+        "29",
+        "58",
+        "5d",
+        "5e",
+        "64",
+        "69",
+        "6a"
+      ]
+    },
+    {
+      "category": "corner_p2",
+      "description": "Octahedral corner-touching p=2 zone 60",
+      "code": "60",
+      "edge_neighbors": [
+        "50",
+        "70",
+        "62"
+      ],
+      "vertex_neighbors": [
+        "52",
+        "53",
+        "61",
+        "63",
+        "71",
+        "72",
+        "80"
+      ],
+      "all_neighbors": [
+        "50",
+        "52",
+        "53",
+        "61",
+        "62",
+        "63",
+        "70",
+        "71",
+        "72",
+        "80"
+      ]
+    },
+    {
+      "category": "corner_p2",
+      "description": "Octahedral corner-touching p=2 zone 69",
+      "code": "69",
+      "edge_neighbors": [
+        "5f",
+        "6a",
+        "29"
+      ],
+      "vertex_neighbors": [
+        "1f",
+        "2a",
+        "2b",
+        "58",
+        "5e",
+        "64",
+        "6b"
+      ],
+      "all_neighbors": [
+        "1f",
+        "29",
+        "2a",
+        "2b",
+        "58",
+        "5e",
+        "5f",
+        "64",
+        "6a",
+        "6b"
+      ]
+    },
+    {
+      "category": "corner_p2",
+      "description": "Octahedral corner-touching p=2 zone 6f",
+      "code": "6f",
+      "edge_neighbors": [
+        "6e",
+        "79",
+        "2f"
+      ],
+      "vertex_neighbors": [
+        "2d",
+        "2e",
+        "39",
+        "68",
+        "6d",
+        "74",
+        "7a"
+      ],
+      "all_neighbors": [
+        "2d",
+        "2e",
+        "2f",
+        "39",
+        "68",
+        "6d",
+        "6e",
+        "74",
+        "79",
+        "7a"
+      ]
+    },
+    {
+      "category": "corner_p2",
+      "description": "Octahedral corner-touching p=2 zone 70",
+      "code": "70",
+      "edge_neighbors": [
+        "60",
+        "80",
+        "72"
+      ],
+      "vertex_neighbors": [
+        "50",
+        "62",
+        "63",
+        "71",
+        "73",
+        "81",
+        "82"
+      ],
+      "all_neighbors": [
+        "50",
+        "60",
+        "62",
+        "63",
+        "71",
+        "72",
+        "73",
+        "80",
+        "81",
+        "82"
+      ]
+    },
+    {
+      "category": "corner_p2",
+      "description": "Octahedral corner-touching p=2 zone 79",
+      "code": "79",
+      "edge_neighbors": [
+        "6f",
+        "7a",
+        "39"
+      ],
+      "vertex_neighbors": [
+        "2f",
+        "3a",
+        "3b",
+        "68",
+        "6e",
+        "74",
+        "7b"
+      ],
+      "all_neighbors": [
+        "2f",
+        "39",
+        "3a",
+        "3b",
+        "68",
+        "6e",
+        "6f",
+        "74",
+        "7a",
+        "7b"
+      ]
+    },
+    {
+      "category": "corner_p2",
+      "description": "Octahedral corner-touching p=2 zone 7f",
+      "code": "7f",
+      "edge_neighbors": [
+        "7e",
+        "89",
+        "3f"
+      ],
+      "vertex_neighbors": [
+        "3d",
+        "3e",
+        "49",
+        "78",
+        "7d",
+        "84",
+        "8a"
+      ],
+      "all_neighbors": [
+        "3d",
+        "3e",
+        "3f",
+        "49",
+        "78",
+        "7d",
+        "7e",
+        "84",
+        "89",
+        "8a"
+      ]
+    },
+    {
+      "category": "corner_p2",
+      "description": "Octahedral corner-touching p=2 zone 80",
+      "code": "80",
+      "edge_neighbors": [
+        "70",
+        "50",
+        "82"
+      ],
+      "vertex_neighbors": [
+        "51",
+        "52",
+        "60",
+        "72",
+        "73",
+        "81",
+        "83"
+      ],
+      "all_neighbors": [
+        "50",
+        "51",
+        "52",
+        "60",
+        "70",
+        "72",
+        "73",
+        "81",
+        "82",
+        "83"
+      ]
+    },
+    {
+      "category": "corner_p2",
+      "description": "Octahedral corner-touching p=2 zone 89",
+      "code": "89",
+      "edge_neighbors": [
+        "7f",
+        "8a",
+        "49"
+      ],
+      "vertex_neighbors": [
+        "3f",
+        "4a",
+        "4b",
+        "78",
+        "7e",
+        "84",
+        "8b"
+      ],
+      "all_neighbors": [
+        "3f",
+        "49",
+        "4a",
+        "4b",
+        "78",
+        "7e",
+        "7f",
+        "84",
+        "8a",
+        "8b"
+      ]
+    },
+    {
+      "category": "corner_p2",
+      "description": "Octahedral corner-touching p=2 zone 8f",
+      "code": "8f",
+      "edge_neighbors": [
+        "8e",
+        "59",
+        "4f"
+      ],
+      "vertex_neighbors": [
+        "19",
+        "4d",
+        "4e",
+        "54",
+        "5a",
+        "88",
+        "8d"
+      ],
+      "all_neighbors": [
+        "19",
+        "4d",
+        "4e",
+        "4f",
+        "54",
+        "59",
+        "5a",
+        "88",
+        "8d",
+        "8e"
+      ]
+    },
+    {
+      "category": "corner_high_p",
+      "description": "Corner-touching zone p=3",
+      "code": "100",
+      "edge_neighbors": [
+        "400",
+        "200",
+        "102"
+      ],
+      "vertex_neighbors": [
+        "101",
+        "103",
+        "201",
+        "202",
+        "300",
+        "402",
+        "403"
+      ],
+      "all_neighbors": [
+        "101",
+        "102",
+        "103",
+        "200",
+        "201",
+        "202",
+        "300",
+        "400",
+        "402",
+        "403"
+      ]
+    },
+    {
+      "category": "corner_high_p",
+      "description": "Corner-touching zone p=4",
+      "code": "2999",
+      "edge_neighbors": [
+        "1fff",
+        "299a",
+        "6999"
+      ],
+      "vertex_neighbors": [
+        "1ff8",
+        "1ffe",
+        "2994",
+        "299b",
+        "5fff",
+        "699a",
+        "699b"
+      ],
+      "all_neighbors": [
+        "1ff8",
+        "1ffe",
+        "1fff",
+        "2994",
+        "299a",
+        "299b",
+        "5fff",
+        "6999",
+        "699a",
+        "699b"
+      ]
+    },
+    {
+      "category": "corner_high_p",
+      "description": "Corner-touching zone p=5",
+      "code": "3ffff",
+      "edge_neighbors": [
+        "3fffe",
+        "49999",
+        "7ffff"
+      ],
+      "vertex_neighbors": [
+        "3fff8",
+        "3fffd",
+        "49994",
+        "4999a",
+        "7fffd",
+        "7fffe",
+        "89999"
+      ],
+      "all_neighbors": [
+        "3fff8",
+        "3fffd",
+        "3fffe",
+        "49994",
+        "49999",
+        "4999a",
+        "7fffd",
+        "7fffe",
+        "7ffff",
+        "89999"
+      ]
+    },
+    {
+      "category": "corner_high_p",
+      "description": "Corner-touching zone p=6",
+      "code": "400000",
+      "edge_neighbors": [
+        "300000",
+        "100000",
+        "400002"
+      ],
+      "vertex_neighbors": [
+        "100001",
+        "100002",
+        "200000",
+        "300002",
+        "300003",
+        "400001",
+        "400003"
+      ],
+      "all_neighbors": [
+        "100000",
+        "100001",
+        "100002",
+        "200000",
+        "300000",
+        "300002",
+        "300003",
+        "400001",
+        "400002",
+        "400003"
+      ]
+    },
+    {
+      "category": "corner_high_p",
+      "description": "Corner-touching zone p=7",
+      "code": "5999999",
+      "edge_neighbors": [
+        "8ffffff",
+        "599999a",
+        "1999999"
+      ],
+      "vertex_neighbors": [
+        "199999a",
+        "199999b",
+        "4ffffff",
+        "5999994",
+        "599999b",
+        "8fffff8",
+        "8fffffe"
+      ],
+      "all_neighbors": [
+        "1999999",
+        "199999a",
+        "199999b",
+        "4ffffff",
+        "5999994",
+        "599999a",
+        "599999b",
+        "8fffff8",
+        "8fffffe",
+        "8ffffff"
+      ]
+    },
+    {
+      "category": "corner_high_p",
+      "description": "Corner-touching zone p=8",
+      "code": "6fffffff",
+      "edge_neighbors": [
+        "6ffffffe",
+        "79999999",
+        "2fffffff"
+      ],
+      "vertex_neighbors": [
+        "2ffffffd",
+        "2ffffffe",
+        "39999999",
+        "6ffffff8",
+        "6ffffffd",
+        "79999994",
+        "7999999a"
+      ],
+      "all_neighbors": [
+        "2ffffffd",
+        "2ffffffe",
+        "2fffffff",
+        "39999999",
+        "6ffffff8",
+        "6ffffffd",
+        "6ffffffe",
+        "79999994",
+        "79999999",
+        "7999999a"
+      ]
+    },
+    {
+      "category": "corner_high_p",
+      "description": "Corner-touching zone p=9",
+      "code": "700000000",
+      "edge_neighbors": [
+        "600000000",
+        "800000000",
+        "700000002"
+      ],
+      "vertex_neighbors": [
+        "500000000",
+        "600000002",
+        "600000003",
+        "700000001",
+        "700000003",
+        "800000001",
+        "800000002"
+      ],
+      "all_neighbors": [
+        "500000000",
+        "600000000",
+        "600000002",
+        "600000003",
+        "700000001",
+        "700000002",
+        "700000003",
+        "800000000",
+        "800000001",
+        "800000002"
+      ]
+    },
+    {
+      "category": "corner_high_p",
+      "description": "Corner-touching zone p=10",
+      "code": "8999999999",
+      "edge_neighbors": [
+        "7fffffffff",
+        "899999999a",
+        "4999999999"
+      ],
+      "vertex_neighbors": [
+        "3fffffffff",
+        "499999999a",
+        "499999999b",
+        "7ffffffff8",
+        "7ffffffffe",
+        "8999999994",
+        "899999999b"
+      ],
+      "all_neighbors": [
+        "3fffffffff",
+        "4999999999",
+        "499999999a",
+        "499999999b",
+        "7ffffffff8",
+        "7ffffffffe",
+        "7fffffffff",
+        "8999999994",
+        "899999999a",
+        "899999999b"
+      ]
+    },
+    {
+      "category": "corner_high_p",
+      "description": "Corner-touching zone p=11",
+      "code": "1ffffffffff",
+      "edge_neighbors": [
+        "1fffffffffe",
+        "29999999999",
+        "5ffffffffff"
+      ],
+      "vertex_neighbors": [
+        "1fffffffff8",
+        "1fffffffffd",
+        "29999999994",
+        "2999999999a",
+        "5fffffffffd",
+        "5fffffffffe",
+        "69999999999"
+      ],
+      "all_neighbors": [
+        "1fffffffff8",
+        "1fffffffffd",
+        "1fffffffffe",
+        "29999999994",
+        "29999999999",
+        "2999999999a",
+        "5fffffffffd",
+        "5fffffffffe",
+        "5ffffffffff",
+        "69999999999"
+      ]
+    },
+    {
+      "category": "corner_high_p",
+      "description": "Corner-touching zone p=12",
+      "code": "200000000000",
+      "edge_neighbors": [
+        "100000000000",
+        "300000000000",
+        "200000000002"
+      ],
+      "vertex_neighbors": [
+        "100000000002",
+        "100000000003",
+        "200000000001",
+        "200000000003",
+        "300000000001",
+        "300000000002",
+        "400000000000"
+      ],
+      "all_neighbors": [
+        "100000000000",
+        "100000000002",
+        "100000000003",
+        "200000000001",
+        "200000000002",
+        "200000000003",
+        "300000000000",
+        "300000000001",
+        "300000000002",
+        "400000000000"
+      ]
+    },
+    {
+      "category": "corner_high_p",
+      "description": "Corner-touching zone p=13",
+      "code": "3999999999999",
+      "edge_neighbors": [
+        "2ffffffffffff",
+        "399999999999a",
+        "7999999999999"
+      ],
+      "vertex_neighbors": [
+        "2fffffffffff8",
+        "2fffffffffffe",
+        "3999999999994",
+        "399999999999b",
+        "6ffffffffffff",
+        "799999999999a",
+        "799999999999b"
+      ],
+      "all_neighbors": [
+        "2fffffffffff8",
+        "2fffffffffffe",
+        "2ffffffffffff",
+        "3999999999994",
+        "399999999999a",
+        "399999999999b",
+        "6ffffffffffff",
+        "7999999999999",
+        "799999999999a",
+        "799999999999b"
+      ]
+    },
+    {
+      "category": "corner_high_p",
+      "description": "Corner-touching zone p=14",
+      "code": "4fffffffffffff",
+      "edge_neighbors": [
+        "4ffffffffffffe",
+        "19999999999999",
+        "8fffffffffffff"
+      ],
+      "vertex_neighbors": [
+        "19999999999994",
+        "1999999999999a",
+        "4ffffffffffff8",
+        "4ffffffffffffd",
+        "59999999999999",
+        "8ffffffffffffd",
+        "8ffffffffffffe"
+      ],
+      "all_neighbors": [
+        "19999999999994",
+        "19999999999999",
+        "1999999999999a",
+        "4ffffffffffff8",
+        "4ffffffffffffd",
+        "4ffffffffffffe",
+        "59999999999999",
+        "8ffffffffffffd",
+        "8ffffffffffffe",
+        "8fffffffffffff"
+      ]
+    },
+    {
+      "category": "corner_high_p",
+      "description": "Corner-touching zone p=15",
+      "code": "500000000000000",
+      "edge_neighbors": [
+        "800000000000000",
+        "600000000000000",
+        "500000000000002"
+      ],
+      "vertex_neighbors": [
+        "500000000000001",
+        "500000000000003",
+        "600000000000001",
+        "600000000000002",
+        "700000000000000",
+        "800000000000002",
+        "800000000000003"
+      ],
+      "all_neighbors": [
+        "500000000000001",
+        "500000000000002",
+        "500000000000003",
+        "600000000000000",
+        "600000000000001",
+        "600000000000002",
+        "700000000000000",
+        "800000000000000",
+        "800000000000002",
+        "800000000000003"
+      ]
+    },
+    {
+      "category": "corner_high_p",
+      "description": "Corner-touching zone p=16",
+      "code": "6999999999999999",
+      "edge_neighbors": [
+        "5fffffffffffffff",
+        "699999999999999a",
+        "2999999999999999"
+      ],
+      "vertex_neighbors": [
+        "1fffffffffffffff",
+        "299999999999999a",
+        "299999999999999b",
+        "5ffffffffffffff8",
+        "5ffffffffffffffe",
+        "6999999999999994",
+        "699999999999999b"
+      ],
+      "all_neighbors": [
+        "1fffffffffffffff",
+        "2999999999999999",
+        "299999999999999a",
+        "299999999999999b",
+        "5ffffffffffffff8",
+        "5ffffffffffffffe",
+        "5fffffffffffffff",
+        "6999999999999994",
+        "699999999999999a",
+        "699999999999999b"
+      ]
+    },
+    {
+      "category": "corner_p16",
+      "description": "Corner-touching p=16 (10...)",
+      "code": "1000000000000000",
+      "edge_neighbors": [
+        "4000000000000000",
+        "2000000000000000",
+        "1000000000000002"
+      ],
+      "vertex_neighbors": [
+        "1000000000000001",
+        "1000000000000003",
+        "2000000000000001",
+        "2000000000000002",
+        "3000000000000000",
+        "4000000000000002",
+        "4000000000000003"
+      ],
+      "all_neighbors": [
+        "1000000000000001",
+        "1000000000000002",
+        "1000000000000003",
+        "2000000000000000",
+        "2000000000000001",
+        "2000000000000002",
+        "3000000000000000",
+        "4000000000000000",
+        "4000000000000002",
+        "4000000000000003"
+      ]
+    },
+    {
+      "category": "corner_p16",
+      "description": "Corner-touching p=16 (59...)",
+      "code": "5999999999999999",
+      "edge_neighbors": [
+        "8fffffffffffffff",
+        "599999999999999a",
+        "1999999999999999"
+      ],
+      "vertex_neighbors": [
+        "199999999999999a",
+        "199999999999999b",
+        "4fffffffffffffff",
+        "5999999999999994",
+        "599999999999999b",
+        "8ffffffffffffff8",
+        "8ffffffffffffffe"
+      ],
+      "all_neighbors": [
+        "1999999999999999",
+        "199999999999999a",
+        "199999999999999b",
+        "4fffffffffffffff",
+        "5999999999999994",
+        "599999999999999a",
+        "599999999999999b",
+        "8ffffffffffffff8",
+        "8ffffffffffffffe",
+        "8fffffffffffffff"
+      ]
+    },
+    {
+      "category": "corner_p16",
+      "description": "Corner-touching p=16 (8f...)",
+      "code": "8fffffffffffffff",
+      "edge_neighbors": [
+        "8ffffffffffffffe",
+        "5999999999999999",
+        "4fffffffffffffff"
+      ],
+      "vertex_neighbors": [
+        "1999999999999999",
+        "4ffffffffffffffd",
+        "4ffffffffffffffe",
+        "5999999999999994",
+        "599999999999999a",
+        "8ffffffffffffff8",
+        "8ffffffffffffffd"
+      ],
+      "all_neighbors": [
+        "1999999999999999",
+        "4ffffffffffffffd",
+        "4ffffffffffffffe",
+        "4fffffffffffffff",
+        "5999999999999994",
+        "5999999999999999",
+        "599999999999999a",
+        "8ffffffffffffff8",
+        "8ffffffffffffffd",
+        "8ffffffffffffffe"
+      ]
+    },
+    {
+      "category": "interior_upright",
+      "description": "Upright interior child (same-parent neighbors)",
+      "code": "36",
+      "edge_neighbors": [
+        "35",
+        "37",
+        "3c"
+      ],
+      "vertex_neighbors": [
+        "31",
+        "32",
+        "33",
+        "34",
+        "38",
+        "3a",
+        "3b",
+        "3d",
+        "3e"
+      ],
+      "all_neighbors": [
+        "31",
+        "32",
+        "33",
+        "34",
+        "35",
+        "37",
+        "38",
+        "3a",
+        "3b",
+        "3c",
+        "3d",
+        "3e"
+      ]
+    },
+    {
+      "category": "interior_inverted",
+      "description": "Inverted interior child (same-parent neighbors)",
+      "code": "35",
+      "edge_neighbors": [
+        "34",
+        "36",
+        "31"
+      ],
+      "vertex_neighbors": [
+        "23",
+        "27",
+        "28",
+        "32",
+        "33",
+        "37",
+        "3a",
+        "3b",
+        "3c"
+      ],
+      "all_neighbors": [
+        "23",
+        "27",
+        "28",
+        "31",
+        "32",
+        "33",
+        "34",
+        "36",
+        "37",
+        "3a",
+        "3b",
+        "3c"
+      ]
+    },
+    {
+      "category": "interior_inverted",
+      "description": "Inverted child row 1",
+      "code": "32",
+      "edge_neighbors": [
+        "31",
+        "33",
+        "30"
+      ],
+      "vertex_neighbors": [
+        "20",
+        "22",
+        "23",
+        "35",
+        "36",
+        "37",
+        "40",
+        "41",
+        "42"
+      ],
+      "all_neighbors": [
+        "20",
+        "22",
+        "23",
+        "30",
+        "31",
+        "33",
+        "35",
+        "36",
+        "37",
+        "40",
+        "41",
+        "42"
+      ]
+    },
+    {
+      "category": "octant_meridian_west",
+      "description": "Octant west meridian edge (same orientation)",
+      "code": "24",
+      "edge_neighbors": [
+        "18",
+        "25",
+        "2a"
+      ],
+      "vertex_neighbors": [
+        "13",
+        "17",
+        "1e",
+        "1f",
+        "21",
+        "26",
+        "29",
+        "2b",
+        "2c"
+      ],
+      "all_neighbors": [
+        "13",
+        "17",
+        "18",
+        "1e",
+        "1f",
+        "21",
+        "25",
+        "26",
+        "29",
+        "2a",
+        "2b",
+        "2c"
+      ]
+    },
+    {
+      "category": "octant_meridian_west",
+      "description": "Octant west meridian p=3 (same orientation)",
+      "code": "110",
+      "edge_neighbors": [
+        "430",
+        "129",
+        "112"
+      ],
+      "vertex_neighbors": [
+        "109",
+        "111",
+        "113",
+        "124",
+        "12a",
+        "40f",
+        "42f",
+        "432",
+        "433"
+      ],
+      "all_neighbors": [
+        "109",
+        "111",
+        "112",
+        "113",
+        "124",
+        "129",
+        "12a",
+        "40f",
+        "42f",
+        "430",
+        "432",
+        "433"
+      ]
+    },
+    {
+      "category": "octant_meridian_east",
+      "description": "Octant east meridian edge (same orientation)",
+      "code": "38",
+      "edge_neighbors": [
+        "37",
+        "44",
+        "3e"
+      ],
+      "vertex_neighbors": [
+        "33",
+        "36",
+        "3c",
+        "3d",
+        "3f",
+        "41",
+        "45",
+        "49",
+        "4a"
+      ],
+      "all_neighbors": [
+        "33",
+        "36",
+        "37",
+        "3c",
+        "3d",
+        "3e",
+        "3f",
+        "41",
+        "44",
+        "45",
+        "49",
+        "4a"
+      ]
+    },
+    {
+      "category": "octant_meridian_east",
+      "description": "Octant east meridian p=3 (same orientation)",
+      "code": "43f",
+      "edge_neighbors": [
+        "43e",
+        "119",
+        "47f"
+      ],
+      "vertex_neighbors": [
+        "114",
+        "11a",
+        "140",
+        "159",
+        "438",
+        "43d",
+        "47d",
+        "47e",
+        "480"
+      ],
+      "all_neighbors": [
+        "114",
+        "119",
+        "11a",
+        "140",
+        "159",
+        "438",
+        "43d",
+        "43e",
+        "47d",
+        "47e",
+        "47f",
+        "480"
+      ]
+    },
+    {
+      "category": "parent_edge_opposite",
+      "description": "Interior parent west edge (opposite orientation)",
+      "code": "324",
+      "edge_neighbors": [
+        "313",
+        "325",
+        "32a"
+      ],
+      "vertex_neighbors": [
+        "310",
+        "312",
+        "317",
+        "318",
+        "321",
+        "326",
+        "329",
+        "32b",
+        "32c"
+      ],
+      "all_neighbors": [
+        "310",
+        "312",
+        "313",
+        "317",
+        "318",
+        "321",
+        "325",
+        "326",
+        "329",
+        "32a",
+        "32b",
+        "32c"
+      ]
+    },
+    {
+      "category": "parent_edge_opposite",
+      "description": "Interior parent west edge 1<->8 (opposite orientation)",
+      "code": "361",
+      "edge_neighbors": [
+        "358",
+        "362",
+        "365"
+      ],
+      "vertex_neighbors": [
+        "353",
+        "357",
+        "35e",
+        "35f",
+        "360",
+        "363",
+        "364",
+        "366",
+        "367"
+      ],
+      "all_neighbors": [
+        "353",
+        "357",
+        "358",
+        "35e",
+        "35f",
+        "360",
+        "362",
+        "363",
+        "364",
+        "365",
+        "366",
+        "367"
+      ]
+    },
+    {
+      "category": "parent_edge_opposite",
+      "description": "Interior parent east edge 8<->1 (opposite orientation)",
+      "code": "328",
+      "edge_neighbors": [
+        "327",
+        "331",
+        "32e"
+      ],
+      "vertex_neighbors": [
+        "323",
+        "326",
+        "32c",
+        "32d",
+        "32f",
+        "330",
+        "332",
+        "334",
+        "335"
+      ],
+      "all_neighbors": [
+        "323",
+        "326",
+        "327",
+        "32c",
+        "32d",
+        "32e",
+        "32f",
+        "330",
+        "331",
+        "332",
+        "334",
+        "335"
+      ]
+    },
+    {
+      "category": "octant_meridian_west",
+      "description": "Octant west meridian p=3 (0<->0, same orientation)",
+      "code": "210",
+      "edge_neighbors": [
+        "130",
+        "229",
+        "212"
+      ],
+      "vertex_neighbors": [
+        "10f",
+        "12f",
+        "132",
+        "133",
+        "209",
+        "211",
+        "213",
+        "224",
+        "22a"
+      ],
+      "all_neighbors": [
+        "10f",
+        "12f",
+        "130",
+        "132",
+        "133",
+        "209",
+        "211",
+        "212",
+        "213",
+        "224",
+        "229",
+        "22a"
+      ]
+    },
+    {
+      "category": "parent_edge_opposite",
+      "description": "Interior parent west edge 0<->f (opposite orientation)",
+      "code": "360",
+      "edge_neighbors": [
+        "35f",
+        "379",
+        "362"
+      ],
+      "vertex_neighbors": [
+        "31f",
+        "320",
+        "339",
+        "358",
+        "35e",
+        "361",
+        "363",
+        "374",
+        "37a"
+      ],
+      "all_neighbors": [
+        "31f",
+        "320",
+        "339",
+        "358",
+        "35e",
+        "35f",
+        "361",
+        "362",
+        "363",
+        "374",
+        "379",
+        "37a"
+      ]
+    },
+    {
+      "category": "parent_edge_opposite",
+      "description": "Interior parent west edge 9<->0 (opposite orientation)",
+      "code": "369",
+      "edge_neighbors": [
+        "350",
+        "36a",
+        "3c9"
+      ],
+      "vertex_neighbors": [
+        "34f",
+        "352",
+        "353",
+        "364",
+        "36b",
+        "3af",
+        "3b0",
+        "3ca",
+        "3cb"
+      ],
+      "all_neighbors": [
+        "34f",
+        "350",
+        "352",
+        "353",
+        "364",
+        "36a",
+        "36b",
+        "3af",
+        "3b0",
+        "3c9",
+        "3ca",
+        "3cb"
+      ]
+    },
+    {
+      "category": "parent_base_edge",
+      "description": "Base edge across parents (9<->9)",
+      "code": "1a9",
+      "edge_neighbors": [
+        "190",
+        "1aa",
+        "149"
+      ],
+      "vertex_neighbors": [
+        "14a",
+        "14b",
+        "192",
+        "193",
+        "1a4",
+        "1ab",
+        "48f",
+        "4ef",
+        "4f0"
+      ],
+      "all_neighbors": [
+        "149",
+        "14a",
+        "14b",
+        "190",
+        "192",
+        "193",
+        "1a4",
+        "1aa",
+        "1ab",
+        "48f",
+        "4ef",
+        "4f0"
+      ]
+    },
+    {
+      "category": "parent_base_edge",
+      "description": "Base edge across parents (b<->b)",
+      "code": "1ab",
+      "edge_neighbors": [
+        "1aa",
+        "1ac",
+        "14b"
+      ],
+      "vertex_neighbors": [
+        "149",
+        "14a",
+        "14c",
+        "14d",
+        "1a4",
+        "1a5",
+        "1a6",
+        "1a9",
+        "1ad"
+      ],
+      "all_neighbors": [
+        "149",
+        "14a",
+        "14b",
+        "14c",
+        "14d",
+        "1a4",
+        "1a5",
+        "1a6",
+        "1a9",
+        "1aa",
+        "1ac",
+        "1ad"
+      ]
+    },
+    {
+      "category": "parent_base_edge",
+      "description": "Base edge across parents (d<->d)",
+      "code": "1ad",
+      "edge_neighbors": [
+        "1ac",
+        "1ae",
+        "14d"
+      ],
+      "vertex_neighbors": [
+        "14b",
+        "14c",
+        "14e",
+        "14f",
+        "1a6",
+        "1a7",
+        "1a8",
+        "1ab",
+        "1af"
+      ],
+      "all_neighbors": [
+        "14b",
+        "14c",
+        "14d",
+        "14e",
+        "14f",
+        "1a6",
+        "1a7",
+        "1a8",
+        "1ab",
+        "1ac",
+        "1ae",
+        "1af"
+      ]
+    },
+    {
+      "category": "parent_base_edge",
+      "description": "Base edge across parents (f<->f)",
+      "code": "1af",
+      "edge_neighbors": [
+        "1ae",
+        "1b0",
+        "14f"
+      ],
+      "vertex_neighbors": [
+        "14d",
+        "14e",
+        "150",
+        "169",
+        "1a8",
+        "1ad",
+        "1b1",
+        "1b2",
+        "1c9"
+      ],
+      "all_neighbors": [
+        "14d",
+        "14e",
+        "14f",
+        "150",
+        "169",
+        "1a8",
+        "1ad",
+        "1ae",
+        "1b0",
+        "1b1",
+        "1b2",
+        "1c9"
+      ]
+    },
+    {
+      "category": "equator_crossing",
+      "description": "North equator-touching interior zone",
+      "code": "1b",
+      "edge_neighbors": [
+        "1a",
+        "1c",
+        "5b"
+      ],
+      "vertex_neighbors": [
+        "14",
+        "15",
+        "16",
+        "19",
+        "1d",
+        "59",
+        "5a",
+        "5c",
+        "5d"
+      ],
+      "all_neighbors": [
+        "14",
+        "15",
+        "16",
+        "19",
+        "1a",
+        "1c",
+        "1d",
+        "59",
+        "5a",
+        "5b",
+        "5c",
+        "5d"
+      ]
+    },
+    {
+      "category": "equator_crossing",
+      "description": "North equator-touching interior zone",
+      "code": "1d",
+      "edge_neighbors": [
+        "1c",
+        "1e",
+        "5d"
+      ],
+      "vertex_neighbors": [
+        "16",
+        "17",
+        "18",
+        "1b",
+        "1f",
+        "5b",
+        "5c",
+        "5e",
+        "5f"
+      ],
+      "all_neighbors": [
+        "16",
+        "17",
+        "18",
+        "1b",
+        "1c",
+        "1e",
+        "1f",
+        "5b",
+        "5c",
+        "5d",
+        "5e",
+        "5f"
+      ]
+    },
+    {
+      "category": "equator_crossing",
+      "description": "South equator-touching interior zone",
+      "code": "5b",
+      "edge_neighbors": [
+        "5a",
+        "5c",
+        "1b"
+      ],
+      "vertex_neighbors": [
+        "19",
+        "1a",
+        "1c",
+        "1d",
+        "54",
+        "55",
+        "56",
+        "59",
+        "5d"
+      ],
+      "all_neighbors": [
+        "19",
+        "1a",
+        "1b",
+        "1c",
+        "1d",
+        "54",
+        "55",
+        "56",
+        "59",
+        "5a",
+        "5c",
+        "5d"
+      ]
+    },
+    {
+      "category": "equator_crossing",
+      "description": "South equator-touching interior zone",
+      "code": "5d",
+      "edge_neighbors": [
+        "5c",
+        "5e",
+        "1d"
+      ],
+      "vertex_neighbors": [
+        "1b",
+        "1c",
+        "1e",
+        "1f",
+        "56",
+        "57",
+        "58",
+        "5b",
+        "5f"
+      ],
+      "all_neighbors": [
+        "1b",
+        "1c",
+        "1d",
+        "1e",
+        "1f",
+        "56",
+        "57",
+        "58",
+        "5b",
+        "5c",
+        "5e",
+        "5f"
+      ]
+    },
+    {
+      "category": "interior_p16",
+      "description": "Interior zone at p=16",
+      "code": "1a4c9e2b70f384d2",
+      "edge_neighbors": [
+        "1a4c9e2b70f384d1",
+        "1a4c9e2b70f384d3",
+        "1a4c9e2b70f384d0"
+      ],
+      "vertex_neighbors": [
+        "1a4c9e2b70f384c8",
+        "1a4c9e2b70f384ce",
+        "1a4c9e2b70f384cf",
+        "1a4c9e2b70f384d5",
+        "1a4c9e2b70f384d6",
+        "1a4c9e2b70f384d7",
+        "1a4c9e2b70f384e4",
+        "1a4c9e2b70f384e9",
+        "1a4c9e2b70f384ea"
+      ],
+      "all_neighbors": [
+        "1a4c9e2b70f384c8",
+        "1a4c9e2b70f384ce",
+        "1a4c9e2b70f384cf",
+        "1a4c9e2b70f384d0",
+        "1a4c9e2b70f384d1",
+        "1a4c9e2b70f384d3",
+        "1a4c9e2b70f384d5",
+        "1a4c9e2b70f384d6",
+        "1a4c9e2b70f384d7",
+        "1a4c9e2b70f384e4",
+        "1a4c9e2b70f384e9",
+        "1a4c9e2b70f384ea"
+      ]
+    },
+    {
+      "category": "formatted_input",
+      "description": "Formatted uppercase neighbor input",
+      "code": "  3A-5F  ",
+      "edge_neighbors": [
+        "3a5e",
+        "3a60",
+        "3a1f"
+      ],
+      "vertex_neighbors": [
+        "3a1d",
+        "3a1e",
+        "3a20",
+        "3a39",
+        "3a58",
+        "3a5d",
+        "3a61",
+        "3a62",
+        "3a79"
+      ],
+      "all_neighbors": [
+        "3a1d",
+        "3a1e",
+        "3a1f",
+        "3a20",
+        "3a39",
+        "3a58",
+        "3a5d",
+        "3a5e",
+        "3a60",
+        "3a61",
+        "3a62",
+        "3a79"
+      ]
+    }
+  ]
+}

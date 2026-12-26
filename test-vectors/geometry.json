@@ -1,0 +1,5376 @@
+{
+  "schema_version": "1.0",
+  "spec_ref": "SPEC.md \u00a75",
+  "description": "Canonical zone geometry vectors (bounds, bounds_xyz, boundary, boundary_xyz, shared-edge symmetry).",
+  "tolerances": {
+    "lat_lon_deg": 1e-12,
+    "xyz": 1e-14
+  },
+  "bounds": [
+    {
+      "category": "octant",
+      "description": "Octant 1 bounds",
+      "code": "1",
+      "expected": [
+        [
+          90.0,
+          0.0
+        ],
+        [
+          0.0,
+          -180.0
+        ],
+        [
+          0.0,
+          -90.0
+        ]
+      ],
+      "assert_no_negative_zero": true
+    },
+    {
+      "category": "octant",
+      "description": "Octant 2 bounds",
+      "code": "2",
+      "expected": [
+        [
+          90.0,
+          0.0
+        ],
+        [
+          0.0,
+          -90.0
+        ],
+        [
+          0.0,
+          0.0
+        ]
+      ],
+      "assert_no_negative_zero": true
+    },
+    {
+      "category": "octant",
+      "description": "Octant 3 bounds",
+      "code": "3",
+      "expected": [
+        [
+          90.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          90.0
+        ]
+      ],
+      "assert_no_negative_zero": true
+    },
+    {
+      "category": "octant",
+      "description": "Octant 4 bounds",
+      "code": "4",
+      "expected": [
+        [
+          90.0,
+          0.0
+        ],
+        [
+          0.0,
+          90.0
+        ],
+        [
+          0.0,
+          180.0
+        ]
+      ],
+      "assert_no_negative_zero": true
+    },
+    {
+      "category": "octant",
+      "description": "Octant 5 bounds",
+      "code": "5",
+      "expected": [
+        [
+          -90.0,
+          0.0
+        ],
+        [
+          0.0,
+          -90.0
+        ],
+        [
+          0.0,
+          -180.0
+        ]
+      ],
+      "assert_no_negative_zero": true
+    },
+    {
+      "category": "octant",
+      "description": "Octant 6 bounds",
+      "code": "6",
+      "expected": [
+        [
+          -90.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          -90.0
+        ]
+      ],
+      "assert_no_negative_zero": true
+    },
+    {
+      "category": "octant",
+      "description": "Octant 7 bounds",
+      "code": "7",
+      "expected": [
+        [
+          -90.0,
+          0.0
+        ],
+        [
+          0.0,
+          90.0
+        ],
+        [
+          0.0,
+          0.0
+        ]
+      ],
+      "assert_no_negative_zero": true
+    },
+    {
+      "category": "octant",
+      "description": "Octant 8 bounds",
+      "code": "8",
+      "expected": [
+        [
+          -90.0,
+          0.0
+        ],
+        [
+          0.0,
+          180.0
+        ],
+        [
+          0.0,
+          90.0
+        ]
+      ],
+      "assert_no_negative_zero": true
+    },
+    {
+      "category": "upright",
+      "description": "Upright child of octant 1",
+      "code": "10",
+      "expected": [
+        [
+          90.0,
+          0.0
+        ],
+        [
+          69.63586519368219,
+          -180.0
+        ],
+        [
+          69.63586519368219,
+          -90.0
+        ]
+      ],
+      "assert_no_negative_zero": true
+    },
+    {
+      "category": "inverted",
+      "description": "Inverted child of octant 1",
+      "code": "12",
+      "expected": [
+        [
+          48.590377890729144,
+          -135.0
+        ],
+        [
+          69.63586519368219,
+          -90.0
+        ],
+        [
+          69.63586519368219,
+          -180.0
+        ]
+      ],
+      "assert_no_negative_zero": true
+    },
+    {
+      "category": "inverted",
+      "description": "Inverted child row 2",
+      "code": "15",
+      "expected": [
+        [
+          25.94447977237001,
+          -150.0
+        ],
+        [
+          48.590377890729144,
+          -135.0
+        ],
+        [
+          48.590377890729144,
+          -180.0
+        ]
+      ],
+      "assert_no_negative_zero": true
+    },
+    {
+      "category": "inverted",
+      "description": "Inverted child in octant 3",
+      "code": "3a",
+      "expected": [
+        [
+          0.0,
+          22.5
+        ],
+        [
+          25.94447977237001,
+          30.0
+        ],
+        [
+          25.94447977237001,
+          0.0
+        ]
+      ],
+      "assert_no_negative_zero": true
+    },
+    {
+      "category": "inverted",
+      "description": "Inverted child in southern octant 6",
+      "code": "6e",
+      "expected": [
+        [
+          0.0,
+          -22.5
+        ],
+        [
+          -25.94447977237001,
+          -30.0
+        ],
+        [
+          -25.94447977237001,
+          0.0
+        ]
+      ],
+      "assert_no_negative_zero": true
+    },
+    {
+      "category": "inverted",
+      "description": "Inverted child in southern octant 7",
+      "code": "7c",
+      "expected": [
+        [
+          0.0,
+          45.0
+        ],
+        [
+          -25.94447977237001,
+          30.0
+        ],
+        [
+          -25.94447977237001,
+          60.0
+        ]
+      ],
+      "assert_no_negative_zero": true
+    },
+    {
+      "category": "pole_touching",
+      "description": "North pole-touching p=3",
+      "code": "100",
+      "expected": [
+        [
+          90.0,
+          0.0
+        ],
+        [
+          84.93407074261673,
+          -180.0
+        ],
+        [
+          84.93407074261673,
+          -90.0
+        ]
+      ],
+      "assert_no_negative_zero": true
+    },
+    {
+      "category": "pole_touching",
+      "description": "North pole-touching octant 4 p=3",
+      "code": "400",
+      "expected": [
+        [
+          90.0,
+          0.0
+        ],
+        [
+          84.93407074261673,
+          90.0
+        ],
+        [
+          84.93407074261673,
+          180.0
+        ]
+      ],
+      "assert_no_negative_zero": true
+    },
+    {
+      "category": "pole_touching",
+      "description": "South pole-touching p=3",
+      "code": "500",
+      "expected": [
+        [
+          -90.0,
+          0.0
+        ],
+        [
+          -84.93407074261673,
+          -90.0
+        ],
+        [
+          -84.93407074261673,
+          -180.0
+        ]
+      ],
+      "assert_no_negative_zero": true
+    },
+    {
+      "category": "pole_touching",
+      "description": "South pole-touching octant 8 p=3",
+      "code": "800",
+      "expected": [
+        [
+          -90.0,
+          0.0
+        ],
+        [
+          -84.93407074261673,
+          180.0
+        ],
+        [
+          -84.93407074261673,
+          90.0
+        ]
+      ],
+      "assert_no_negative_zero": true
+    },
+    {
+      "category": "pole_touching",
+      "description": "North pole-touching p=16",
+      "code": "1000000000000000",
+      "expected": [
+        [
+          90.0,
+          0.0
+        ],
+        [
+          89.99999992453637,
+          -180.0
+        ],
+        [
+          89.99999992453637,
+          -90.0
+        ]
+      ],
+      "assert_no_negative_zero": true
+    },
+    {
+      "category": "pole_touching",
+      "description": "South pole-touching p=16",
+      "code": "5000000000000000",
+      "expected": [
+        [
+          -90.0,
+          0.0
+        ],
+        [
+          -89.99999992453637,
+          -90.0
+        ],
+        [
+          -89.99999992453637,
+          -180.0
+        ]
+      ],
+      "assert_no_negative_zero": true
+    },
+    {
+      "category": "equator_touching",
+      "description": "South equator-touching west p=2",
+      "code": "59",
+      "expected": [
+        [
+          -25.94447977237001,
+          -180.0
+        ],
+        [
+          0.0,
+          -157.5
+        ],
+        [
+          0.0,
+          -180.0
+        ]
+      ],
+      "assert_no_negative_zero": true
+    },
+    {
+      "category": "equator_touching",
+      "description": "South equator-touching mid p=2",
+      "code": "5b",
+      "expected": [
+        [
+          -25.94447977237001,
+          -150.0
+        ],
+        [
+          0.0,
+          -135.0
+        ],
+        [
+          0.0,
+          -157.5
+        ]
+      ],
+      "assert_no_negative_zero": true
+    },
+    {
+      "category": "equator_touching",
+      "description": "South equator-touching mid p=2",
+      "code": "5d",
+      "expected": [
+        [
+          -25.94447977237001,
+          -120.0
+        ],
+        [
+          0.0,
+          -112.5
+        ],
+        [
+          0.0,
+          -135.0
+        ]
+      ],
+      "assert_no_negative_zero": true
+    },
+    {
+      "category": "equator_touching",
+      "description": "South equator-touching east p=2",
+      "code": "5f",
+      "expected": [
+        [
+          -25.94447977237001,
+          -90.0
+        ],
+        [
+          0.0,
+          -90.0
+        ],
+        [
+          0.0,
+          -112.5
+        ]
+      ],
+      "assert_no_negative_zero": true
+    },
+    {
+      "category": "equator_touching",
+      "description": "South equator-touching octant 7 p=2",
+      "code": "79",
+      "expected": [
+        [
+          -25.94447977237001,
+          0.0
+        ],
+        [
+          0.0,
+          22.5
+        ],
+        [
+          0.0,
+          0.0
+        ]
+      ],
+      "assert_no_negative_zero": true
+    },
+    {
+      "category": "antimeridian",
+      "description": "Closed [90, 180] in octant 4 p=2",
+      "code": "4f",
+      "expected": [
+        [
+          25.94447977237001,
+          180.0
+        ],
+        [
+          0.0,
+          157.5
+        ],
+        [
+          0.0,
+          180.0
+        ]
+      ],
+      "assert_no_negative_zero": true
+    },
+    {
+      "category": "antimeridian",
+      "description": "Closed [90, 180] in octant 4 p=4",
+      "code": "4fff",
+      "expected": [
+        [
+          1.7767896500124825,
+          180.0
+        ],
+        [
+          0.0,
+          178.59375
+        ],
+        [
+          0.0,
+          180.0
+        ]
+      ],
+      "assert_no_negative_zero": true
+    },
+    {
+      "category": "antimeridian",
+      "description": "Closed [90, 180] in octant 8 p=2",
+      "code": "8f",
+      "expected": [
+        [
+          -25.94447977237001,
+          180.0
+        ],
+        [
+          0.0,
+          180.0
+        ],
+        [
+          0.0,
+          157.5
+        ]
+      ],
+      "assert_no_negative_zero": true
+    },
+    {
+      "category": "antimeridian",
+      "description": "Closed [90, 180] in octant 8 p=4",
+      "code": "8fff",
+      "expected": [
+        [
+          -1.7767896500124825,
+          180.0
+        ],
+        [
+          0.0,
+          180.0
+        ],
+        [
+          0.0,
+          178.59375
+        ]
+      ],
+      "assert_no_negative_zero": true
+    },
+    {
+      "category": "antimeridian",
+      "description": "Closed [90, 180] in octant 4 p=16",
+      "code": "4fffffffffffffff",
+      "expected": [
+        [
+          1.0672170578144923e-07,
+          180.0
+        ],
+        [
+          0.0,
+          179.99999991618097
+        ],
+        [
+          0.0,
+          180.0
+        ]
+      ],
+      "assert_no_negative_zero": true
+    },
+    {
+      "category": "antimeridian",
+      "description": "Closed [90, 180] in octant 8 p=16",
+      "code": "8fffffffffffffff",
+      "expected": [
+        [
+          -1.0672170578144923e-07,
+          180.0
+        ],
+        [
+          0.0,
+          180.0
+        ],
+        [
+          0.0,
+          179.99999991618097
+        ]
+      ],
+      "assert_no_negative_zero": true
+    },
+    {
+      "category": "antimeridian_west",
+      "description": "Closed [-180, -90] in octant 1 p=2",
+      "code": "19",
+      "expected": [
+        [
+          25.94447977237001,
+          -180.0
+        ],
+        [
+          0.0,
+          -180.0
+        ],
+        [
+          0.0,
+          -157.5
+        ]
+      ],
+      "assert_no_negative_zero": true
+    },
+    {
+      "category": "antimeridian_west",
+      "description": "Closed [-180, -90] in octant 1 p=4",
+      "code": "1999",
+      "expected": [
+        [
+          1.7767896500124825,
+          -180.0
+        ],
+        [
+          0.0,
+          -180.0
+        ],
+        [
+          0.0,
+          -178.59375
+        ]
+      ],
+      "assert_no_negative_zero": true
+    },
+    {
+      "category": "antimeridian_west",
+      "description": "Closed [-180, -90] in octant 5 p=4",
+      "code": "5999",
+      "expected": [
+        [
+          -1.7767896500124825,
+          -180.0
+        ],
+        [
+          0.0,
+          -178.59375
+        ],
+        [
+          0.0,
+          -180.0
+        ]
+      ],
+      "assert_no_negative_zero": true
+    },
+    {
+      "category": "formatted_input",
+      "description": "Formatted uppercase input",
+      "code": "1A-4C",
+      "expected": [
+        [
+          19.867354764896017,
+          -169.6153846153846
+        ],
+        [
+          18.31306751524911,
+          -169.81132075471697
+        ],
+        [
+          18.31306751524911,
+          -168.11320754716982
+        ]
+      ],
+      "assert_no_negative_zero": true
+    },
+    {
+      "category": "precision_sweep",
+      "description": "Precision 2 zone",
+      "code": "2b",
+      "expected": [
+        [
+          25.94447977237001,
+          -60.0
+        ],
+        [
+          0.0,
+          -67.5
+        ],
+        [
+          0.0,
+          -45.0
+        ]
+      ],
+      "assert_no_negative_zero": true
+    },
+    {
+      "category": "precision_sweep",
+      "description": "Precision 3 zone",
+      "code": "2b5",
+      "expected": [
+        [
+          6.955230191010186,
+          -60.0
+        ],
+        [
+          13.554784037178994,
+          -57.857142857142854
+        ],
+        [
+          13.554784037178994,
+          -64.28571428571429
+        ]
+      ],
+      "assert_no_negative_zero": true
+    },
+    {
+      "category": "precision_sweep",
+      "description": "Precision 4 zone",
+      "code": "2b5c",
+      "expected": [
+        [
+          13.554784037178994,
+          -61.07142857142857
+        ],
+        [
+          11.934134773348545,
+          -61.578947368421055
+        ],
+        [
+          11.934134773348545,
+          -60.0
+        ]
+      ],
+      "assert_no_negative_zero": true
+    },
+    {
+      "category": "precision_sweep",
+      "description": "Precision 5 zone",
+      "code": "2b5c8",
+      "expected": [
+        [
+          12.746748808414425,
+          -60.530973451327434
+        ],
+        [
+          12.341021558634539,
+          -60.66079295154185
+        ],
+        [
+          12.341021558634539,
+          -60.26431718061674
+        ]
+      ],
+      "assert_no_negative_zero": true
+    },
+    {
+      "category": "precision_sweep",
+      "description": "Precision 6 zone",
+      "code": "2b5c8a",
+      "expected": [
+        [
+          12.341021558634539,
+          -60.56167400881057
+        ],
+        [
+          12.442561490878004,
+          -60.529217199558985
+        ],
+        [
+          12.442561490878004,
+          -60.6284454244763
+        ]
+      ],
+      "assert_no_negative_zero": true
+    },
+    {
+      "category": "precision_sweep",
+      "description": "Precision 7 zone",
+      "code": "2b5c8a1",
+      "expected": [
+        [
+          12.36641332654978,
+          -60.5783530707794
+        ],
+        [
+          12.391800568786515,
+          -60.570247933884296
+        ],
+        [
+          12.391800568786515,
+          -60.595041322314046
+        ]
+      ],
+      "assert_no_negative_zero": true
+    },
+    {
+      "category": "precision_sweep",
+      "description": "Precision 8 zone",
+      "code": "2b5c8a1f",
+      "expected": [
+        [
+          12.385454182309223,
+          -60.572274636733006
+        ],
+        [
+          12.391800568786515,
+          -60.570247933884296
+        ],
+        [
+          12.391800568786515,
+          -60.57644628099173
+        ]
+      ],
+      "assert_no_negative_zero": true
+    },
+    {
+      "category": "precision_sweep",
+      "description": "Precision 9 zone",
+      "code": "2b5c8a1f3",
+      "expected": [
+        [
+          12.387040805427848,
+          -60.57176798719074
+        ],
+        [
+          12.388627410879678,
+          -60.571261320202474
+        ],
+        [
+          12.388627410879678,
+          -60.572810853620744
+        ]
+      ],
+      "assert_no_negative_zero": true
+    },
+    {
+      "category": "precision_sweep",
+      "description": "Precision 10 zone",
+      "code": "2b5c8a1f3d",
+      "expected": [
+        [
+          12.388230761172935,
+          -60.57177537027233
+        ],
+        [
+          12.388627410879678,
+          -60.571648703557045
+        ],
+        [
+          12.388627410879678,
+          -60.57203608691161
+        ]
+      ],
+      "assert_no_negative_zero": true
+    },
+    {
+      "category": "precision_sweep",
+      "description": "Precision 11 zone",
+      "code": "2b5c8a1f3d0",
+      "expected": [
+        [
+          12.388230761172935,
+          -60.57177537027233
+        ],
+        [
+          12.388329923703132,
+          -60.57174370369573
+        ],
+        [
+          12.388329923703132,
+          -60.57184054922174
+        ]
+      ],
+      "assert_no_negative_zero": true
+    },
+    {
+      "category": "precision_sweep",
+      "description": "Precision 12 zone",
+      "code": "2b5c8a1f3d0e",
+      "expected": [
+        [
+          12.388329923703132,
+          -60.57176791507723
+        ],
+        [
+          12.38830513307705,
+          -60.571775831721254
+        ],
+        [
+          12.38830513307705,
+          -60.57175162034628
+        ]
+      ],
+      "assert_no_negative_zero": true
+    },
+    {
+      "category": "precision_sweep",
+      "description": "Precision 13 zone",
+      "code": "2b5c8a1f3d0e6",
+      "expected": [
+        [
+          12.388317528390631,
+          -60.571765820555214
+        ],
+        [
+          12.388311330733977,
+          -60.5717677997165
+        ],
+        [
+          12.388311330733977,
+          -60.57176174687234
+        ]
+      ],
+      "assert_no_negative_zero": true
+    },
+    {
+      "category": "precision_sweep",
+      "description": "Precision 14 zone",
+      "code": "2b5c8a1f3d0e67",
+      "expected": [
+        [
+          12.388312880148165,
+          -60.57176427850408
+        ],
+        [
+          12.388314429562337,
+          -60.571763783713706
+        ],
+        [
+          12.388314429562337,
+          -60.5717652969248
+        ]
+      ],
+      "assert_no_negative_zero": true
+    },
+    {
+      "category": "precision_sweep",
+      "description": "Precision 15 zone",
+      "code": "2b5c8a1f3d0e679",
+      "expected": [
+        [
+          12.388314042208798,
+          -60.57176504231961
+        ],
+        [
+          12.388314429562337,
+          -60.57176491862202
+        ],
+        [
+          12.388314429562337,
+          -60.5717652969248
+        ]
+      ],
+      "assert_no_negative_zero": true
+    },
+    {
+      "category": "precision_sweep",
+      "description": "Precision 16 zone",
+      "code": "2b5c8a1f3d0e6794",
+      "expected": [
+        [
+          12.388314235885566,
+          -60.57176516962221
+        ],
+        [
+          12.388314332723949,
+          -60.57176513869781
+        ],
+        [
+          12.388314332723949,
+          -60.57176523327351
+        ]
+      ],
+      "assert_no_negative_zero": true
+    }
+  ],
+  "bounds_xyz": [
+    {
+      "category": "octant",
+      "description": "Octant 1 bounds",
+      "code": "1",
+      "expected": [
+        [
+          0.0,
+          0.0,
+          1.0
+        ],
+        [
+          -1.0,
+          -1.2246467991473532e-16,
+          0.0
+        ],
+        [
+          6.123233995736766e-17,
+          -1.0,
+          0.0
+        ]
+      ],
+      "assert_no_negative_zero": true
+    },
+    {
+      "category": "octant",
+      "description": "Octant 2 bounds",
+      "code": "2",
+      "expected": [
+        [
+          0.0,
+          0.0,
+          1.0
+        ],
+        [
+          6.123233995736766e-17,
+          -1.0,
+          0.0
+        ],
+        [
+          1.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "assert_no_negative_zero": true
+    },
+    {
+      "category": "octant",
+      "description": "Octant 3 bounds",
+      "code": "3",
+      "expected": [
+        [
+          0.0,
+          0.0,
+          1.0
+        ],
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          6.123233995736766e-17,
+          1.0,
+          0.0
+        ]
+      ],
+      "assert_no_negative_zero": true
+    },
+    {
+      "category": "octant",
+      "description": "Octant 4 bounds",
+      "code": "4",
+      "expected": [
+        [
+          0.0,
+          0.0,
+          1.0
+        ],
+        [
+          6.123233995736766e-17,
+          1.0,
+          0.0
+        ],
+        [
+          -1.0,
+          1.2246467991473532e-16,
+          0.0
+        ]
+      ],
+      "assert_no_negative_zero": true
+    },
+    {
+      "category": "octant",
+      "description": "Octant 5 bounds",
+      "code": "5",
+      "expected": [
+        [
+          0.0,
+          0.0,
+          -1.0
+        ],
+        [
+          6.123233995736766e-17,
+          -1.0,
+          0.0
+        ],
+        [
+          -1.0,
+          -1.2246467991473532e-16,
+          0.0
+        ]
+      ],
+      "assert_no_negative_zero": true
+    },
+    {
+      "category": "octant",
+      "description": "Octant 6 bounds",
+      "code": "6",
+      "expected": [
+        [
+          0.0,
+          0.0,
+          -1.0
+        ],
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          6.123233995736766e-17,
+          -1.0,
+          0.0
+        ]
+      ],
+      "assert_no_negative_zero": true
+    },
+    {
+      "category": "octant",
+      "description": "Octant 7 bounds",
+      "code": "7",
+      "expected": [
+        [
+          0.0,
+          0.0,
+          -1.0
+        ],
+        [
+          6.123233995736766e-17,
+          1.0,
+          0.0
+        ],
+        [
+          1.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "assert_no_negative_zero": true
+    },
+    {
+      "category": "octant",
+      "description": "Octant 8 bounds",
+      "code": "8",
+      "expected": [
+        [
+          0.0,
+          0.0,
+          -1.0
+        ],
+        [
+          -1.0,
+          1.2246467991473532e-16,
+          0.0
+        ],
+        [
+          6.123233995736766e-17,
+          1.0,
+          0.0
+        ]
+      ],
+      "assert_no_negative_zero": true
+    },
+    {
+      "category": "upright",
+      "description": "Upright child of octant 1",
+      "code": "10",
+      "expected": [
+        [
+          0.0,
+          0.0,
+          1.0
+        ],
+        [
+          -0.34798527267687634,
+          -4.261590503341555e-17,
+          0.9375
+        ],
+        [
+          2.1307952516707775e-17,
+          -0.34798527267687634,
+          0.9375
+        ]
+      ],
+      "assert_no_negative_zero": true
+    },
+    {
+      "category": "inverted",
+      "description": "Inverted child of octant 1",
+      "code": "12",
+      "expected": [
+        [
+          -0.46770717334674267,
+          -0.4677071733467427,
+          0.75
+        ],
+        [
+          2.1307952516707775e-17,
+          -0.34798527267687634,
+          0.9375
+        ],
+        [
+          -0.34798527267687634,
+          -4.261590503341555e-17,
+          0.9375
+        ]
+      ],
+      "assert_no_negative_zero": true
+    },
+    {
+      "category": "inverted",
+      "description": "Inverted child row 2",
+      "code": "15",
+      "expected": [
+        [
+          -0.7787459871485695,
+          -0.44960920531056736,
+          0.4375
+        ],
+        [
+          -0.46770717334674267,
+          -0.4677071733467427,
+          0.75
+        ],
+        [
+          -0.6614378277661477,
+          -8.100277186087911e-17,
+          0.75
+        ]
+      ],
+      "assert_no_negative_zero": true
+    },
+    {
+      "category": "inverted",
+      "description": "Inverted child in octant 3",
+      "code": "3a",
+      "expected": [
+        [
+          0.9238795325112867,
+          0.3826834323650898,
+          0.0
+        ],
+        [
+          0.7787459871485695,
+          0.44960920531056736,
+          0.4375
+        ],
+        [
+          0.8992184106211348,
+          0.0,
+          0.4375
+        ]
+      ],
+      "assert_no_negative_zero": true
+    },
+    {
+      "category": "inverted",
+      "description": "Inverted child in southern octant 6",
+      "code": "6e",
+      "expected": [
+        [
+          0.9238795325112867,
+          -0.3826834323650898,
+          0.0
+        ],
+        [
+          0.7787459871485695,
+          -0.44960920531056736,
+          -0.4375
+        ],
+        [
+          0.8992184106211348,
+          0.0,
+          -0.4375
+        ]
+      ],
+      "assert_no_negative_zero": true
+    },
+    {
+      "category": "inverted",
+      "description": "Inverted child in southern octant 7",
+      "code": "7c",
+      "expected": [
+        [
+          0.7071067811865476,
+          0.7071067811865476,
+          0.0
+        ],
+        [
+          0.7787459871485695,
+          0.44960920531056736,
+          -0.4375
+        ],
+        [
+          0.44960920531056753,
+          0.7787459871485694,
+          -0.4375
+        ]
+      ],
+      "assert_no_negative_zero": true
+    },
+    {
+      "category": "pole_touching",
+      "description": "North pole-touching p=3",
+      "code": "100",
+      "expected": [
+        [
+          0.0,
+          0.0,
+          1.0
+        ],
+        [
+          -0.08830198871451027,
+          -1.081387478375707e-17,
+          0.99609375
+        ],
+        [
+          5.406937391878535e-18,
+          -0.08830198871451027,
+          0.99609375
+        ]
+      ],
+      "assert_no_negative_zero": true
+    },
+    {
+      "category": "pole_touching",
+      "description": "North pole-touching octant 4 p=3",
+      "code": "400",
+      "expected": [
+        [
+          0.0,
+          0.0,
+          1.0
+        ],
+        [
+          5.406937391878535e-18,
+          0.08830198871451027,
+          0.99609375
+        ],
+        [
+          -0.08830198871451027,
+          1.081387478375707e-17,
+          0.99609375
+        ]
+      ],
+      "assert_no_negative_zero": true
+    },
+    {
+      "category": "pole_touching",
+      "description": "South pole-touching p=3",
+      "code": "500",
+      "expected": [
+        [
+          0.0,
+          0.0,
+          -1.0
+        ],
+        [
+          5.406937391878535e-18,
+          -0.08830198871451027,
+          -0.99609375
+        ],
+        [
+          -0.08830198871451027,
+          -1.081387478375707e-17,
+          -0.99609375
+        ]
+      ],
+      "assert_no_negative_zero": true
+    },
+    {
+      "category": "pole_touching",
+      "description": "South pole-touching octant 8 p=3",
+      "code": "800",
+      "expected": [
+        [
+          0.0,
+          0.0,
+          -1.0
+        ],
+        [
+          -0.08830198871451027,
+          1.081387478375707e-17,
+          -0.99609375
+        ],
+        [
+          5.406937391878535e-18,
+          0.08830198871451027,
+          -0.99609375
+        ]
+      ],
+      "assert_no_negative_zero": true
+    },
+    {
+      "category": "pole_touching",
+      "description": "North pole-touching p=16",
+      "code": "1000000000000000",
+      "expected": [
+        [
+          0.0,
+          0.0,
+          1.0
+        ],
+        [
+          -1.3170890159654386e-09,
+          -1.6129688475942116e-25,
+          1.0
+        ],
+        [
+          8.064844237971058e-26,
+          -1.3170890159654386e-09,
+          1.0
+        ]
+      ],
+      "assert_no_negative_zero": true
+    },
+    {
+      "category": "pole_touching",
+      "description": "South pole-touching p=16",
+      "code": "5000000000000000",
+      "expected": [
+        [
+          0.0,
+          0.0,
+          -1.0
+        ],
+        [
+          8.064844237971058e-26,
+          -1.3170890159654386e-09,
+          -1.0
+        ],
+        [
+          -1.3170890159654386e-09,
+          -1.6129688475942116e-25,
+          -1.0
+        ]
+      ],
+      "assert_no_negative_zero": true
+    },
+    {
+      "category": "equator_touching",
+      "description": "South equator-touching west p=2",
+      "code": "59",
+      "expected": [
+        [
+          -0.8992184106211348,
+          -1.1012249483015431e-16,
+          -0.4375
+        ],
+        [
+          -0.9238795325112867,
+          -0.3826834323650899,
+          0.0
+        ],
+        [
+          -1.0,
+          -1.2246467991473532e-16,
+          0.0
+        ]
+      ],
+      "assert_no_negative_zero": true
+    },
+    {
+      "category": "equator_touching",
+      "description": "South equator-touching mid p=2",
+      "code": "5b",
+      "expected": [
+        [
+          -0.7787459871485695,
+          -0.44960920531056736,
+          -0.4375
+        ],
+        [
+          -0.7071067811865475,
+          -0.7071067811865476,
+          0.0
+        ],
+        [
+          -0.9238795325112867,
+          -0.3826834323650899,
+          0.0
+        ]
+      ],
+      "assert_no_negative_zero": true
+    },
+    {
+      "category": "equator_touching",
+      "description": "South equator-touching mid p=2",
+      "code": "5d",
+      "expected": [
+        [
+          -0.4496092053105672,
+          -0.7787459871485695,
+          -0.4375
+        ],
+        [
+          -0.3826834323650897,
+          -0.9238795325112867,
+          0.0
+        ],
+        [
+          -0.7071067811865475,
+          -0.7071067811865476,
+          0.0
+        ]
+      ],
+      "assert_no_negative_zero": true
+    },
+    {
+      "category": "equator_touching",
+      "description": "South equator-touching east p=2",
+      "code": "5f",
+      "expected": [
+        [
+          5.5061247415077156e-17,
+          -0.8992184106211348,
+          -0.4375
+        ],
+        [
+          6.123233995736766e-17,
+          -1.0,
+          0.0
+        ],
+        [
+          -0.3826834323650897,
+          -0.9238795325112867,
+          0.0
+        ]
+      ],
+      "assert_no_negative_zero": true
+    },
+    {
+      "category": "equator_touching",
+      "description": "South equator-touching octant 7 p=2",
+      "code": "79",
+      "expected": [
+        [
+          0.8992184106211348,
+          0.0,
+          -0.4375
+        ],
+        [
+          0.9238795325112867,
+          0.3826834323650898,
+          0.0
+        ],
+        [
+          1.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "assert_no_negative_zero": true
+    },
+    {
+      "category": "antimeridian",
+      "description": "Closed [90, 180] in octant 4 p=2",
+      "code": "4f",
+      "expected": [
+        [
+          -0.8992184106211348,
+          1.1012249483015431e-16,
+          0.4375
+        ],
+        [
+          -0.9238795325112867,
+          0.3826834323650899,
+          0.0
+        ],
+        [
+          -1.0,
+          1.2246467991473532e-16,
+          0.0
+        ]
+      ],
+      "assert_no_negative_zero": true
+    },
+    {
+      "category": "antimeridian",
+      "description": "Closed [90, 180] in octant 4 p=4",
+      "code": "4fff",
+      "expected": [
+        [
+          -0.9995192027592155,
+          1.2240579923453875e-16,
+          0.031005859375
+        ],
+        [
+          -0.9996988186962042,
+          0.024541228522912326,
+          0.0
+        ],
+        [
+          -1.0,
+          1.2246467991473532e-16,
+          0.0
+        ]
+      ],
+      "assert_no_negative_zero": true
+    },
+    {
+      "category": "antimeridian",
+      "description": "Closed [90, 180] in octant 8 p=2",
+      "code": "8f",
+      "expected": [
+        [
+          -0.8992184106211348,
+          1.1012249483015431e-16,
+          -0.4375
+        ],
+        [
+          -1.0,
+          1.2246467991473532e-16,
+          0.0
+        ],
+        [
+          -0.9238795325112867,
+          0.3826834323650899,
+          0.0
+        ]
+      ],
+      "assert_no_negative_zero": true
+    },
+    {
+      "category": "antimeridian",
+      "description": "Closed [90, 180] in octant 8 p=4",
+      "code": "8fff",
+      "expected": [
+        [
+          -0.9995192027592155,
+          1.2240579923453875e-16,
+          -0.031005859375
+        ],
+        [
+          -1.0,
+          1.2246467991473532e-16,
+          0.0
+        ],
+        [
+          -0.9996988186962042,
+          0.024541228522912326,
+          0.0
+        ]
+      ],
+      "assert_no_negative_zero": true
+    },
+    {
+      "category": "antimeridian",
+      "description": "Closed [90, 180] in octant 4 p=16",
+      "code": "4fffffffffffffff",
+      "expected": [
+        [
+          -1.0,
+          1.2246467991473532e-16,
+          1.862645149230957e-09
+        ],
+        [
+          -1.0,
+          1.4629183534635463e-09,
+          0.0
+        ],
+        [
+          -1.0,
+          1.2246467991473532e-16,
+          0.0
+        ]
+      ],
+      "assert_no_negative_zero": true
+    },
+    {
+      "category": "antimeridian",
+      "description": "Closed [90, 180] in octant 8 p=16",
+      "code": "8fffffffffffffff",
+      "expected": [
+        [
+          -1.0,
+          1.2246467991473532e-16,
+          -1.862645149230957e-09
+        ],
+        [
+          -1.0,
+          1.2246467991473532e-16,
+          0.0
+        ],
+        [
+          -1.0,
+          1.4629183534635463e-09,
+          0.0
+        ]
+      ],
+      "assert_no_negative_zero": true
+    },
+    {
+      "category": "antimeridian_west",
+      "description": "Closed [-180, -90] in octant 1 p=2",
+      "code": "19",
+      "expected": [
+        [
+          -0.8992184106211348,
+          -1.1012249483015431e-16,
+          0.4375
+        ],
+        [
+          -1.0,
+          -1.2246467991473532e-16,
+          0.0
+        ],
+        [
+          -0.9238795325112867,
+          -0.3826834323650899,
+          0.0
+        ]
+      ],
+      "assert_no_negative_zero": true
+    },
+    {
+      "category": "antimeridian_west",
+      "description": "Closed [-180, -90] in octant 1 p=4",
+      "code": "1999",
+      "expected": [
+        [
+          -0.9995192027592155,
+          -1.2240579923453875e-16,
+          0.031005859375
+        ],
+        [
+          -1.0,
+          -1.2246467991473532e-16,
+          0.0
+        ],
+        [
+          -0.9996988186962042,
+          -0.024541228522912326,
+          0.0
+        ]
+      ],
+      "assert_no_negative_zero": true
+    },
+    {
+      "category": "antimeridian_west",
+      "description": "Closed [-180, -90] in octant 5 p=4",
+      "code": "5999",
+      "expected": [
+        [
+          -0.9995192027592155,
+          -1.2240579923453875e-16,
+          -0.031005859375
+        ],
+        [
+          -0.9996988186962042,
+          -0.024541228522912326,
+          0.0
+        ],
+        [
+          -1.0,
+          -1.2246467991473532e-16,
+          0.0
+        ]
+      ],
+      "assert_no_negative_zero": true
+    },
+    {
+      "category": "formatted_input",
+      "description": "Formatted uppercase input",
+      "code": "1A-4C",
+      "expected": [
+        [
+          -0.9250767301324682,
+          -0.16952660249458848,
+          0.33984375
+        ],
+        [
+          -0.9343830789389151,
+          -0.16793146200359346,
+          0.314208984375
+        ],
+        [
+          -0.9289963639385707,
+          -0.19554659272650615,
+          0.314208984375
+        ]
+      ],
+      "assert_no_negative_zero": true
+    },
+    {
+      "category": "precision_sweep",
+      "description": "Precision 2 zone",
+      "code": "2b",
+      "expected": [
+        [
+          0.44960920531056753,
+          -0.7787459871485694,
+          0.4375
+        ],
+        [
+          0.38268343236508984,
+          -0.9238795325112867,
+          0.0
+        ],
+        [
+          0.7071067811865476,
+          -0.7071067811865476,
+          0.0
+        ]
+      ],
+      "assert_no_negative_zero": true
+    },
+    {
+      "category": "precision_sweep",
+      "description": "Precision 3 zone",
+      "code": "2b5",
+      "expected": [
+        [
+          0.49632053748332283,
+          -0.8596523877610083,
+          0.12109375
+        ],
+        [
+          0.51721299572211,
+          -0.8231397672516865,
+          0.234375
+        ],
+        [
+          0.42179845616438816,
+          -0.8758735192665313,
+          0.234375
+        ]
+      ],
+      "assert_no_negative_zero": true
+    },
+    {
+      "category": "precision_sweep",
+      "description": "Precision 4 zone",
+      "code": "2b5c",
+      "expected": [
+        [
+          0.4702455091161299,
+          -0.8508451801186346,
+          0.234375
+        ],
+        [
+          0.46566024818225704,
+          -0.8604647724684436,
+          0.206787109375
+        ],
+        [
+          0.48919298119360116,
+          -0.8473070981334032,
+          0.206787109375
+        ]
+      ],
+      "assert_no_negative_zero": true
+    },
+    {
+      "category": "precision_sweep",
+      "description": "Precision 5 zone",
+      "code": "2b5c8",
+      "expected": [
+        [
+          0.4798287247973936,
+          -0.8491651565206204,
+          0.22064208984375
+        ],
+        [
+          0.4786570436992571,
+          -0.851590853723824,
+          0.2137298583984375
+        ],
+        [
+          0.4845383816401247,
+          -0.8482582769101359,
+          0.2137298583984375
+        ]
+      ],
+      "assert_no_negative_zero": true
+    },
+    {
+      "category": "precision_sweep",
+      "description": "Precision 6 zone",
+      "code": "2b5c8a",
+      "expected": [
+        [
+          0.48012953793502794,
+          -0.8507615261818557,
+          0.2137298583984375
+        ],
+        [
+          0.4804242952890604,
+          -0.8501583087571033,
+          0.21546077728271484
+        ],
+        [
+          0.4789512210293716,
+          -0.8509890606389735,
+          0.21546077728271484
+        ]
+      ],
+      "assert_no_negative_zero": true
+    },
+    {
+      "category": "precision_sweep",
+      "description": "Precision 7 zone",
+      "code": "2b5c8a1",
+      "expected": [
+        [
+          0.479835281007986,
+          -0.8508186718445946,
+          0.21416276693344116
+        ],
+        [
+          0.47990896048873827,
+          -0.8506680532830903,
+          0.21459555625915527
+        ],
+        [
+          0.4795408091623662,
+          -0.8508756428419647,
+          0.21459555625915527
+        ]
+      ],
+      "assert_no_negative_zero": true
+    },
+    {
+      "category": "precision_sweep",
+      "description": "Precision 8 zone",
+      "code": "2b5c8a1f",
+      "expected": [
+        [
+          0.47989054555065735,
+          -0.850705726063446,
+          0.21448737010359764
+        ],
+        [
+          0.47990896048873827,
+          -0.8506680532830903,
+          0.21459555625915527
+        ],
+        [
+          0.47981693107919515,
+          -0.8507199656077002,
+          0.21459555625915527
+        ]
+      ],
+      "assert_no_negative_zero": true
+    },
+    {
+      "category": "precision_sweep",
+      "description": "Precision 9 zone",
+      "code": "2b5c8a1f3",
+      "expected": [
+        [
+          0.47989514959342144,
+          -0.8506963090019658,
+          0.21451441734097898
+        ],
+        [
+          0.4798997534306881,
+          -0.8506868911847321,
+          0.21454146411269903
+        ],
+        [
+          0.47987674688757415,
+          -0.8506998695033277,
+          0.21454146411269903
+        ]
+      ],
+      "assert_no_negative_zero": true
+    },
+    {
+      "category": "precision_sweep",
+      "description": "Precision 10 zone",
+      "code": "2b5c8a1f3d",
+      "expected": [
+        [
+          0.47989285089660094,
+          -0.8506924903261239,
+          0.21453470246342476
+        ],
+        [
+          0.4798940018278153,
+          -0.8506901358227121,
+          0.21454146411269903
+        ],
+        [
+          0.47988825020300496,
+          -0.8506933804218049,
+          0.21454146411269903
+        ]
+      ],
+      "assert_no_negative_zero": true
+    },
+    {
+      "category": "precision_sweep",
+      "description": "Precision 11 zone",
+      "code": "2b5c8a1f3d0",
+      "expected": [
+        [
+          0.47989285089660094,
+          -0.8506924903261239,
+          0.21453470246342476
+        ],
+        [
+          0.4798931386306087,
+          -0.8506919017046991,
+          0.21453639287847182
+        ],
+        [
+          0.47989170072811965,
+          -0.8506927128540404,
+          0.21453639287847182
+        ]
+      ],
+      "assert_no_negative_zero": true
+    },
+    {
+      "category": "precision_sweep",
+      "description": "Precision 12 zone",
+      "code": "2b5c8a1f3d0e",
+      "expected": [
+        [
+          0.4798927791551149,
+          -0.8506921044922623,
+          0.21453639287847182
+        ],
+        [
+          0.479892707221723,
+          -0.8506922516478104,
+          0.21453597027488058
+        ],
+        [
+          0.47989306669718196,
+          -0.8506920488603321,
+          0.21453597027488058
+        ]
+      ],
+      "assert_no_negative_zero": true
+    },
+    {
+      "category": "precision_sweep",
+      "description": "Precision 13 zone",
+      "code": "2b5c8a1f3d0e6",
+      "expected": [
+        [
+          0.47989283305730235,
+          -0.8506921273731933,
+          0.2145361815766904
+        ],
+        [
+          0.4798928150739506,
+          -0.8506921641620799,
+          0.21453607592578905
+        ],
+        [
+          0.47989290494282016,
+          -0.8506921134652098,
+          0.21453607592578905
+        ]
+      ],
+      "assert_no_negative_zero": true
+    },
+    {
+      "category": "precision_sweep",
+      "description": "Precision 14 zone",
+      "code": "2b5c8a1f3d0e67",
+      "expected": [
+        [
+          0.4798928645042246,
+          -0.8506921296164249,
+          0.21453610233851506
+        ],
+        [
+          0.47989286900006295,
+          -0.8506921204192031,
+          0.21453612875124062
+        ],
+        [
+          0.4798928465328449,
+          -0.850692133093421,
+          0.21453612875124062
+        ]
+      ],
+      "assert_no_negative_zero": true
+    },
+    {
+      "category": "precision_sweep",
+      "description": "Precision 15 zone",
+      "code": "2b5c8a1f3d0e679",
+      "expected": [
+        [
+          0.47989285102568996,
+          -0.8506921322241718,
+          0.21453612214805928
+        ],
+        [
+          0.4798928521496496,
+          -0.8506921299248665,
+          0.21453612875124062
+        ],
+        [
+          0.4798928465328449,
+          -0.850692133093421,
+          0.21453612875124062
+        ]
+      ],
+      "assert_no_negative_zero": true
+    },
+    {
+      "category": "precision_sweep",
+      "description": "Precision 16 zone",
+      "code": "2b5c8a1f3d0e6794",
+      "expected": [
+        [
+          0.47989284877926736,
+          -0.8506921326587964,
+          0.21453612544964995
+        ],
+        [
+          0.4798928490602573,
+          -0.8506921320839699,
+          0.21453612710044523
+        ],
+        [
+          0.47989284765605605,
+          -0.8506921328761086,
+          0.21453612710044523
+        ]
+      ],
+      "assert_no_negative_zero": true
+    }
+  ],
+  "boundary": [
+    {
+      "category": "octant",
+      "description": "Octant 1 (segments_per_edge=1)",
+      "code": "1",
+      "segments_per_edge": 1,
+      "expected": [
+        [
+          90.0,
+          0.0
+        ],
+        [
+          0.0,
+          -180.0
+        ],
+        [
+          0.0,
+          -90.0
+        ]
+      ],
+      "assert_no_negative_zero": true
+    },
+    {
+      "category": "octant",
+      "description": "Octant 1 (segments_per_edge=2)",
+      "code": "1",
+      "segments_per_edge": 2,
+      "expected": [
+        [
+          90.0,
+          0.0
+        ],
+        [
+          48.590377890729144,
+          -180.0
+        ],
+        [
+          0.0,
+          -180.0
+        ],
+        [
+          0.0,
+          -135.0
+        ],
+        [
+          0.0,
+          -90.0
+        ],
+        [
+          48.590377890729144,
+          -90.0
+        ]
+      ],
+      "assert_no_negative_zero": true
+    },
+    {
+      "category": "octant",
+      "description": "Octant 1 (segments_per_edge=4)",
+      "code": "1",
+      "segments_per_edge": 4,
+      "expected": [
+        [
+          90.0,
+          0.0
+        ],
+        [
+          69.63586519368219,
+          -180.0
+        ],
+        [
+          48.590377890729144,
+          -180.0
+        ],
+        [
+          25.94447977237001,
+          -180.0
+        ],
+        [
+          0.0,
+          -180.0
+        ],
+        [
+          0.0,
+          -157.5
+        ],
+        [
+          0.0,
+          -135.0
+        ],
+        [
+          0.0,
+          -112.5
+        ],
+        [
+          0.0,
+          -90.0
+        ],
+        [
+          25.94447977237001,
+          -90.0
+        ],
+        [
+          48.590377890729144,
+          -90.0
+        ],
+        [
+          69.63586519368219,
+          -90.0
+        ]
+      ],
+      "assert_no_negative_zero": true
+    },
+    {
+      "category": "antimeridian",
+      "description": "Octant 4 closed [90, 180] (segments_per_edge=1)",
+      "code": "4",
+      "segments_per_edge": 1,
+      "expected": [
+        [
+          90.0,
+          0.0
+        ],
+        [
+          0.0,
+          90.0
+        ],
+        [
+          0.0,
+          180.0
+        ]
+      ],
+      "assert_no_negative_zero": true
+    },
+    {
+      "category": "antimeridian",
+      "description": "Octant 4 closed [90, 180] (segments_per_edge=2)",
+      "code": "4",
+      "segments_per_edge": 2,
+      "expected": [
+        [
+          90.0,
+          0.0
+        ],
+        [
+          48.590377890729144,
+          90.0
+        ],
+        [
+          0.0,
+          90.0
+        ],
+        [
+          0.0,
+          135.0
+        ],
+        [
+          0.0,
+          180.0
+        ],
+        [
+          48.590377890729144,
+          180.0
+        ]
+      ],
+      "assert_no_negative_zero": true
+    },
+    {
+      "category": "antimeridian",
+      "description": "Octant 4 closed [90, 180] (segments_per_edge=4)",
+      "code": "4",
+      "segments_per_edge": 4,
+      "expected": [
+        [
+          90.0,
+          0.0
+        ],
+        [
+          69.63586519368219,
+          90.0
+        ],
+        [
+          48.590377890729144,
+          90.0
+        ],
+        [
+          25.94447977237001,
+          90.0
+        ],
+        [
+          0.0,
+          90.0
+        ],
+        [
+          0.0,
+          112.5
+        ],
+        [
+          0.0,
+          135.0
+        ],
+        [
+          0.0,
+          157.5
+        ],
+        [
+          0.0,
+          180.0
+        ],
+        [
+          25.94447977237001,
+          180.0
+        ],
+        [
+          48.590377890729144,
+          180.0
+        ],
+        [
+          69.63586519368219,
+          180.0
+        ]
+      ],
+      "assert_no_negative_zero": true
+    },
+    {
+      "category": "octant",
+      "description": "Octant 5 southern equator (segments_per_edge=1)",
+      "code": "5",
+      "segments_per_edge": 1,
+      "expected": [
+        [
+          -90.0,
+          0.0
+        ],
+        [
+          0.0,
+          -90.0
+        ],
+        [
+          0.0,
+          -180.0
+        ]
+      ],
+      "assert_no_negative_zero": true
+    },
+    {
+      "category": "octant",
+      "description": "Octant 5 southern equator (segments_per_edge=2)",
+      "code": "5",
+      "segments_per_edge": 2,
+      "expected": [
+        [
+          -90.0,
+          0.0
+        ],
+        [
+          -48.590377890729144,
+          -90.0
+        ],
+        [
+          0.0,
+          -90.0
+        ],
+        [
+          0.0,
+          -135.0
+        ],
+        [
+          0.0,
+          -180.0
+        ],
+        [
+          -48.590377890729144,
+          -180.0
+        ]
+      ],
+      "assert_no_negative_zero": true
+    },
+    {
+      "category": "octant",
+      "description": "Octant 5 southern equator (segments_per_edge=4)",
+      "code": "5",
+      "segments_per_edge": 4,
+      "expected": [
+        [
+          -90.0,
+          0.0
+        ],
+        [
+          -69.63586519368219,
+          -90.0
+        ],
+        [
+          -48.590377890729144,
+          -90.0
+        ],
+        [
+          -25.94447977237001,
+          -90.0
+        ],
+        [
+          0.0,
+          -90.0
+        ],
+        [
+          0.0,
+          -112.5
+        ],
+        [
+          0.0,
+          -135.0
+        ],
+        [
+          0.0,
+          -157.5
+        ],
+        [
+          0.0,
+          -180.0
+        ],
+        [
+          -25.94447977237001,
+          -180.0
+        ],
+        [
+          -48.590377890729144,
+          -180.0
+        ],
+        [
+          -69.63586519368219,
+          -180.0
+        ]
+      ],
+      "assert_no_negative_zero": true
+    },
+    {
+      "category": "antimeridian",
+      "description": "Octant 8 closed [90, 180] (segments_per_edge=1)",
+      "code": "8",
+      "segments_per_edge": 1,
+      "expected": [
+        [
+          -90.0,
+          0.0
+        ],
+        [
+          0.0,
+          180.0
+        ],
+        [
+          0.0,
+          90.0
+        ]
+      ],
+      "assert_no_negative_zero": true
+    },
+    {
+      "category": "antimeridian",
+      "description": "Octant 8 closed [90, 180] (segments_per_edge=2)",
+      "code": "8",
+      "segments_per_edge": 2,
+      "expected": [
+        [
+          -90.0,
+          0.0
+        ],
+        [
+          -48.590377890729144,
+          180.0
+        ],
+        [
+          0.0,
+          180.0
+        ],
+        [
+          0.0,
+          135.0
+        ],
+        [
+          0.0,
+          90.0
+        ],
+        [
+          -48.590377890729144,
+          90.0
+        ]
+      ],
+      "assert_no_negative_zero": true
+    },
+    {
+      "category": "antimeridian",
+      "description": "Octant 8 closed [90, 180] (segments_per_edge=4)",
+      "code": "8",
+      "segments_per_edge": 4,
+      "expected": [
+        [
+          -90.0,
+          0.0
+        ],
+        [
+          -69.63586519368219,
+          180.0
+        ],
+        [
+          -48.590377890729144,
+          180.0
+        ],
+        [
+          -25.94447977237001,
+          180.0
+        ],
+        [
+          0.0,
+          180.0
+        ],
+        [
+          0.0,
+          157.5
+        ],
+        [
+          0.0,
+          135.0
+        ],
+        [
+          0.0,
+          112.5
+        ],
+        [
+          0.0,
+          90.0
+        ],
+        [
+          -25.94447977237001,
+          90.0
+        ],
+        [
+          -48.590377890729144,
+          90.0
+        ],
+        [
+          -69.63586519368219,
+          90.0
+        ]
+      ],
+      "assert_no_negative_zero": true
+    },
+    {
+      "category": "inverted",
+      "description": "Inverted interior zone (segments_per_edge=1)",
+      "code": "3a",
+      "segments_per_edge": 1,
+      "expected": [
+        [
+          0.0,
+          22.5
+        ],
+        [
+          25.94447977237001,
+          30.0
+        ],
+        [
+          25.94447977237001,
+          0.0
+        ]
+      ],
+      "assert_no_negative_zero": true
+    },
+    {
+      "category": "inverted",
+      "description": "Inverted interior zone (segments_per_edge=2)",
+      "code": "3a",
+      "segments_per_edge": 2,
+      "expected": [
+        [
+          0.0,
+          22.5
+        ],
+        [
+          13.554784037178994,
+          25.71428571428571
+        ],
+        [
+          25.94447977237001,
+          30.0
+        ],
+        [
+          25.94447977237001,
+          15.0
+        ],
+        [
+          25.94447977237001,
+          0.0
+        ],
+        [
+          13.554784037178994,
+          12.857142857142856
+        ]
+      ],
+      "assert_no_negative_zero": true
+    },
+    {
+      "category": "inverted",
+      "description": "Inverted interior zone (segments_per_edge=4)",
+      "code": "3a",
+      "segments_per_edge": 4,
+      "expected": [
+        [
+          0.0,
+          22.5
+        ],
+        [
+          6.955230191010186,
+          24.0
+        ],
+        [
+          13.554784037178994,
+          25.71428571428571
+        ],
+        [
+          19.867354764896017,
+          27.692307692307693
+        ],
+        [
+          25.94447977237001,
+          30.0
+        ],
+        [
+          25.94447977237001,
+          22.5
+        ],
+        [
+          25.94447977237001,
+          15.0
+        ],
+        [
+          25.94447977237001,
+          7.5
+        ],
+        [
+          25.94447977237001,
+          0.0
+        ],
+        [
+          19.867354764896017,
+          6.923076923076923
+        ],
+        [
+          13.554784037178994,
+          12.857142857142856
+        ],
+        [
+          6.955230191010186,
+          18.0
+        ]
+      ],
+      "assert_no_negative_zero": true
+    },
+    {
+      "category": "inverted",
+      "description": "Inverted zone (segments_per_edge=1)",
+      "code": "35",
+      "segments_per_edge": 1,
+      "expected": [
+        [
+          25.94447977237001,
+          30.0
+        ],
+        [
+          48.590377890729144,
+          45.0
+        ],
+        [
+          48.590377890729144,
+          0.0
+        ]
+      ],
+      "assert_no_negative_zero": true
+    },
+    {
+      "category": "inverted",
+      "description": "Inverted zone (segments_per_edge=2)",
+      "code": "35",
+      "segments_per_edge": 2,
+      "expected": [
+        [
+          25.94447977237001,
+          30.0
+        ],
+        [
+          37.54432510382695,
+          36.0
+        ],
+        [
+          48.590377890729144,
+          45.0
+        ],
+        [
+          48.590377890729144,
+          22.5
+        ],
+        [
+          48.590377890729144,
+          0.0
+        ],
+        [
+          37.54432510382695,
+          18.0
+        ]
+      ],
+      "assert_no_negative_zero": true
+    },
+    {
+      "category": "inverted",
+      "description": "Inverted zone (segments_per_edge=4)",
+      "code": "35",
+      "segments_per_edge": 4,
+      "expected": [
+        [
+          25.94447977237001,
+          30.0
+        ],
+        [
+          31.82615777627725,
+          32.72727272727273
+        ],
+        [
+          37.54432510382695,
+          36.0
+        ],
+        [
+          43.12511366918648,
+          40.0
+        ],
+        [
+          48.590377890729144,
+          45.0
+        ],
+        [
+          48.590377890729144,
+          33.75
+        ],
+        [
+          48.590377890729144,
+          22.5
+        ],
+        [
+          48.590377890729144,
+          11.25
+        ],
+        [
+          48.590377890729144,
+          0.0
+        ],
+        [
+          43.12511366918648,
+          10.0
+        ],
+        [
+          37.54432510382695,
+          18.0
+        ],
+        [
+          31.82615777627725,
+          24.545454545454543
+        ]
+      ],
+      "assert_no_negative_zero": true
+    },
+    {
+      "category": "pole_touching",
+      "description": "North pole-touching p=3 (segments_per_edge=1)",
+      "code": "100",
+      "segments_per_edge": 1,
+      "expected": [
+        [
+          90.0,
+          0.0
+        ],
+        [
+          84.93407074261673,
+          -180.0
+        ],
+        [
+          84.93407074261673,
+          -90.0
+        ]
+      ],
+      "assert_no_negative_zero": true
+    },
+    {
+      "category": "pole_touching",
+      "description": "North pole-touching p=3 (segments_per_edge=2)",
+      "code": "100",
+      "segments_per_edge": 2,
+      "expected": [
+        [
+          90.0,
+          0.0
+        ],
+        [
+          87.46765424946543,
+          -180.0
+        ],
+        [
+          84.93407074261673,
+          -180.0
+        ],
+        [
+          84.93407074261673,
+          -135.0
+        ],
+        [
+          84.93407074261673,
+          -90.0
+        ],
+        [
+          87.46765424946543,
+          -90.0
+        ]
+      ],
+      "assert_no_negative_zero": true
+    },
+    {
+      "category": "pole_touching",
+      "description": "North pole-touching p=3 (segments_per_edge=4)",
+      "code": "100",
+      "segments_per_edge": 4,
+      "expected": [
+        [
+          90.0,
+          0.0
+        ],
+        [
+          88.73390442073261,
+          -180.0
+        ],
+        [
+          87.46765424946543,
+          -180.0
+        ],
+        [
+          86.20109472423262,
+          -180.0
+        ],
+        [
+          84.93407074261673,
+          -180.0
+        ],
+        [
+          84.93407074261673,
+          -157.5
+        ],
+        [
+          84.93407074261673,
+          -135.0
+        ],
+        [
+          84.93407074261673,
+          -112.5
+        ],
+        [
+          84.93407074261673,
+          -90.0
+        ],
+        [
+          86.20109472423262,
+          -90.0
+        ],
+        [
+          87.46765424946543,
+          -90.0
+        ],
+        [
+          88.73390442073261,
+          -90.0
+        ]
+      ],
+      "assert_no_negative_zero": true
+    },
+    {
+      "category": "pole_touching",
+      "description": "South pole-touching p=3 (segments_per_edge=1)",
+      "code": "500",
+      "segments_per_edge": 1,
+      "expected": [
+        [
+          -90.0,
+          0.0
+        ],
+        [
+          -84.93407074261673,
+          -90.0
+        ],
+        [
+          -84.93407074261673,
+          -180.0
+        ]
+      ],
+      "assert_no_negative_zero": true
+    },
+    {
+      "category": "pole_touching",
+      "description": "South pole-touching p=3 (segments_per_edge=2)",
+      "code": "500",
+      "segments_per_edge": 2,
+      "expected": [
+        [
+          -90.0,
+          0.0
+        ],
+        [
+          -87.46765424946543,
+          -90.0
+        ],
+        [
+          -84.93407074261673,
+          -90.0
+        ],
+        [
+          -84.93407074261673,
+          -135.0
+        ],
+        [
+          -84.93407074261673,
+          -180.0
+        ],
+        [
+          -87.46765424946543,
+          -180.0
+        ]
+      ],
+      "assert_no_negative_zero": true
+    },
+    {
+      "category": "pole_touching",
+      "description": "South pole-touching p=3 (segments_per_edge=4)",
+      "code": "500",
+      "segments_per_edge": 4,
+      "expected": [
+        [
+          -90.0,
+          0.0
+        ],
+        [
+          -88.73390442073261,
+          -90.0
+        ],
+        [
+          -87.46765424946543,
+          -90.0
+        ],
+        [
+          -86.20109472423262,
+          -90.0
+        ],
+        [
+          -84.93407074261673,
+          -90.0
+        ],
+        [
+          -84.93407074261673,
+          -112.5
+        ],
+        [
+          -84.93407074261673,
+          -135.0
+        ],
+        [
+          -84.93407074261673,
+          -157.5
+        ],
+        [
+          -84.93407074261673,
+          -180.0
+        ],
+        [
+          -86.20109472423262,
+          -180.0
+        ],
+        [
+          -87.46765424946543,
+          -180.0
+        ],
+        [
+          -88.73390442073261,
+          -180.0
+        ]
+      ],
+      "assert_no_negative_zero": true
+    },
+    {
+      "category": "equator_touching",
+      "description": "Equator-touching southern zone (segments_per_edge=1)",
+      "code": "79",
+      "segments_per_edge": 1,
+      "expected": [
+        [
+          -25.94447977237001,
+          0.0
+        ],
+        [
+          0.0,
+          22.5
+        ],
+        [
+          0.0,
+          0.0
+        ]
+      ],
+      "assert_no_negative_zero": true
+    },
+    {
+      "category": "equator_touching",
+      "description": "Equator-touching southern zone (segments_per_edge=2)",
+      "code": "79",
+      "segments_per_edge": 2,
+      "expected": [
+        [
+          -25.94447977237001,
+          0.0
+        ],
+        [
+          -13.554784037178994,
+          12.857142857142856
+        ],
+        [
+          0.0,
+          22.5
+        ],
+        [
+          0.0,
+          11.25
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          -13.554784037178994,
+          0.0
+        ]
+      ],
+      "assert_no_negative_zero": true
+    },
+    {
+      "category": "equator_touching",
+      "description": "Equator-touching southern zone (segments_per_edge=4)",
+      "code": "79",
+      "segments_per_edge": 4,
+      "expected": [
+        [
+          -25.94447977237001,
+          0.0
+        ],
+        [
+          -19.867354764896017,
+          6.923076923076923
+        ],
+        [
+          -13.554784037178994,
+          12.857142857142856
+        ],
+        [
+          -6.955230191010186,
+          18.0
+        ],
+        [
+          0.0,
+          22.5
+        ],
+        [
+          0.0,
+          16.875
+        ],
+        [
+          0.0,
+          11.25
+        ],
+        [
+          0.0,
+          5.625
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          -6.955230191010186,
+          0.0
+        ],
+        [
+          -13.554784037178994,
+          0.0
+        ],
+        [
+          -19.867354764896017,
+          0.0
+        ]
+      ],
+      "assert_no_negative_zero": true
+    },
+    {
+      "category": "antimeridian",
+      "description": "Antimeridian non-polar p=4 (segments_per_edge=1)",
+      "code": "4fff",
+      "segments_per_edge": 1,
+      "expected": [
+        [
+          1.7767896500124825,
+          180.0
+        ],
+        [
+          0.0,
+          178.59375
+        ],
+        [
+          0.0,
+          180.0
+        ]
+      ],
+      "assert_no_negative_zero": true
+    },
+    {
+      "category": "antimeridian",
+      "description": "Antimeridian non-polar p=4 (segments_per_edge=2)",
+      "code": "4fff",
+      "segments_per_edge": 2,
+      "expected": [
+        [
+          1.7767896500124825,
+          180.0
+        ],
+        [
+          0.8917855044160433,
+          179.29133858267716
+        ],
+        [
+          0.0,
+          178.59375
+        ],
+        [
+          0.0,
+          179.296875
+        ],
+        [
+          0.0,
+          180.0
+        ],
+        [
+          0.8917855044160433,
+          180.0
+        ]
+      ],
+      "assert_no_negative_zero": true
+    },
+    {
+      "category": "antimeridian",
+      "description": "Antimeridian non-polar p=4 (segments_per_edge=4)",
+      "code": "4fff",
+      "segments_per_edge": 4,
+      "expected": [
+        [
+          1.7767896500124825,
+          180.0
+        ],
+        [
+          1.3351222788628132,
+          179.64426877470356
+        ],
+        [
+          0.8917855044160433,
+          179.29133858267716
+        ],
+        [
+          0.44675354018714286,
+          178.94117647058823
+        ],
+        [
+          0.0,
+          178.59375
+        ],
+        [
+          0.0,
+          178.9453125
+        ],
+        [
+          0.0,
+          179.296875
+        ],
+        [
+          0.0,
+          179.6484375
+        ],
+        [
+          0.0,
+          180.0
+        ],
+        [
+          0.44675354018714286,
+          180.0
+        ],
+        [
+          0.8917855044160433,
+          180.0
+        ],
+        [
+          1.3351222788628132,
+          180.0
+        ]
+      ],
+      "assert_no_negative_zero": true
+    },
+    {
+      "category": "antimeridian",
+      "description": "Antimeridian non-polar south p=4 (segments_per_edge=1)",
+      "code": "8fff",
+      "segments_per_edge": 1,
+      "expected": [
+        [
+          -1.7767896500124825,
+          180.0
+        ],
+        [
+          0.0,
+          180.0
+        ],
+        [
+          0.0,
+          178.59375
+        ]
+      ],
+      "assert_no_negative_zero": true
+    },
+    {
+      "category": "antimeridian",
+      "description": "Antimeridian non-polar south p=4 (segments_per_edge=2)",
+      "code": "8fff",
+      "segments_per_edge": 2,
+      "expected": [
+        [
+          -1.7767896500124825,
+          180.0
+        ],
+        [
+          -0.8917855044160433,
+          180.0
+        ],
+        [
+          0.0,
+          180.0
+        ],
+        [
+          0.0,
+          179.296875
+        ],
+        [
+          0.0,
+          178.59375
+        ],
+        [
+          -0.8917855044160433,
+          179.29133858267716
+        ]
+      ],
+      "assert_no_negative_zero": true
+    },
+    {
+      "category": "antimeridian",
+      "description": "Antimeridian non-polar south p=4 (segments_per_edge=4)",
+      "code": "8fff",
+      "segments_per_edge": 4,
+      "expected": [
+        [
+          -1.7767896500124825,
+          180.0
+        ],
+        [
+          -1.3351222788628132,
+          180.0
+        ],
+        [
+          -0.8917855044160433,
+          180.0
+        ],
+        [
+          -0.44675354018714286,
+          180.0
+        ],
+        [
+          0.0,
+          180.0
+        ],
+        [
+          0.0,
+          179.6484375
+        ],
+        [
+          0.0,
+          179.296875
+        ],
+        [
+          0.0,
+          178.9453125
+        ],
+        [
+          0.0,
+          178.59375
+        ],
+        [
+          -0.44675354018714286,
+          178.94117647058823
+        ],
+        [
+          -0.8917855044160433,
+          179.29133858267716
+        ],
+        [
+          -1.3351222788628132,
+          179.64426877470356
+        ]
+      ],
+      "assert_no_negative_zero": true
+    },
+    {
+      "category": "precision_16",
+      "description": "Precision 16 zone (segments_per_edge=1)",
+      "code": "1a4c9e2b70f384d2",
+      "segments_per_edge": 1,
+      "expected": [
+        [
+          18.339320574433753,
+          -169.50618302912048
+        ],
+        [
+          18.339320481355404,
+          -169.50618304092575
+        ],
+        [
+          18.339320481355404,
+          -169.5061829396782
+        ]
+      ],
+      "assert_no_negative_zero": true
+    },
+    {
+      "category": "precision_16",
+      "description": "Precision 16 zone (segments_per_edge=2)",
+      "code": "1a4c9e2b70f384d2",
+      "segments_per_edge": 2,
+      "expected": [
+        [
+          18.339320574433753,
+          -169.50618302912048
+        ],
+        [
+          18.33932052789458,
+          -169.50618303502313
+        ],
+        [
+          18.339320481355404,
+          -169.50618304092575
+        ],
+        [
+          18.339320481355404,
+          -169.50618299030197
+        ],
+        [
+          18.339320481355404,
+          -169.5061829396782
+        ],
+        [
+          18.33932052789458,
+          -169.50618298439935
+        ]
+      ],
+      "assert_no_negative_zero": true
+    },
+    {
+      "category": "precision_16",
+      "description": "Precision 16 zone (segments_per_edge=4)",
+      "code": "1a4c9e2b70f384d2",
+      "segments_per_edge": 4,
+      "expected": [
+        [
+          18.339320574433753,
+          -169.50618302912048
+        ],
+        [
+          18.339320551164167,
+          -169.50618303207182
+        ],
+        [
+          18.33932052789458,
+          -169.50618303502313
+        ],
+        [
+          18.339320504624997,
+          -169.50618303797444
+        ],
+        [
+          18.339320481355404,
+          -169.50618304092575
+        ],
+        [
+          18.339320481355404,
+          -169.50618301561386
+        ],
+        [
+          18.339320481355404,
+          -169.50618299030197
+        ],
+        [
+          18.339320481355404,
+          -169.50618296499007
+        ],
+        [
+          18.339320481355404,
+          -169.5061829396782
+        ],
+        [
+          18.339320504624997,
+          -169.50618296203876
+        ],
+        [
+          18.33932052789458,
+          -169.50618298439935
+        ],
+        [
+          18.339320551164167,
+          -169.50618300675993
+        ]
+      ],
+      "assert_no_negative_zero": true
+    },
+    {
+      "category": "formatted_input",
+      "description": "Formatted uppercase input (segments_per_edge=1)",
+      "code": "  1A-4C  ",
+      "segments_per_edge": 1,
+      "expected": [
+        [
+          19.867354764896017,
+          -169.6153846153846
+        ],
+        [
+          18.31306751524911,
+          -169.81132075471697
+        ],
+        [
+          18.31306751524911,
+          -168.11320754716982
+        ]
+      ],
+      "assert_no_negative_zero": true
+    },
+    {
+      "category": "formatted_input",
+      "description": "Formatted uppercase input (segments_per_edge=2)",
+      "code": "  1A-4C  ",
+      "segments_per_edge": 2,
+      "expected": [
+        [
+          19.867354764896017,
+          -169.6153846153846
+        ],
+        [
+          19.092087691085148,
+          -169.71428571428572
+        ],
+        [
+          18.31306751524911,
+          -169.81132075471697
+        ],
+        [
+          18.31306751524911,
+          -168.96226415094338
+        ],
+        [
+          18.31306751524911,
+          -168.11320754716982
+        ],
+        [
+          19.092087691085148,
+          -168.85714285714286
+        ]
+      ],
+      "assert_no_negative_zero": true
+    },
+    {
+      "category": "formatted_input",
+      "description": "Formatted uppercase input (segments_per_edge=4)",
+      "code": "  1A-4C  ",
+      "segments_per_edge": 4,
+      "expected": [
+        [
+          19.867354764896017,
+          -169.6153846153846
+        ],
+        [
+          19.480184755685276,
+          -169.66507177033492
+        ],
+        [
+          19.092087691085148,
+          -169.71428571428572
+        ],
+        [
+          18.703052395768182,
+          -169.76303317535545
+        ],
+        [
+          18.31306751524911,
+          -169.81132075471697
+        ],
+        [
+          18.31306751524911,
+          -169.38679245283018
+        ],
+        [
+          18.31306751524911,
+          -168.96226415094338
+        ],
+        [
+          18.31306751524911,
+          -168.53773584905662
+        ],
+        [
+          18.31306751524911,
+          -168.11320754716982
+        ],
+        [
+          18.703052395768182,
+          -168.4834123222749
+        ],
+        [
+          19.092087691085148,
+          -168.85714285714286
+        ],
+        [
+          19.480184755685276,
+          -169.23444976076556
+        ]
+      ],
+      "assert_no_negative_zero": true
+    }
+  ],
+  "boundary_xyz": [
+    {
+      "category": "octant",
+      "description": "Octant 1 (segments_per_edge=1)",
+      "code": "1",
+      "segments_per_edge": 1,
+      "expected": [
+        [
+          0.0,
+          0.0,
+          1.0
+        ],
+        [
+          -1.0,
+          -1.2246467991473532e-16,
+          0.0
+        ],
+        [
+          6.123233995736766e-17,
+          -1.0,
+          0.0
+        ]
+      ],
+      "assert_no_negative_zero": true
+    },
+    {
+      "category": "octant",
+      "description": "Octant 1 (segments_per_edge=2)",
+      "code": "1",
+      "segments_per_edge": 2,
+      "expected": [
+        [
+          0.0,
+          0.0,
+          1.0
+        ],
+        [
+          -0.6614378277661477,
+          -8.100277186087911e-17,
+          0.75
+        ],
+        [
+          -1.0,
+          -1.2246467991473532e-16,
+          0.0
+        ],
+        [
+          -0.7071067811865475,
+          -0.7071067811865476,
+          0.0
+        ],
+        [
+          6.123233995736766e-17,
+          -1.0,
+          0.0
+        ],
+        [
+          4.0501385930439555e-17,
+          -0.6614378277661477,
+          0.75
+        ]
+      ],
+      "assert_no_negative_zero": true
+    },
+    {
+      "category": "octant",
+      "description": "Octant 1 (segments_per_edge=4)",
+      "code": "1",
+      "segments_per_edge": 4,
+      "expected": [
+        [
+          0.0,
+          0.0,
+          1.0
+        ],
+        [
+          -0.34798527267687634,
+          -4.261590503341555e-17,
+          0.9375
+        ],
+        [
+          -0.6614378277661477,
+          -8.100277186087911e-17,
+          0.75
+        ],
+        [
+          -0.8992184106211348,
+          -1.1012249483015431e-16,
+          0.4375
+        ],
+        [
+          -1.0,
+          -1.2246467991473532e-16,
+          0.0
+        ],
+        [
+          -0.9238795325112867,
+          -0.3826834323650899,
+          0.0
+        ],
+        [
+          -0.7071067811865475,
+          -0.7071067811865476,
+          0.0
+        ],
+        [
+          -0.3826834323650897,
+          -0.9238795325112867,
+          0.0
+        ],
+        [
+          6.123233995736766e-17,
+          -1.0,
+          0.0
+        ],
+        [
+          5.5061247415077156e-17,
+          -0.8992184106211348,
+          0.4375
+        ],
+        [
+          4.0501385930439555e-17,
+          -0.6614378277661477,
+          0.75
+        ],
+        [
+          2.1307952516707775e-17,
+          -0.34798527267687634,
+          0.9375
+        ]
+      ],
+      "assert_no_negative_zero": true
+    },
+    {
+      "category": "antimeridian",
+      "description": "Octant 4 closed [90, 180] (segments_per_edge=1)",
+      "code": "4",
+      "segments_per_edge": 1,
+      "expected": [
+        [
+          0.0,
+          0.0,
+          1.0
+        ],
+        [
+          6.123233995736766e-17,
+          1.0,
+          0.0
+        ],
+        [
+          -1.0,
+          1.2246467991473532e-16,
+          0.0
+        ]
+      ],
+      "assert_no_negative_zero": true
+    },
+    {
+      "category": "antimeridian",
+      "description": "Octant 4 closed [90, 180] (segments_per_edge=2)",
+      "code": "4",
+      "segments_per_edge": 2,
+      "expected": [
+        [
+          0.0,
+          0.0,
+          1.0
+        ],
+        [
+          4.0501385930439555e-17,
+          0.6614378277661477,
+          0.75
+        ],
+        [
+          6.123233995736766e-17,
+          1.0,
+          0.0
+        ],
+        [
+          -0.7071067811865475,
+          0.7071067811865476,
+          0.0
+        ],
+        [
+          -1.0,
+          1.2246467991473532e-16,
+          0.0
+        ],
+        [
+          -0.6614378277661477,
+          8.100277186087911e-17,
+          0.75
+        ]
+      ],
+      "assert_no_negative_zero": true
+    },
+    {
+      "category": "antimeridian",
+      "description": "Octant 4 closed [90, 180] (segments_per_edge=4)",
+      "code": "4",
+      "segments_per_edge": 4,
+      "expected": [
+        [
+          0.0,
+          0.0,
+          1.0
+        ],
+        [
+          2.1307952516707775e-17,
+          0.34798527267687634,
+          0.9375
+        ],
+        [
+          4.0501385930439555e-17,
+          0.6614378277661477,
+          0.75
+        ],
+        [
+          5.5061247415077156e-17,
+          0.8992184106211348,
+          0.4375
+        ],
+        [
+          6.123233995736766e-17,
+          1.0,
+          0.0
+        ],
+        [
+          -0.3826834323650897,
+          0.9238795325112867,
+          0.0
+        ],
+        [
+          -0.7071067811865475,
+          0.7071067811865476,
+          0.0
+        ],
+        [
+          -0.9238795325112867,
+          0.3826834323650899,
+          0.0
+        ],
+        [
+          -1.0,
+          1.2246467991473532e-16,
+          0.0
+        ],
+        [
+          -0.8992184106211348,
+          1.1012249483015431e-16,
+          0.4375
+        ],
+        [
+          -0.6614378277661477,
+          8.100277186087911e-17,
+          0.75
+        ],
+        [
+          -0.34798527267687634,
+          4.261590503341555e-17,
+          0.9375
+        ]
+      ],
+      "assert_no_negative_zero": true
+    },
+    {
+      "category": "octant",
+      "description": "Octant 5 southern equator (segments_per_edge=1)",
+      "code": "5",
+      "segments_per_edge": 1,
+      "expected": [
+        [
+          0.0,
+          0.0,
+          -1.0
+        ],
+        [
+          6.123233995736766e-17,
+          -1.0,
+          0.0
+        ],
+        [
+          -1.0,
+          -1.2246467991473532e-16,
+          0.0
+        ]
+      ],
+      "assert_no_negative_zero": true
+    },
+    {
+      "category": "octant",
+      "description": "Octant 5 southern equator (segments_per_edge=2)",
+      "code": "5",
+      "segments_per_edge": 2,
+      "expected": [
+        [
+          0.0,
+          0.0,
+          -1.0
+        ],
+        [
+          4.0501385930439555e-17,
+          -0.6614378277661477,
+          -0.75
+        ],
+        [
+          6.123233995736766e-17,
+          -1.0,
+          0.0
+        ],
+        [
+          -0.7071067811865475,
+          -0.7071067811865476,
+          0.0
+        ],
+        [
+          -1.0,
+          -1.2246467991473532e-16,
+          0.0
+        ],
+        [
+          -0.6614378277661477,
+          -8.100277186087911e-17,
+          -0.75
+        ]
+      ],
+      "assert_no_negative_zero": true
+    },
+    {
+      "category": "octant",
+      "description": "Octant 5 southern equator (segments_per_edge=4)",
+      "code": "5",
+      "segments_per_edge": 4,
+      "expected": [
+        [
+          0.0,
+          0.0,
+          -1.0
+        ],
+        [
+          2.1307952516707775e-17,
+          -0.34798527267687634,
+          -0.9375
+        ],
+        [
+          4.0501385930439555e-17,
+          -0.6614378277661477,
+          -0.75
+        ],
+        [
+          5.5061247415077156e-17,
+          -0.8992184106211348,
+          -0.4375
+        ],
+        [
+          6.123233995736766e-17,
+          -1.0,
+          0.0
+        ],
+        [
+          -0.3826834323650897,
+          -0.9238795325112867,
+          0.0
+        ],
+        [
+          -0.7071067811865475,
+          -0.7071067811865476,
+          0.0
+        ],
+        [
+          -0.9238795325112867,
+          -0.3826834323650899,
+          0.0
+        ],
+        [
+          -1.0,
+          -1.2246467991473532e-16,
+          0.0
+        ],
+        [
+          -0.8992184106211348,
+          -1.1012249483015431e-16,
+          -0.4375
+        ],
+        [
+          -0.6614378277661477,
+          -8.100277186087911e-17,
+          -0.75
+        ],
+        [
+          -0.34798527267687634,
+          -4.261590503341555e-17,
+          -0.9375
+        ]
+      ],
+      "assert_no_negative_zero": true
+    },
+    {
+      "category": "antimeridian",
+      "description": "Octant 8 closed [90, 180] (segments_per_edge=1)",
+      "code": "8",
+      "segments_per_edge": 1,
+      "expected": [
+        [
+          0.0,
+          0.0,
+          -1.0
+        ],
+        [
+          -1.0,
+          1.2246467991473532e-16,
+          0.0
+        ],
+        [
+          6.123233995736766e-17,
+          1.0,
+          0.0
+        ]
+      ],
+      "assert_no_negative_zero": true
+    },
+    {
+      "category": "antimeridian",
+      "description": "Octant 8 closed [90, 180] (segments_per_edge=2)",
+      "code": "8",
+      "segments_per_edge": 2,
+      "expected": [
+        [
+          0.0,
+          0.0,
+          -1.0
+        ],
+        [
+          -0.6614378277661477,
+          8.100277186087911e-17,
+          -0.75
+        ],
+        [
+          -1.0,
+          1.2246467991473532e-16,
+          0.0
+        ],
+        [
+          -0.7071067811865475,
+          0.7071067811865476,
+          0.0
+        ],
+        [
+          6.123233995736766e-17,
+          1.0,
+          0.0
+        ],
+        [
+          4.0501385930439555e-17,
+          0.6614378277661477,
+          -0.75
+        ]
+      ],
+      "assert_no_negative_zero": true
+    },
+    {
+      "category": "antimeridian",
+      "description": "Octant 8 closed [90, 180] (segments_per_edge=4)",
+      "code": "8",
+      "segments_per_edge": 4,
+      "expected": [
+        [
+          0.0,
+          0.0,
+          -1.0
+        ],
+        [
+          -0.34798527267687634,
+          4.261590503341555e-17,
+          -0.9375
+        ],
+        [
+          -0.6614378277661477,
+          8.100277186087911e-17,
+          -0.75
+        ],
+        [
+          -0.8992184106211348,
+          1.1012249483015431e-16,
+          -0.4375
+        ],
+        [
+          -1.0,
+          1.2246467991473532e-16,
+          0.0
+        ],
+        [
+          -0.9238795325112867,
+          0.3826834323650899,
+          0.0
+        ],
+        [
+          -0.7071067811865475,
+          0.7071067811865476,
+          0.0
+        ],
+        [
+          -0.3826834323650897,
+          0.9238795325112867,
+          0.0
+        ],
+        [
+          6.123233995736766e-17,
+          1.0,
+          0.0
+        ],
+        [
+          5.5061247415077156e-17,
+          0.8992184106211348,
+          -0.4375
+        ],
+        [
+          4.0501385930439555e-17,
+          0.6614378277661477,
+          -0.75
+        ],
+        [
+          2.1307952516707775e-17,
+          0.34798527267687634,
+          -0.9375
+        ]
+      ],
+      "assert_no_negative_zero": true
+    },
+    {
+      "category": "inverted",
+      "description": "Inverted interior zone (segments_per_edge=1)",
+      "code": "3a",
+      "segments_per_edge": 1,
+      "expected": [
+        [
+          0.9238795325112867,
+          0.3826834323650898,
+          0.0
+        ],
+        [
+          0.7787459871485695,
+          0.44960920531056736,
+          0.4375
+        ],
+        [
+          0.8992184106211348,
+          0.0,
+          0.4375
+        ]
+      ],
+      "assert_no_negative_zero": true
+    },
+    {
+      "category": "inverted",
+      "description": "Inverted interior zone (segments_per_edge=2)",
+      "code": "3a",
+      "segments_per_edge": 2,
+      "expected": [
+        [
+          0.9238795325112867,
+          0.3826834323650898,
+          0.0
+        ],
+        [
+          0.8758735192665312,
+          0.42179845616438827,
+          0.234375
+        ],
+        [
+          0.7787459871485695,
+          0.44960920531056736,
+          0.4375
+        ],
+        [
+          0.8685782862935624,
+          0.2327348503755685,
+          0.4375
+        ],
+        [
+          0.8992184106211348,
+          0.0,
+          0.4375
+        ],
+        [
+          0.9477725278808967,
+          0.21632289469507107,
+          0.234375
+        ]
+      ],
+      "assert_no_negative_zero": true
+    },
+    {
+      "category": "inverted",
+      "description": "Inverted interior zone (segments_per_edge=4)",
+      "code": "3a",
+      "segments_per_edge": 4,
+      "expected": [
+        [
+          0.9238795325112867,
+          0.3826834323650898,
+          0.0
+        ],
+        [
+          0.9068227451052474,
+          0.4037434986110871,
+          0.12109375
+        ],
+        [
+          0.8758735192665312,
+          0.42179845616438827,
+          0.234375
+        ],
+        [
+          0.8327553754271251,
+          0.4370637370946779,
+          0.33984375
+        ],
+        [
+          0.7787459871485695,
+          0.44960920531056736,
+          0.4375
+        ],
+        [
+          0.8307694848301963,
+          0.34411598782237657,
+          0.4375
+        ],
+        [
+          0.8685782862935624,
+          0.2327348503755685,
+          0.4375
+        ],
+        [
+          0.8915254724630491,
+          0.1173715551125435,
+          0.4375
+        ],
+        [
+          0.8992184106211348,
+          0.0,
+          0.4375
+        ],
+        [
+          0.9336247393307991,
+          0.11336256743491167,
+          0.33984375
+        ],
+        [
+          0.9477725278808967,
+          0.21632289469507107,
+          0.234375
+        ],
+        [
+          0.9440577626892541,
+          0.30674296147930963,
+          0.12109375
+        ]
+      ],
+      "assert_no_negative_zero": true
+    },
+    {
+      "category": "inverted",
+      "description": "Inverted zone (segments_per_edge=1)",
+      "code": "35",
+      "segments_per_edge": 1,
+      "expected": [
+        [
+          0.7787459871485695,
+          0.44960920531056736,
+          0.4375
+        ],
+        [
+          0.4677071733467427,
+          0.4677071733467427,
+          0.75
+        ],
+        [
+          0.6614378277661477,
+          0.0,
+          0.75
+        ]
+      ],
+      "assert_no_negative_zero": true
+    },
+    {
+      "category": "inverted",
+      "description": "Inverted zone (segments_per_edge=2)",
+      "code": "35",
+      "segments_per_edge": 2,
+      "expected": [
+        [
+          0.7787459871485695,
+          0.44960920531056736,
+          0.4375
+        ],
+        [
+          0.6414551367365753,
+          0.4660444366466158,
+          0.609375
+        ],
+        [
+          0.4677071733467427,
+          0.4677071733467427,
+          0.75
+        ],
+        [
+          0.6110888711018695,
+          0.2531212982256585,
+          0.75
+        ],
+        [
+          0.6614378277661477,
+          0.0,
+          0.75
+        ],
+        [
+          0.7540757387620215,
+          0.24501405997516043,
+          0.609375
+        ]
+      ],
+      "assert_no_negative_zero": true
+    },
+    {
+      "category": "inverted",
+      "description": "Inverted zone (segments_per_edge=4)",
+      "code": "35",
+      "segments_per_edge": 4,
+      "expected": [
+        [
+          0.7787459871485695,
+          0.44960920531056736,
+          0.4375
+        ],
+        [
+          0.7147727705546705,
+          0.45935656717797985,
+          0.52734375
+        ],
+        [
+          0.6414551367365753,
+          0.4660444366466158,
+          0.609375
+        ],
+        [
+          0.5591072782272354,
+          0.469146710949006,
+          0.68359375
+        ],
+        [
+          0.4677071733467427,
+          0.4677071733467427,
+          0.75
+        ],
+        [
+          0.5499654542149565,
+          0.3674751681000182,
+          0.75
+        ],
+        [
+          0.6110888711018695,
+          0.2531212982256585,
+          0.75
+        ],
+        [
+          0.6487284853749248,
+          0.12904011881254612,
+          0.75
+        ],
+        [
+          0.6614378277661477,
+          0.0,
+          0.75
+        ],
+        [
+          0.718774461860063,
+          0.12673933067013662,
+          0.68359375
+        ],
+        [
+          0.7540757387620215,
+          0.24501405997516043,
+          0.609375
+        ],
+        [
+          0.7728706699353588,
+          0.3529582084179476,
+          0.52734375
+        ]
+      ],
+      "assert_no_negative_zero": true
+    },
+    {
+      "category": "pole_touching",
+      "description": "North pole-touching p=3 (segments_per_edge=1)",
+      "code": "100",
+      "segments_per_edge": 1,
+      "expected": [
+        [
+          0.0,
+          0.0,
+          1.0
+        ],
+        [
+          -0.08830198871451027,
+          -1.081387478375707e-17,
+          0.99609375
+        ],
+        [
+          5.406937391878535e-18,
+          -0.08830198871451027,
+          0.99609375
+        ]
+      ],
+      "assert_no_negative_zero": true
+    },
+    {
+      "category": "pole_touching",
+      "description": "North pole-touching p=3 (segments_per_edge=2)",
+      "code": "100",
+      "segments_per_edge": 2,
+      "expected": [
+        [
+          0.0,
+          0.0,
+          1.0
+        ],
+        [
+          -0.04418338291352976,
+          -5.410903846055608e-18,
+          0.9990234375
+        ],
+        [
+          -0.08830198871451027,
+          -1.081387478375707e-17,
+          0.99609375
+        ],
+        [
+          -0.06243893501228819,
+          -0.062438935012288206,
+          0.99609375
+        ],
+        [
+          5.406937391878535e-18,
+          -0.08830198871451027,
+          0.99609375
+        ],
+        [
+          2.705451923027804e-18,
+          -0.04418338291352976,
+          0.9990234375
+        ]
+      ],
+      "assert_no_negative_zero": true
+    },
+    {
+      "category": "pole_touching",
+      "description": "North pole-touching p=3 (segments_per_edge=4)",
+      "code": "100",
+      "segments_per_edge": 4,
+      "expected": [
+        [
+          0.0,
+          0.0,
+          1.0
+        ],
+        [
+          -0.022095738171765716,
+          -2.7059475026850875e-18,
+          0.999755859375
+        ],
+        [
+          -0.04418338291352976,
+          -5.410903846055608e-18,
+          0.9990234375
+        ],
+        [
+          -0.06625483585198286,
+          -8.11387726541641e-18,
+          0.997802734375
+        ],
+        [
+          -0.08830198871451027,
+          -1.081387478375707e-17,
+          0.99609375
+        ],
+        [
+          -0.08158040005337866,
+          -0.03379170812593222,
+          0.99609375
+        ],
+        [
+          -0.06243893501228819,
+          -0.062438935012288206,
+          0.99609375
+        ],
+        [
+          -0.033791708125932206,
+          -0.08158040005337866,
+          0.99609375
+        ],
+        [
+          5.406937391878535e-18,
+          -0.08830198871451027,
+          0.99609375
+        ],
+        [
+          4.056938632708205e-18,
+          -0.06625483585198286,
+          0.997802734375
+        ],
+        [
+          2.705451923027804e-18,
+          -0.04418338291352976,
+          0.9990234375
+        ],
+        [
+          1.3529737513425438e-18,
+          -0.022095738171765716,
+          0.999755859375
+        ]
+      ],
+      "assert_no_negative_zero": true
+    },
+    {
+      "category": "pole_touching",
+      "description": "South pole-touching p=3 (segments_per_edge=1)",
+      "code": "500",
+      "segments_per_edge": 1,
+      "expected": [
+        [
+          0.0,
+          0.0,
+          -1.0
+        ],
+        [
+          5.406937391878535e-18,
+          -0.08830198871451027,
+          -0.99609375
+        ],
+        [
+          -0.08830198871451027,
+          -1.081387478375707e-17,
+          -0.99609375
+        ]
+      ],
+      "assert_no_negative_zero": true
+    },
+    {
+      "category": "pole_touching",
+      "description": "South pole-touching p=3 (segments_per_edge=2)",
+      "code": "500",
+      "segments_per_edge": 2,
+      "expected": [
+        [
+          0.0,
+          0.0,
+          -1.0
+        ],
+        [
+          2.705451923027804e-18,
+          -0.04418338291352976,
+          -0.9990234375
+        ],
+        [
+          5.406937391878535e-18,
+          -0.08830198871451027,
+          -0.99609375
+        ],
+        [
+          -0.06243893501228819,
+          -0.062438935012288206,
+          -0.99609375
+        ],
+        [
+          -0.08830198871451027,
+          -1.081387478375707e-17,
+          -0.99609375
+        ],
+        [
+          -0.04418338291352976,
+          -5.410903846055608e-18,
+          -0.9990234375
+        ]
+      ],
+      "assert_no_negative_zero": true
+    },
+    {
+      "category": "pole_touching",
+      "description": "South pole-touching p=3 (segments_per_edge=4)",
+      "code": "500",
+      "segments_per_edge": 4,
+      "expected": [
+        [
+          0.0,
+          0.0,
+          -1.0
+        ],
+        [
+          1.3529737513425438e-18,
+          -0.022095738171765716,
+          -0.999755859375
+        ],
+        [
+          2.705451923027804e-18,
+          -0.04418338291352976,
+          -0.9990234375
+        ],
+        [
+          4.056938632708205e-18,
+          -0.06625483585198286,
+          -0.997802734375
+        ],
+        [
+          5.406937391878535e-18,
+          -0.08830198871451027,
+          -0.99609375
+        ],
+        [
+          -0.033791708125932206,
+          -0.08158040005337866,
+          -0.99609375
+        ],
+        [
+          -0.06243893501228819,
+          -0.062438935012288206,
+          -0.99609375
+        ],
+        [
+          -0.08158040005337866,
+          -0.03379170812593222,
+          -0.99609375
+        ],
+        [
+          -0.08830198871451027,
+          -1.081387478375707e-17,
+          -0.99609375
+        ],
+        [
+          -0.06625483585198286,
+          -8.11387726541641e-18,
+          -0.997802734375
+        ],
+        [
+          -0.04418338291352976,
+          -5.410903846055608e-18,
+          -0.9990234375
+        ],
+        [
+          -0.022095738171765716,
+          -2.7059475026850875e-18,
+          -0.999755859375
+        ]
+      ],
+      "assert_no_negative_zero": true
+    },
+    {
+      "category": "equator_touching",
+      "description": "Equator-touching southern zone (segments_per_edge=1)",
+      "code": "79",
+      "segments_per_edge": 1,
+      "expected": [
+        [
+          0.8992184106211348,
+          0.0,
+          -0.4375
+        ],
+        [
+          0.9238795325112867,
+          0.3826834323650898,
+          0.0
+        ],
+        [
+          1.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "assert_no_negative_zero": true
+    },
+    {
+      "category": "equator_touching",
+      "description": "Equator-touching southern zone (segments_per_edge=2)",
+      "code": "79",
+      "segments_per_edge": 2,
+      "expected": [
+        [
+          0.8992184106211348,
+          0.0,
+          -0.4375
+        ],
+        [
+          0.9477725278808967,
+          0.21632289469507107,
+          -0.234375
+        ],
+        [
+          0.9238795325112867,
+          0.3826834323650898,
+          0.0
+        ],
+        [
+          0.9807852804032304,
+          0.19509032201612825,
+          0.0
+        ],
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.9721462643938925,
+          0.0,
+          -0.234375
+        ]
+      ],
+      "assert_no_negative_zero": true
+    },
+    {
+      "category": "equator_touching",
+      "description": "Equator-touching southern zone (segments_per_edge=4)",
+      "code": "79",
+      "segments_per_edge": 4,
+      "expected": [
+        [
+          0.8992184106211348,
+          0.0,
+          -0.4375
+        ],
+        [
+          0.9336247393307991,
+          0.11336256743491167,
+          -0.33984375
+        ],
+        [
+          0.9477725278808967,
+          0.21632289469507107,
+          -0.234375
+        ],
+        [
+          0.9440577626892541,
+          0.30674296147930963,
+          -0.12109375
+        ],
+        [
+          0.9238795325112867,
+          0.3826834323650898,
+          0.0
+        ],
+        [
+          0.9569403357322088,
+          0.29028467725446233,
+          0.0
+        ],
+        [
+          0.9807852804032304,
+          0.19509032201612825,
+          0.0
+        ],
+        [
+          0.9951847266721969,
+          0.0980171403295606,
+          0.0
+        ],
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.9926410749666454,
+          0.0,
+          -0.12109375
+        ],
+        [
+          0.9721462643938925,
+          0.0,
+          -0.234375
+        ],
+        [
+          0.9404819113549913,
+          0.0,
+          -0.33984375
+        ]
+      ],
+      "assert_no_negative_zero": true
+    },
+    {
+      "category": "antimeridian",
+      "description": "Antimeridian non-polar p=4 (segments_per_edge=1)",
+      "code": "4fff",
+      "segments_per_edge": 1,
+      "expected": [
+        [
+          -0.9995192027592155,
+          1.2240579923453875e-16,
+          0.031005859375
+        ],
+        [
+          -0.9996988186962042,
+          0.024541228522912326,
+          0.0
+        ],
+        [
+          -1.0,
+          1.2246467991473532e-16,
+          0.0
+        ]
+      ],
+      "assert_no_negative_zero": true
+    },
+    {
+      "category": "antimeridian",
+      "description": "Antimeridian non-polar p=4 (segments_per_edge=2)",
+      "code": "4fff",
+      "segments_per_edge": 2,
+      "expected": [
+        [
+          -0.9995192027592155,
+          1.2240579923453875e-16,
+          0.031005859375
+        ],
+        [
+          -0.9998023948162011,
+          0.01236666155967732,
+          0.01556396484375
+        ],
+        [
+          -0.9996988186962042,
+          0.024541228522912326,
+          0.0
+        ],
+        [
+          -0.9999247018391445,
+          0.012271538285720007,
+          0.0
+        ],
+        [
+          -1.0,
+          1.2246467991473532e-16,
+          0.0
+        ],
+        [
+          -0.9998788741634371,
+          1.2244984627793125e-16,
+          0.01556396484375
+        ]
+      ],
+      "assert_no_negative_zero": true
+    },
+    {
+      "category": "antimeridian",
+      "description": "Antimeridian non-polar p=4 (segments_per_edge=4)",
+      "code": "4fff",
+      "segments_per_edge": 4,
+      "expected": [
+        [
+          -0.9995192027592155,
+          1.2240579923453875e-16,
+          0.031005859375
+        ],
+        [
+          -0.9997092455995406,
+          0.006206955687087314,
+          0.0233001708984375
+        ],
+        [
+          -0.9998023948162011,
+          0.01236666155967732,
+          0.01556396484375
+        ],
+        [
+          -0.9997988567013604,
+          0.018478343219871986,
+          0.0077972412109375
+        ],
+        [
+          -0.9996988186962042,
+          0.024541228522912326,
+          0.0
+        ],
+        [
+          -0.9998305817958234,
+          0.018406729905804657,
+          0.0
+        ],
+        [
+          -0.9999247018391445,
+          0.012271538285720007,
+          0.0
+        ],
+        [
+          -0.9999811752826011,
+          0.006135884649154355,
+          0.0
+        ],
+        [
+          -1.0,
+          1.2246467991473532e-16,
+          0.0
+        ],
+        [
+          -0.9999696010527014,
+          1.2246095711738466e-16,
+          0.0077972412109375
+        ],
+        [
+          -0.9998788741634371,
+          1.2244984627793125e-16,
+          0.01556396484375
+        ],
+        [
+          -0.9997285141657728,
+          1.224314324889453e-16,
+          0.0233001708984375
+        ]
+      ],
+      "assert_no_negative_zero": true
+    },
+    {
+      "category": "antimeridian",
+      "description": "Antimeridian non-polar south p=4 (segments_per_edge=1)",
+      "code": "8fff",
+      "segments_per_edge": 1,
+      "expected": [
+        [
+          -0.9995192027592155,
+          1.2240579923453875e-16,
+          -0.031005859375
+        ],
+        [
+          -1.0,
+          1.2246467991473532e-16,
+          0.0
+        ],
+        [
+          -0.9996988186962042,
+          0.024541228522912326,
+          0.0
+        ]
+      ],
+      "assert_no_negative_zero": true
+    },
+    {
+      "category": "antimeridian",
+      "description": "Antimeridian non-polar south p=4 (segments_per_edge=2)",
+      "code": "8fff",
+      "segments_per_edge": 2,
+      "expected": [
+        [
+          -0.9995192027592155,
+          1.2240579923453875e-16,
+          -0.031005859375
+        ],
+        [
+          -0.9998788741634371,
+          1.2244984627793125e-16,
+          -0.01556396484375
+        ],
+        [
+          -1.0,
+          1.2246467991473532e-16,
+          0.0
+        ],
+        [
+          -0.9999247018391445,
+          0.012271538285720007,
+          0.0
+        ],
+        [
+          -0.9996988186962042,
+          0.024541228522912326,
+          0.0
+        ],
+        [
+          -0.9998023948162011,
+          0.01236666155967732,
+          -0.01556396484375
+        ]
+      ],
+      "assert_no_negative_zero": true
+    },
+    {
+      "category": "antimeridian",
+      "description": "Antimeridian non-polar south p=4 (segments_per_edge=4)",
+      "code": "8fff",
+      "segments_per_edge": 4,
+      "expected": [
+        [
+          -0.9995192027592155,
+          1.2240579923453875e-16,
+          -0.031005859375
+        ],
+        [
+          -0.9997285141657728,
+          1.224314324889453e-16,
+          -0.0233001708984375
+        ],
+        [
+          -0.9998788741634371,
+          1.2244984627793125e-16,
+          -0.01556396484375
+        ],
+        [
+          -0.9999696010527014,
+          1.2246095711738466e-16,
+          -0.0077972412109375
+        ],
+        [
+          -1.0,
+          1.2246467991473532e-16,
+          0.0
+        ],
+        [
+          -0.9999811752826011,
+          0.006135884649154355,
+          0.0
+        ],
+        [
+          -0.9999247018391445,
+          0.012271538285720007,
+          0.0
+        ],
+        [
+          -0.9998305817958234,
+          0.018406729905804657,
+          0.0
+        ],
+        [
+          -0.9996988186962042,
+          0.024541228522912326,
+          0.0
+        ],
+        [
+          -0.9997988567013604,
+          0.018478343219871986,
+          -0.0077972412109375
+        ],
+        [
+          -0.9998023948162011,
+          0.01236666155967732,
+          -0.01556396484375
+        ],
+        [
+          -0.9997092455995406,
+          0.006206955687087314,
+          -0.0233001708984375
+        ]
+      ],
+      "assert_no_negative_zero": true
+    },
+    {
+      "category": "precision_16",
+      "description": "Precision 16 zone (segments_per_edge=1)",
+      "code": "1a4c9e2b70f384d2",
+      "segments_per_edge": 1,
+      "expected": [
+        [
+          -0.9333338255939964,
+          -0.17287902214500137,
+          0.3146439475093453
+        ],
+        [
+          -0.9333338261322139,
+          -0.1728790220457912,
+          0.3146439459673316
+        ],
+        [
+          -0.9333338258267189,
+          -0.17287902369508812,
+          0.3146439459673316
+        ]
+      ],
+      "assert_no_negative_zero": true
+    },
+    {
+      "category": "precision_16",
+      "description": "Precision 16 zone (segments_per_edge=2)",
+      "code": "1a4c9e2b70f384d2",
+      "segments_per_edge": 2,
+      "expected": [
+        [
+          -0.9333338255939964,
+          -0.17287902214500137,
+          0.3146439475093453
+        ],
+        [
+          -0.9333338258631053,
+          -0.17287902209539607,
+          0.3146439467383385
+        ],
+        [
+          -0.9333338261322139,
+          -0.1728790220457912,
+          0.3146439459673316
+        ],
+        [
+          -0.9333338259794663,
+          -0.17287902287044007,
+          0.3146439459673316
+        ],
+        [
+          -0.9333338258267189,
+          -0.17287902369508812,
+          0.3146439459673316
+        ],
+        [
+          -0.9333338257103576,
+          -0.17287902292004495,
+          0.3146439467383385
+        ]
+      ],
+      "assert_no_negative_zero": true
+    },
+    {
+      "category": "precision_16",
+      "description": "Precision 16 zone (segments_per_edge=4)",
+      "code": "1a4c9e2b70f384d2",
+      "segments_per_edge": 4,
+      "expected": [
+        [
+          -0.9333338255939964,
+          -0.17287902214500137,
+          0.3146439475093453
+        ],
+        [
+          -0.9333338257285507,
+          -0.17287902212019873,
+          0.3146439471238419
+        ],
+        [
+          -0.9333338258631053,
+          -0.17287902209539607,
+          0.3146439467383385
+        ],
+        [
+          -0.9333338259976593,
+          -0.17287902207059383,
+          0.3146439463528351
+        ],
+        [
+          -0.9333338261322139,
+          -0.1728790220457912,
+          0.3146439459673316
+        ],
+        [
+          -0.9333338260558401,
+          -0.17287902245811562,
+          0.3146439459673316
+        ],
+        [
+          -0.9333338259794663,
+          -0.17287902287044007,
+          0.3146439459673316
+        ],
+        [
+          -0.9333338259030926,
+          -0.1728790232827645,
+          0.3146439459673316
+        ],
+        [
+          -0.9333338258267189,
+          -0.17287902369508812,
+          0.3146439459673316
+        ],
+        [
+          -0.9333338257685381,
+          -0.17287902330756674,
+          0.3146439463528351
+        ],
+        [
+          -0.9333338257103576,
+          -0.17287902292004495,
+          0.3146439467383385
+        ],
+        [
+          -0.933333825652177,
+          -0.17287902253252277,
+          0.3146439471238419
+        ]
+      ],
+      "assert_no_negative_zero": true
+    },
+    {
+      "category": "formatted_input",
+      "description": "Formatted uppercase input (segments_per_edge=1)",
+      "code": "  1A-4C  ",
+      "segments_per_edge": 1,
+      "expected": [
+        [
+          -0.9250767301324682,
+          -0.16952660249458848,
+          0.33984375
+        ],
+        [
+          -0.9343830789389151,
+          -0.16793146200359346,
+          0.314208984375
+        ],
+        [
+          -0.9289963639385707,
+          -0.19554659272650615,
+          0.314208984375
+        ]
+      ],
+      "assert_no_negative_zero": true
+    },
+    {
+      "category": "formatted_input",
+      "description": "Formatted uppercase input (segments_per_edge=2)",
+      "code": "  1A-4C  ",
+      "segments_per_edge": 2,
+      "expected": [
+        [
+          -0.9250767301324682,
+          -0.16952660249458848,
+          0.33984375
+        ],
+        [
+          -0.9298076467709,
+          -0.16873521041673328,
+          0.32708740234375
+        ],
+        [
+          -0.9343830789389151,
+          -0.16793146200359346,
+          0.314208984375
+        ],
+        [
+          -0.9317920293154547,
+          -0.18175898393812082,
+          0.314208984375
+        ],
+        [
+          -0.9289963639385707,
+          -0.19554659272650615,
+          0.314208984375
+        ],
+        [
+          -0.9271794242880024,
+          -0.18262570028609462,
+          0.32708740234375
+        ]
+      ],
+      "assert_no_negative_zero": true
+    },
+    {
+      "category": "formatted_input",
+      "description": "Formatted uppercase input (segments_per_edge=4)",
+      "code": "  1A-4C  ",
+      "segments_per_edge": 4,
+      "expected": [
+        [
+          -0.9250767301324682,
+          -0.16952660249458848,
+          0.33984375
+        ],
+        [
+          -0.9274614546311376,
+          -0.16913244185327142,
+          0.3334808349609375
+        ],
+        [
+          -0.9298076467709,
+          -0.16873521041673328,
+          0.32708740234375
+        ],
+        [
+          -0.9321149689088457,
+          -0.16833489000295934,
+          0.3206634521484375
+        ],
+        [
+          -0.9343830789389151,
+          -0.16793146200359346,
+          0.314208984375
+        ],
+        [
+          -0.9331131677121295,
+          -0.17485002253436102,
+          0.314208984375
+        ],
+        [
+          -0.9317920293154547,
+          -0.18175898393812082,
+          0.314208984375
+        ],
+        [
+          -0.9304197362783367,
+          -0.18865796691839282,
+          0.314208984375
+        ],
+        [
+          -0.9289963639385707,
+          -0.19554659272650615,
+          0.314208984375
+        ],
+        [
+          -0.928123302887033,
+          -0.18910865949054628,
+          0.3206634521484375
+        ],
+        [
+          -0.9271794242880024,
+          -0.18262570028609462,
+          0.32708740234375
+        ],
+        [
+          -0.9261641111906277,
+          -0.17609818811172026,
+          0.3334808349609375
+        ]
+      ],
+      "assert_no_negative_zero": true
+    }
+  ],
+  "shared_edge_pairs": [
+    {
+      "a": "3a",
+      "b": "3b",
+      "segments_per_edge": 4,
+      "description": "Same-parent west/east edge"
+    },
+    {
+      "a": "3a",
+      "b": "34",
+      "segments_per_edge": 4,
+      "description": "Same-parent base edge (3a <-> 34)"
+    },
+    {
+      "a": "1",
+      "b": "2",
+      "segments_per_edge": 4,
+      "description": "Octant meridian shared edge"
+    },
+    {
+      "a": "1",
+      "b": "5",
+      "segments_per_edge": 4,
+      "description": "Equator shared edge"
+    },
+    {
+      "a": "4",
+      "b": "1",
+      "segments_per_edge": 4,
+      "description": "Antimeridian shared edge (in xyz)"
+    },
+    {
+      "a": "2b5c",
+      "b": "2b5b",
+      "segments_per_edge": 4,
+      "description": "Higher-precision west edge"
+    },
+    {
+      "a": "2b5c",
+      "b": "2b5d",
+      "segments_per_edge": 4,
+      "description": "Higher-precision east edge"
+    },
+    {
+      "a": "2b5c",
+      "b": "2b56",
+      "segments_per_edge": 4,
+      "description": "Higher-precision base edge"
+    }
+  ]
+}
