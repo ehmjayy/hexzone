@@ -65,9 +65,9 @@ Provide an open, compact, hierarchical base-16 coordinate coding system built on
 
 [SPEC.md](SPEC.md) and every conforming implementation are considered ready for v1 when:
 
-- **V-1:** All core decisions in the Decisions Log (§7) and open questions (§8) are resolved and reflected in [SPEC.md](SPEC.md). *(All 11 decisions resolved; no open questions pending.)*
-- **V-2:** Shared, language-agnostic cases in `test-vectors/` cover poles, equator/meridian crossings, exact boundary points, random points across precision levels `1–16`, invalid inputs, and explicit tolerances for floating-point outputs.
-- **V-3:** Reference implementation passes all canonical test vectors and property checks (exact prefix containment, monotonic precision, decoded point falling inside its own encoded zone, outward CCW winding for `bounds`/`boundary`, and neighbor symmetry).
+- **V-1:** *(Complete)* All core decisions in the Decisions Log (§7) and open questions (§8) are resolved and reflected in [SPEC.md](SPEC.md). *(All 11 decisions resolved; no open questions pending.)*
+- **V-2:** *(Complete)* Shared, language-agnostic cases in [test-vectors/](test-vectors/README.md) cover poles, equator/meridian crossings, exact boundary points, random points across precision levels `1–16`, invalid inputs, and explicit tolerances for floating-point outputs.
+- **V-3:** *(Complete — Python reference)* [implementations/python/](implementations/python/README.md) passes all canonical test vectors and property checks (39/39 stdlib `unittest` tests: exact prefix containment, monotonic precision, decoded point falling inside its own encoded zone, outward CCW winding for `bounds`/`boundary`, and neighbor symmetry). Cross-language Node.js verification is checked via `node test-vectors/verify.mjs` prior to final v1.0 sign-off.
 
 ## 7. Decisions Log (Resolved for SPEC.md)
 

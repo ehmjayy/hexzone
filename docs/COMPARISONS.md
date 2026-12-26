@@ -8,7 +8,7 @@ Internal design notes comparing Hexzone against related hierarchical spatial ind
 
 Hexzone shares the same core geometry concept as **HTM** (Hierarchical Triangular Mesh) and **QTM** (Quaternary Triangular Mesh, Geoffrey Dutton): an octahedron of 8 spherical triangles subdivided recursively into 4 child triangles from edge midpoints.
 
-| Property | HTM | QTM (Dutton) | Hexzone (Draft) |
+| Property | HTM | QTM (Dutton) | Hexzone (v1.0) |
 | --- | --- | --- | --- |
 | Primary origin | Astronomy (SDSS sky survey) | Global geospatial data, geodesy, GIS | General-purpose global positioning |
 | Base shape | Octahedron (8 spherical triangles) | Octahedron (8 spherical triangles) | Octahedron (8 spherical triangles) |
@@ -29,7 +29,7 @@ Hexzone shares the same core geometry concept as **HTM** (Hierarchical Triangula
 
 | System | Base Geometry | Encoding / Base | Exact Parent–Child Containment | Polar & Antimeridian Behavior | Zone Area Uniformity | Implementation Complexity |
 | --- | --- | --- | --- | --- | --- | --- |
-| **Hexzone (Draft)** | Octahedron (triangles) | Base 16 (hex string) | Yes | Clean (poles are vertices; edges align with meridians) | Equal-area (closed-form unit sphere; ~±0.67% on WGS84) | Low (goal) |
+| **Hexzone (v1.0)** | Octahedron (triangles) | Base 16 (hex string) | Yes | Clean (poles are vertices; edges align with meridians) | Equal-area (closed-form unit sphere; ~±0.67% on WGS84) | Low |
 | **HTM** | Octahedron (triangles) | Base 4 (or integer ID) | Yes | Clean | Unequal (~2× variation) | Low–medium |
 | **QTM** | Octahedron (triangles) | Base 4 | Yes | Clean | Unequal (~2× variation, depending on variant) | Low–medium |
 | **S2 (Google)** | Cube (quads) | Base 16 cell token (64-bit) | Yes | Clean | Very good (quadratic warp) | High (large reference library) |
