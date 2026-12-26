@@ -1,6 +1,6 @@
 # Hexzone Conceptual Examples
 
-> **Illustrative / Non-Normative:** Sample codes in this document are **placeholders** to build intuition. All v1 design decisions are agreed upon in [SPEC.md](../SPEC.md) (check [SPEC.md](../SPEC.md) and `test-vectors/` rather than these mock codes for exact vectors).
+> **Illustrative / Non-Normative:** Sample codes in this document are **placeholders** to build intuition. The normative v1.0 specification lives in [SPEC.md](../SPEC.md) (check [SPEC.md](../SPEC.md) and [test-vectors/](../test-vectors/README.md) rather than these mock codes for exact vectors).
 
 ## 1. Precision 1: The 8 Octants
 
