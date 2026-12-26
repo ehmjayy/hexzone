@@ -1,9 +1,9 @@
 # Hexzone
 
-A layered base-16 (hexadecimal) geographical coordinate system built on a spherical octahedron.
+A layered base-16 (hexadecimal) coordinate system built on a spherical octahedron — focused on Earth (WGS84), and usable on any globe or sphere.
 
-- **Top level (depth 0):** 8 spherical triangles (4 northern hemisphere, 4 southern hemisphere).
-- **Subdivision:** Each spherical triangle divides into 16 sub-triangles per level of depth.
+- **Top level (precision 1):** 8 spherical triangles (4 northern hemisphere, 4 southern hemisphere).
+- **Subdivision:** Each spherical triangle divides into 16 sub-triangles per level of precision.
 - **Progressive precision:** Appending hexadecimal characters refines the zone and increases accuracy.
 
 ## Repository Layout

@@ -1,6 +1,6 @@
 # Prior Art & System Comparisons
 
-Internal design notes comparing Hexzone against related hierarchical spatial indexing systems, clarifying lineage from HTM and QTM, and estimating cell granularity by code length.
+Internal design notes comparing Hexzone against related hierarchical spatial indexing systems, clarifying lineage from HTM and QTM, and estimating zone granularity by code length.
 
 > **Note:** Summaries of prior systems are reference background and should be verified against primary papers/specifications before making formal claims in public documentation or `SPEC.md`.
 
@@ -14,22 +14,22 @@ Hexzone shares the same core geometry concept as **HTM** (Hierarchical Triangula
 | Base shape | Octahedron (8 spherical triangles) | Octahedron (8 spherical triangles) | Octahedron (8 spherical triangles) |
 | Split per level | 4 children (edge midpoints) | 4 children (edge midpoints) | 16 children (two 4-way splits per digit) |
 | Digit base | Base 4 | Base 4 | Base 16 (hexadecimal) |
-| Child numbering | `0–2` corners, `3` center | `0` center, `1–3` corners | TBD |
-| Face labels | `N0–N3`, `S0–S3` | `1–8` | TBD |
+| Child numbering | `0–2` corners, `3` center | `0` center, `1–3` corners | Row-major `r² + c`, vertical mirror |
+| Root face / octant labels | `N0–N3`, `S0–S3` | `1–8` | `1–8` |
 | Prefix containment | Exact | Exact | Exact |
 
 ### How to describe the relationship accurately
 
-- **Sibling/variant, not an abstraction layer.** Hexzone does not sit on top of HTM/QTM; it uses the same octahedral-triangle idea and packs two subdivision rounds (`4 × 4 = 16`) into each hex digit, making a depth-$n$ Hexzone code the same resolution as a depth-$2n$ HTM/QTM code at half the string length.
+- **Sibling/variant, not an abstraction layer.** Hexzone does not sit on top of HTM/QTM; it uses the same octahedral-triangle idea and packs two subdivision rounds (`4 × 4 = 16`) into each hex digit, making a precision-$n$ Hexzone code the same resolution as a depth-$2(n-1)$ HTM/QTM code at roughly half the string length.
 - **Avoid claiming QTM is for astronomy.** Contrasting "global positioning rather than astronomy" is accurate for HTM, but Dutton specifically created QTM for Earth/geospatial data.
-- **Geometry caveat.** Hexzone is only geometrically identical to HTM/QTM if it chooses great-circle midpoint subdivision. If Hexzone instead projects onto a flat octahedron with an equal-area mapping, it shares only the *topology*, not the cell boundaries or areas.
+- **Geometry caveat.** Because Hexzone uses a closed-form equal-area projection onto each octant rather than great-circle midpoint subdivision, it shares only the *topology* with HTM/QTM, not the exact zone boundaries or areas.
 - **Specific framing over vague labels.** Instead of describing Hexzone simply as "more approachable," tie that claim to concrete properties: compact codes, exact prefix containment, progressive single-character refinement, and a minimal specification implementable across languages without heavy libraries.
 
 ## 2. Comparison with Broader Spatial Indexing Systems
 
-| System | Base Geometry | Encoding / Base | Exact Parent–Child Containment | Polar & Antimeridian Behavior | Cell Area Uniformity | Implementation Complexity |
+| System | Base Geometry | Encoding / Base | Exact Parent–Child Containment | Polar & Antimeridian Behavior | Zone Area Uniformity | Implementation Complexity |
 | --- | --- | --- | --- | --- | --- | --- |
-| **Hexzone (Draft)** | Octahedron (triangles) | Base 16 (hex string) | Yes | Clean (poles are vertices; edges align with meridians) | Depends on projection (equal-area if projected; ~2× variation if great-circle) | Low (goal) |
+| **Hexzone (Draft)** | Octahedron (triangles) | Base 16 (hex string) | Yes | Clean (poles are vertices; edges align with meridians) | Equal-area (closed-form unit sphere; ~±0.67% on WGS84) | Low (goal) |
 | **HTM** | Octahedron (triangles) | Base 4 (or integer ID) | Yes | Clean | Unequal (~2× variation) | Low–medium |
 | **QTM** | Octahedron (triangles) | Base 4 | Yes | Clean | Unequal (~2× variation, depending on variant) | Low–medium |
 | **S2 (Google)** | Cube (quads) | Base 16 cell token (64-bit) | Yes | Clean | Very good (quadratic warp) | High (large reference library) |
@@ -46,14 +46,14 @@ S2 is the system Hexzone is most likely to be compared against in practice: it a
 
 what3words is worth noting because people evaluating everyday location codes often bring it up alongside Plus Codes, even though it sits at the opposite end of almost every design axis:
 
-- **No hierarchy or progressive precision:** adjacent cells have unrelated words (deliberately shuffled), and every square is a fixed ~3m × 3m (~9 m²) — closest to a **12-character Hexzone code** (~3.6 m²), compared to 11 characters at ~58 m².
+- **No hierarchy or progressive precision:** adjacent squares have unrelated words (deliberately shuffled), and every square is a fixed ~3m × 3m (~9 m²) — closest to a **12-character Hexzone code** (~3.6 m²), compared to 11 characters at ~58 m².
 - **Closed and language-dependent:** the algorithm is proprietary rather than an open math spec, and each language uses a separate word list. It also trades mathematical compactness for plural, homophone, and spelling ambiguity.
 - **Fair acknowledgment:** three common words are easier to speak aloud or remember briefly than an 11–12 character hex string. Hexzone competes on hierarchy, openness, universality, and simplicity rather than spoken memorability.
 
 ### Other trade-offs to keep in mind
 
-- **Hex step size:** Because base-16 divides cell area by **16** (and edge length by **4**) per character, resolution jumps are fairly coarse compared to base-4 (4× area) or base-2 (2× area)—for example, jumping directly from ~928 m² to ~58 m².
-- **Inverted triangles:** Under an octahedral triangular grid, alternating sub-triangles are inverted, so mapping integer grid coordinates `(i, j)` to cell digits requires a small orientation rule or lookup table rather than a naive bit-interleave.
+- **Hex step size:** Because base-16 divides zone area by **16** (and edge length by **4**) per character, resolution jumps are fairly coarse compared to base-4 (4× area) or base-2 (2× area)—for example, jumping directly from ~928 m² to ~58 m².
+- **Inverted triangles:** Under an octahedral triangular grid, alternating sub-triangles are inverted; Hexzone handles this with a closed-form vertical-mirror rule per level rather than a lookup table or orientation state machine.
 
 ## 3. Where Hexzone Fits
 
@@ -61,32 +61,35 @@ If the goal were solely to adopt an existing production geo-index, S2, H3, or Pl
 
 1. **Simple, self-contained specification** — straightforward to implement natively across languages from canonical test vectors, without porting a large geometry library like S2 or H3.
 2. **Global consistency and exact nesting** — no polar distortion or antimeridian seam (unlike Geohash/Plus Codes) and exact prefix-based parent–child containment (unlike H3).
-3. **Natural Earth alignment** — an octahedron aligns its vertices with the poles and equator/meridian crossings, so the root face naturally encodes hemisphere and quadrant.
+3. **Natural spherical alignment** — an octahedron aligns its vertices with the poles and equator/meridian crossings, so the octant naturally encodes hemisphere and quadrant on Earth or any other globe.
 4. **Compact, progressive hex codes** — shorter than base-4 HTM/QTM strings, with monotonic precision as hex digits are appended.
 
 ## 4. Estimated Granularity by Character Count
 
 Assumes:
-- Character 1 is the root face (`depth 0`), and each subsequent hex digit increments `depth` by 1.
-- Earth mean radius $R = 6{,}371.0088\text{ km}$, surface area $4\pi R^2 \approx 510{,}065{,}881\text{ km}^2$, and root face area $A_0 \approx 63{,}758{,}235\text{ km}^2$.
-- Roughly equal-area cells at each depth ($A_d = A_0 / 16^d$).
-- Edge length at depth 0 is the quarter-circumference $\frac{\pi}{2} R \approx 10{,}008\text{ km}$. For deeper levels, edge length is approximated via a flat equilateral triangle of equivalent area: $s \approx \sqrt{4A / \sqrt{3}} \approx 1.52\sqrt{A}$.
+- Character 1 is the octant (`precision 1`), so `precision` equals the canonical character count.
+- Earth mean radius $R = 6{,}371.0088\text{ km}$, surface area $4\pi R^2 \approx 510{,}065{,}881\text{ km}^2$, and octant area $A_1 \approx 63{,}758{,}235\text{ km}^2$. *(Earth values shown; for any other globe of radius $R$, area scales as $R^2$ and edge length as $R$.)*
+- Roughly equal-area zones at each precision level ($A_p = A_1 / 16^{p-1}$).
+- Edge length at precision 1 is the quarter-circumference $\frac{\pi}{2} R \approx 10{,}008\text{ km}$. For higher precision levels, edge length is approximated via a flat equilateral triangle of equivalent area: $s \approx \sqrt{4A / \sqrt{3}} \approx 1.52\sqrt{A}$.
 
-| Total Chars | Depth | Approx. Area | Approx. Edge Length | Typical Scale |
-| ---: | ---: | ---: | ---: | --- |
-| 1 | 0 | 63,758,235 km² | ~10,008 km | Hemisphere quadrant |
-| 2 | 1 | 3,984,890 km² | ~3,034 km | Sub-continent / large country |
-| 3 | 2 | 249,056 km² | ~758 km | Country / large state |
-| 4 | 3 | 15,566 km² | ~190 km | Region / small state |
-| 5 | 4 | 972.9 km² | ~47.4 km | **Large city / metro area** |
-| 6 | 5 | 60.8 km² | ~11.9 km | **Average city / large borough** |
-| 7 | 6 | 3.80 km² | ~2.96 km | **Neighborhood / district** |
-| 8 | 7 | 0.24 km² (23.8 ha) | ~741 m | **Small neighborhood / several blocks** |
-| 9 | 8 | 14,845 m² (1.48 ha) | ~185 m | City block / large complex |
-| 10 | 9 | 928 m² | ~46.3 m | **Large building** (office, apartment, warehouse) |
-| 11 | 10 | 58.0 m² | ~11.6 m | **House / small building** |
-| 12 | 11 | 3.62 m² | ~2.89 m | Room / front door / parking spot |
-| 13 | 12 | 0.23 m² | ~0.72 m | Sub-meter patch |
+| Precision (Chars) | Approx. Area | Approx. Edge Length | Typical Scale |
+| ---: | ---: | ---: | --- |
+| 1 | 63,758,235 km² | ~10,008 km | Hemisphere quadrant |
+| 2 | 3,984,890 km² | ~3,034 km | Sub-continent / large country |
+| 3 | 249,056 km² | ~758 km | Country / large state |
+| 4 | 15,566 km² | ~190 km | Region / small state |
+| 5 | 972.9 km² | ~47.4 km | **Large city / metro area** |
+| 6 | 60.8 km² | ~11.9 km | **Average city / large borough** |
+| 7 | 3.80 km² | ~2.96 km | **Neighborhood / district** |
+| 8 | 0.24 km² (23.8 ha) | ~741 m | **Small neighborhood / several blocks** |
+| 9 | 14,845 m² (1.48 ha) | ~185 m | City block / large complex |
+| 10 | 928 m² | ~46.3 m | **Large building** (office, apartment, warehouse) |
+| 11 | 58.0 m² | ~11.6 m | **House / small building** |
+| 12 | 3.62 m² | ~2.89 m | Room / front door / parking spot |
+| 13 | 0.23 m² | ~0.72 m | Sub-meter patch |
+| 14 | 141.6 cm² | ~18.1 cm | Textbook / floor tile *(extended precision)* |
+| 15 | 8.85 cm² | ~4.52 cm | Cup / coaster *(extended precision)* |
+| 16 | 0.55 cm² | ~1.13 cm | Fingertip / stamp *(extended precision; `uint64` boundary)* |
 
 ### Rules of thumb
 
@@ -95,4 +98,4 @@ Assumes:
 - **Building:** 9–10 chars
 - **House:** 10–11 chars (11 chars lands reliably inside a single house footprint; 10 chars covers a large house with yard or a commercial building)
 
-*(If Hexzone uses great-circle midpoint subdivision instead of an equal-area projection, individual cell areas and edge lengths at a given depth will vary around these averages—up to roughly 2× in area—with equatorial and corner cells differing from central ones.)*
+*(If Hexzone uses great-circle midpoint subdivision instead of an equal-area projection, individual zone areas and edge lengths at a given precision will vary around these averages—up to roughly 2× in area—with equatorial and corner zones differing from central ones.)*
