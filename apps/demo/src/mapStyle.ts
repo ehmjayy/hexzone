@@ -1,8 +1,42 @@
-import type { StyleSpecification } from "maplibre-gl";
+import type { SkySpecification, StyleSpecification } from "maplibre-gl";
 
-export const OPENFREEMAP_POSITRON_STYLE = "https://tiles.openfreemap.org/styles/positron";
+export const OPENFREEMAP_DARK_STYLE = "https://tiles.openfreemap.org/styles/dark";
 
 export const OPENFREEMAP_FONT_STACK = ["Noto Sans Regular"];
+
+/**
+ * Shared Earth-inspired dark palette (ocean blues, coastal greens, cloud white)
+ * for MapLibre layers, globe sky, and offline fallback styling.
+ */
+export const MAP_PALETTE = {
+  canvas: "#0b1218",
+  graticuleMajor: "#6f8e9f",
+  graticuleMinor: "#4a6778",
+  gridFill: "#4b9cd3",
+  gridLine: "#b4cbd8",
+  selectedFill: "#2fb88c",
+  selectedLine: "#58d6ad",
+  edgeFill: "#4b9cd3",
+  edgeLine: "#6cb6e8",
+  vertexFill: "#8ab4c9",
+  vertexLine: "#a7cadb",
+  parentFill: "#edf4f7",
+  parentLine: "#f2f6f8",
+  hoverFill: "#e4eff5",
+  hoverLine: "#f2f6f8",
+  labelText: "#f0f5f7",
+  labelHalo: "rgba(11, 18, 24, 0.92)",
+} as const;
+
+export const HEXZONE_GLOBE_SKY: SkySpecification = {
+  "sky-color": "#0b1218",
+  "horizon-color": "#1d3a4d",
+  "fog-color": "#132633",
+  "sky-horizon-blend": 0.55,
+  "horizon-fog-blend": 0.65,
+  "fog-ground-blend": 0.5,
+  "atmosphere-blend": ["interpolate", ["linear"], ["zoom"], 0, 0.72, 6, 0.25, 10, 0],
+};
 
 interface GraticuleLine {
   type: "Feature";
@@ -77,7 +111,7 @@ export function createFallbackStyle(): StyleSpecification {
         id: "background",
         type: "background",
         paint: {
-          "background-color": "#e9eff5",
+          "background-color": MAP_PALETTE.canvas,
         },
       },
       {
@@ -86,9 +120,9 @@ export function createFallbackStyle(): StyleSpecification {
         source: "hexzone-fallback-graticule",
         filter: ["==", ["get", "kind"], "parallel"],
         paint: {
-          "line-color": "#94a3b8",
+          "line-color": MAP_PALETTE.graticuleMinor,
           "line-width": 0.75,
-          "line-opacity": 0.45,
+          "line-opacity": 0.42,
           "line-dasharray": [3, 3],
         },
       },
@@ -98,9 +132,9 @@ export function createFallbackStyle(): StyleSpecification {
         source: "hexzone-fallback-graticule",
         filter: ["in", ["get", "kind"], ["literal", ["equator", "meridian"]]],
         paint: {
-          "line-color": "#64748b",
+          "line-color": MAP_PALETTE.graticuleMajor,
           "line-width": 1.0,
-          "line-opacity": 0.45,
+          "line-opacity": 0.48,
         },
       },
     ],

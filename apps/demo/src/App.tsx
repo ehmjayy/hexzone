@@ -22,8 +22,10 @@ import {
   computeViewportGrid,
 } from "./viewportGrid.ts";
 import {
+  HEXZONE_GLOBE_SKY,
+  MAP_PALETTE,
+  OPENFREEMAP_DARK_STYLE,
   OPENFREEMAP_FONT_STACK,
-  OPENFREEMAP_POSITRON_STYLE,
   createFallbackStyle,
 } from "./mapStyle.ts";
 import { parseSearchInput } from "./search.ts";
@@ -138,8 +140,8 @@ function ensureOverlayLayers(map: MapLibreMap): void {
       type: "fill",
       source: GRID_SOURCE_ID,
       paint: {
-        "fill-color": "#0f766e",
-        "fill-opacity": 0.03,
+        "fill-color": MAP_PALETTE.gridFill,
+        "fill-opacity": 0.025,
       },
     });
   }
@@ -154,9 +156,9 @@ function ensureOverlayLayers(map: MapLibreMap): void {
         "line-cap": "round",
       },
       paint: {
-        "line-color": "#334155",
+        "line-color": MAP_PALETTE.gridLine,
         "line-width": 0.85,
-        "line-opacity": 0.42,
+        "line-opacity": 0.28,
       },
     });
   }
@@ -171,15 +173,15 @@ function ensureOverlayLayers(map: MapLibreMap): void {
           "match",
           ["get", "role"],
           "selected",
-          "#0d9488",
+          MAP_PALETTE.selectedFill,
           "edge",
-          "#2563eb",
+          MAP_PALETTE.edgeFill,
           "vertex",
-          "#6366f1",
+          MAP_PALETTE.vertexFill,
           "parent",
-          "#d97706",
+          MAP_PALETTE.parentFill,
           "hover",
-          "#0f766e",
+          MAP_PALETTE.hoverFill,
           "transparent",
         ],
         "fill-opacity": [
@@ -188,13 +190,13 @@ function ensureOverlayLayers(map: MapLibreMap): void {
           "selected",
           0.26,
           "edge",
-          0.14,
+          0.16,
           "vertex",
-          0.08,
+          0.09,
           "parent",
-          0.07,
+          0.06,
           "hover",
-          0.15,
+          0.12,
           0,
         ],
       },
@@ -215,16 +217,16 @@ function ensureOverlayLayers(map: MapLibreMap): void {
           "match",
           ["get", "role"],
           "selected",
-          "#0f766e",
+          MAP_PALETTE.selectedLine,
           "edge",
-          "#2563eb",
+          MAP_PALETTE.edgeLine,
           "vertex",
-          "#6366f1",
+          MAP_PALETTE.vertexLine,
           "parent",
-          "#d97706",
+          MAP_PALETTE.parentLine,
           "hover",
-          "#0d9488",
-          "#334155",
+          MAP_PALETTE.hoverLine,
+          MAP_PALETTE.gridLine,
         ],
         "line-width": [
           "match",
@@ -236,25 +238,25 @@ function ensureOverlayLayers(map: MapLibreMap): void {
           "vertex",
           1.15,
           "parent",
-          2.5,
+          2.3,
           "hover",
-          2.0,
+          1.9,
           1.0,
         ],
         "line-opacity": [
           "match",
           ["get", "role"],
           "selected",
-          0.95,
+          0.96,
           "edge",
-          0.8,
+          0.84,
           "vertex",
-          0.55,
+          0.52,
           "parent",
-          0.92,
+          0.9,
           "hover",
-          0.85,
-          0.5,
+          0.78,
+          0.45,
         ],
       },
     });
@@ -277,11 +279,20 @@ function ensureOverlayLayers(map: MapLibreMap): void {
         "text-optional": true,
       },
       paint: {
-        "text-color": "#0f172a",
-        "text-halo-color": "rgba(255, 255, 255, 0.92)",
+        "text-color": MAP_PALETTE.labelText,
+        "text-halo-color": MAP_PALETTE.labelHalo,
         "text-halo-width": 1.6,
       },
     });
+  }
+}
+
+function applyAtmosphere(map: MapLibreMap, projection: ProjectionMode): void {
+  if (typeof map.setSky !== "function") return;
+  try {
+    map.setSky(projection === "globe" ? HEXZONE_GLOBE_SKY : { "atmosphere-blend": 0 });
+  } catch {
+    // Gracefully skip sky styling if unsupported in the current renderer/style.
   }
 }
 
@@ -657,7 +668,7 @@ export function App() {
 
     const map = new maplibregl.Map({
       container,
-      style: OPENFREEMAP_POSITRON_STYLE,
+      style: OPENFREEMAP_DARK_STYLE,
       center: startCenter,
       zoom: startZoom,
       minZoom: 0.8,
@@ -688,6 +699,7 @@ export function App() {
       window.clearTimeout(loadTimer);
       styleReadyRef.current = true;
       map.setProjection({ type: projectionRef.current });
+      applyAtmosphere(map, projectionRef.current);
       ensureOverlayLayers(map);
       if (!usingFallbackRef.current) {
         setBasemapStatus("online");
@@ -793,6 +805,7 @@ export function App() {
     const map = mapRef.current;
     if (!map || !styleReadyRef.current) return;
     map.setProjection({ type: projection });
+    applyAtmosphere(map, projection);
     syncGrid();
   }, [projection]);
 
@@ -879,22 +892,46 @@ export function App() {
           <div className="brand-card">
             <svg
               className="brand-mark"
-              viewBox="0 0 24 24"
+              viewBox="0 0 28 28"
               fill="none"
               aria-hidden="true"
             >
-              <path
-                d="M12 2.5L21 19H3L12 2.5Z"
-                fill="rgba(13, 148, 136, 0.16)"
-                stroke="#0f766e"
-                strokeWidth="1.8"
+              {/* Outer hexagonal globe silhouette */}
+              <polygon
+                points="14,3.5 23.1,8.75 23.1,19.25 14,24.5 4.9,19.25 4.9,8.75"
+                fill="rgba(75, 156, 211, 0.14)"
+                stroke="rgba(108, 182, 232, 0.72)"
+                strokeWidth="1.2"
                 strokeLinejoin="round"
               />
-              <path
-                d="M7.5 10.75H16.5L12 19L7.5 10.75Z"
-                fill="rgba(13, 148, 136, 0.25)"
-                stroke="#0f766e"
-                strokeWidth="1.2"
+              {/* Top-left & bottom-right coastal-green facets */}
+              <polygon
+                points="14,3.5 14,14 4.9,8.75"
+                fill="rgba(47, 184, 140, 0.28)"
+              />
+              <polygon
+                points="14,24.5 23.1,19.25 14,14"
+                fill="rgba(47, 184, 140, 0.34)"
+              />
+              {/* Upper-right ocean-blue facet */}
+              <polygon
+                points="14,3.5 23.1,8.75 14,14"
+                fill="rgba(75, 156, 211, 0.36)"
+              />
+              {/* Inscribed primary triangle */}
+              <polygon
+                points="14,3.5 23.1,19.25 4.9,19.25"
+                fill="rgba(47, 184, 140, 0.18)"
+                stroke="#58d6ad"
+                strokeWidth="1.35"
+                strokeLinejoin="round"
+              />
+              {/* Recursive inner subdivision triangle */}
+              <polygon
+                points="9.45,11.38 18.55,11.38 14,19.25"
+                fill="rgba(75, 156, 211, 0.24)"
+                stroke="#f2f6f8"
+                strokeWidth="1.15"
                 strokeLinejoin="round"
               />
             </svg>
