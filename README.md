@@ -28,7 +28,7 @@ hexzone/
 - All 11 v1 design decisions are resolved in [REQUIREMENTS.md](REQUIREMENTS.md) and codified in [SPEC.md](SPEC.md).
 - Canonical language-agnostic test vectors live in [test-vectors/](test-vectors/README.md).
 - The zero-dependency Python 3.10+ reference implementation in [implementations/python/](implementations/python/README.md) passes 39/39 stdlib `unittest` tests, including all canonical `test-vectors/`.
-- Independent cross-language verification (`node test-vectors/verify.mjs`) is the Phase 3 check run prior to final v1.0 sign-off.
+- Independent cross-language verification (`node test-vectors/verify.mjs`, Node.js `v26.15.1`) passes **3672/3672** checks (0 failed; max deltas `7.105e-15°` lat, `0.000e+0°` lon, `1.110e-16` `xyz`).
 
 ## Quick Start (Python 3.10+)
 
@@ -69,7 +69,7 @@ assert hexzone.from_int(zone_id) == code
   python -m unittest discover -s tests -v
   ```
 
-- **Cross-language verification (Phase 3)** (run from repository root prior to final v1.0 sign-off):
+- **Cross-language verification (Phase 3)** (run from repository root; verified **3672/3672** passing, 0 failed on Node.js `v26.15.1` — max deltas `7.105e-15°` lat vs `1e-12°` tol, `0.000e+0°` lon bit-for-bit, `1.110e-16` `xyz` vs `1e-14` tol):
 
   ```sh
   node test-vectors/verify.mjs
