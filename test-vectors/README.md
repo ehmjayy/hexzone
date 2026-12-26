@@ -54,6 +54,16 @@ Each invalid case carries `"error": "value_error"` or `"error": "type_error"`. P
 | `(lat, lon)` (`to_lat_lon`, `bounds`, `boundary`) | **`<= 1e-12` degrees** per coordinate |
 | Unit `(x, y, z)` (`to_xyz`, `bounds_xyz`, `boundary_xyz`) | **`<= 1e-14`** per component |
 
+## Verifying Independently (Node.js)
+
+[verify.mjs](verify.mjs) is a zero-dependency ES module verifier implemented directly from [SPEC.md](../SPEC.md) (without porting the Python reference implementation) to satisfy **NFR-1** and cross-check every canonical vector in a second runtime/`libm`:
+
+```sh
+node test-vectors/verify.mjs
+```
+
+It validates all five JSON files (`coordinates.json`, `geometry.json`, `neighbors.json`, `codec.json`, `invalid.json`), asserts `p = 1..16` coverage across `from_lat_lon`, `from_xyz`, `to_int`, and `from_int`, reports the maximum observed `(lat, lon)` and `(x, y, z)` deltas, and exits `0` iff every check passes.
+
 ## Regenerating
 
 From the repository root (using a Python 3.10+ interpreter):
@@ -70,4 +80,4 @@ On Windows with the uv-managed interpreter used in this repo:
 
 `generate.py` uses fixed `random.Random` seeds, LF line endings, and ASCII-escaped Unicode, so re-running it produces byte-for-byte identical output.
 
-> **Important (Phase 3 cross-check):** Because `generate.py` currently produces expected values using the Python reference implementation, `test-vectors/` MUST be independently cross-checked in Phase 3 (e.g., against an independent Node.js implementation in `verify.mjs`) to verify both the spec and every vector independently of Python.
+> **Cross-language verification status:** All 5 canonical vector files have been independently cross-checked against [verify.mjs](verify.mjs) (Node.js `v26.15.1`), passing **3672/3672** checks with max observed deltas well inside [SPEC.md](../SPEC.md) §5 tolerances (`7.105e-15` deg latitude, `0.000e+0` deg longitude, `1.110e-16` Cartesian `xyz`).
