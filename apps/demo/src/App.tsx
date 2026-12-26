@@ -1,7 +1,7 @@
-import { useEffect, useRef, useState } from "react";
+import { type FormEvent, type KeyboardEvent, useEffect, useMemo, useRef, useState } from "react";
 import maplibregl from "maplibre-gl";
 import type { GeoJSONSource, Map as MapLibreMap } from "maplibre-gl";
-import { edgeNeighbors, format, fromLatLon, toLatLon, vertexNeighbors } from "hexzone";
+import { format, fromLatLon, toLatLon } from "hexzone";
 import {
   zonesToFeatureCollection,
   zonesToLabelCollection,
@@ -15,6 +15,7 @@ import {
 } from "./hexzoneGeoJson.ts";
 import {
   DEFAULT_MAX_CELLS,
+  MAX_AUTO_PRECISION,
   MAX_PRECISION,
   MIN_PRECISION,
   autoPrecisionForZoom,
@@ -25,6 +26,18 @@ import {
   OPENFREEMAP_POSITRON_STYLE,
   createFallbackStyle,
 } from "./mapStyle.ts";
+import { parseSearchInput } from "./search.ts";
+import {
+  GeocoderError,
+  defaultGeocoder,
+  type GeocodeResult,
+} from "./geocoder.ts";
+import { getZoneInfo } from "./zoneInfo.ts";
+import {
+  parseHashState,
+  serializeHashState,
+  zoomForPrecision,
+} from "./urlState.ts";
 
 const GRID_SOURCE_ID = "hexzone-grid";
 const HIGHLIGHT_SOURCE_ID = "hexzone-highlight";
@@ -48,22 +61,18 @@ const EMPTY_POINTS: GeoJsonFeatureCollection<GeoJsonPoint, ZoneLabelProperties> 
 
 const STYLE_LOAD_TIMEOUT_MS = 6500;
 const MAX_LABEL_CELLS = 240;
+const COPY_FEEDBACK_MS = 1600;
+const EDGE_LABELS = ["W", "E", "B"] as const;
+const EDGE_NAMES = ["West neighbor", "East neighbor", "Base neighbor"] as const;
 
 type BasemapStatus = "loading" | "online" | "fallback" | "tile-error";
+type CopyTarget = "code" | "latlon" | "link" | null;
 
 interface HoverState {
   code: string;
   formatted: string;
   x: number;
   y: number;
-}
-
-interface SelectionDetails {
-  code: string;
-  formatted: string;
-  precision: number;
-  centroidLat: number;
-  centroidLon: number;
 }
 
 const PRECISION_OPTIONS = Array.from(
@@ -78,6 +87,38 @@ function normalizeLon(lon: number): number {
 
 function formatCoord(value: number): string {
   return value.toFixed(5);
+}
+
+function shortTrailingSegment(code: string): string {
+  const formatted = format(code);
+  const parts = formatted.split("-");
+  return parts.length > 1 ? `…-${parts[parts.length - 1]}` : formatted;
+}
+
+async function copyTextToClipboard(text: string): Promise<boolean> {
+  if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
+    try {
+      await navigator.clipboard.writeText(text);
+      return true;
+    } catch {
+      // Fall through to legacy textarea copy (e.g. non-HTTPS localhost contexts).
+    }
+  }
+  try {
+    const textarea = document.createElement("textarea");
+    textarea.value = text;
+    textarea.setAttribute("readonly", "");
+    textarea.style.position = "fixed";
+    textarea.style.left = "-9999px";
+    textarea.style.opacity = "0";
+    document.body.appendChild(textarea);
+    textarea.select();
+    const ok = document.execCommand("copy");
+    document.body.removeChild(textarea);
+    return ok;
+  } catch {
+    return false;
+  }
 }
 
 function ensureOverlayLayers(map: MapLibreMap): void {
@@ -135,6 +176,8 @@ function ensureOverlayLayers(map: MapLibreMap): void {
           "#2563eb",
           "vertex",
           "#6366f1",
+          "parent",
+          "#d97706",
           "hover",
           "#0f766e",
           "transparent",
@@ -148,6 +191,8 @@ function ensureOverlayLayers(map: MapLibreMap): void {
           0.14,
           "vertex",
           0.08,
+          "parent",
+          0.07,
           "hover",
           0.15,
           0,
@@ -175,6 +220,8 @@ function ensureOverlayLayers(map: MapLibreMap): void {
           "#2563eb",
           "vertex",
           "#6366f1",
+          "parent",
+          "#d97706",
           "hover",
           "#0d9488",
           "#334155",
@@ -188,6 +235,8 @@ function ensureOverlayLayers(map: MapLibreMap): void {
           1.8,
           "vertex",
           1.15,
+          "parent",
+          2.5,
           "hover",
           2.0,
           1.0,
@@ -201,6 +250,8 @@ function ensureOverlayLayers(map: MapLibreMap): void {
           0.8,
           "vertex",
           0.55,
+          "parent",
+          0.92,
           "hover",
           0.85,
           0.5,
@@ -238,27 +289,32 @@ function buildHighlightCollection(
   projection: ProjectionMode,
   selectedCode: string | null,
   hoverCode: string | null,
+  previewParentCode: string | null,
 ): GeoJsonFeatureCollection<GeoJsonPolygon, ZoneFeatureProperties> {
   const features: GeoJsonFeature<GeoJsonPolygon, ZoneFeatureProperties>[] = [];
   const included = new Set<string>();
 
   if (selectedCode) {
-    const vNeighbors = vertexNeighbors(selectedCode);
-    const eNeighbors = edgeNeighbors(selectedCode);
+    const info = getZoneInfo(selectedCode);
 
-    // Draw vertex neighbors first, then edge neighbors, hover, and selected on top.
-    for (const code of vNeighbors) {
+    // Draw vertex neighbors first, then edge neighbors, parent outline, hover, and selected on top.
+    for (const code of info.vertexNeighbors) {
       if (included.has(code)) continue;
       included.add(code);
       const fc = zonesToFeatureCollection([code], { projection, role: "vertex" });
       features.push(fc.features[0]);
     }
-    for (const code of eNeighbors) {
+    for (const code of info.edgeNeighbors) {
       if (included.has(code)) continue;
       included.add(code);
       const fc = zonesToFeatureCollection([code], { projection, role: "edge" });
       features.push(fc.features[0]);
     }
+  }
+
+  if (previewParentCode) {
+    const fc = zonesToFeatureCollection([previewParentCode], { projection, role: "parent" });
+    features.push(fc.features[0]);
   }
 
   if (hoverCode && hoverCode !== selectedCode) {
@@ -275,17 +331,39 @@ function buildHighlightCollection(
 }
 
 export function App() {
-  const containerRef = useRef<HTMLDivElement | null>(null);
-  const mapRef = useRef<MapLibreMap | null>(null);
+  const initialHashRef = useRef(parseHashState(window.location.hash));
+  const initialHash = initialHashRef.current;
 
-  const [projection, setProjection] = useState<ProjectionMode>("globe");
-  const [precisionOverride, setPrecisionOverride] = useState<number | null>(null);
-  const [activePrecision, setActivePrecision] = useState<number>(1);
+  const containerRef = useRef<HTMLDivElement | null>(null);
+  const searchInputRef = useRef<HTMLInputElement | null>(null);
+  const mapRef = useRef<MapLibreMap | null>(null);
+  const geocodeAbortRef = useRef<AbortController | null>(null);
+  const copyTimerRef = useRef<number | null>(null);
+
+  const [projection, setProjection] = useState<ProjectionMode>(initialHash.proj);
+  const [precisionOverride, setPrecisionOverride] = useState<number | null>(
+    initialHash.p,
+  );
+  const [activePrecision, setActivePrecision] = useState<number>(
+    initialHash.p ?? (initialHash.code ? Math.min(MAX_AUTO_PRECISION, initialHash.code.length) : 1),
+  );
   const [gridCount, setGridCount] = useState<number>(8);
   const [capped, setCapped] = useState<boolean>(false);
   const [hoverInfo, setHoverInfo] = useState<HoverState | null>(null);
-  const [selectedCode, setSelectedCode] = useState<string | null>(null);
+  const [selectedCode, setSelectedCode] = useState<string | null>(initialHash.code);
   const [basemapStatus, setBasemapStatus] = useState<BasemapStatus>("loading");
+
+  // Search & geocoder state (submit-only for Nominatim).
+  const [searchQuery, setSearchQuery] = useState<string>("");
+  const [searchError, setSearchError] = useState<string | null>(null);
+  const [isSearching, setIsSearching] = useState<boolean>(false);
+  const [geocodeResults, setGeocodeResults] = useState<GeocodeResult[] | null>(null);
+  const [ambiguousHexQuery, setAmbiguousHexQuery] = useState<string | null>(null);
+
+  // Rich inspector UI state.
+  const [copiedTarget, setCopiedTarget] = useState<CopyTarget>(null);
+  const [copyError, setCopyError] = useState<string | null>(null);
+  const [childrenOpen, setChildrenOpen] = useState<boolean>(false);
 
   // Keep latest values accessible inside MapLibre event listeners without re-creating the map.
   const projectionRef = useRef<ProjectionMode>(projection);
@@ -293,6 +371,7 @@ export function App() {
   const activePrecisionRef = useRef<number>(activePrecision);
   const selectedCodeRef = useRef<string | null>(selectedCode);
   const hoverCodeRef = useRef<string | null>(null);
+  const previewParentCodeRef = useRef<string | null>(null);
   const usingFallbackRef = useRef<boolean>(false);
   const styleReadyRef = useRef<boolean>(false);
   const rafRef = useRef<number | null>(null);
@@ -308,7 +387,12 @@ export function App() {
     const src = map.getSource(HIGHLIGHT_SOURCE_ID) as GeoJSONSource | undefined;
     if (!src) return;
     src.setData(
-      buildHighlightCollection(projectionRef.current, selectedCodeRef.current, hoverCodeRef.current),
+      buildHighlightCollection(
+        projectionRef.current,
+        selectedCodeRef.current,
+        hoverCodeRef.current,
+        previewParentCodeRef.current,
+      ),
     );
   };
 
@@ -367,16 +451,215 @@ export function App() {
     });
   };
 
+  const flyToLatLon = (lat: number, lon: number, zoom: number) => {
+    const map = mapRef.current;
+    if (!map) return;
+    map.flyTo({
+      center: [lon, lat],
+      zoom,
+      duration: 900,
+      essential: true,
+    });
+  };
+
+  const focusZone = (code: string, options?: { syncPrecisionLock?: boolean }) => {
+    const [lat, lon] = toLatLon(code);
+    const p = code.length;
+    selectedCodeRef.current = code;
+    previewParentCodeRef.current = null;
+    setSelectedCode(code);
+
+    if (options?.syncPrecisionLock) {
+      if (p > MAX_AUTO_PRECISION) {
+        precisionOverrideRef.current = p;
+        setPrecisionOverride(p);
+      } else if (precisionOverrideRef.current !== null && precisionOverrideRef.current !== p) {
+        precisionOverrideRef.current = p;
+        setPrecisionOverride(p);
+      }
+    }
+
+    flyToLatLon(lat, lon, zoomForPrecision(p));
+    syncHighlights();
+  };
+
+  const cancelPendingGeocode = () => {
+    if (geocodeAbortRef.current) {
+      geocodeAbortRef.current.abort();
+      geocodeAbortRef.current = null;
+    }
+  };
+
+  const runGeocode = async (query: string) => {
+    cancelPendingGeocode();
+    const controller = new AbortController();
+    geocodeAbortRef.current = controller;
+
+    setIsSearching(true);
+    setSearchError(null);
+    setGeocodeResults(null);
+    setAmbiguousHexQuery(null);
+
+    try {
+      const results = await defaultGeocoder.search(query, {
+        signal: controller.signal,
+        limit: 5,
+      });
+      if (geocodeAbortRef.current !== controller) return;
+      if (results.length === 0) {
+        setSearchError(`No places found for "${query}".`);
+        setGeocodeResults(null);
+      } else {
+        setGeocodeResults(results);
+      }
+    } catch (err) {
+      if (geocodeAbortRef.current !== controller) return;
+      if (err instanceof GeocoderError && err.code === "aborted") {
+        return;
+      }
+      const message =
+        err instanceof Error
+          ? err.message
+          : "Address lookup failed. Try a Hexzone code or lat, lon.";
+      setSearchError(message);
+    } finally {
+      if (geocodeAbortRef.current === controller) {
+        geocodeAbortRef.current = null;
+        setIsSearching(false);
+      }
+    }
+  };
+
+  const handleSearchSubmit = (ev: FormEvent<HTMLFormElement>) => {
+    ev.preventDefault();
+    cancelPendingGeocode();
+    setIsSearching(false);
+    setSearchError(null);
+    setGeocodeResults(null);
+    setAmbiguousHexQuery(null);
+
+    const parsed = parseSearchInput(searchQuery);
+
+    if (parsed.kind === "empty") {
+      return;
+    }
+
+    if (parsed.kind === "error") {
+      setSearchError(parsed.message);
+      return;
+    }
+
+    if (parsed.kind === "hexzone") {
+      focusZone(parsed.canonical, { syncPrecisionLock: true });
+      setAmbiguousHexQuery(parsed.raw);
+      return;
+    }
+
+    if (parsed.kind === "latlon") {
+      const map = mapRef.current;
+      const currentZoom = map ? map.getZoom() : 1.5;
+      const targetZoom = Math.max(currentZoom, 10);
+      const targetPrecision =
+        precisionOverrideRef.current ?? autoPrecisionForZoom(targetZoom);
+      const code = fromLatLon(parsed.lat, parsed.lon, targetPrecision);
+      selectedCodeRef.current = code;
+      previewParentCodeRef.current = null;
+      setSelectedCode(code);
+      flyToLatLon(parsed.lat, parsed.lon, targetZoom);
+      syncHighlights();
+      return;
+    }
+
+    void runGeocode(parsed.query);
+  };
+
+  const handleSelectGeocodeResult = (result: GeocodeResult) => {
+    const map = mapRef.current;
+    const currentZoom = map ? map.getZoom() : 1.5;
+    const targetZoom = Math.max(currentZoom, 11);
+    const targetPrecision =
+      precisionOverrideRef.current ?? autoPrecisionForZoom(targetZoom);
+    const code = fromLatLon(result.lat, result.lon, targetPrecision);
+
+    selectedCodeRef.current = code;
+    previewParentCodeRef.current = null;
+    setSelectedCode(code);
+    setGeocodeResults(null);
+    setSearchError(null);
+    setAmbiguousHexQuery(null);
+    setSearchQuery(result.displayName);
+    flyToLatLon(result.lat, result.lon, targetZoom);
+    syncHighlights();
+  };
+
+  const handleClearSearch = () => {
+    cancelPendingGeocode();
+    setSearchQuery("");
+    setSearchError(null);
+    setGeocodeResults(null);
+    setAmbiguousHexQuery(null);
+    setIsSearching(false);
+    searchInputRef.current?.focus();
+  };
+
+  const handleSearchKeyDown = (ev: KeyboardEvent<HTMLInputElement>) => {
+    if (ev.key === "Escape") {
+      setGeocodeResults(null);
+      setSearchError(null);
+      setAmbiguousHexQuery(null);
+    }
+  };
+
+  const handleCopy = async (target: Exclude<CopyTarget, null>, value: string) => {
+    const ok = await copyTextToClipboard(value);
+    if (copyTimerRef.current !== null) {
+      window.clearTimeout(copyTimerRef.current);
+    }
+    if (ok) {
+      setCopyError(null);
+      setCopiedTarget(target);
+      copyTimerRef.current = window.setTimeout(() => {
+        setCopiedTarget(null);
+        copyTimerRef.current = null;
+      }, COPY_FEEDBACK_MS);
+    } else {
+      setCopiedTarget(null);
+      setCopyError("Clipboard unavailable — copy manually.");
+      copyTimerRef.current = window.setTimeout(() => {
+        setCopyError(null);
+        copyTimerRef.current = null;
+      }, COPY_FEEDBACK_MS * 1.5);
+    }
+  };
+
+  const handleHighlightPreview = (code: string | null, asParent = false) => {
+    if (asParent) {
+      previewParentCodeRef.current = code;
+    } else {
+      hoverCodeRef.current = code;
+    }
+    syncHighlights();
+  };
+
   // Initialize MapLibre once on mount.
   useEffect(() => {
     const container = containerRef.current;
     if (!container) return;
 
+    const startHash = initialHashRef.current;
+    const startCenter: [number, number] = startHash.code
+      ? (() => {
+          const [lat, lon] = toLatLon(startHash.code);
+          return [lon, lat];
+        })()
+      : [0, 20];
+    const startZoom = startHash.code ? zoomForPrecision(startHash.code.length) : 1.5;
+
     const map = new maplibregl.Map({
       container,
       style: OPENFREEMAP_POSITRON_STYLE,
-      center: [0, 20],
-      zoom: 1.5,
+      center: startCenter,
+      zoom: startZoom,
       minZoom: 0.8,
       maxZoom: 22,
       attributionControl: false,
@@ -481,12 +764,19 @@ export function App() {
       }
       const code = fromLatLon(lat, normalizeLon(lng), activePrecisionRef.current);
       selectedCodeRef.current = code;
+      previewParentCodeRef.current = null;
       setSelectedCode(code);
+      setGeocodeResults(null);
       syncHighlights();
     });
 
     return () => {
       window.clearTimeout(loadTimer);
+      cancelPendingGeocode();
+      if (copyTimerRef.current !== null) {
+        window.clearTimeout(copyTimerRef.current);
+        copyTimerRef.current = null;
+      }
       if (rafRef.current !== null) {
         window.cancelAnimationFrame(rafRef.current);
         rafRef.current = null;
@@ -514,116 +804,244 @@ export function App() {
 
   // Re-sync highlight layers when selection changes (e.g., Clear button).
   useEffect(() => {
+    previewParentCodeRef.current = null;
     if (!styleReadyRef.current) return;
     syncHighlights();
   }, [selectedCode]);
 
-  const selectionDetails: SelectionDetails | null = selectedCode
-    ? (() => {
-        const [centroidLat, centroidLon] = toLatLon(selectedCode);
-        return {
-          code: selectedCode,
-          formatted: format(selectedCode),
-          precision: selectedCode.length,
-          centroidLat,
-          centroidLon,
-        };
-      })()
-    : null;
+  // Keep URL hash synchronized without pushing browser history entries.
+  useEffect(() => {
+    const nextHash = serializeHashState({
+      code: selectedCode,
+      proj: projection,
+      p: precisionOverride,
+    });
+    if (window.location.hash !== nextHash) {
+      window.history.replaceState(null, "", nextHash);
+    }
+  }, [selectedCode, projection, precisionOverride]);
+
+  // Respond cleanly if the user edits the URL hash directly.
+  useEffect(() => {
+    const onHashChange = () => {
+      const next = parseHashState(window.location.hash);
+      setProjection(next.proj);
+      setPrecisionOverride(next.p);
+      setSelectedCode(next.code);
+      if (next.code) {
+        const [lat, lon] = toLatLon(next.code);
+        flyToLatLon(lat, lon, zoomForPrecision(next.code.length));
+      }
+    };
+    window.addEventListener("hashchange", onHashChange);
+    return () => window.removeEventListener("hashchange", onHashChange);
+  }, []);
+
+  const zoneInfo = useMemo(
+    () => (selectedCode ? getZoneInfo(selectedCode) : null),
+    [selectedCode],
+  );
+
+  const shareableUrl = useMemo(() => {
+    const hash = serializeHashState({
+      code: selectedCode,
+      proj: projection,
+      p: precisionOverride,
+    });
+    return `${window.location.origin}${window.location.pathname}${window.location.search}${hash}`;
+  }, [selectedCode, projection, precisionOverride]);
+
+  const handleZoomToChildren = () => {
+    if (!zoneInfo || zoneInfo.precision >= MAX_PRECISION) return;
+    const nextP = Math.min(MAX_PRECISION, zoneInfo.precision + 1);
+    if (precisionOverrideRef.current !== null || nextP > MAX_AUTO_PRECISION) {
+      precisionOverrideRef.current = nextP;
+      setPrecisionOverride(nextP);
+    }
+    const [lat, lon] = zoneInfo.centroid;
+    flyToLatLon(lat, lon, zoomForPrecision(nextP));
+    setChildrenOpen(true);
+  };
+
+  const handleStepParent = () => {
+    if (!zoneInfo?.parent) return;
+    focusZone(zoneInfo.parent, {
+      syncPrecisionLock: precisionOverrideRef.current !== null,
+    });
+  };
 
   return (
     <div className="app-shell">
       <div ref={containerRef} className="map-container" aria-label="Hexzone interactive map" />
 
-      <header className="hud-top-left">
-        <div className="brand-card">
-          <svg
-            className="brand-mark"
-            viewBox="0 0 24 24"
-            fill="none"
-            aria-hidden="true"
-          >
-            <path
-              d="M12 2.5L21 19H3L12 2.5Z"
-              fill="rgba(13, 148, 136, 0.16)"
-              stroke="#0f766e"
-              strokeWidth="1.8"
-              strokeLinejoin="round"
-            />
-            <path
-              d="M7.5 10.75H16.5L12 19L7.5 10.75Z"
-              fill="rgba(13, 148, 136, 0.25)"
-              stroke="#0f766e"
-              strokeWidth="1.2"
-              strokeLinejoin="round"
-            />
-          </svg>
-          <div className="brand-text">
-            <span className="brand-title">Hexzone</span>
-            <span className="brand-meta">
-              <span className="mono">
-                p={activePrecision}
-                {precisionOverride === null ? " auto" : ""}
+      <header className="hud-top-bar">
+        <div className="hud-top-left">
+          <div className="brand-card">
+            <svg
+              className="brand-mark"
+              viewBox="0 0 24 24"
+              fill="none"
+              aria-hidden="true"
+            >
+              <path
+                d="M12 2.5L21 19H3L12 2.5Z"
+                fill="rgba(13, 148, 136, 0.16)"
+                stroke="#0f766e"
+                strokeWidth="1.8"
+                strokeLinejoin="round"
+              />
+              <path
+                d="M7.5 10.75H16.5L12 19L7.5 10.75Z"
+                fill="rgba(13, 148, 136, 0.25)"
+                stroke="#0f766e"
+                strokeWidth="1.2"
+                strokeLinejoin="round"
+              />
+            </svg>
+            <div className="brand-text">
+              <span className="brand-title">Hexzone</span>
+              <span className="brand-meta">
+                <span className="mono">
+                  p={activePrecision}
+                  {precisionOverride === null ? " auto" : ""}
+                </span>
+                <span>·</span>
+                <span className="mono">{gridCount} zones</span>
+                {capped && <span className="badge-warn">capped</span>}
               </span>
-              <span>·</span>
-              <span className="mono">{gridCount} zones</span>
-              {capped && <span className="badge-warn">capped</span>}
-            </span>
+            </div>
           </div>
+
+          {basemapStatus === "fallback" && (
+            <div className="status-pill" role="status">
+              Offline basemap — Hexzone grid active
+            </div>
+          )}
+          {basemapStatus === "tile-error" && (
+            <div className="status-pill" role="status">
+              Some map tiles failed to load
+            </div>
+          )}
         </div>
 
-        {basemapStatus === "fallback" && (
-          <div className="status-pill" role="status">
-            Offline basemap — Hexzone grid active
+        <div className="hud-search">
+          <form className="search-form" onSubmit={handleSearchSubmit} role="search">
+            <input
+              ref={searchInputRef}
+              type="text"
+              className="search-input"
+              value={searchQuery}
+              placeholder="Hexzone code, lat/lon, or address…"
+              aria-label="Search Hexzone code, coordinates, or address"
+              autoComplete="off"
+              spellCheck={false}
+              onChange={(ev) => {
+                setSearchQuery(ev.target.value);
+                setSearchError(null);
+                setGeocodeResults(null);
+                setAmbiguousHexQuery(null);
+              }}
+              onKeyDown={handleSearchKeyDown}
+            />
+            {searchQuery && (
+              <button
+                type="button"
+                className="search-clear-btn"
+                aria-label="Clear search"
+                onClick={handleClearSearch}
+              >
+                ×
+              </button>
+            )}
+            <button type="submit" className="search-submit-btn" disabled={isSearching}>
+              {isSearching ? "…" : "Search"}
+            </button>
+          </form>
+
+          {ambiguousHexQuery && (
+            <div className="search-chip-row">
+              <span className="search-chip-note">
+                Matched zone <span className="mono">{format(ambiguousHexQuery)}</span>
+              </span>
+              <button
+                type="button"
+                className="search-alt-chip"
+                onClick={() => void runGeocode(ambiguousHexQuery)}
+              >
+                Search as address instead
+              </button>
+            </div>
+          )}
+
+          {searchError && (
+            <div className="search-feedback search-error" role="alert">
+              {searchError}
+            </div>
+          )}
+
+          {geocodeResults && (
+            <div className="search-results" role="listbox" aria-label="Address search results">
+              {geocodeResults.map((result, idx) => (
+                <button
+                  key={`${result.lat}-${result.lon}-${idx}`}
+                  type="button"
+                  role="option"
+                  aria-selected={false}
+                  className="search-result-item"
+                  onClick={() => handleSelectGeocodeResult(result)}
+                >
+                  <span className="search-result-name">{result.displayName}</span>
+                  <span className="search-result-coords mono">
+                    {formatCoord(result.lat)}, {formatCoord(result.lon)}
+                  </span>
+                </button>
+              ))}
+              <div className="search-attribution">{defaultGeocoder.attribution}</div>
+            </div>
+          )}
+        </div>
+
+        <div className="hud-top-right">
+          <div className="control-group" role="group" aria-label="Map projection">
+            <button
+              type="button"
+              className={`seg-btn${projection === "globe" ? " active" : ""}`}
+              aria-pressed={projection === "globe"}
+              onClick={() => setProjection("globe")}
+            >
+              Globe
+            </button>
+            <button
+              type="button"
+              className={`seg-btn${projection === "mercator" ? " active" : ""}`}
+              aria-pressed={projection === "mercator"}
+              onClick={() => setProjection("mercator")}
+            >
+              2D
+            </button>
           </div>
-        )}
-        {basemapStatus === "tile-error" && (
-          <div className="status-pill" role="status">
-            Some map tiles failed to load
-          </div>
-        )}
+
+          <label className="control-group precision-control">
+            <span className="control-label">Precision</span>
+            <select
+              className="precision-select"
+              aria-label="Precision level"
+              value={precisionOverride === null ? "auto" : String(precisionOverride)}
+              onChange={(ev) => {
+                const value = ev.target.value;
+                setPrecisionOverride(value === "auto" ? null : Number(value));
+              }}
+            >
+              <option value="auto">Auto</option>
+              {PRECISION_OPTIONS.map((p) => (
+                <option key={p} value={String(p)}>
+                  {p}
+                </option>
+              ))}
+            </select>
+          </label>
+        </div>
       </header>
-
-      <div className="hud-top-right">
-        <div className="control-group" role="group" aria-label="Map projection">
-          <button
-            type="button"
-            className={`seg-btn${projection === "globe" ? " active" : ""}`}
-            aria-pressed={projection === "globe"}
-            onClick={() => setProjection("globe")}
-          >
-            Globe
-          </button>
-          <button
-            type="button"
-            className={`seg-btn${projection === "mercator" ? " active" : ""}`}
-            aria-pressed={projection === "mercator"}
-            onClick={() => setProjection("mercator")}
-          >
-            2D
-          </button>
-        </div>
-
-        <label className="control-group precision-control">
-          <span className="control-label">Precision</span>
-          <select
-            className="precision-select"
-            aria-label="Precision level"
-            value={precisionOverride === null ? "auto" : String(precisionOverride)}
-            onChange={(ev) => {
-              const value = ev.target.value;
-              setPrecisionOverride(value === "auto" ? null : Number(value));
-            }}
-          >
-            <option value="auto">Auto</option>
-            {PRECISION_OPTIONS.map((p) => (
-              <option key={p} value={String(p)}>
-                {p}
-              </option>
-            ))}
-          </select>
-        </label>
-      </div>
 
       {hoverInfo && (
         <div
@@ -636,12 +1054,12 @@ export function App() {
       )}
 
       <aside className="hud-bottom-left" aria-live="polite">
-        {selectionDetails ? (
+        {zoneInfo ? (
           <div className="inspector-card">
             <div className="inspector-header">
-              <div>
+              <div className="inspector-title-wrap">
                 <div className="inspector-kicker">Selected zone</div>
-                <div className="inspector-code">{selectionDetails.formatted}</div>
+                <div className="inspector-code">{zoneInfo.formatted}</div>
               </div>
               <button
                 type="button"
@@ -651,19 +1069,145 @@ export function App() {
                 Clear
               </button>
             </div>
+
+            <div className="copy-bar" role="group" aria-label="Copy zone values">
+              <button
+                type="button"
+                className={`mini-btn${copiedTarget === "code" ? " copied" : ""}`}
+                onClick={() => void handleCopy("code", zoneInfo.formatted)}
+              >
+                {copiedTarget === "code" ? "Copied!" : "Copy code"}
+              </button>
+              <button
+                type="button"
+                className={`mini-btn${copiedTarget === "latlon" ? " copied" : ""}`}
+                onClick={() =>
+                  void handleCopy(
+                    "latlon",
+                    `${formatCoord(zoneInfo.centroid[0])}, ${formatCoord(zoneInfo.centroid[1])}`,
+                  )
+                }
+              >
+                {copiedTarget === "latlon" ? "Copied!" : "Copy lat/lon"}
+              </button>
+              <button
+                type="button"
+                className={`mini-btn${copiedTarget === "link" ? " copied" : ""}`}
+                onClick={() => void handleCopy("link", shareableUrl)}
+              >
+                {copiedTarget === "link" ? "Copied!" : "Copy link"}
+              </button>
+            </div>
+
+            {copyError && <div className="copy-error">{copyError}</div>}
+
             <dl className="inspector-rows">
               <dt>Canonical</dt>
-              <dd className="mono">{selectionDetails.code}</dd>
+              <dd className="mono">{zoneInfo.canonical}</dd>
+              {zoneInfo.intHex && (
+                <>
+                  <dt>uint64 ID</dt>
+                  <dd className="mono">{zoneInfo.intHex}</dd>
+                </>
+              )}
               <dt>Precision</dt>
               <dd className="mono">
-                {selectionDetails.precision}
-                {capped && selectionDetails.precision === activePrecision ? " (grid capped)" : ""}
+                {zoneInfo.precision}
+                {capped && zoneInfo.precision === activePrecision ? " (grid capped)" : ""}
+              </dd>
+              <dt>Approx. scale</dt>
+              <dd className="mono">
+                {zoneInfo.areaLabel} · ~{zoneInfo.edgeLabel}
               </dd>
               <dt>Centroid</dt>
               <dd className="mono">
-                {formatCoord(selectionDetails.centroidLat)}, {formatCoord(selectionDetails.centroidLon)}
+                {formatCoord(zoneInfo.centroid[0])}, {formatCoord(zoneInfo.centroid[1])}
               </dd>
             </dl>
+
+            <div className="inspector-section">
+              <div className="nav-btn-row">
+                <button
+                  type="button"
+                  className="nav-btn"
+                  disabled={!zoneInfo.parent}
+                  title={zoneInfo.parent ? `Go to parent ${format(zoneInfo.parent)}` : "Top-level octant"}
+                  onClick={handleStepParent}
+                  onMouseEnter={() => {
+                    if (zoneInfo.parent) handleHighlightPreview(zoneInfo.parent, true);
+                  }}
+                  onMouseLeave={() => handleHighlightPreview(null, true)}
+                >
+                  ↑ Parent{zoneInfo.parent ? ` (${zoneInfo.precision - 1})` : ""}
+                </button>
+                <button
+                  type="button"
+                  className="nav-btn"
+                  disabled={zoneInfo.precision >= MAX_PRECISION}
+                  title={
+                    zoneInfo.precision >= MAX_PRECISION
+                      ? "Maximum precision reached"
+                      : `Zoom into precision ${zoneInfo.precision + 1} children`
+                  }
+                  onClick={handleZoomToChildren}
+                >
+                  ↓ Zoom to children
+                </button>
+              </div>
+            </div>
+
+            <div className="inspector-section">
+              <div className="section-label">Edge neighbors</div>
+              <div className="edge-chips">
+                {zoneInfo.edgeNeighbors.map((neighbor, idx) => (
+                  <button
+                    key={`${EDGE_LABELS[idx]}-${neighbor}`}
+                    type="button"
+                    className="chip-btn"
+                    title={`${EDGE_NAMES[idx]}: ${format(neighbor)}`}
+                    onClick={() => focusZone(neighbor)}
+                    onMouseEnter={() => handleHighlightPreview(neighbor)}
+                    onMouseLeave={() => handleHighlightPreview(null)}
+                  >
+                    <span className="chip-dir">{EDGE_LABELS[idx]}</span>
+                    <span className="mono">{shortTrailingSegment(neighbor)}</span>
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            <div className="inspector-section">
+              <button
+                type="button"
+                className="collapse-toggle"
+                aria-expanded={childrenOpen}
+                onClick={() => setChildrenOpen((prev) => !prev)}
+              >
+                <span>Children (0–f)</span>
+                <span className="collapse-chevron">{childrenOpen ? "▾" : "▸"}</span>
+              </button>
+              {childrenOpen && (
+                <div className="children-grid">
+                  {zoneInfo.children.map((child) => {
+                    const digit = child[child.length - 1];
+                    return (
+                      <button
+                        key={child}
+                        type="button"
+                        className="child-chip mono"
+                        title={`Select child ${format(child)}`}
+                        onClick={() => focusZone(child, { syncPrecisionLock: true })}
+                        onMouseEnter={() => handleHighlightPreview(child)}
+                        onMouseLeave={() => handleHighlightPreview(null)}
+                      >
+                        {digit}
+                      </button>
+                    );
+                  })}
+                </div>
+              )}
+            </div>
+
             <div className="legend-row">
               <span className="legend-item">
                 <span className="swatch swatch-selected" />
@@ -677,10 +1221,14 @@ export function App() {
                 <span className="swatch swatch-vertex" />
                 Vertex
               </span>
+              <span className="legend-item">
+                <span className="swatch swatch-parent" />
+                Parent
+              </span>
             </div>
           </div>
         ) : (
-          <div className="hint-pill">Click any triangle to inspect its neighbors</div>
+          <div className="hint-pill">Click any triangle or search above to inspect</div>
         )}
       </aside>
     </div>

@@ -43,7 +43,7 @@ export interface GeoJsonFeatureCollection<
   features: GeoJsonFeature<G, P>[];
 }
 
-export type ZoneRole = "grid" | "hover" | "selected" | "edge" | "vertex";
+export type ZoneRole = "grid" | "hover" | "selected" | "edge" | "vertex" | "parent";
 
 export interface ZoneFeatureProperties {
   code: string;
