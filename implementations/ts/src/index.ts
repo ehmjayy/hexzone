@@ -1,0 +1,22 @@
+/**
+ * Hexzone v0.1.0 TypeScript SDK.
+ *
+ * Zero-dependency, browser-safe implementation of the Hexzone spherical zoning system.
+ */
+
+export { format, fromInt, isValid, normalize, toInt } from "./codec.ts";
+export {
+  boundary,
+  boundaryXyz,
+  bounds,
+  boundsXyz,
+  decode,
+  encode,
+  fromLatLon,
+  fromXyz,
+  toLatLon,
+  toXyz,
+} from "./geometry.ts";
+export type { LatLon, Triangle, Vec3 } from "./geometry.ts";
+export { allNeighbors, children, edgeNeighbors, parent, vertexNeighbors } from "./neighbors.ts";
+export type { EdgeNeighbors } from "./neighbors.ts";

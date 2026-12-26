@@ -1,0 +1,133 @@
+/**
+ * Hexzone validation, normalization, formatting, and compact integer helpers.
+ *
+ * Implements SPEC.md §3 and §4.2 (FR-9, FR-12, FR-14).
+ */
+
+const VALID_UNCASED_ASCII_RE = /^[1-8][0-9a-fA-F]*$/;
+const MAX_UINT64 = (1n << 64n) - 1n;
+
+/**
+ * Assert that `value` is a finite `number` (rejects booleans, strings, `NaN`, `±Infinity`, etc.).
+ */
+export function assertFiniteNumber(value: unknown, name: string): number {
+  if (typeof value !== "number") {
+    throw new TypeError(`${name} must be a number, got ${describeType(value)}`);
+  }
+  if (!Number.isFinite(value)) {
+    throw new RangeError(`${name} must be finite, got ${value}`);
+  }
+  return value;
+}
+
+/**
+ * Assert that `value` is a positive integer `number` (`>= 1`).
+ */
+export function assertPositiveInt(value: unknown, name: string): number {
+  if (typeof value !== "number") {
+    throw new TypeError(`${name} must be an integer, got ${describeType(value)}`);
+  }
+  if (!Number.isFinite(value)) {
+    throw new RangeError(`${name} must be a finite integer >= 1, got ${value}`);
+  }
+  if (!Number.isInteger(value)) {
+    throw new TypeError(`${name} must be an integer, got ${value}`);
+  }
+  if (value < 1) {
+    throw new RangeError(`${name} must be >= 1, got ${value}`);
+  }
+  return value;
+}
+
+function describeType(value: unknown): string {
+  if (value === null) return "null";
+  if (Array.isArray(value)) return "array";
+  return typeof value;
+}
+
+/**
+ * Normalize and validate a Hexzone code.
+ *
+ * Strips ASCII hyphens (`'-'`) and ASCII spaces (`' '`) anywhere in `code`,
+ * validates strictly against ASCII `^[1-8][0-9a-fA-F]*$` before lowercasing
+ * (rejecting Unicode case-fold lookalikes and all other characters), and
+ * returns the canonical lowercase unformatted code.
+ *
+ * Throws `TypeError` for non-string inputs and `RangeError` for invalid codes.
+ */
+export function normalize(code: string): string {
+  if (typeof code !== "string") {
+    throw new TypeError(`code must be a string, got ${describeType(code)}`);
+  }
+  const stripped = code.replace(/[- ]/g, "");
+  if (!VALID_UNCASED_ASCII_RE.test(stripped)) {
+    throw new RangeError(`invalid Hexzone code: ${JSON.stringify(code)}`);
+  }
+  return stripped.toLowerCase();
+}
+
+/**
+ * Return `true` iff `code` passes {@link normalize} without throwing.
+ */
+export function isValid(code: unknown): boolean {
+  try {
+    normalize(code as string);
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+/**
+ * Format a Hexzone code with `5-5-2` display grouping through 12 characters,
+ * followed by `-4` chunks for extended precisions (no trailing hyphens).
+ */
+export function format(code: string): string {
+  const c = normalize(code);
+  const n = c.length;
+  if (n <= 5) {
+    return c;
+  }
+  const parts = [c.slice(0, 5), c.slice(5, 10)];
+  if (n > 10) {
+    parts.push(c.slice(10, 12));
+  }
+  for (let i = 12; i < n; i += 4) {
+    parts.push(c.slice(i, i + 4));
+  }
+  return parts.join("-");
+}
+
+/**
+ * Pack a normalized Hexzone code (precision `1..16` only) into a `uint64` `bigint` (FR-12).
+ *
+ * Throws `TypeError` for non-string inputs and `RangeError` for invalid codes or `length > 16`.
+ */
+export function toInt(code: string): bigint {
+  const c = normalize(code);
+  if (c.length > 16) {
+    throw new RangeError(`toInt supports precision 1..16 only, got length ${c.length}`);
+  }
+  return BigInt("0x" + c);
+}
+
+/**
+ * Decode a packed `uint64` Hexzone `bigint` (precision `1..16` only) to canonical form (FR-12).
+ *
+ * Strictly requires a `bigint` in `1n..(1n << 64n) - 1n` whose leading nonzero hex nibble is `1..8`.
+ * Throws `TypeError` for non-`bigint` inputs and `RangeError` for out-of-range or invalid values.
+ */
+export function fromInt(n: bigint): string {
+  if (typeof n !== "bigint") {
+    throw new TypeError(`n must be a bigint, got ${describeType(n)}`);
+  }
+  if (n <= 0n || n > MAX_UINT64) {
+    throw new RangeError(`n must be in range 1n..${MAX_UINT64}n, got ${n}n`);
+  }
+  const hex = n.toString(16);
+  const lead = hex[0];
+  if (lead < "1" || lead > "8") {
+    throw new RangeError(`invalid leading octant nibble '${lead}' in 0x${hex}; expected 1..8`);
+  }
+  return hex;
+}
