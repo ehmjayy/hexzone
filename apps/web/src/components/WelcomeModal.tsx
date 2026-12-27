@@ -96,7 +96,7 @@ export function WelcomeModal({
 
   const isExplorer = route.page === "explorer";
   const docsHref = buildFullPath("/docs", baseUrl);
-  const specHref = buildFullPath("/docs/spec", baseUrl);
+  const comparisonsHref = buildFullPath("/docs/comparisons", baseUrl);
 
   const handleBackdropClick = (ev: MouseEvent<HTMLDivElement>) => {
     if (ev.target === ev.currentTarget) {
@@ -136,11 +136,10 @@ export function WelcomeModal({
             <div>
               <div className="welcome-title-row">
                 <h2 id="welcome-dialog-title" className="welcome-title">
-                  Hexzone
+                  What is Hexzone?
                 </h2>
-                <span className="site-version-pill welcome-version-pill mono">v0.1.0</span>
               </div>
-              <p className="welcome-subtitle">Spherical base-16 coordinate system</p>
+              <p className="welcome-subtitle">An open, simple grid for naming any place on a globe</p>
             </div>
           </div>
 
@@ -162,46 +161,50 @@ export function WelcomeModal({
         </div>
 
         <p id="welcome-dialog-description" className="welcome-lead">
-          Hexzone maps any point on a sphere—starting with Earth—into a single hierarchical
-          hexadecimal code built on an octahedron.
+          Hexzone turns any spot on Earth—or any planet—into one short code. Start wide, then add
+          characters to zoom in from a hemisphere down to a doorway — try{" "}
+          <button
+            type="button"
+            className="welcome-example-chip mono"
+            onClick={() => onSelectExample(EXAMPLE_CODE)}
+          >
+            {EXAMPLE_FORMATTED}
+          </button>
+          .
         </p>
 
-        <ul className="welcome-points">
-          <li className="welcome-point">
-            <span className="welcome-point-badge mono">8</span>
-            <div className="welcome-point-body">
-              <strong>Top-level octants</strong>
-              <span>4 northern and 4 southern equal-area spherical triangles.</span>
-            </div>
-          </li>
-          <li className="welcome-point">
-            <span className="welcome-point-badge welcome-point-badge--edge mono">16×</span>
-            <div className="welcome-point-body">
-              <strong>Hex subdivision</strong>
-              <span>
-                Each digit (<code className="mono">0–f</code>) splits a triangle into 16 smaller
-                zones.
-              </span>
-            </div>
-          </li>
-          <li className="welcome-point">
-            <span className="welcome-point-badge welcome-point-badge--subtle mono">5-5-2</span>
-            <div className="welcome-point-body">
-              <strong>Progressive precision</strong>
-              <span>
-                Add characters to narrow from a hemisphere to a doorway — try{" "}
-                <button
-                  type="button"
-                  className="welcome-example-chip mono"
-                  onClick={() => onSelectExample(EXAMPLE_CODE)}
-                >
-                  {EXAMPLE_FORMATTED}
-                </button>
-                .
-              </span>
-            </div>
-          </li>
-        </ul>
+        <div className="welcome-sections">
+          <div className="welcome-section">
+            <h3 className="welcome-section-title">Why it exists</h3>
+            <p className="welcome-section-text">
+              Traditional map grids warp near the poles and date line, while modern global indexes
+              often need heavy libraries or closed word lists. Hexzone aims for even, pole-safe
+              zones with simple open math anyone can implement.
+            </p>
+          </div>
+
+          <div className="welcome-section">
+            <h3 className="welcome-section-title">How it compares</h3>
+            <p className="welcome-section-text">
+              Like <strong>HTM</strong> and <strong>QTM</strong>, it divides a sphere into nested
+              triangles, using shorter hex codes. It&apos;s lighter to build than{" "}
+              <strong>S2</strong> or <strong>H3</strong>, stays consistent at the poles unlike{" "}
+              <strong>Geohash</strong> or <strong>Plus Codes</strong>, and—unlike{" "}
+              <strong>what3words</strong>—is open, language-free, and zooms smoothly.
+            </p>
+          </div>
+
+          <div className="welcome-section">
+            <h3 className="welcome-section-title">Great for</h3>
+            <ul className="welcome-chips" aria-label="Common use cases">
+              <li className="welcome-chip">Sharing locations</li>
+              <li className="welcome-chip">Spatial indexing &amp; analytics</li>
+              <li className="welcome-chip">Offline &amp; embedded apps</li>
+              <li className="welcome-chip">Mapping &amp; GIS</li>
+              <li className="welcome-chip">Planets &amp; 3D globes</li>
+            </ul>
+          </div>
+        </div>
 
         <div className="welcome-actions">
           <button
@@ -217,14 +220,14 @@ export function WelcomeModal({
             className="welcome-btn-secondary"
             onClick={(ev) => handleDocLinkClick(ev, "/docs")}
           >
-            Concepts guide
+            How it works
           </a>
           <a
-            href={specHref}
+            href={comparisonsHref}
             className="welcome-btn-secondary"
-            onClick={(ev) => handleDocLinkClick(ev, "/docs/spec")}
+            onClick={(ev) => handleDocLinkClick(ev, "/docs/comparisons")}
           >
-            Spec
+            Comparisons
           </a>
         </div>
 
