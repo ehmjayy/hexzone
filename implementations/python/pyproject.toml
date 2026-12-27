@@ -28,7 +28,7 @@ classifiers = [
 dependencies = []
 
 [project.urls]
-Homepage = "https://github.com/ehmjayy/hexzone"
+Homepage = "https://hexzone.org"
 Repository = "https://github.com/ehmjayy/hexzone"
 Issues = "https://github.com/ehmjayy/hexzone/issues"
 
