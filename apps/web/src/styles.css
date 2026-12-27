@@ -1000,7 +1000,7 @@ body,
 
 .copy-bar {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 6px;
   margin-bottom: 10px;
 }
@@ -1545,10 +1545,6 @@ body,
 @media (max-width: 400px) {
   .copy-bar {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .copy-bar .mini-btn:last-child {
-    grid-column: span 2;
   }
 }
 

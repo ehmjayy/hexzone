@@ -34,6 +34,15 @@ describe("parseHashState and serializeHashState", () => {
       serializeHashState({ code: "1A4C9-E2", proj: "globe" }),
       "#code=1a4c9e2&proj=globe",
     );
+    assert.deepEqual(parseHashState("#code=hexzone:1A4C9-E2&proj=globe"), {
+      code: "1a4c9e2",
+      proj: "globe",
+      p: null,
+    });
+    assert.equal(
+      serializeHashState({ code: "HEXZONE:1A4C9-E2", proj: "globe" }),
+      "#code=1a4c9e2&proj=globe",
+    );
   });
 
   it("ignores invalid hash parameters safely without throwing", () => {

@@ -16,7 +16,9 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
 const HEX = "0123456789abcdef";
+const URI_PREFIX_RE = /^ *[Hh][Ee][Xx][Zz][Oo][Nn][Ee]:/;
 const ASCII_CODE_RE = /^[1-8][0-9a-fA-F]*$/;
+const URI_SCHEME = "hexzone:";
 const MAX_UINT64 = (1n << 64n) - 1n;
 const HALF_PI = Math.PI / 2.0;
 const DEG_TO_RAD = Math.PI / 180.0;
@@ -56,8 +58,10 @@ function normalize(code) {
   if (typeof code !== "string") {
     throw new TypeError("code must be a string");
   }
+  // Optionally strip a leading ASCII-space-padded hexzone: URI scheme (case-insensitive).
+  const body = code.replace(URI_PREFIX_RE, "");
   // Strip ASCII hyphen ('-') and ASCII space (' ') only.
-  const stripped = code.replace(/[- ]/g, "");
+  const stripped = body.replace(/[- ]/g, "");
   // Validate strict ASCII hex BEFORE lowercasing to reject Unicode case-fold lookalikes.
   if (!ASCII_CODE_RE.test(stripped)) {
     throw new RangeError(`invalid Hexzone code: ${JSON.stringify(code)}`);
@@ -84,6 +88,10 @@ function format(code) {
     parts.push(c.slice(i, i + 4));
   }
   return parts.join("-");
+}
+
+function to_uri(code) {
+  return URI_SCHEME + normalize(code);
 }
 
 function to_int(code) {
@@ -464,6 +472,7 @@ const CODE_APIS = {
   vertex_neighbors,
   all_neighbors,
   format,
+  to_uri,
   normalize,
   to_int,
 };
@@ -844,6 +853,10 @@ for (const tc of codec.format) {
   checkExact(format(tc.input), tc.expected, "codec.json", "format", tc.description);
 }
 
+for (const tc of codec.to_uri) {
+  checkExact(to_uri(tc.input), tc.expected, "codec.json", "to_uri", tc.description);
+}
+
 for (const tc of codec.to_int) {
   toIntPrecs.add(tc.precision);
   const actual = to_int(tc.code);
@@ -920,7 +933,7 @@ console.log("=".repeat(64));
 console.log(`coordinates.json : from_lat_lon=${coords.from_lat_lon.length} (x2 w/ encode), from_xyz=${coords.from_xyz.length}, to_lat_lon=${coords.to_lat_lon.length} (x2 w/ decode), to_xyz=${coords.to_xyz.length}`);
 console.log(`geometry.json    : bounds=${geom.bounds.length}, bounds_xyz=${geom.bounds_xyz.length}, boundary=${geom.boundary.length}, boundary_xyz=${geom.boundary_xyz.length}, shared_edge_pairs=${geom.shared_edge_pairs.length}`);
 console.log(`neighbors.json   : parent=${nbrs.parent.length}, children=${nbrs.children.length}, neighbors=${nbrs.neighbors.length}`);
-console.log(`codec.json       : normalize=${codec.normalize.length}, is_valid=${codec.is_valid.length}, format=${codec.format.length}, to_int=${codec.to_int.length}, from_int=${codec.from_int.length}`);
+console.log(`codec.json       : normalize=${codec.normalize.length}, is_valid=${codec.is_valid.length}, format=${codec.format.length}, to_uri=${codec.to_uri.length}, to_int=${codec.to_int.length}, from_int=${codec.from_int.length}`);
 console.log(`invalid.json     : from_lat_lon=${invalid.from_lat_lon.length}, from_xyz=${invalid.from_xyz.length}, boundary_segments=${invalid.boundary_segments.length}, code_inputs=${invalid.code_inputs.length}x${invalid.code_accepting_apis.length}, to_int=${invalid.to_int.length}, from_int=${invalid.from_int.length}`);
 console.log("-".repeat(64));
 console.log(`Max |delta lat|  : ${stats.maxLatDelta.toExponential(3)} deg (tol ${latLonTol})${stats.maxLatDeltaCase ? ` [${stats.maxLatDeltaCase}]` : ""}`);

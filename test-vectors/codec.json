@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
   "spec_ref": "SPEC.md \u00a75",
-  "description": "Canonical codec vectors (normalize, is_valid, format, to_int, from_int). Integer values are encoded as strings for JSON/JS safety.",
+  "description": "Canonical codec vectors (normalize, is_valid, format, to_uri, to_int, from_int). Integer values are encoded as strings for JSON/JS safety.",
   "normalize": [
     {
       "input": "1",
@@ -42,6 +42,26 @@
       "input": "5-A-b-C-d-E-f",
       "expected": "5abcdef",
       "description": "Mixed case with hyphens"
+    },
+    {
+      "input": "hexzone:1a4c9e2b70f3",
+      "expected": "1a4c9e2b70f3",
+      "description": "Canonical hexzone: URI"
+    },
+    {
+      "input": "HEXZONE:1A4C9-E2B70-F3",
+      "expected": "1a4c9e2b70f3",
+      "description": "Uppercase hexzone: URI with grouping"
+    },
+    {
+      "input": "HexZone: 1a 4c-9",
+      "expected": "1a4c9",
+      "description": "Mixed-case hexzone: URI with spaces and hyphens"
+    },
+    {
+      "input": "  hexzone:1a4c  ",
+      "expected": "1a4c",
+      "description": "ASCII-space-padded hexzone: URI"
     }
   ],
   "is_valid": [
@@ -88,6 +108,24 @@
       "description": "Extended precision p=17"
     },
     {
+      "input": "hexzone:1",
+      "expected": true,
+      "category": "valid_uri",
+      "description": "Minimal hexzone: URI"
+    },
+    {
+      "input": "HEXZONE:1A4C9-E2B70-F3",
+      "expected": true,
+      "category": "valid_uri",
+      "description": "Uppercase formatted hexzone: URI"
+    },
+    {
+      "input": "  HexZone: 2 a b  ",
+      "expected": true,
+      "category": "valid_uri",
+      "description": "Padded mixed-case hexzone: URI"
+    },
+    {
       "input": "",
       "expected": false,
       "category": "empty",
@@ -110,6 +148,18 @@
       "expected": false,
       "category": "empty",
       "description": "Mixed spaces and hyphens only"
+    },
+    {
+      "input": "hexzone:",
+      "expected": false,
+      "category": "invalid_uri",
+      "description": "Scheme prefix with empty code"
+    },
+    {
+      "input": "hexzone:   ---",
+      "expected": false,
+      "category": "invalid_uri",
+      "description": "Scheme prefix with separators only"
     },
     {
       "input": "0",
@@ -146,6 +196,84 @@
       "expected": false,
       "category": "invalid_octant",
       "description": "Leading 9"
+    },
+    {
+      "input": "hexzone:0",
+      "expected": false,
+      "category": "invalid_uri",
+      "description": "URI with invalid octant 0"
+    },
+    {
+      "input": "hexzone://1a",
+      "expected": false,
+      "category": "invalid_uri",
+      "description": "Authority slashes rejected"
+    },
+    {
+      "input": "hexzone:hexzone:1a",
+      "expected": false,
+      "category": "invalid_uri",
+      "description": "Duplicate URI prefix"
+    },
+    {
+      "input": "hex-zone:1a",
+      "expected": false,
+      "category": "invalid_uri",
+      "description": "Hyphen inside scheme"
+    },
+    {
+      "input": "hexzone :1a",
+      "expected": false,
+      "category": "invalid_uri",
+      "description": "Space before colon"
+    },
+    {
+      "input": "-hexzone:1a",
+      "expected": false,
+      "category": "invalid_uri",
+      "description": "Hyphen before scheme"
+    },
+    {
+      "input": "hz:1a",
+      "expected": false,
+      "category": "invalid_uri",
+      "description": "Short alias scheme rejected"
+    },
+    {
+      "input": "geo:1a",
+      "expected": false,
+      "category": "invalid_uri",
+      "description": "Other URI scheme rejected"
+    },
+    {
+      "input": "hexzone:1a?p=4",
+      "expected": false,
+      "category": "invalid_uri",
+      "description": "Query string rejected in v0.1.0"
+    },
+    {
+      "input": "hexzone:1a#top",
+      "expected": false,
+      "category": "invalid_uri",
+      "description": "Fragment rejected in v0.1.0"
+    },
+    {
+      "input": "\nhexzone:1a",
+      "expected": false,
+      "category": "invalid_uri",
+      "description": "Leading newline before scheme"
+    },
+    {
+      "input": "hexzone:1a\n",
+      "expected": false,
+      "category": "invalid_uri",
+      "description": "Trailing newline after URI"
+    },
+    {
+      "input": "h\uff45xzone:1a",
+      "expected": false,
+      "category": "invalid_uri",
+      "description": "Fullwidth 'e' inside scheme"
     },
     {
       "input": "0x1a",
@@ -428,6 +556,39 @@
       "expected": "1a4c9-e2b70-f3-84d2",
       "length": 16,
       "description": "Formatted uppercase input"
+    },
+    {
+      "input": "hexzone:1A4C9 E2B70-F384D2",
+      "expected": "1a4c9-e2b70-f3-84d2",
+      "length": 16,
+      "description": "URI-prefixed formatted uppercase input"
+    }
+  ],
+  "to_uri": [
+    {
+      "input": "1",
+      "expected": "hexzone:1",
+      "description": "Octant root"
+    },
+    {
+      "input": "1a4c9e2b70f3",
+      "expected": "hexzone:1a4c9e2b70f3",
+      "description": "Canonical p=12"
+    },
+    {
+      "input": "1A4C9-E2B70-F3-84D2",
+      "expected": "hexzone:1a4c9e2b70f384d2",
+      "description": "Formatted uppercase p=16"
+    },
+    {
+      "input": "HEXZONE:1A4C9-E2B70-F3",
+      "expected": "hexzone:1a4c9e2b70f3",
+      "description": "Already prefixed uppercase URI"
+    },
+    {
+      "input": "  1a 4c 9  ",
+      "expected": "hexzone:1a4c9",
+      "description": "Space-separated code"
     }
   ],
   "to_int": [
@@ -619,6 +780,13 @@
       "expected": "1895063452631925970",
       "expected_hex": "0x1a4c9e2b70f384d2",
       "description": "Formatted uppercase input"
+    },
+    {
+      "code": "hexzone:1A4C9-E2B70-F3-84D2",
+      "precision": 16,
+      "expected": "1895063452631925970",
+      "expected_hex": "0x1a4c9e2b70f384d2",
+      "description": "URI-prefixed formatted uppercase input"
     }
   ],
   "from_int": [

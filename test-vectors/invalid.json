@@ -16,6 +16,7 @@
     "vertex_neighbors",
     "all_neighbors",
     "format",
+    "to_uri",
     "normalize",
     "to_int"
   ],
@@ -527,6 +528,61 @@
       "code": "1a/2b",
       "error": "value_error",
       "description": "Slash"
+    },
+    {
+      "code": "hexzone:",
+      "error": "value_error",
+      "description": "URI prefix with empty code"
+    },
+    {
+      "code": "hexzone://1a",
+      "error": "value_error",
+      "description": "URI authority slashes"
+    },
+    {
+      "code": "hexzone:hexzone:1a",
+      "error": "value_error",
+      "description": "Duplicate URI prefix"
+    },
+    {
+      "code": "hex-zone:1a",
+      "error": "value_error",
+      "description": "Hyphen inside URI scheme"
+    },
+    {
+      "code": "hexzone :1a",
+      "error": "value_error",
+      "description": "Space before colon in URI scheme"
+    },
+    {
+      "code": "-hexzone:1a",
+      "error": "value_error",
+      "description": "Hyphen before URI scheme"
+    },
+    {
+      "code": "hz:1a",
+      "error": "value_error",
+      "description": "Short alias URI scheme"
+    },
+    {
+      "code": "hexzone:1a?p=4",
+      "error": "value_error",
+      "description": "URI query string rejected in v0.1.0"
+    },
+    {
+      "code": "hexzone:1a#top",
+      "error": "value_error",
+      "description": "URI fragment rejected in v0.1.0"
+    },
+    {
+      "code": "\nhexzone:1a",
+      "error": "value_error",
+      "description": "Leading newline before URI scheme"
+    },
+    {
+      "code": "h\uff45xzone:1a",
+      "error": "value_error",
+      "description": "Fullwidth 'e' inside URI scheme"
     },
     {
       "code": "1a\t2b",

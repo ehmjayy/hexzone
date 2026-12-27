@@ -95,6 +95,7 @@ describe("toIntHex and getZoneInfo", () => {
   it("wraps hierarchy, neighbors, and metrics cleanly", () => {
     const root = getZoneInfo("2");
     assert.equal(root.parent, null);
+    assert.equal(root.uri, "hexzone:2");
     assert.equal(root.precision, 1);
     assert.equal(root.intHex, "0x2");
     assert.equal(root.children.length, 16);
@@ -104,6 +105,7 @@ describe("toIntHex and getZoneInfo", () => {
     const deep = getZoneInfo("2A5C9-E2");
     assert.equal(deep.canonical, "2a5c9e2");
     assert.equal(deep.formatted, "2a5c9-e2");
+    assert.equal(deep.uri, "hexzone:2a5c9e2");
     assert.equal(deep.precision, 7);
     assert.equal(deep.parent, "2a5c9e");
     assert.equal(deep.intHex, "0x2a5c9e2");

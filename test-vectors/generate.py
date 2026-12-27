@@ -657,6 +657,10 @@ def _build_codec() -> dict[str, Any]:
         {"input": "---- 1 - A - F ----", "expected": "1af", "description": "Leading/trailing/repeated separators"},
         {"input": "80123456789ABCDEF", "expected": "80123456789abcdef", "description": "All uppercase hex digits (p=17)"},
         {"input": "5-A-b-C-d-E-f", "expected": "5abcdef", "description": "Mixed case with hyphens"},
+        {"input": "hexzone:1a4c9e2b70f3", "expected": "1a4c9e2b70f3", "description": "Canonical hexzone: URI"},
+        {"input": "HEXZONE:1A4C9-E2B70-F3", "expected": "1a4c9e2b70f3", "description": "Uppercase hexzone: URI with grouping"},
+        {"input": "HexZone: 1a 4c-9", "expected": "1a4c9", "description": "Mixed-case hexzone: URI with spaces and hyphens"},
+        {"input": "  hexzone:1a4c  ", "expected": "1a4c", "description": "ASCII-space-padded hexzone: URI"},
     ]
 
     is_valid_cases: list[dict[str, Any]] = [
@@ -668,11 +672,16 @@ def _build_codec() -> dict[str, Any]:
         {"input": "5-0-0", "expected": True, "category": "valid", "description": "Hyphenated"},
         {"input": "---- 1 - A - F ----", "expected": True, "category": "valid", "description": "Repeated separators"},
         {"input": "1" + "0" * 16, "expected": True, "category": "valid", "description": "Extended precision p=17"},
+        {"input": "hexzone:1", "expected": True, "category": "valid_uri", "description": "Minimal hexzone: URI"},
+        {"input": "HEXZONE:1A4C9-E2B70-F3", "expected": True, "category": "valid_uri", "description": "Uppercase formatted hexzone: URI"},
+        {"input": "  HexZone: 2 a b  ", "expected": True, "category": "valid_uri", "description": "Padded mixed-case hexzone: URI"},
         # Empty & separator-only
         {"input": "", "expected": False, "category": "empty", "description": "Empty string"},
         {"input": "   ", "expected": False, "category": "empty", "description": "Spaces only"},
         {"input": "---", "expected": False, "category": "empty", "description": "Hyphens only"},
         {"input": " - - ", "expected": False, "category": "empty", "description": "Mixed spaces and hyphens only"},
+        {"input": "hexzone:", "expected": False, "category": "invalid_uri", "description": "Scheme prefix with empty code"},
+        {"input": "hexzone:   ---", "expected": False, "category": "invalid_uri", "description": "Scheme prefix with separators only"},
         # Invalid octants
         {"input": "0", "expected": False, "category": "invalid_octant", "description": "Octant 0"},
         {"input": "9", "expected": False, "category": "invalid_octant", "description": "Octant 9"},
@@ -680,6 +689,20 @@ def _build_codec() -> dict[str, Any]:
         {"input": "f", "expected": False, "category": "invalid_octant", "description": "Octant f"},
         {"input": "0123", "expected": False, "category": "invalid_octant", "description": "Leading 0"},
         {"input": "9abc", "expected": False, "category": "invalid_octant", "description": "Leading 9"},
+        {"input": "hexzone:0", "expected": False, "category": "invalid_uri", "description": "URI with invalid octant 0"},
+        # Invalid URI forms & schemes
+        {"input": "hexzone://1a", "expected": False, "category": "invalid_uri", "description": "Authority slashes rejected"},
+        {"input": "hexzone:hexzone:1a", "expected": False, "category": "invalid_uri", "description": "Duplicate URI prefix"},
+        {"input": "hex-zone:1a", "expected": False, "category": "invalid_uri", "description": "Hyphen inside scheme"},
+        {"input": "hexzone :1a", "expected": False, "category": "invalid_uri", "description": "Space before colon"},
+        {"input": "-hexzone:1a", "expected": False, "category": "invalid_uri", "description": "Hyphen before scheme"},
+        {"input": "hz:1a", "expected": False, "category": "invalid_uri", "description": "Short alias scheme rejected"},
+        {"input": "geo:1a", "expected": False, "category": "invalid_uri", "description": "Other URI scheme rejected"},
+        {"input": "hexzone:1a?p=4", "expected": False, "category": "invalid_uri", "description": "Query string rejected in v0.1.0"},
+        {"input": "hexzone:1a#top", "expected": False, "category": "invalid_uri", "description": "Fragment rejected in v0.1.0"},
+        {"input": "\nhexzone:1a", "expected": False, "category": "invalid_uri", "description": "Leading newline before scheme"},
+        {"input": "hexzone:1a\n", "expected": False, "category": "invalid_uri", "description": "Trailing newline after URI"},
+        {"input": "h\uff45xzone:1a", "expected": False, "category": "invalid_uri", "description": "Fullwidth 'e' inside scheme"},
         # Disallowed characters & whitespace
         {"input": "0x1a", "expected": False, "category": "bad_char", "description": "0x prefix"},
         {"input": "1a_2b", "expected": False, "category": "bad_char", "description": "Underscore"},
@@ -741,6 +764,22 @@ def _build_codec() -> dict[str, Any]:
             "description": "Formatted uppercase input",
         }
     )
+    format_cases.append(
+        {
+            "input": "hexzone:1A4C9 E2B70-F384D2",
+            "expected": "1a4c9-e2b70-f3-84d2",
+            "length": 16,
+            "description": "URI-prefixed formatted uppercase input",
+        }
+    )
+
+    to_uri_cases: list[dict[str, Any]] = [
+        {"input": "1", "expected": "hexzone:1", "description": "Octant root"},
+        {"input": "1a4c9e2b70f3", "expected": "hexzone:1a4c9e2b70f3", "description": "Canonical p=12"},
+        {"input": "1A4C9-E2B70-F3-84D2", "expected": "hexzone:1a4c9e2b70f384d2", "description": "Formatted uppercase p=16"},
+        {"input": "HEXZONE:1A4C9-E2B70-F3", "expected": "hexzone:1a4c9e2b70f3", "description": "Already prefixed uppercase URI"},
+        {"input": "  1a 4c 9  ", "expected": "hexzone:1a4c9", "description": "Space-separated code"},
+    ]
 
     # FR-12 compact integer packing (JSON-safe strings!)
     int_codes: list[tuple[str, str]] = [
@@ -801,14 +840,25 @@ def _build_codec() -> dict[str, Any]:
             "description": "Formatted uppercase input",
         }
     )
+    uri_code = "hexzone:" + fmt_code
+    to_int_cases.append(
+        {
+            "code": uri_code,
+            "precision": 16,
+            "expected": str(fmt_val),
+            "expected_hex": f"0x{fmt_val:x}",
+            "description": "URI-prefixed formatted uppercase input",
+        }
+    )
 
     doc = _header(
-        "Canonical codec vectors (normalize, is_valid, format, to_int, from_int). Integer values are encoded as strings for JSON/JS safety.",
+        "Canonical codec vectors (normalize, is_valid, format, to_uri, to_int, from_int). Integer values are encoded as strings for JSON/JS safety.",
         include_tolerances=False,
     )
     doc["normalize"] = normalize_cases
     doc["is_valid"] = is_valid_cases
     doc["format"] = format_cases
+    doc["to_uri"] = to_uri_cases
     doc["to_int"] = to_int_cases
     doc["from_int"] = from_int_cases
     return doc
@@ -896,6 +946,17 @@ def _build_invalid() -> dict[str, Any]:
         {"code": "1a_2b", "error": "value_error", "description": "Underscore"},
         {"code": "1a.2b", "error": "value_error", "description": "Dot"},
         {"code": "1a/2b", "error": "value_error", "description": "Slash"},
+        {"code": "hexzone:", "error": "value_error", "description": "URI prefix with empty code"},
+        {"code": "hexzone://1a", "error": "value_error", "description": "URI authority slashes"},
+        {"code": "hexzone:hexzone:1a", "error": "value_error", "description": "Duplicate URI prefix"},
+        {"code": "hex-zone:1a", "error": "value_error", "description": "Hyphen inside URI scheme"},
+        {"code": "hexzone :1a", "error": "value_error", "description": "Space before colon in URI scheme"},
+        {"code": "-hexzone:1a", "error": "value_error", "description": "Hyphen before URI scheme"},
+        {"code": "hz:1a", "error": "value_error", "description": "Short alias URI scheme"},
+        {"code": "hexzone:1a?p=4", "error": "value_error", "description": "URI query string rejected in v0.1.0"},
+        {"code": "hexzone:1a#top", "error": "value_error", "description": "URI fragment rejected in v0.1.0"},
+        {"code": "\nhexzone:1a", "error": "value_error", "description": "Leading newline before URI scheme"},
+        {"code": "h\uff45xzone:1a", "error": "value_error", "description": "Fullwidth 'e' inside URI scheme"},
         {"code": "1a\t2b", "error": "value_error", "description": "Tab"},
         {"code": "1a\n", "error": "value_error", "description": "Trailing newline"},
         {"input_note": "Unicode en dash", "code": "1a\u20132b", "error": "value_error", "description": "Unicode en dash"},
@@ -966,6 +1027,7 @@ def _build_invalid() -> dict[str, Any]:
         "vertex_neighbors",
         "all_neighbors",
         "format",
+        "to_uri",
         "normalize",
         "to_int",
     ]

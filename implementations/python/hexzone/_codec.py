@@ -5,7 +5,9 @@ from __future__ import annotations
 import math
 import re
 
+_URI_PREFIX_RE = re.compile(r" *hexzone:", re.ASCII | re.IGNORECASE)
 _VALID_UNCASED_RE = re.compile(r"[1-8][0-9a-fA-F]*", re.ASCII)
+_URI_SCHEME = "hexzone:"
 _OCTANT_CHARS = frozenset("12345678")
 _MAX_UINT64 = (1 << 64) - 1
 
@@ -33,14 +35,18 @@ def _require_finite_real(value: object, name: str) -> float:
 
 
 def normalize(code: str) -> str:
-    """Normalize and validate a Hexzone code.
+    """Normalize and validate a Hexzone code or ``hexzone:`` URI.
 
-    Strips ASCII hyphens (``'-'``) and spaces (``' '``) anywhere in *code*,
-    lowercases, and validates strictly against ``^[1-8][0-9a-f]*$``.
+    Optionally strips a leading ASCII ``hexzone:`` URI scheme prefix
+    (case-insensitive, optionally preceded by ASCII spaces ``' '``), strips
+    ASCII hyphens (``'-'``) and spaces (``' '``) anywhere in the remainder,
+    validates strictly against ASCII ``^[1-8][0-9a-fA-F]*$``, and lowercases.
     """
     if not isinstance(code, str):
         raise TypeError(f"code must be a str, got {type(code).__name__}")
-    cleaned = code.replace("-", "").replace(" ", "")
+    match = _URI_PREFIX_RE.match(code)
+    body = code[match.end() :] if match else code
+    cleaned = body.replace("-", "").replace(" ", "")
     if not _VALID_UNCASED_RE.fullmatch(cleaned):
         raise ValueError(f"invalid hexzone code: {code!r}")
     return cleaned.lower()
@@ -68,6 +74,11 @@ def format(code: str) -> str:
         for i in range(12, n, 4):
             parts.append(c[i : i + 4])
     return "-".join(parts)
+
+
+def to_uri(code: str) -> str:
+    """Return the canonical ``hexzone:<canonical>`` URI string for *code*."""
+    return f"{_URI_SCHEME}{normalize(code)}"
 
 
 def to_int(code: str) -> int:

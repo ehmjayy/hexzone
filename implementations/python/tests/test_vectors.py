@@ -242,6 +242,10 @@ class TestCanonicalVectors(unittest.TestCase):
             with self.subTest(fn="format", raw=case["input"]):
                 self.assertEqual(hexzone.format(case["input"]), case["expected"])
 
+        for case in data["to_uri"]:
+            with self.subTest(fn="to_uri", raw=case["input"]):
+                self.assertEqual(hexzone.to_uri(case["input"]), case["expected"])
+
         seen_to_int_p: set[int] = set()
         for case in data["to_int"]:
             seen_to_int_p.add(case["precision"])

@@ -82,7 +82,7 @@ const EDGE_LABELS = ["W", "E", "B"] as const;
 const EDGE_NAMES = ["West neighbor", "East neighbor", "Base neighbor"] as const;
 
 type BasemapStatus = "loading" | "online" | "fallback" | "tile-error" | "satellite-error";
-type CopyTarget = "code" | "latlon" | "link" | null;
+type CopyTarget = "code" | "uri" | "latlon" | "link" | null;
 
 interface HoverState {
   code: string;
@@ -663,7 +663,9 @@ export function MapExplorer({ theme, initialMapHash, onMapHashChange }: MapExplo
 
     if (parsed.kind === "hexzone") {
       focusZone(parsed.canonical, { syncPrecisionLock: true });
-      setAmbiguousHexQuery(parsed.raw);
+      if (!parsed.explicitUri) {
+        setAmbiguousHexQuery(parsed.raw);
+      }
       return;
     }
 
@@ -1267,6 +1269,13 @@ export function MapExplorer({ theme, initialMapHash, onMapHashChange }: MapExplo
               </button>
               <button
                 type="button"
+                className={`mini-btn${copiedTarget === "uri" ? " copied" : ""}`}
+                onClick={() => void handleCopy("uri", zoneInfo.uri)}
+              >
+                {copiedTarget === "uri" ? "Copied!" : "Copy URI"}
+              </button>
+              <button
+                type="button"
                 className={`mini-btn${copiedTarget === "latlon" ? " copied" : ""}`}
                 onClick={() =>
                   void handleCopy(
@@ -1303,6 +1312,8 @@ export function MapExplorer({ theme, initialMapHash, onMapHashChange }: MapExplo
               <dl className="inspector-rows">
                 <dt>Canonical</dt>
                 <dd className="mono">{zoneInfo.canonical}</dd>
+                <dt>URI</dt>
+                <dd className="mono">{zoneInfo.uri}</dd>
                 {zoneInfo.intHex && (
                   <>
                     <dt>uint64 ID</dt>

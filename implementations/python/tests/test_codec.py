@@ -24,6 +24,9 @@ class TestNormalizationAndValidation(unittest.TestCase):
         self.assertEqual(hexzone.normalize("  1a 4c-9 -- e2b 70 f3  "), "1a4c9e2b70f3")
         self.assertEqual(hexzone.normalize("---- 1 - A - F ----"), "1af")
         self.assertEqual(hexzone.normalize("80123456789ABCDEF"), "80123456789abcdef")
+        self.assertEqual(hexzone.normalize("hexzone:1a4c9e2b70f3"), "1a4c9e2b70f3")
+        self.assertEqual(hexzone.normalize("HEXZONE:1A4C9-E2B70-F3"), "1a4c9e2b70f3")
+        self.assertEqual(hexzone.normalize("  HexZone: 1a 4c-9  "), "1a4c9")
 
     def test_normalize_and_is_valid_reject_invalid(self) -> None:
         invalid_strings = [
@@ -54,6 +57,21 @@ class TestNormalizationAndValidation(unittest.TestCase):
             "1g",
             "1\uff41",  # fullwidth 'a'
             "1\u212a",  # Kelvin sign
+            "hexzone:",
+            "hexzone:   ---",
+            "hexzone:0",
+            "hexzone://1a",
+            "hexzone:hexzone:1a",
+            "hex-zone:1a",
+            "hexzone :1a",
+            "-hexzone:1a",
+            "hz:1a",
+            "geo:1a",
+            "hexzone:1a?p=4",
+            "hexzone:1a#top",
+            "\nhexzone:1a",
+            "hexzone:1a\n",
+            "h\uff45xzone:1a",
         ]
         for bad in invalid_strings:
             with self.subTest(bad=bad):
@@ -74,22 +92,24 @@ class TestNormalizationAndValidation(unittest.TestCase):
 
     def test_every_code_accepting_function_normalizes(self) -> None:
         canonical = "1a4c9e2b70f3"
-        messy = "  1A4C9 - E2B70  F3 "
-        self.assertEqual(hexzone.to_lat_lon(messy), hexzone.to_lat_lon(canonical))
-        self.assertEqual(hexzone.decode(messy), hexzone.decode(canonical))
-        self.assertEqual(hexzone.to_xyz(messy), hexzone.to_xyz(canonical))
-        self.assertEqual(hexzone.bounds(messy), hexzone.bounds(canonical))
-        self.assertEqual(hexzone.bounds_xyz(messy), hexzone.bounds_xyz(canonical))
-        self.assertEqual(hexzone.boundary(messy, 2), hexzone.boundary(canonical, 2))
-        self.assertEqual(hexzone.boundary_xyz(messy, 2), hexzone.boundary_xyz(canonical, 2))
-        self.assertEqual(hexzone.parent(messy), hexzone.parent(canonical))
-        self.assertEqual(hexzone.children(messy), hexzone.children(canonical))
-        self.assertEqual(hexzone.edge_neighbors(messy), hexzone.edge_neighbors(canonical))
-        self.assertEqual(hexzone.vertex_neighbors(messy), hexzone.vertex_neighbors(canonical))
-        self.assertEqual(hexzone.all_neighbors(messy), hexzone.all_neighbors(canonical))
-        self.assertEqual(hexzone.format(messy), hexzone.format(canonical))
-        self.assertEqual(hexzone.normalize(messy), canonical)
-        self.assertEqual(hexzone.to_int(messy), hexzone.to_int(canonical))
+        for messy in ("  1A4C9 - E2B70  F3 ", "  HexZone: 1A4C9 - E2B70  F3 "):
+            with self.subTest(messy=messy):
+                self.assertEqual(hexzone.to_lat_lon(messy), hexzone.to_lat_lon(canonical))
+                self.assertEqual(hexzone.decode(messy), hexzone.decode(canonical))
+                self.assertEqual(hexzone.to_xyz(messy), hexzone.to_xyz(canonical))
+                self.assertEqual(hexzone.bounds(messy), hexzone.bounds(canonical))
+                self.assertEqual(hexzone.bounds_xyz(messy), hexzone.bounds_xyz(canonical))
+                self.assertEqual(hexzone.boundary(messy, 2), hexzone.boundary(canonical, 2))
+                self.assertEqual(hexzone.boundary_xyz(messy, 2), hexzone.boundary_xyz(canonical, 2))
+                self.assertEqual(hexzone.parent(messy), hexzone.parent(canonical))
+                self.assertEqual(hexzone.children(messy), hexzone.children(canonical))
+                self.assertEqual(hexzone.edge_neighbors(messy), hexzone.edge_neighbors(canonical))
+                self.assertEqual(hexzone.vertex_neighbors(messy), hexzone.vertex_neighbors(canonical))
+                self.assertEqual(hexzone.all_neighbors(messy), hexzone.all_neighbors(canonical))
+                self.assertEqual(hexzone.format(messy), hexzone.format(canonical))
+                self.assertEqual(hexzone.to_uri(messy), f"hexzone:{canonical}")
+                self.assertEqual(hexzone.normalize(messy), canonical)
+                self.assertEqual(hexzone.to_int(messy), hexzone.to_int(canonical))
 
         bad = "1a_2b"
         for fn in (
@@ -106,6 +126,7 @@ class TestNormalizationAndValidation(unittest.TestCase):
             hexzone.vertex_neighbors,
             hexzone.all_neighbors,
             hexzone.format,
+            hexzone.to_uri,
             hexzone.normalize,
             hexzone.to_int,
         ):

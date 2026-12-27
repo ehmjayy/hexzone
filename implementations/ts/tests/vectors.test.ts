@@ -141,6 +141,7 @@ const SNAKE_TO_CAMEL_CODE_APIS: Record<string, (code: string) => unknown> = {
   vertex_neighbors: hexzone.vertexNeighbors,
   all_neighbors: hexzone.allNeighbors,
   format: hexzone.format,
+  to_uri: hexzone.toUri,
   normalize: hexzone.normalize,
   to_int: hexzone.toInt,
 };
@@ -228,6 +229,7 @@ interface CodecFile {
   normalize: Array<{ input: string; expected: string; description: string }>;
   is_valid: Array<{ input: unknown; expected: boolean; description: string }>;
   format: Array<{ input: string; expected: string; description: string }>;
+  to_uri: Array<{ input: string; expected: string; description: string }>;
   to_int: Array<{
     code: string;
     precision: number;
@@ -493,6 +495,10 @@ describe("Canonical test vectors (test-vectors/*.json)", () => {
       assert.equal(hexzone.format(tc.input), tc.expected, tc.description);
     }
 
+    for (const tc of codec.to_uri) {
+      assert.equal(hexzone.toUri(tc.input), tc.expected, tc.description);
+    }
+
     for (const tc of codec.to_int) {
       toIntPrecs.add(tc.precision);
       const actual = hexzone.toInt(tc.code);
@@ -510,7 +516,7 @@ describe("Canonical test vectors (test-vectors/*.json)", () => {
     assertAllPrecisions(fromIntPrecs, "fromInt");
   });
 
-  it("validates invalid.json across all 15 code-accepting APIs and strict error classes", () => {
+  it("validates invalid.json across all 16 code-accepting APIs and strict error classes", () => {
     const invalid = loadJson<InvalidFile>("invalid.json");
 
     for (const tc of invalid.from_lat_lon) {
@@ -555,7 +561,7 @@ describe("Canonical test vectors (test-vectors/*.json)", () => {
       );
     }
 
-    assert.equal(invalid.code_accepting_apis.length, 15, "expected 15 code-accepting APIs");
+    assert.equal(invalid.code_accepting_apis.length, 16, "expected 16 code-accepting APIs");
     for (const apiName of invalid.code_accepting_apis) {
       const fn = SNAKE_TO_CAMEL_CODE_APIS[apiName];
       assert.equal(typeof fn, "function", `missing mapping for ${apiName}`);

@@ -294,6 +294,10 @@ function CodeConverterWidget({
           <span className="converter-value mono">{details.info.canonical}</span>
         </div>
         <div className="converter-stat">
+          <span className="converter-label">URI (hexzone:)</span>
+          <span className="converter-value mono">{details.info.uri}</span>
+        </div>
+        <div className="converter-stat">
           <span className="converter-label">uint64 ID (FR-12)</span>
           <span className="converter-value mono">
             {details.intVal !== null

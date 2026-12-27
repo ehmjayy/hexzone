@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from ._codec import format, from_int, is_valid, normalize, to_int
+from ._codec import format, from_int, is_valid, normalize, to_int, to_uri
 from ._geometry import (
     boundary,
     boundary_xyz,
@@ -47,6 +47,7 @@ __all__ = [
     "parent",
     "to_int",
     "to_lat_lon",
+    "to_uri",
     "to_xyz",
     "vertex_neighbors",
 ]

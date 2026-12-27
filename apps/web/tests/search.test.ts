@@ -8,11 +8,13 @@ describe("parseSearchInput", () => {
     assert.deepEqual(parseSearchInput("   \t\n  "), { kind: "empty" });
   });
 
-  it("parses raw, formatted, spaced, and uppercase Hexzone codes", () => {
+  it("parses raw, formatted, spaced, uppercase, and hexzone: URI codes", () => {
     assert.deepEqual(parseSearchInput("1a4c9e2"), {
       kind: "hexzone",
       canonical: "1a4c9e2",
       formatted: "1a4c9-e2",
+      uri: "hexzone:1a4c9e2",
+      explicitUri: false,
       raw: "1a4c9e2",
     });
 
@@ -20,6 +22,8 @@ describe("parseSearchInput", () => {
       kind: "hexzone",
       canonical: "1a4c9e2",
       formatted: "1a4c9-e2",
+      uri: "hexzone:1a4c9e2",
+      explicitUri: false,
       raw: "1A4C9-E2",
     });
 
@@ -27,6 +31,8 @@ describe("parseSearchInput", () => {
       kind: "hexzone",
       canonical: "1a4c9e2b3456",
       formatted: "1a4c9-e2b34-56",
+      uri: "hexzone:1a4c9e2b3456",
+      explicitUri: false,
       raw: "1A4C9 E2B34  56",
     });
 
@@ -34,7 +40,36 @@ describe("parseSearchInput", () => {
       kind: "hexzone",
       canonical: "1234",
       formatted: "1234",
+      uri: "hexzone:1234",
+      explicitUri: false,
       raw: "12-34",
+    });
+
+    assert.deepEqual(parseSearchInput("hexzone:1A4C9-E2"), {
+      kind: "hexzone",
+      canonical: "1a4c9e2",
+      formatted: "1a4c9-e2",
+      uri: "hexzone:1a4c9e2",
+      explicitUri: true,
+      raw: "hexzone:1A4C9-E2",
+    });
+
+    assert.deepEqual(parseSearchInput("HEXZONE:100"), {
+      kind: "hexzone",
+      canonical: "100",
+      formatted: "100",
+      uri: "hexzone:100",
+      explicitUri: true,
+      raw: "HEXZONE:100",
+    });
+
+    assert.deepEqual(parseSearchInput("hexzone:12 34"), {
+      kind: "hexzone",
+      canonical: "1234",
+      formatted: "1234",
+      uri: "hexzone:1234",
+      explicitUri: true,
+      raw: "hexzone:12 34",
     });
   });
 
@@ -43,6 +78,8 @@ describe("parseSearchInput", () => {
       kind: "hexzone",
       canonical: "100",
       formatted: "100",
+      uri: "hexzone:100",
+      explicitUri: false,
       raw: "100",
     });
 
@@ -50,6 +87,8 @@ describe("parseSearchInput", () => {
       kind: "hexzone",
       canonical: "42",
       formatted: "42",
+      uri: "hexzone:42",
+      explicitUri: false,
       raw: "42",
     });
 
@@ -57,6 +96,8 @@ describe("parseSearchInput", () => {
       kind: "hexzone",
       canonical: "1234",
       formatted: "1234",
+      uri: "hexzone:1234",
+      explicitUri: false,
       raw: "12 34",
     });
   });

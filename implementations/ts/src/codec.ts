@@ -4,7 +4,9 @@
  * Implements SPEC.md §3 and §4.2 (FR-9, FR-12, FR-14).
  */
 
+const URI_PREFIX_RE = /^ *[Hh][Ee][Xx][Zz][Oo][Nn][Ee]:/;
 const VALID_UNCASED_ASCII_RE = /^[1-8][0-9a-fA-F]*$/;
+const URI_SCHEME = "hexzone:";
 const MAX_UINT64 = (1n << 64n) - 1n;
 
 /**
@@ -46,9 +48,11 @@ function describeType(value: unknown): string {
 }
 
 /**
- * Normalize and validate a Hexzone code.
+ * Normalize and validate a Hexzone code or `hexzone:` URI.
  *
- * Strips ASCII hyphens (`'-'`) and ASCII spaces (`' '`) anywhere in `code`,
+ * Optionally strips a leading ASCII `hexzone:` URI scheme prefix
+ * (case-insensitive, optionally preceded by ASCII spaces `' '`), strips ASCII
+ * hyphens (`'-'`) and ASCII spaces (`' '`) anywhere in the remainder,
  * validates strictly against ASCII `^[1-8][0-9a-fA-F]*$` before lowercasing
  * (rejecting Unicode case-fold lookalikes and all other characters), and
  * returns the canonical lowercase unformatted code.
@@ -59,7 +63,8 @@ export function normalize(code: string): string {
   if (typeof code !== "string") {
     throw new TypeError(`code must be a string, got ${describeType(code)}`);
   }
-  const stripped = code.replace(/[- ]/g, "");
+  const body = code.replace(URI_PREFIX_RE, "");
+  const stripped = body.replace(/[- ]/g, "");
   if (!VALID_UNCASED_ASCII_RE.test(stripped)) {
     throw new RangeError(`invalid Hexzone code: ${JSON.stringify(code)}`);
   }
@@ -96,6 +101,13 @@ export function format(code: string): string {
     parts.push(c.slice(i, i + 4));
   }
   return parts.join("-");
+}
+
+/**
+ * Return the canonical `hexzone:<canonical>` URI string for `code`.
+ */
+export function toUri(code: string): string {
+  return `${URI_SCHEME}${normalize(code)}`;
 }
 
 /**

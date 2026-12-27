@@ -13,6 +13,7 @@ import {
   parent,
   toInt,
   toLatLon,
+  toUri,
   vertexNeighbors,
   type EdgeNeighbors,
   type LatLon,
@@ -121,6 +122,7 @@ export function toIntHex(code: string): string | null {
 export interface ZoneInfo {
   canonical: string;
   formatted: string;
+  uri: string;
   precision: number;
   intHex: string | null;
   centroid: LatLon;
@@ -146,6 +148,7 @@ export function getZoneInfo(code: string): ZoneInfo {
   return {
     canonical,
     formatted: format(canonical),
+    uri: toUri(canonical),
     precision,
     intHex: toIntHex(canonical),
     centroid: toLatLon(canonical),

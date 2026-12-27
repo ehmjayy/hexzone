@@ -7,7 +7,7 @@
 /** Hexzone specification version this SDK release conforms to. */
 export const SPEC_VERSION = "0.1.0";
 
-export { format, fromInt, isValid, normalize, toInt } from "./codec.ts";
+export { format, fromInt, isValid, normalize, toInt, toUri } from "./codec.ts";
 export {
   boundary,
   boundaryXyz,
