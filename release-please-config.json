@@ -1,0 +1,68 @@
+{
+  "$schema": "https://raw.githubusercontent.com/googleapis/release-please/main/schemas/config.json",
+  "include-component-in-tag": true,
+  "include-v-in-tag": true,
+  "separate-pull-requests": true,
+  "bump-minor-pre-major": true,
+  "bump-patch-for-minor-pre-major": true,
+  "changelog-sections": [
+    { "type": "feat", "section": "Features" },
+    { "type": "fix", "section": "Bug Fixes" },
+    { "type": "perf", "section": "Performance Improvements" },
+    { "type": "revert", "section": "Reverts" },
+    { "type": "docs", "section": "Documentation" },
+    { "type": "refactor", "section": "Code Refactoring", "hidden": true },
+    { "type": "test", "section": "Tests", "hidden": true },
+    { "type": "chore", "section": "Miscellaneous Chores", "hidden": true },
+    { "type": "ci", "section": "CI/CD", "hidden": true }
+  ],
+  "packages": {
+    ".": {
+      "release-type": "simple",
+      "component": "spec",
+      "changelog-path": "SPEC_CHANGELOG.md",
+      "exclude-paths": [
+        "implementations",
+        "apps",
+        "docs",
+        ".github",
+        "README.md",
+        "LICENSE",
+        "VERSIONING.md",
+        "SPEC_CHANGELOG.md"
+      ],
+      "extra-files": [
+        {
+          "type": "generic",
+          "path": "SPEC.md"
+        },
+        {
+          "type": "generic",
+          "path": "README.md"
+        }
+      ]
+    },
+    "implementations/ts": {
+      "release-type": "node",
+      "component": "ts",
+      "package-name": "hexzone",
+      "extra-files": [
+        {
+          "type": "generic",
+          "path": "README.md"
+        }
+      ]
+    },
+    "implementations/python": {
+      "release-type": "python",
+      "component": "python",
+      "package-name": "hexzone",
+      "extra-files": [
+        {
+          "type": "generic",
+          "path": "hexzone/__init__.py"
+        }
+      ]
+    }
+  }
+}

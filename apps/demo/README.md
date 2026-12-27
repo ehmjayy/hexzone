@@ -42,7 +42,7 @@ Other checks:
 
 ```sh
 npx tsc --noEmit
-npx tsc -p ../../implementations/ts/tsconfig.json --noEmit
+npx tsc -p ../../implementations/ts/tsconfig.build.json
 npm run build
 npm test
 ```

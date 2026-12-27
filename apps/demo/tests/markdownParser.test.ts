@@ -58,4 +58,21 @@ describe("parseMarkdown", () => {
       assert.ok(para.children.every((n) => n.type !== "em"));
     }
   });
+
+  it("strips HTML comments in prose while keeping them inside inline code", () => {
+    const parsed = parseMarkdown(
+      "# Hexzone Specification (v0.1.0) <!-- x-release-please-version -->\n\nUse `<!-- ok -->` literally.",
+    );
+    const heading = parsed.blocks[0];
+    assert.equal(heading?.type, "heading");
+    if (heading?.type === "heading") {
+      assert.equal(heading.text, "Hexzone Specification (v0.1.0)");
+      assert.equal(heading.id, "hexzone-specification-v010");
+    }
+    const para = parsed.blocks[1];
+    assert.equal(para?.type, "paragraph");
+    if (para?.type === "paragraph") {
+      assert.deepEqual(para.children[1], { type: "code", value: "<!-- ok -->" });
+    }
+  });
 });

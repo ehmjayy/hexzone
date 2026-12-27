@@ -4,10 +4,15 @@
   "private": true,
   "type": "module",
   "scripts": {
+    "build:sdk": "tsc -p ../../implementations/ts/tsconfig.build.json",
+    "predev": "npm run build:sdk",
     "dev": "vite",
+    "prebuild": "npm run build:sdk",
     "build": "vite build",
     "preview": "vite preview",
+    "pretypecheck": "npm run build:sdk",
     "typecheck": "tsc --noEmit",
+    "pretest": "npm run build:sdk",
     "test": "node --test tests/*.test.ts"
   },
   "dependencies": {

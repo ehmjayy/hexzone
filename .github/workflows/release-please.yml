@@ -1,0 +1,132 @@
+name: Release Please
+
+on:
+  push:
+    branches:
+      - main
+      - "rc/**"
+      - "release/**"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  release-please:
+    name: Run release-please
+    runs-on: ubuntu-latest
+    outputs:
+      releases_created: ${{ steps.release.outputs.releases_created }}
+      paths_released: ${{ steps.release.outputs.paths_released }}
+    steps:
+      - uses: googleapis/release-please-action@v4
+        id: release
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+          config-file: release-please-config.json
+          manifest-file: .release-please-manifest.json
+
+  attach-artifacts:
+    name: Build & attach artifacts (${{ matrix.package }})
+    needs: release-please
+    if: ${{ needs.release-please.outputs.releases_created == 'true' }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        package: ${{ fromJSON(needs.release-please.outputs.paths_released) }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          fetch-tags: true
+
+      - name: Resolve release tag for component
+        id: meta
+        env:
+          PKG: ${{ matrix.package }}
+        run: |
+          git fetch --tags --force
+          case "$PKG" in
+            ".")
+              PREFIX="spec-v"
+              SLUG="spec"
+              ;;
+            "implementations/ts")
+              PREFIX="ts-v"
+              SLUG="ts"
+              ;;
+            "implementations/python")
+              PREFIX="python-v"
+              SLUG="python"
+              ;;
+            *)
+              echo "Unknown package path: $PKG" >&2
+              exit 1
+              ;;
+          esac
+          TAG="$(git tag --points-at HEAD | grep "^${PREFIX}" | head -n 1 || true)"
+          if [ -z "$TAG" ]; then
+            echo "Could not find tag matching ${PREFIX}* at HEAD" >&2
+            exit 1
+          fi
+          echo "tag=$TAG" >> "$GITHUB_OUTPUT"
+          echo "slug=$SLUG" >> "$GITHUB_OUTPUT"
+
+      - name: Build spec & test-vector artifacts
+        if: matrix.package == '.'
+        env:
+          TAG: ${{ steps.meta.outputs.tag }}
+        run: |
+          mkdir -p artifacts
+          cp SPEC.md REQUIREMENTS.md LICENSE VERSIONING.md artifacts/
+          tar -czf "artifacts/hexzone-${TAG}-vectors.tar.gz" test-vectors/
+          (cd artifacts && sha256sum * > "../hexzone-${TAG}-SHA256SUMS.txt")
+          mv "hexzone-${TAG}-SHA256SUMS.txt" artifacts/
+
+      - uses: actions/setup-node@v4
+        if: matrix.package == 'implementations/ts'
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: apps/demo/package-lock.json
+
+      - name: Build TypeScript SDK artifact
+        if: matrix.package == 'implementations/ts'
+        env:
+          TAG: ${{ steps.meta.outputs.tag }}
+        run: |
+          mkdir -p artifacts
+          (cd apps/demo && npm ci)
+          ./apps/demo/node_modules/.bin/tsc -p implementations/ts/tsconfig.build.json
+          (cd implementations/ts && npm test)
+          cp LICENSE implementations/ts/LICENSE
+          (cd implementations/ts && npm pack --pack-destination ../../artifacts)
+          rm -f implementations/ts/LICENSE
+          (cd artifacts && sha256sum * > "../hexzone-${TAG}-SHA256SUMS.txt")
+          mv "hexzone-${TAG}-SHA256SUMS.txt" artifacts/
+
+      - uses: actions/setup-python@v5
+        if: matrix.package == 'implementations/python'
+        with:
+          python-version: "3.13"
+
+      - name: Build Python SDK artifacts
+        if: matrix.package == 'implementations/python'
+        env:
+          TAG: ${{ steps.meta.outputs.tag }}
+        run: |
+          mkdir -p artifacts
+          (cd implementations/python && python -m unittest discover -s tests -v)
+          python -m pip install --upgrade pip build
+          python -m build --outdir artifacts implementations/python
+          (cd artifacts && sha256sum * > "../hexzone-${TAG}-SHA256SUMS.txt")
+          mv "hexzone-${TAG}-SHA256SUMS.txt" artifacts/
+
+      - name: Upload artifacts to GitHub Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAG: ${{ steps.meta.outputs.tag }}
+        run: |
+          gh release upload "$TAG" artifacts/* --clobber

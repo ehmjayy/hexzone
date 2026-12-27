@@ -1,0 +1,63 @@
+name: Deploy Docs & Explorer
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - "apps/demo/**"
+      - "docs/**"
+      - "SPEC.md"
+      - "REQUIREMENTS.md"
+      - "test-vectors/**"
+      - "implementations/ts/src/**"
+      - "implementations/ts/README.md"
+      - "implementations/python/README.md"
+      - ".github/workflows/deploy-docs.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    name: Build static site
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: apps/demo/package-lock.json
+      - uses: actions/configure-pages@v5
+        id: pages
+      - name: Install dependencies
+        working-directory: apps/demo
+        run: npm ci
+      - name: Build site
+        working-directory: apps/demo
+        env:
+          PAGES_BASE_PATH: ${{ steps.pages.outputs.base_path }}
+        run: |
+          VITE_BASE_PATH="${PAGES_BASE_PATH%/}/" npm run build
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: apps/demo/dist
+
+  deploy:
+    name: Deploy to GitHub Pages
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    needs: build
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

@@ -1,0 +1,130 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+      - "rc/**"
+      - "release/**"
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  semantic-pr:
+    name: Conventional PR Title
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    permissions:
+      pull-requests: read
+    steps:
+      - uses: amannn/action-semantic-pull-request@v5
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        with:
+          types: |
+            feat
+            fix
+            perf
+            revert
+            docs
+            refactor
+            test
+            chore
+            ci
+            build
+          requireScope: false
+
+  python:
+    name: Python (${{ matrix.python-version }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.10", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Run Python unit & canonical vector tests
+        working-directory: implementations/python
+        run: python -m unittest discover -s tests -v
+      - name: Verify Python wheel & sdist build
+        if: matrix.python-version == '3.13'
+        working-directory: implementations/python
+        run: |
+          python -m pip install --upgrade pip build
+          python -m build
+          ls -la dist/
+
+  typescript:
+    name: TypeScript SDK
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: apps/demo/package-lock.json
+      - name: Install TypeScript compiler (from apps/demo devDeps)
+        working-directory: apps/demo
+        run: npm ci
+      - name: Build & typecheck TypeScript SDK (src/ -> dist/)
+        run: ./apps/demo/node_modules/.bin/tsc -p implementations/ts/tsconfig.build.json
+      - name: Run TypeScript SDK tests
+        working-directory: implementations/ts
+        run: npm test
+      - name: Dry-run npm package archive
+        working-directory: implementations/ts
+        run: |
+          cp ../../LICENSE ./LICENSE
+          npm pack --dry-run
+          rm -f ./LICENSE
+
+  spec-vectors:
+    name: Canonical Test Vectors
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Run independent Node.js spec verifier
+        run: node test-vectors/verify.mjs
+      - name: Verify deterministic vector generation
+        run: |
+          python test-vectors/generate.py
+          git diff --exit-code test-vectors/
+
+  demo:
+    name: Explorer & Docs Site
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: apps/demo/package-lock.json
+      - name: Install dependencies
+        working-directory: apps/demo
+        run: npm ci
+      - name: Typecheck
+        working-directory: apps/demo
+        run: npm run typecheck
+      - name: Test
+        working-directory: apps/demo
+        run: npm test
+      - name: Build
+        working-directory: apps/demo
+        run: npm run build

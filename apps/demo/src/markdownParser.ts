@@ -105,6 +105,15 @@ export function parseInline(text: string): InlineNode[] {
       continue;
     }
 
+    // HTML comments (e.g. <!-- x-release-please-version -->) — hidden in rendered output
+    if (text.startsWith("<!--", i)) {
+      const closeIdx = text.indexOf("-->", i + 4);
+      if (closeIdx !== -1) {
+        i = closeIdx + 3;
+        continue;
+      }
+    }
+
     // Inline math $...$ (single dollar, non-space-padded, non-numeric currency)
     if (
       text[i] === "$" &&
@@ -393,7 +402,7 @@ function parseBlocks(lines: string[], slugState: SlugState, collectToc: boolean)
       const level = headingMatch[1].length as 1 | 2 | 3 | 4 | 5 | 6;
       const rawText = headingMatch[2].trim();
       const children = parseInline(rawText);
-      const plainText = stripInlineSyntax(children);
+      const plainText = stripInlineSyntax(children).trim();
       const baseSlug = slugifyHeading(plainText) || "section";
       const seen = slugState.counts.get(baseSlug) ?? 0;
       slugState.counts.set(baseSlug, seen + 1);

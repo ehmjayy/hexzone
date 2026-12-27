@@ -12,23 +12,33 @@ A layered base-16 (hexadecimal) coordinate system built on a spherical octahedro
 hexzone/
 ├── README.md               # Project overview, quick start, and verification
 ├── REQUIREMENTS.md         # Functional/non-functional requirements and decisions log
-├── SPEC.md                 # Formal v0.1.0 specification (geometry, encoding, conversions)
+├── SPEC.md                 # Formal v0.1.0 specification (geometry, encoding, conversions) <!-- x-release-please-version -->
+├── VERSIONING.md           # Independent versioning, SemVer rules, and release channels
+├── LICENSE                 # Apache License 2.0
 ├── docs/
 │   ├── COMPARISONS.md      # Prior art (HTM, QTM, S2, H3, etc.) and scale estimates
 │   └── CONCEPTS.md         # Illustrative diagrams and conceptual examples
 ├── test-vectors/           # Shared canonical JSON test vectors (schema 1.0)
+├── apps/
+│   └── demo/               # Interactive globe/map explorer, docs, and resources site
 └── implementations/
-    └── python/             # Zero-dependency Python 3.10+ reference implementation
+    ├── python/             # Zero-dependency Python 3.10+ reference implementation
+    └── ts/                 # Zero-dependency, browser-safe TypeScript SDK
 ```
 
 ## Status
 
-**v0.1.0 specification and Python reference implementation complete.** *(Reserving `v1.0.0` until stability is proven.)*
+**Spec `v0.1.0` <!-- x-release-please-version -->, Python reference, TypeScript SDK, and interactive explorer complete.** *(Reserving `spec-v1.0.0` until stability is proven across additional independent implementations — see [VERSIONING.md](VERSIONING.md).)*
+
+| Implementation | Package Version | Spec Version | Status |
+| --- | --- | --- | --- |
+| [Python (`hexzone`)](implementations/python/README.md) | `0.1.0` | `0.1.0` | Reference (39/39 `unittest` tests) |
+| [TypeScript (`hexzone`)](implementations/ts/README.md) | `0.1.0` | `0.1.0` | Active (browser-safe, Node & bundler ready) |
 
 - All 11 v1 design decisions are resolved in [REQUIREMENTS.md](REQUIREMENTS.md) and codified in [SPEC.md](SPEC.md).
 - Canonical language-agnostic test vectors live in [test-vectors/](test-vectors/README.md).
-- The zero-dependency Python 3.10+ reference implementation in [implementations/python/](implementations/python/README.md) passes 39/39 stdlib `unittest` tests, including all canonical `test-vectors/`.
 - Independent cross-language verification (`node test-vectors/verify.mjs`, Node.js `v26.15.1`) passes **3672/3672** checks (0 failed; max deltas `7.105e-15°` lat, `0.000e+0°` lon, `1.110e-16` `xyz`).
+- Licensed under the [Apache License 2.0](LICENSE).
 
 ## Quick Start (Python 3.10+)
 
