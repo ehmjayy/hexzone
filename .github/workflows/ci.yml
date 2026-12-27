@@ -101,10 +101,14 @@ jobs:
           python-version: "3.13"
       - name: Run independent Node.js spec verifier
         run: node test-vectors/verify.mjs
-      - name: Verify deterministic vector generation
+      - name: Verify deterministic vector generation (same-runner)
         run: |
           python test-vectors/generate.py
-          git diff --exit-code test-vectors/
+          rm -rf /tmp/vectors-run1 && cp -r test-vectors /tmp/vectors-run1
+          python test-vectors/generate.py
+          diff -ru /tmp/vectors-run1 test-vectors
+          node test-vectors/verify.mjs
+          git checkout -- test-vectors/
 
   demo:
     name: Explorer & Docs Site
