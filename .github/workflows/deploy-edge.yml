@@ -1,0 +1,60 @@
+name: Deploy Edge Worker
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - "apps/edge/**"
+      - ".github/workflows/deploy-edge.yml"
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-edge
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    name: Test & deploy hexzone-edge
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Run Edge Worker tests
+        working-directory: apps/edge
+        run: node --test tests/*.test.ts
+
+      - name: Check Cloudflare credentials
+        id: creds
+        env:
+          HAS_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN != '' }}
+        run: |
+          if [ "$HAS_TOKEN" != "true" ]; then
+            echo "::notice::Skipping deploy: set repository secret CLOUDFLARE_API_TOKEN to enable automatic Worker deployments."
+            echo "ready=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "ready=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Deploy Worker via Wrangler
+        if: steps.creds.outputs.ready == 'true'
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
+          workingDirectory: apps/edge
+          command: deploy
+
+      - name: Verify live health endpoint
+        if: steps.creds.outputs.ready == 'true'
+        run: |
+          sleep 3
+          curl -fsS https://tiles.hexzone.org/health
+          echo ""

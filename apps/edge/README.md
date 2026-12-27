@@ -8,7 +8,20 @@ Cloudflare Worker serving `https://tiles.hexzone.org` as a secret-backed, edge-c
 - Normalizes cache keys (ignoring query strings) and caches tiles at Cloudflare's edge (`7d` `s-maxage`, `1d` browser `max-age`).
 - Forwards `Referer: https://hexzone.org/` to ArcGIS so referrer-restricted ArcGIS keys continue working through the proxy.
 
-## Deploy
+## Automated Deploy (GitHub Actions)
+
+[`.github/workflows/deploy-edge.yml`](../../.github/workflows/deploy-edge.yml) runs tests and deploys automatically on pushes to `main` touching `apps/edge/**` once you set:
+
+- **Repository secret `CLOUDFLARE_API_TOKEN`** — scoped to:
+  - `Account` → `Workers Scripts` → `Edit`
+  - `Zone` → `Workers Routes` → `Edit` (`hexzone.org`)
+  - `Zone` → `Zone` → `Read` (`hexzone.org`)
+  - `Zone` → `DNS` → `Edit` (`hexzone.org`, required for managing the custom domain)
+- **Repository variable `CLOUDFLARE_ACCOUNT_ID`** *(optional if the token covers a single account)*
+
+`ARCGIS_API_KEY` stays strictly in **Cloudflare Worker secrets** — GitHub Actions never reads or overwrites it.
+
+## Manual Deploy
 
 From `apps/edge/`:
 
