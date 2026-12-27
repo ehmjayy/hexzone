@@ -7,6 +7,13 @@ import {
   parseAppRoute,
   type AppRoute,
 } from "./routes.ts";
+import {
+  applyThemeToDocument,
+  getInitialTheme,
+  getStoredTheme,
+  saveThemePreference,
+  type ThemeMode,
+} from "./theme.ts";
 
 const DocsPage = lazy(async () => {
   const mod = await import("./pages/DocsPage.tsx");
@@ -33,6 +40,7 @@ function getCurrentLocationState(): {
 export function App() {
   const initial = getCurrentLocationState();
   const [route, setRoute] = useState<AppRoute>(initial.route);
+  const [theme, setTheme] = useState<ThemeMode>(getInitialTheme);
   const [hashAnchor, setHashAnchor] = useState<string>(() =>
     initial.route.page !== "explorer" && initial.hash.startsWith("#")
       ? initial.hash.slice(1)
@@ -56,6 +64,31 @@ export function App() {
     };
     window.addEventListener("popstate", onPopState);
     return () => window.removeEventListener("popstate", onPopState);
+  }, []);
+
+  // Synchronize document theme attributes without overwriting system-default behavior.
+  useEffect(() => {
+    applyThemeToDocument(theme);
+  }, [theme]);
+
+  // Follow system theme changes when no explicit preference is saved.
+  useEffect(() => {
+    if (typeof window === "undefined" || typeof window.matchMedia !== "function") {
+      return;
+    }
+    const mql = window.matchMedia("(prefers-color-scheme: light)");
+    const onChange = (ev: MediaQueryListEvent) => {
+      if (getStoredTheme() === null) {
+        setTheme(ev.matches ? "light" : "dark");
+      }
+    };
+    mql.addEventListener("change", onChange);
+    return () => mql.removeEventListener("change", onChange);
+  }, []);
+
+  const handleThemeChange = useCallback((nextTheme: ThemeMode) => {
+    saveThemePreference(nextTheme);
+    setTheme(nextTheme);
   }, []);
 
   // Keep <title> and meta description updated per route.
@@ -108,10 +141,17 @@ export function App() {
 
   return (
     <div className={shellClass}>
-      <SiteHeader route={route} baseUrl={BASE_URL} onNavigate={handleNavigate} />
+      <SiteHeader
+        route={route}
+        baseUrl={BASE_URL}
+        theme={theme}
+        onThemeChange={handleThemeChange}
+        onNavigate={handleNavigate}
+      />
 
       {route.page === "explorer" && (
         <MapExplorer
+          theme={theme}
           initialMapHash={savedMapHash}
           onMapHashChange={handleMapHashChange}
         />

@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" style="background:#0b1218;color-scheme:dark">
+<html lang="en" data-theme="dark" style="background:#0b1218;color-scheme:dark">
   <head>
     <meta charset="UTF-8" />
     <meta
@@ -8,6 +8,28 @@
     />
     <meta name="theme-color" content="#0b1218" />
     <meta name="color-scheme" content="dark" />
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem("hexzone-theme");
+          var theme =
+            saved === "light" || saved === "dark"
+              ? saved
+              : window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches
+                ? "light"
+                : "dark";
+          var bg = theme === "light" ? "#f2f6f8" : "#0b1218";
+          var root = document.documentElement;
+          root.dataset.theme = theme;
+          root.style.colorScheme = theme;
+          root.style.background = bg;
+          var tc = document.querySelector('meta[name="theme-color"]');
+          if (tc) tc.setAttribute("content", bg);
+          var cs = document.querySelector('meta[name="color-scheme"]');
+          if (cs) cs.setAttribute("content", theme);
+        } catch (e) {}
+      })();
+    </script>
     <title>Hexzone — Interactive Spherical Grid Explorer &amp; Specification</title>
     <meta
       name="description"
@@ -26,7 +48,7 @@
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="apple-touch-icon" sizes="180x180" href="/brand/hexzone-icon-180.png" />
   </head>
-  <body style="background:#0b1218">
+  <body>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>

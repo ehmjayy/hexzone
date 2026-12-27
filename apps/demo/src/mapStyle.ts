@@ -1,8 +1,14 @@
 import type { RasterSourceSpecification, SkySpecification, StyleSpecification } from "maplibre-gl";
+import type { ThemeMode } from "./theme.ts";
 
 export type BasemapMode = "map" | "satellite";
 
 export const OPENFREEMAP_DARK_STYLE = "https://tiles.openfreemap.org/styles/dark";
+export const OPENFREEMAP_LIGHT_STYLE = "https://tiles.openfreemap.org/styles/positron";
+
+export function getOpenFreeMapStyle(theme: ThemeMode): string {
+  return theme === "light" ? OPENFREEMAP_LIGHT_STYLE : OPENFREEMAP_DARK_STYLE;
+}
 
 export const OPENFREEMAP_FONT_STACK = ["Noto Sans Regular"];
 
@@ -30,11 +36,32 @@ export function createArcGisImagerySource(apiKey: string): RasterSourceSpecifica
   };
 }
 
+export interface MapPalette {
+  canvas: string;
+  graticuleMajor: string;
+  graticuleMinor: string;
+  gridFill: string;
+  gridLine: string;
+  gridLineSatellite: string;
+  selectedFill: string;
+  selectedLine: string;
+  edgeFill: string;
+  edgeLine: string;
+  vertexFill: string;
+  vertexLine: string;
+  parentFill: string;
+  parentLine: string;
+  hoverFill: string;
+  hoverLine: string;
+  labelText: string;
+  labelHalo: string;
+}
+
 /**
  * Shared Earth-inspired dark palette (ocean blues, coastal greens, cloud white)
  * for MapLibre layers, globe sky, and offline fallback styling.
  */
-export const MAP_PALETTE = {
+export const MAP_PALETTE: MapPalette = {
   canvas: "#0b1218",
   graticuleMajor: "#6f8e9f",
   graticuleMinor: "#4a6778",
@@ -53,7 +80,36 @@ export const MAP_PALETTE = {
   hoverLine: "#f2f6f8",
   labelText: "#f0f5f7",
   labelHalo: "rgba(11, 18, 24, 0.92)",
-} as const;
+};
+
+/**
+ * Complementary Earth-inspired light palette using the exact same color family
+ * (cloud white, glacier mist, deep ocean slate, coastal emerald, ocean cerulean).
+ */
+export const LIGHT_MAP_PALETTE: MapPalette = {
+  canvas: "#f2f6f8",
+  graticuleMajor: "#6c8b9e",
+  graticuleMinor: "#9db7c7",
+  gridFill: "#4b9cd3",
+  gridLine: "#47697e",
+  gridLineSatellite: "#d8ecf7",
+  selectedFill: "#2fb88c",
+  selectedLine: "#16805e",
+  edgeFill: "#4b9cd3",
+  edgeLine: "#2374ab",
+  vertexFill: "#6fa3bf",
+  vertexLine: "#4c7f99",
+  parentFill: "#132633",
+  parentLine: "#0b1218",
+  hoverFill: "#1d3a4d",
+  hoverLine: "#132633",
+  labelText: "#0b1218",
+  labelHalo: "rgba(242, 246, 248, 0.92)",
+};
+
+export function getMapPalette(theme: ThemeMode): MapPalette {
+  return theme === "light" ? LIGHT_MAP_PALETTE : MAP_PALETTE;
+}
 
 export const HEXZONE_GLOBE_SKY: SkySpecification = {
   "sky-color": "#0b1218",
@@ -64,6 +120,20 @@ export const HEXZONE_GLOBE_SKY: SkySpecification = {
   "fog-ground-blend": 0.5,
   "atmosphere-blend": ["interpolate", ["linear"], ["zoom"], 0, 0.72, 6, 0.25, 10, 0],
 };
+
+export const HEXZONE_GLOBE_SKY_LIGHT: SkySpecification = {
+  "sky-color": "#e6eff5",
+  "horizon-color": "#b4d4e8",
+  "fog-color": "#d8eaf4",
+  "sky-horizon-blend": 0.55,
+  "horizon-fog-blend": 0.65,
+  "fog-ground-blend": 0.5,
+  "atmosphere-blend": ["interpolate", ["linear"], ["zoom"], 0, 0.72, 6, 0.25, 10, 0],
+};
+
+export function getGlobeSky(theme: ThemeMode): SkySpecification {
+  return theme === "light" ? HEXZONE_GLOBE_SKY_LIGHT : HEXZONE_GLOBE_SKY;
+}
 
 interface GraticuleLine {
   type: "Feature";
@@ -123,10 +193,11 @@ function buildFallbackGraticule(): { type: "FeatureCollection"; features: Gratic
  * Self-contained offline fallback style with no external tile or glyph dependencies.
  * Keeps the Hexzone grid legible and interactive even without network access.
  */
-export function createFallbackStyle(): StyleSpecification {
+export function createFallbackStyle(theme: ThemeMode = "dark"): StyleSpecification {
+  const palette = getMapPalette(theme);
   return {
     version: 8,
-    name: "Hexzone Offline Fallback",
+    name: theme === "light" ? "Hexzone Offline Fallback (Light)" : "Hexzone Offline Fallback",
     sources: {
       "hexzone-fallback-graticule": {
         type: "geojson",
@@ -138,7 +209,7 @@ export function createFallbackStyle(): StyleSpecification {
         id: "background",
         type: "background",
         paint: {
-          "background-color": MAP_PALETTE.canvas,
+          "background-color": palette.canvas,
         },
       },
       {
@@ -147,7 +218,7 @@ export function createFallbackStyle(): StyleSpecification {
         source: "hexzone-fallback-graticule",
         filter: ["==", ["get", "kind"], "parallel"],
         paint: {
-          "line-color": MAP_PALETTE.graticuleMinor,
+          "line-color": palette.graticuleMinor,
           "line-width": 0.75,
           "line-opacity": 0.42,
           "line-dasharray": [3, 3],
@@ -159,7 +230,7 @@ export function createFallbackStyle(): StyleSpecification {
         source: "hexzone-fallback-graticule",
         filter: ["in", ["get", "kind"], ["literal", ["equator", "meridian"]]],
         paint: {
-          "line-color": MAP_PALETTE.graticuleMajor,
+          "line-color": palette.graticuleMajor,
           "line-width": 1.0,
           "line-opacity": 0.48,
         },

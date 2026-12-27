@@ -22,14 +22,16 @@ import {
   computeViewportGrid,
 } from "../viewportGrid.ts";
 import {
-  HEXZONE_GLOBE_SKY,
   MAP_PALETTE,
-  OPENFREEMAP_DARK_STYLE,
   OPENFREEMAP_FONT_STACK,
   createArcGisImagerySource,
   createFallbackStyle,
+  getGlobeSky,
+  getMapPalette,
+  getOpenFreeMapStyle,
   type BasemapMode,
 } from "../mapStyle.ts";
+import type { ThemeMode } from "../theme.ts";
 import { parseSearchInput } from "../search.ts";
 import {
   GeocoderError,
@@ -85,6 +87,7 @@ interface HoverState {
 }
 
 interface MapExplorerProps {
+  theme: ThemeMode;
   initialMapHash: string;
   onMapHashChange: (hash: string) => void;
 }
@@ -135,7 +138,9 @@ async function copyTextToClipboard(text: string): Promise<boolean> {
   }
 }
 
-function ensureOverlayLayers(map: MapLibreMap): void {
+function ensureOverlayLayers(map: MapLibreMap, theme: ThemeMode): void {
+  const palette = getMapPalette(theme);
+
   if (!map.getSource(GRID_SOURCE_ID)) {
     map.addSource(GRID_SOURCE_ID, { type: "geojson", data: EMPTY_POLYGONS });
   }
@@ -152,8 +157,8 @@ function ensureOverlayLayers(map: MapLibreMap): void {
       type: "fill",
       source: GRID_SOURCE_ID,
       paint: {
-        "fill-color": MAP_PALETTE.gridFill,
-        "fill-opacity": 0.025,
+        "fill-color": palette.gridFill,
+        "fill-opacity": theme === "light" ? 0.035 : 0.025,
       },
     });
   }
@@ -168,9 +173,9 @@ function ensureOverlayLayers(map: MapLibreMap): void {
         "line-cap": "round",
       },
       paint: {
-        "line-color": MAP_PALETTE.gridLine,
+        "line-color": palette.gridLine,
         "line-width": 0.85,
-        "line-opacity": 0.28,
+        "line-opacity": theme === "light" ? 0.34 : 0.28,
       },
     });
   }
@@ -185,15 +190,15 @@ function ensureOverlayLayers(map: MapLibreMap): void {
           "match",
           ["get", "role"],
           "selected",
-          MAP_PALETTE.selectedFill,
+          palette.selectedFill,
           "edge",
-          MAP_PALETTE.edgeFill,
+          palette.edgeFill,
           "vertex",
-          MAP_PALETTE.vertexFill,
+          palette.vertexFill,
           "parent",
-          MAP_PALETTE.parentFill,
+          palette.parentFill,
           "hover",
-          MAP_PALETTE.hoverFill,
+          palette.hoverFill,
           "transparent",
         ],
         "fill-opacity": [
@@ -229,16 +234,16 @@ function ensureOverlayLayers(map: MapLibreMap): void {
           "match",
           ["get", "role"],
           "selected",
-          MAP_PALETTE.selectedLine,
+          palette.selectedLine,
           "edge",
-          MAP_PALETTE.edgeLine,
+          palette.edgeLine,
           "vertex",
-          MAP_PALETTE.vertexLine,
+          palette.vertexLine,
           "parent",
-          MAP_PALETTE.parentLine,
+          palette.parentLine,
           "hover",
-          MAP_PALETTE.hoverLine,
-          MAP_PALETTE.gridLine,
+          palette.hoverLine,
+          palette.gridLine,
         ],
         "line-width": [
           "match",
@@ -291,24 +296,30 @@ function ensureOverlayLayers(map: MapLibreMap): void {
         "text-optional": true,
       },
       paint: {
-        "text-color": MAP_PALETTE.labelText,
-        "text-halo-color": MAP_PALETTE.labelHalo,
+        "text-color": palette.labelText,
+        "text-halo-color": palette.labelHalo,
         "text-halo-width": 1.6,
       },
     });
   }
 }
 
-function applyAtmosphere(map: MapLibreMap, projection: ProjectionMode): void {
+function applyAtmosphere(map: MapLibreMap, projection: ProjectionMode, theme: ThemeMode): void {
   if (typeof map.setSky !== "function") return;
   try {
-    map.setSky(projection === "globe" ? HEXZONE_GLOBE_SKY : { "atmosphere-blend": 0 });
+    map.setSky(projection === "globe" ? getGlobeSky(theme) : { "atmosphere-blend": 0 });
   } catch {
     // Gracefully skip sky styling if unsupported in the current renderer/style.
   }
 }
 
-function syncBasemapLayer(map: MapLibreMap, mode: BasemapMode, apiKey: string): void {
+function syncBasemapLayer(
+  map: MapLibreMap,
+  mode: BasemapMode,
+  apiKey: string,
+  theme: ThemeMode,
+): void {
+  const palette = getMapPalette(theme);
   const isSatellite = mode === "satellite" && apiKey.length > 0;
 
   if (isSatellite) {
@@ -338,14 +349,32 @@ function syncBasemapLayer(map: MapLibreMap, mode: BasemapMode, apiKey: string): 
     map.setPaintProperty(
       GRID_LINE_LAYER_ID,
       "line-color",
-      isSatellite ? MAP_PALETTE.gridLineSatellite : MAP_PALETTE.gridLine,
+      isSatellite ? palette.gridLineSatellite : palette.gridLine,
     );
-    map.setPaintProperty(GRID_LINE_LAYER_ID, "line-opacity", isSatellite ? 0.48 : 0.28);
+    map.setPaintProperty(
+      GRID_LINE_LAYER_ID,
+      "line-opacity",
+      isSatellite ? 0.48 : theme === "light" ? 0.34 : 0.28,
+    );
   }
   if (map.getLayer(GRID_FILL_LAYER_ID)) {
-    map.setPaintProperty(GRID_FILL_LAYER_ID, "fill-opacity", isSatellite ? 0.03 : 0.025);
+    map.setPaintProperty(
+      GRID_FILL_LAYER_ID,
+      "fill-opacity",
+      isSatellite ? 0.03 : theme === "light" ? 0.035 : 0.025,
+    );
   }
   if (map.getLayer(LABEL_LAYER_ID)) {
+    map.setPaintProperty(
+      LABEL_LAYER_ID,
+      "text-color",
+      isSatellite ? MAP_PALETTE.labelText : palette.labelText,
+    );
+    map.setPaintProperty(
+      LABEL_LAYER_ID,
+      "text-halo-color",
+      isSatellite ? MAP_PALETTE.labelHalo : palette.labelHalo,
+    );
     map.setPaintProperty(LABEL_LAYER_ID, "text-halo-width", isSatellite ? 2.0 : 1.6);
   }
 }
@@ -395,7 +424,7 @@ function buildHighlightCollection(
   return { type: "FeatureCollection", features };
 }
 
-export function MapExplorer({ initialMapHash, onMapHashChange }: MapExplorerProps) {
+export function MapExplorer({ theme, initialMapHash, onMapHashChange }: MapExplorerProps) {
   const initialHashRef = useRef(parseHashState(initialMapHash));
   const initialHash = initialHashRef.current;
 
@@ -440,6 +469,8 @@ export function MapExplorer({ initialMapHash, onMapHashChange }: MapExplorerProp
   // Keep latest values accessible inside MapLibre event listeners without re-creating the map.
   const projectionRef = useRef<ProjectionMode>(projection);
   const basemapRef = useRef<BasemapMode>(basemap);
+  const themeRef = useRef<ThemeMode>(theme);
+  const prevThemeRef = useRef<ThemeMode>(theme);
   const precisionOverrideRef = useRef<number | null>(precisionOverride);
   const activePrecisionRef = useRef<number>(activePrecision);
   const selectedCodeRef = useRef<string | null>(selectedCode);
@@ -448,9 +479,11 @@ export function MapExplorer({ initialMapHash, onMapHashChange }: MapExplorerProp
   const usingFallbackRef = useRef<boolean>(false);
   const styleReadyRef = useRef<boolean>(false);
   const rafRef = useRef<number | null>(null);
+  const styleLoadTimerRef = useRef<number | null>(null);
 
   projectionRef.current = projection;
   basemapRef.current = basemap;
+  themeRef.current = theme;
   precisionOverrideRef.current = precisionOverride;
   activePrecisionRef.current = activePrecision;
   selectedCodeRef.current = selectedCode;
@@ -731,7 +764,7 @@ export function MapExplorer({ initialMapHash, onMapHashChange }: MapExplorerProp
 
     const map = new maplibregl.Map({
       container,
-      style: OPENFREEMAP_DARK_STYLE,
+      style: getOpenFreeMapStyle(themeRef.current),
       center: startCenter,
       zoom: startZoom,
       minZoom: 0.8,
@@ -744,27 +777,35 @@ export function MapExplorer({ initialMapHash, onMapHashChange }: MapExplorerProp
     map.addControl(new maplibregl.NavigationControl({ showCompass: false }), "bottom-right");
     map.addControl(new maplibregl.AttributionControl({ compact: true }), "bottom-right");
 
+    const clearStyleLoadTimer = () => {
+      if (styleLoadTimerRef.current !== null) {
+        window.clearTimeout(styleLoadTimerRef.current);
+        styleLoadTimerRef.current = null;
+      }
+    };
+
     const switchToFallback = () => {
       if (usingFallbackRef.current) return;
       usingFallbackRef.current = true;
       styleReadyRef.current = false;
       setBasemapStatus("fallback");
-      map.setStyle(createFallbackStyle());
+      map.setStyle(createFallbackStyle(themeRef.current));
     };
 
-    const loadTimer = window.setTimeout(() => {
+    styleLoadTimerRef.current = window.setTimeout(() => {
+      styleLoadTimerRef.current = null;
       if (!styleReadyRef.current && !usingFallbackRef.current) {
         switchToFallback();
       }
     }, STYLE_LOAD_TIMEOUT_MS);
 
     map.on("style.load", () => {
-      window.clearTimeout(loadTimer);
+      clearStyleLoadTimer();
       styleReadyRef.current = true;
       map.setProjection({ type: projectionRef.current });
-      applyAtmosphere(map, projectionRef.current);
-      ensureOverlayLayers(map);
-      syncBasemapLayer(map, basemapRef.current, ARCGIS_API_KEY);
+      applyAtmosphere(map, projectionRef.current, themeRef.current);
+      ensureOverlayLayers(map, themeRef.current);
+      syncBasemapLayer(map, basemapRef.current, ARCGIS_API_KEY, themeRef.current);
       if (!usingFallbackRef.current) {
         setBasemapStatus("online");
       }
@@ -773,7 +814,7 @@ export function MapExplorer({ initialMapHash, onMapHashChange }: MapExplorerProp
 
     map.on("error", (ev) => {
       if (!styleReadyRef.current && !usingFallbackRef.current) {
-        window.clearTimeout(loadTimer);
+        clearStyleLoadTimer();
         switchToFallback();
         return;
       }
@@ -853,7 +894,7 @@ export function MapExplorer({ initialMapHash, onMapHashChange }: MapExplorerProp
     });
 
     return () => {
-      window.clearTimeout(loadTimer);
+      clearStyleLoadTimer();
       cancelPendingGeocode();
       if (copyTimerRef.current !== null) {
         window.clearTimeout(copyTimerRef.current);
@@ -875,15 +916,44 @@ export function MapExplorer({ initialMapHash, onMapHashChange }: MapExplorerProp
     const map = mapRef.current;
     if (!map || !styleReadyRef.current) return;
     map.setProjection({ type: projection });
-    applyAtmosphere(map, projection);
+    applyAtmosphere(map, projection, themeRef.current);
     syncGrid();
   }, [projection]);
+
+  // Swap OpenFreeMap style and grid palette when Dark <-> Light theme changes.
+  useEffect(() => {
+    if (prevThemeRef.current === theme) return;
+    prevThemeRef.current = theme;
+
+    const map = mapRef.current;
+    if (!map) return;
+
+    if (styleLoadTimerRef.current !== null) {
+      window.clearTimeout(styleLoadTimerRef.current);
+      styleLoadTimerRef.current = null;
+    }
+
+    usingFallbackRef.current = false;
+    styleReadyRef.current = false;
+    setBasemapStatus("loading");
+
+    styleLoadTimerRef.current = window.setTimeout(() => {
+      styleLoadTimerRef.current = null;
+      if (!styleReadyRef.current && !usingFallbackRef.current) {
+        usingFallbackRef.current = true;
+        setBasemapStatus("fallback");
+        map.setStyle(createFallbackStyle(themeRef.current));
+      }
+    }, STYLE_LOAD_TIMEOUT_MS);
+
+    map.setStyle(getOpenFreeMapStyle(theme));
+  }, [theme]);
 
   // Toggle optional ArcGIS satellite imagery layer without reloading the style.
   useEffect(() => {
     const map = mapRef.current;
     if (!map || !styleReadyRef.current) return;
-    syncBasemapLayer(map, basemap, ARCGIS_API_KEY);
+    syncBasemapLayer(map, basemap, ARCGIS_API_KEY, themeRef.current);
     setBasemapStatus((prev) => {
       if (prev === "satellite-error") {
         return usingFallbackRef.current ? "fallback" : "online";
