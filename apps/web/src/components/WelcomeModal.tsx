@@ -178,8 +178,9 @@ export function WelcomeModal({
             <h3 className="welcome-section-title">Why it exists</h3>
             <p className="welcome-section-text">
               Traditional map grids warp near the poles and date line, while modern global indexes
-              often need heavy libraries or closed word lists. Hexzone aims for even, pole-safe
-              zones with simple open math anyone can implement.
+              often need heavy libraries or closed word lists. Hexzone pairs even, pole-safe zones
+              with simple open math and short, grouped codes built for everyday use: easy to read,
+              remember, share, and pick a zone at any size.
             </p>
           </div>
 
