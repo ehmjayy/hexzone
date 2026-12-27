@@ -25,7 +25,7 @@ Keep these three concepts separate:
 
 | Bump | Pre-`1.0.0` (`0.x.y`) | Post-`1.0.0` (frozen core) |
 | --- | --- | --- |
-| **MAJOR** (`2.0.0`) | — | Any change that alters an existing canonical code, changes centroid/bounds/neighbor outputs, or breaks validation rules. |
+| **MAJOR** (`2.0.0`) | N/A | Any change that alters an existing canonical code, changes centroid/bounds/neighbor outputs, or breaks validation rules. |
 | **MINOR** (`x.Y.0`) | Normative changes to math, encoding, or required API behavior. | Backward-compatible normative additions (new optional helper, new test vectors covering existing behavior). |
 | **PATCH** (`x.y.Z`) | Editorial clarifications, ambiguity fixes, or added test vectors that do not invalidate existing conforming outputs. | Prose fixes, typos, and clarifications matching existing reference behavior. |
 
@@ -47,7 +47,7 @@ Keep these three concepts separate:
 
 ### Unstable (rolling `unstable` prerelease from `main`)
 - After CI passes on `main` (or via manual `workflow_dispatch`), `.github/workflows/publish-unstable.yml` builds all component artifacts and updates a single rolling GitHub Prerelease tagged `unstable` (`prerelease: true`).
-- The release body records the exact commit SHA, build timestamp, and a clear *"Draft / unstable — not a normative spec release"* warning.
+- The release body records the exact commit SHA, build timestamp, and a clear *"Draft / unstable: not a normative spec release"* warning.
 - Rolling one tag avoids per-commit release noise while keeping the hook ready for future `npm --tag canary` / PyPI `.dev` publishing.
 
 ## 5. Commit Routing Summary

@@ -12,14 +12,14 @@ Cloudflare Worker serving `https://tiles.hexzone.org` as a secret-backed, edge-c
 
 [`.github/workflows/deploy-edge.yml`](../../.github/workflows/deploy-edge.yml) runs tests and deploys automatically on pushes to `main` touching `apps/edge/**` once you set:
 
-- **Repository secret `CLOUDFLARE_API_TOKEN`** — scoped to:
+- **Repository secret `CLOUDFLARE_API_TOKEN`**, scoped to:
   - `Account` → `Workers Scripts` → `Edit`
   - `Zone` → `Workers Routes` → `Edit` (`hexzone.org`)
   - `Zone` → `Zone` → `Read` (`hexzone.org`)
   - `Zone` → `DNS` → `Edit` (`hexzone.org`, required for managing the custom domain)
 - **Repository variable `CLOUDFLARE_ACCOUNT_ID`** *(optional if the token covers a single account)*
 
-`ARCGIS_API_KEY` stays strictly in **Cloudflare Worker secrets** — GitHub Actions never reads or overwrites it.
+`ARCGIS_API_KEY` stays strictly in **Cloudflare Worker secrets**. GitHub Actions never reads or overwrites it.
 
 ## Manual Deploy
 
@@ -31,7 +31,7 @@ npx wrangler secret put ARCGIS_API_KEY
 npx wrangler deploy
 ```
 
-Then enable the satellite toggle on GitHub Pages by setting the **repository variable** (not secret — it is just a public URL):
+Then enable the satellite toggle on GitHub Pages by setting the **repository variable** (not secret, it is just a public URL):
 
 ```sh
 gh variable set VITE_SATELLITE_TILE_URL --body "https://tiles.hexzone.org/tiles/{z}/{y}/{x}"

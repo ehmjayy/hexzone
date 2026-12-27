@@ -1,6 +1,6 @@
 # Hexzone
 
-A layered base-16 (hexadecimal) coordinate system built on a spherical octahedron — focused on Earth (WGS84), and usable on any globe or sphere.
+A layered base-16 (hexadecimal) coordinate system built on a spherical octahedron, focused on Earth (WGS84) and usable on any globe or sphere.
 
 - **Top level (precision 1):** 8 spherical triangles (4 northern hemisphere, 4 southern hemisphere).
 - **Subdivision:** Each spherical triangle divides into 16 sub-triangles per level of precision.
@@ -29,7 +29,7 @@ hexzone/
 
 ## Status
 
-**Spec `v0.1.0` <!-- x-release-please-version -->, Python reference, TypeScript SDK, and interactive explorer complete.** *(Reserving `spec-v1.0.0` until stability is proven across additional independent implementations — see [VERSIONING.md](VERSIONING.md).)*
+**Spec `v0.1.0` <!-- x-release-please-version -->, Python reference, TypeScript SDK, and interactive explorer complete.** *(Reserving `spec-v1.0.0` until stability is proven across additional independent implementations. See [VERSIONING.md](VERSIONING.md).)*
 
 | Implementation | Package Version | Spec Version | Status |
 | --- | --- | --- | --- |
@@ -38,7 +38,7 @@ hexzone/
 
 - All 11 v1 design decisions are resolved in [REQUIREMENTS.md](REQUIREMENTS.md) and codified in [SPEC.md](SPEC.md).
 - Canonical language-agnostic test vectors live in [test-vectors/](test-vectors/README.md).
-- Independent cross-language verification (`node test-vectors/verify.mjs`, Node.js `v26.15.1`) passes **3672/3672** checks (0 failed; max deltas `7.105e-15°` lat, `0.000e+0°` lon, `1.110e-16` `xyz`).
+- Independent cross-language verification (`node test-vectors/verify.mjs`, Node.js `v26.15.1`) passes **3672/3672** checks (0 failed, max deltas `7.105e-15°` lat, `0.000e+0°` lon, `1.110e-16` `xyz`).
 - Licensed under the [Apache License 2.0](LICENSE).
 
 ## Quick Start (Python 3.10+)
@@ -74,13 +74,13 @@ assert hexzone.from_int(zone_id) == code
 
 ## Verification
 
-- **Python reference suite** (run from `implementations/python/`; verified 39/39 passing, including all canonical `test-vectors/`):
+- **Python reference suite** (run from `implementations/python/`, verified 39/39 passing, including all canonical `test-vectors/`):
 
   ```sh
   python -m unittest discover -s tests -v
   ```
 
-- **Cross-language verification (Phase 3)** (run from repository root; verified **3672/3672** passing, 0 failed on Node.js `v26.15.1` — max deltas `7.105e-15°` lat vs `1e-12°` tol, `0.000e+0°` lon bit-for-bit, `1.110e-16` `xyz` vs `1e-14` tol):
+- **Cross-language verification (Phase 3)** (run from repository root, verified **3672/3672** passing, 0 failed on Node.js `v26.15.1`, with max deltas `7.105e-15°` lat vs `1e-12°` tol, `0.000e+0°` lon bit-for-bit, `1.110e-16` `xyz` vs `1e-14` tol):
 
   ```sh
   node test-vectors/verify.mjs

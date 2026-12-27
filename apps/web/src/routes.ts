@@ -125,23 +125,23 @@ export const RESOURCE_ROUTES: ReadonlyArray<{
 export const STATIC_ROUTE_META: ReadonlyArray<RouteMeta> = [
   {
     path: "/",
-    title: "Hexzone — Interactive Spherical Grid Explorer & Specification",
+    title: "Hexzone: Interactive Spherical Grid Explorer & Specification",
     description:
       "Interactive 3D globe and 2D map explorer, formal v0.1.0 specification, SDKs, and canonical test vectors for the Hexzone base-16 spherical coordinate system.",
   },
   ...DOC_ROUTES.map((doc) => ({
     path: doc.path,
-    title: `${doc.title} — Hexzone Docs`,
+    title: `${doc.title} | Hexzone Docs`,
     description: doc.description,
   })),
   {
     path: "/docs/concepts",
-    title: "Concepts & Visual Guide — Hexzone Docs",
+    title: "Concepts & Visual Guide | Hexzone Docs",
     description: DOC_ROUTES[0].description,
   },
   ...RESOURCE_ROUTES.map((res) => ({
     path: res.path,
-    title: `${res.title} — Hexzone Resources`,
+    title: `${res.title} | Hexzone Resources`,
     description: res.description,
   })),
 ];

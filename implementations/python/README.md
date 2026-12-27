@@ -1,4 +1,4 @@
-# Hexzone — Python Reference Implementation
+# Hexzone: Python Reference Implementation
 
 Zero-dependency (Python standard library only) reference implementation of the [Hexzone v1 specification](../../SPEC.md).
 

@@ -161,8 +161,8 @@ export function WelcomeModal({
         </div>
 
         <p id="welcome-dialog-description" className="welcome-lead">
-          Hexzone turns any spot on Earth—or any planet—into one short code. Start wide, then add
-          characters to zoom in from a hemisphere down to a doorway — try{" "}
+          Hexzone turns any spot on Earth (or any planet) into one short code. Start wide, then add
+          characters to zoom in from a hemisphere down to a doorway. Try{" "}
           <button
             type="button"
             className="welcome-example-chip mono"
@@ -187,10 +187,10 @@ export function WelcomeModal({
             <h3 className="welcome-section-title">How it compares</h3>
             <p className="welcome-section-text">
               Like <strong>HTM</strong> and <strong>QTM</strong>, it divides a sphere into nested
-              triangles, using shorter hex codes. It&apos;s lighter to build than{" "}
+              triangles, using shorter hex codes. It's lighter to build than{" "}
               <strong>S2</strong> or <strong>H3</strong>, stays consistent at the poles unlike{" "}
-              <strong>Geohash</strong> or <strong>Plus Codes</strong>, and—unlike{" "}
-              <strong>what3words</strong>—is open, language-free, and zooms smoothly.
+              <strong>Geohash</strong> or <strong>Plus Codes</strong>, and unlike{" "}
+              <strong>what3words</strong>, it is open, language-free, and zooms smoothly.
             </p>
           </div>
 

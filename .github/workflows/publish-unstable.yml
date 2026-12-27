@@ -68,7 +68,7 @@ jobs:
         run: |
           TIMESTAMP="$(date -u +%Y-%m-%dT%H:%M:%SZ)"
           BODY="$(printf '%s\n' \
-            '> **Unstable / Draft Build** — automated rolling prerelease from `main`.' \
+            '> **Unstable / Draft Build**: automated rolling prerelease from `main`.' \
             '> Not a normative specification release and not intended for production pinning.' \
             '' \
             "- **Commit:** \`${GITHUB_SHA}\` (\`${SHORT_SHA}\`)" \

@@ -9,9 +9,9 @@ Shared, language-agnostic test vectors validating conformance with [SPEC.md](../
 
 | File | Contents |
 | --- | --- |
-| `coordinates.json` | `from_lat_lon`, `from_xyz`, `to_lat_lon`, `to_xyz` — poles, equator (`0.0` / `-0.0`), octant meridians, `+180` wrap, exact dyadic / `u + v == 1` boundaries, landmarks, extreme finite `xyz` scales, and seeded random points across every precision `1..16`. |
-| `geometry.json` | `bounds`, `bounds_xyz`, `boundary`, `boundary_xyz`, and `shared_edge_pairs` — all 8 octants, upright & inverted zones, pole-touching apex `(±90.0, 0.0)` / `(0.0, 0.0, ±1.0)`, equator-touching `lat == +0.0`, closed antimeridian `[90, 180]` / `[-180, -90]`, `segments_per_edge` `1`/`2`/`4`, shared-edge opposite-direction symmetry, and precisions `1..16`. |
-| `neighbors.json` | `parent`, `children`, and `neighbors` (`edge_neighbors`, `vertex_neighbors`, `all_neighbors`) — all 8 octants (`p = 1`), all 24 octahedral corner-touching zones (`p = 2`), representative corners (`p = 3..16`), interior upright/inverted/meridian/parent-edge/equator-crossing zones, and formatted input normalization. |
+| `coordinates.json` | `from_lat_lon`, `from_xyz`, `to_lat_lon`, `to_xyz`: poles, equator (`0.0` / `-0.0`), octant meridians, `+180` wrap, exact dyadic / `u + v == 1` boundaries, landmarks, extreme finite `xyz` scales, and seeded random points across every precision `1..16`. |
+| `geometry.json` | `bounds`, `bounds_xyz`, `boundary`, `boundary_xyz`, and `shared_edge_pairs`: all 8 octants, upright & inverted zones, pole-touching apex `(±90.0, 0.0)` / `(0.0, 0.0, ±1.0)`, equator-touching `lat == +0.0`, closed antimeridian `[90, 180]` / `[-180, -90]`, `segments_per_edge` `1`/`2`/`4`, shared-edge opposite-direction symmetry, and precisions `1..16`. |
+| `neighbors.json` | `parent`, `children`, and `neighbors` (`edge_neighbors`, `vertex_neighbors`, `all_neighbors`): all 8 octants (`p = 1`), all 24 octahedral corner-touching zones (`p = 2`), representative corners (`p = 3..16`), interior upright/inverted/meridian/parent-edge/equator-crossing zones, and formatted input normalization. |
 | `codec.json` | `normalize`, `is_valid` (including Unicode lookalikes and JSON-native non-strings), `format` (every length `1..16`, extended `17`/`20`/`21`, formatted input), and `to_int`/`from_int` (FR-12, precisions `1..16` including around and above `2^53` up to `0x8fffffffffffffff`). |
 | `invalid.json` | Error/rejection cases for `from_lat_lon`, `from_xyz`, `boundary`/`boundary_xyz` (`segments_per_edge`), all 15 code-accepting APIs (`code_inputs`), `to_int` (`len > 16`), and `from_int` (`0`, negatives, `2^64`, `2^64 - 1`, all leading nibbles `9..f` across lengths `1..16`, and wrong JSON types). |
 
@@ -40,10 +40,10 @@ JSON cannot encode `NaN`, `+Infinity`, or `-Infinity`, and some JSON serializers
 | `{"special": "-0.0"}` | IEEE 754 `-0.0` |
 
 ### 3. Non-negative zero assertions on outputs
-Per [SPEC.md](../SPEC.md) §2.2, inverse formulas add `+ 0.0` to every output component so `-0.0` is never emitted (e.g., on the equator `lat == +0.0`, `z == +0.0`, or polar apex `lon == +0.0`). Cases marked `"assert_no_negative_zero": true` require consumers to assert positive sign for every zero-valued output component (Python: `math.copysign(1.0, v) > 0`; JavaScript: `!Object.is(v, -0)`).
+Per [SPEC.md](../SPEC.md) §2.2, inverse formulas add `+ 0.0` to every output component so `-0.0` is never emitted (e.g., on the equator `lat == +0.0`, `z == +0.0`, or polar apex `lon == +0.0`). Cases marked `"assert_no_negative_zero": true` require consumers to assert positive sign for every zero-valued output component (Python: `math.copysign(1.0, v) > 0`, JavaScript: `!Object.is(v, -0)`).
 
 ### 4. Error categories in `invalid.json`
-Each invalid case carries `"error": "value_error"` or `"error": "type_error"`. Python tests assert the exact exception class (`ValueError` vs `TypeError`); other languages should assert that the call throws/returns an error (rejecting the input cleanly).
+Each invalid case carries `"error": "value_error"` or `"error": "type_error"`. Python tests assert the exact exception class (`ValueError` vs `TypeError`). Other languages should assert that the call throws/returns an error (rejecting the input cleanly).
 
 ## Tolerances ([SPEC.md](../SPEC.md) §5)
 

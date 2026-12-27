@@ -52,7 +52,7 @@ export function SiteHeader({
           href={explorerHref}
           className="site-brand"
           onClick={(ev) => handleLinkClick(ev, "/")}
-          aria-label="Hexzone home — Interactive Explorer"
+          aria-label="Hexzone home, Interactive Explorer"
         >
           <BrandMark className="site-brand-mark" />
           <span className="site-brand-title">Hexzone</span>

@@ -4,7 +4,7 @@ Published website and interactive map explorer powered by Vite, React, TypeScrip
 
 ## Site Structure
 
-- **`/` (Explorer — Primary Landing Page)**: Full-viewport interactive 3D globe and 2D Mercator map with live Hexzone grid, search (codes, coordinates, Nominatim addresses), zone inspector, and shareable `#code=...&proj=...&p=...` hash URLs.
+- **`/` (Explorer, Primary Landing Page)**: Full-viewport interactive 3D globe and 2D Mercator map with live Hexzone grid, search (codes, coordinates, Nominatim addresses), zone inspector, and shareable `#code=...&proj=...&p=...` hash URLs.
 - **`/docs` (Documentation)**: Renders the canonical repository docs directly (`docs/CONCEPTS.md`, `SPEC.md`, `docs/COMPARISONS.md`, `REQUIREMENTS.md`) with a persistent table of contents and cross-document navigation.
 - **`/resources` (Resources & Implementations)**: Live browser-local Hexzone code/coordinate/`uint64` inspector, Earth precision scale table, TypeScript SDK & Python reference docs, and downloadable canonical `test-vectors/` artifacts.
 
@@ -12,7 +12,7 @@ Published website and interactive map explorer powered by Vite, React, TypeScrip
 
 - **Globe ↔ 2D Mercator toggle** using MapLibre GL JS v5 (starts in `globe` projection so all 8 spherical octants are visible when zoomed out).
 - **Keyless basemap with offline fallback**: uses OpenFreeMap Dark (`https://tiles.openfreemap.org/styles/dark`) with proper attribution and automatically falls back to a built-in graticule style if the remote style fails to load.
-- **Optional ArcGIS satellite toggle**: when `VITE_ARCGIS_API_KEY` is configured (e.g., in `.env.local`; see [`.env.example`](.env.example)), a **Map / Satellite** toggle appears in the top-right bar to layer Esri World Imagery beneath the Hexzone grid and labels. It is loaded lazily on first toggle and hidden when no key is set so the demo stays zero-config out of the box.
+- **Optional ArcGIS satellite toggle**: when `VITE_ARCGIS_API_KEY` is configured (e.g., in `.env.local`, see [`.env.example`](.env.example)), a **Map / Satellite** toggle appears in the top-right bar to layer Esri World Imagery beneath the Hexzone grid and labels. It is loaded lazily on first toggle and hidden when no key is set so the demo stays zero-config out of the box.
 - **Hexzone ↔ GeoJSON adapter** ([`src/hexzoneGeoJson.ts`](src/hexzoneGeoJson.ts)): swaps `[lat, lon]` to closed RFC 7946 `[lon, lat]` rings, uses adaptive `segmentsPerEdge`, and expands pole-touching zones (`10..0`–`80..0`) across `[lonMin, lonMax]` in both `mercator` and `globe` modes so meridians stay straight into the poles under MapLibre's Web Mercator GeoJSON tiling.
 - **Viewport BFS grid generator** ([`src/viewportGrid.ts`](src/viewportGrid.ts)): maps zoom level to precision (`Auto` 1–12 or manual lock 1–16), traverses outward from the viewport center via `allNeighbors` (safe at poles, antimeridian, and wide globe views), and caps rendered cells (`maxCells = 1500`) so the app stays responsive.
 - **Unified search bar** ([`src/search.ts`](src/search.ts), [`src/geocoder.ts`](src/geocoder.ts)):

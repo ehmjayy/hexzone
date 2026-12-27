@@ -209,7 +209,7 @@ function CodeConverterWidget({
             Interactive Code & Coordinate Inspector
           </h2>
           <p className="tool-card-subtitle">
-            Powered directly by <code className="md-inline-code mono">implementations/ts</code> —
+            Powered directly by <code className="md-inline-code mono">implementations/ts</code>:
             runs 100% locally in your browser.
           </p>
         </div>
@@ -453,7 +453,7 @@ export function ResourcesPage({
                 <h1 className="resources-h1">Hexzone Resources & Implementations</h1>
                 <p className="resources-lead">
                   Everything needed to integrate, test, or implement the Hexzone base-16
-                  spherical coordinate system in your own stack — zero-dependency SDKs, canonical
+                  spherical coordinate system in your own stack: zero-dependency SDKs, canonical
                   JSON test vectors, and live inspection tools.
                 </p>
               </header>

@@ -1,6 +1,6 @@
 # Hexzone Specification (v0.1.0) <!-- x-release-please-version -->
 
-> **Status:** v0.1.0 <!-- x-release-please-version --> — all 11 v1 design decisions from [REQUIREMENTS.md](REQUIREMENTS.md) are resolved and reflected here; implemented in [implementations/python/](implementations/python/README.md) and [implementations/ts/](implementations/ts/README.md) with canonical test vectors in [test-vectors/](test-vectors/README.md). See [VERSIONING.md](VERSIONING.md) for SemVer and release-channel rules (`v1.0.0` is reserved until stability is proven across additional independent implementations).
+> **Status:** v0.1.0 <!-- x-release-please-version -->: all 11 v1 design decisions from [REQUIREMENTS.md](REQUIREMENTS.md) are resolved and reflected here. Implemented in [implementations/python/](implementations/python/README.md) and [implementations/ts/](implementations/ts/README.md) with canonical test vectors in [test-vectors/](test-vectors/README.md). See [VERSIONING.md](VERSIONING.md) for SemVer and release-channel rules (`v1.0.0` is reserved until stability is proven across additional independent implementations).
 
 ## 1. Overview
 
@@ -52,7 +52,7 @@ To preserve binary-exact degree boundaries and avoid `float64` catastrophic canc
 - **Inverse (`to_lat_lon`, `to_xyz`, `bounds*`, `boundary*`):** From octant-space `(u, v)`, let `south = (octant >= 5)`, `q = (octant - 5) if south else (octant - 1)`, `lon_min = −180.0 + 90.0 * q`, and `s = min(1.0, u + v)`:
   - If `s == 0.0` (pole vertex in `bounds*` / `boundary*`): return `(−90.0 if south else 90.0, 0.0)` or `(0.0, 0.0, −1.0 if south else +1.0)`.
   - `z_abs = 1.0 - s * s`, `r = s * sqrt(2.0 - s * s)`, `lon_deg = lon_min + 90.0 * (u / s)`
-  - For `(lat, lon)`: `lat_abs = atan2(z_abs, r) * (180.0 / π)` *(matches `90° − deg(2 * asin(s / sqrt(2)))` near the poles while yielding exact `0.0°` on the equator `s = 1.0`)*; `lat = (−lat_abs if south else lat_abs) + 0.0` *(avoiding `−0.0` on the equator)*.
+  - For `(lat, lon)`: `lat_abs = atan2(z_abs, r) * (180.0 / π)` *(matches `90° − deg(2 * asin(s / sqrt(2)))` near the poles while yielding exact `0.0°` on the equator `s = 1.0`)*, and `lat = (−lat_abs if south else lat_abs) + 0.0` *(avoiding `−0.0` on the equator)*.
   - For `(x, y, z)`: `lon_rad = lon_deg * (π / 180.0)`, return `(r * cos(lon_rad) + 0.0, r * sin(lon_rad) + 0.0, (−z_abs if south else z_abs) + 0.0)`.
 
 ### 2.3 Sub-Triangle Ordering
@@ -90,11 +90,11 @@ digit = r*r + c
 
 **Boundary tie-breaking & floating-point rules (zero epsilon):**
 
-- No magic tolerance constant is used; comparisons follow exact IEEE 754 `float64` semantics with half-open `[a, b)` intervals.
-- **Octants:** `lat >= 0` selects North (`1–4`), `lat < 0` selects South (`5–8`); `lon` maps via half-open `[−180, −90)`, `[−90, 0)`, `[0, 90)`, `[90, 180)`.
-- **Poles (independent of `lon`):** `lat == +90°` (or `x == 0, y == 0, z > 0`) maps to `"1" + "0"*(p-1)`; `lat == −90°` (or `x == 0, y == 0, z < 0`) maps to `"5" + "0"*(p-1)`.
+- No magic tolerance constant is used. Comparisons follow exact IEEE 754 `float64` semantics with half-open `[a, b)` intervals.
+- **Octants:** `lat >= 0` selects North (`1–4`), `lat < 0` selects South (`5–8`). `lon` maps via half-open `[−180, −90)`, `[−90, 0)`, `[0, 90)`, `[90, 180)`.
+- **Poles (independent of `lon`):** `lat == +90°` (or `x == 0, y == 0, z > 0`) maps to `"1" + "0"*(p-1)`. `lat == −90°` (or `x == 0, y == 0, z < 0`) maps to `"5" + "0"*(p-1)`.
 - **Base-edge clamping:** `r = min(3, floor(U + V))`, `i = min(3, floor(U))`, and `j = min(r - i, floor(V))` keep `i + j ∈ {r, r - 1}` and `(u, v)` in range on exact `u + v == 1` boundaries (including exact integer vertices like `(2, 2)`).
-- **Test vectors:** Prefer binary-exact boundaries (`0.0`, `±90.0`, `−180.0`, `0.25`, `0.5`, `0.75`); document 1–2 ULP `libm` sensitivity if testing trig-computed boundaries.
+- **Test vectors:** Prefer binary-exact boundaries (`0.0`, `±90.0`, `−180.0`, `0.25`, `0.5`, `0.75`). Document 1–2 ULP `libm` sensitivity if testing trig-computed boundaries.
 
 **Decode step (apply digits from last to first, starting from the final zone's local point):**
 
@@ -104,7 +104,7 @@ if c is even:  j = r - i;      (u, v) = ((i + u) / 4,     (j + v) / 4)
 else:          j = r - 1 - i;  (u, v) = ((i + 1 - v) / 4, (j + 1 - u) / 4)
 ```
 
-**Neighbor quick reference** (supports **FR-13**; full algorithm and helper API in §4.2):
+**Neighbor quick reference** (supports **FR-13**, full algorithm and helper API in §4.2):
 
 Local edges are `west` (`u = 0`), `east` (`v = 0`), and `base` (`u + v = 1`). Every transition pairs `west ↔ east` or `base ↔ base`:
 
@@ -116,17 +116,17 @@ Local edges are `west` (`u = 0`), `east` (`v = 0`), and `base` (`u + v = 1`). Ev
 | Across a base edge between parents | **Same digit** (`9↔9`, `b↔b`, `d↔d`, `f↔f`) |
 | East edge ↔ west edge between parents (opposite orientation) | `r² + 2r` ↔ `(3 − r)²`: `0↔9`, `3↔4`, `8↔1`, `f↔0` |
 | Across an octant meridian (same hemisphere, same orientation) | east `r² + 2r` ↔ west `r²`: `0↔0`, `3↔1`, `8↔4`, `f↔9` |
-| Across the equator | Swap octant `n ↔ n + 4`; all remaining digits are identical |
+| Across the equator | Swap octant `n ↔ n + 4`. All remaining digits are identical |
 
-The octant-meridian rule applies when all subdivision digits of `parent` lie on that octant edge (`c == 0` for `west`, `c == 2r` for `east`); otherwise the opposite-orientation rule applies. Zones touching an octant edge are always upright, so no mirroring occurs along octant boundaries.
+The octant-meridian rule applies when all subdivision digits of `parent` lie on that octant edge (`c == 0` for `west`, `c == 2r` for `east`). Otherwise the opposite-orientation rule applies. Zones touching an octant edge are always upright, so no mirroring occurs along octant boundaries.
 
 ## 3. Encoding Format
 
 - **Octant identifier:** `1`–`8` (`1–4` North, `5–8` South, west-to-east from `−180°`).
 - **Subdivision digits:** lowercase base-16 hexadecimal (`0`–`9`, `a`–`f`).
-- **Canonical format:** unformatted string matching `^[1-8][0-9a-f]*$` — no `0x` prefix, no separators, no checksum.
+- **Canonical format:** unformatted string matching `^[1-8][0-9a-f]*$`, with no `0x` prefix, no separators, and no checksum.
 - **Input normalization:** *Every* code-accepting function (`to_lat_lon`, `to_xyz`, `bounds`, `bounds_xyz`, `boundary`, `boundary_xyz`, `parent`, `children`, `edge_neighbors`, `vertex_neighbors`, `all_neighbors`, `format`, `normalize`, `to_int`) runs the same normalization step first: strip ASCII hyphens (`-`) and ASCII spaces (`' '`) anywhere in the input, lowercase, then validate strictly against `^[1-8][0-9a-f]*$`. All other characters (including `\t`, `\n`, `\r`, `0x`, `_`, dots, slashes, and Unicode dashes/whitespace) are rejected (**FR-9**). Output codes are always canonical lowercase unformatted strings (except `format`, which applies display grouping).
-- **Validation predicate:** `is_valid(code)` returns `true` iff `normalize(code)` succeeds (i.e., accepts formatted inputs matching the normalization rule above, and returns `false` without raising on empty/separator-only strings, invalid characters, or — in dynamically typed languages — non-string inputs). Callers checking whether a string is already strictly canonical compare `code == normalize(code)`.
+- **Validation predicate:** `is_valid(code)` returns `true` iff `normalize(code)` succeeds (i.e., accepts formatted inputs matching the normalization rule above, and returns `false` without raising on empty/separator-only strings, invalid characters, or, in dynamically typed languages, non-string inputs). Callers checking whether a string is already strictly canonical compare `code == normalize(code)`.
 - **Display grouping (optional):** `5-5-2` for precisions `1–12` (e.g., `1a4c9-e2b70-f3`), then `-4` chunks beyond 12 characters (e.g., `1a4c9-e2b70-f3-84d2` at `p = 16`), emitting no trailing hyphens on partial lengths.
 - **Compact integer form (optional, FR-12):** For precisions `1–16` only, `to_int(code)` normalizes `code` (rejecting normalized codes with `len > 16`) and encodes directly as `uint64` (`int(code, 16)`) with no leading zeros, no cross-precision collisions, `parent = id >> 4`, and `precision = ceil(bit_length / 4)`. `from_int(n)` MUST reject booleans, non-integers, `n <= 0`, `n > 2⁶⁴ − 1`, and any integer whose most significant nonzero hex nibble is `9–f`.
 
@@ -134,14 +134,14 @@ The octant-meridian rule applies when all subdivision digits of `parent` lie on 
 
 - Reference sphere/body model: **Pure unit sphere** core (input `(lat, lon)` treated directly as spherical coordinates). Ellipsoidal/authalic conversion (e.g., WGS84 on Earth or oblate planets) is an optional body-profile adapter outside core.
 - Naming convention: `from_<system>(...) -> code` and `to_<system>(code) -> ...` (adapted to each language's casing convention), with `encode` / `decode` as aliases for `from_lat_lon` / `to_lat_lon`.
-- `from_lat_lon(lat, lon, precision) -> code` *(alias: `encode`)* (`precision` MUST be a positive integer `>= 1` — rejecting `0`, negatives, booleans, and non-integers; `1–16` MUST be supported with deterministic `float64` results, `12` recommended everyday max on Earth; for `p > 16`, `float64` APIs MAY operate best-effort — noting `~p = 26` as the practical `float64` ceiling where `1 ULP` of longitude approaches zone width — or reject with a clear range error if imposing a cap `>= 16`; rejects non-numbers, booleans, `NaN`/`±Infinity`, `lat ∉ [−90, 90]`, `lon ∉ [−180, 180]`; normalizes `lon = +180` to `−180`; `[0, 360)` east longitude handled via optional adapter/helper)
-- `to_lat_lon(code) -> (lat, lon)` *(alias: `decode`)* (normalizes `code` per §3; zone centroid: decode bottom-up starting at local `(u, v) = (1/3, 1/3)`, then apply the inverse octant projection; returns `lat ∈ [−90, 90]`, `lon ∈ [−180, 180)`)
-- `from_xyz(x, y, z, precision) -> code` (3D vector; same `precision` rules as `from_lat_lon`; rejects `NaN`/`±Infinity` and zero vector `(0, 0, 0)`; normalizes any nonzero vector to unit length)
-- `to_xyz(code) -> (x, y, z)` (normalizes `code` per §3; same `(u, v) = (1/3, 1/3)` centroid returned as a unit-sphere vector)
-- `bounds(code) -> ((lat, lon), (lat, lon), (lat, lon))` (fixed 3-tuple of corner vertices, unclosed, CCW viewed from outside, local apex first, `lon ∈ [−180, 180]`; see §4.1)
-- `bounds_xyz(code) -> ((x, y, z), (x, y, z), (x, y, z))` (same 3 corners as unit-sphere Cartesian vectors; see §4.1)
-- `boundary(code, segments_per_edge=1) -> list[(lat, lon)]` (`3 * segments_per_edge` unclosed vertices sampled linearly in `(u, v)` along each Collignon edge; see §4.1)
-- `boundary_xyz(code, segments_per_edge=1) -> list[(x, y, z)]` (same sampled boundary as unit-sphere Cartesian vectors; see §4.1)
+- `from_lat_lon(lat, lon, precision) -> code` *(alias: `encode`)*: `precision` MUST be a positive integer `>= 1` (rejecting `0`, negatives, booleans, and non-integers). Precisions `1–16` MUST be supported with deterministic `float64` results (`12` is the recommended everyday max on Earth). For `p > 16`, `float64` APIs MAY operate best-effort (noting `~p = 26` as the practical `float64` ceiling where `1 ULP` of longitude approaches zone width) or reject with a clear range error if imposing a cap `>= 16`. Rejects non-numbers, booleans, `NaN`/`±Infinity`, `lat ∉ [−90, 90]`, and `lon ∉ [−180, 180]`. Normalizes `lon = +180` to `−180` (`[0, 360)` east longitude is handled via an optional adapter/helper).
+- `to_lat_lon(code) -> (lat, lon)` *(alias: `decode`)*: normalizes `code` per §3. Zone centroid decodes bottom-up starting at local `(u, v) = (1/3, 1/3)`, then applies the inverse octant projection. Returns `lat ∈ [−90, 90]`, `lon ∈ [−180, 180)`.
+- `from_xyz(x, y, z, precision) -> code`: 3D vector with the same `precision` rules as `from_lat_lon`. Rejects `NaN`/`±Infinity` and zero vector `(0, 0, 0)`. Normalizes any nonzero vector to unit length.
+- `to_xyz(code) -> (x, y, z)`: normalizes `code` per §3. Returns the same `(u, v) = (1/3, 1/3)` centroid as a unit-sphere vector.
+- `bounds(code) -> ((lat, lon), (lat, lon), (lat, lon))`: fixed 3-tuple of corner vertices, unclosed, CCW viewed from outside, local apex first, `lon ∈ [−180, 180]` (see §4.1).
+- `bounds_xyz(code) -> ((x, y, z), (x, y, z), (x, y, z))`: same 3 corners as unit-sphere Cartesian vectors (see §4.1).
+- `boundary(code, segments_per_edge=1) -> list[(lat, lon)]`: `3 * segments_per_edge` unclosed vertices sampled linearly in `(u, v)` along each Collignon edge (see §4.1).
+- `boundary_xyz(code, segments_per_edge=1) -> list[(x, y, z)]`: same sampled boundary as unit-sphere Cartesian vectors (see §4.1).
 - Earth-specific formats, projections, and other spatial grids (e.g., UTM/MGRS, ECEF, Web Mercator, GeoJSON `(lon, lat)`, RA/Dec, Geohash/Plus Codes/S2/H3): out of core scope (convert via `(lat, lon)` or `(x, y, z)`).
 
 ### 4.1 Zone Bounds & Boundary Sampling
@@ -153,7 +153,7 @@ The octant-meridian rule applies when all subdivision digits of `parent` lie on 
 - `boundary(code, segments_per_edge=1) -> list[(lat, lon)]`
 - `boundary_xyz(code, segments_per_edge=1) -> list[(x, y, z)]`
 
-All four functions normalize and validate `code` per §3. `boundary` and `boundary_xyz` additionally require `segments_per_edge` to be a positive integer (`>= 1`; reject `0`, negative values, booleans, and non-integers per **FR-9**). Return values are **unclosed** rings (the starting vertex is not repeated at the end); adapters for formats requiring closed rings (e.g., GeoJSON, WKT) append `vertices[0]`.
+All four functions normalize and validate `code` per §3. `boundary` and `boundary_xyz` additionally require `segments_per_edge` to be a positive integer (`>= 1`, rejecting `0`, negative values, booleans, and non-integers per **FR-9**). Return values are **unclosed** rings (the starting vertex is not repeated at the end). Adapters for formats requiring closed rings (e.g., GeoJSON, WKT) append `vertices[0]`.
 
 **Starting vertex & global winding order.** Every zone at every precision has one unique-latitude vertex (its local apex `(0, 0)`) and two equal-latitude vertices (local `(0, 1)` and `(1, 0)`, connected by a constant-latitude parallel `u + v = const`).
 
@@ -161,8 +161,8 @@ All four functions normalize and validate `code` per §3. `boundary` and `bounda
 - Let `inv` be the count of subdivision digits (excluding the leading octant digit) with odd column `c`, and let `south = 1` if `octant >= 5`, else `0`.
   - Each inverted digit reflects the local frame (Jacobian determinant `−1/16`), and southern octants mirror northern octants across the equator.
 - Order the vertices **counter-clockwise (CCW) viewed from outside the sphere**, always starting at the **local apex `A`**:
-  - `(inv + south) % 2 == 0` (north-pointing): `(v0, v1, v2) = (A, W, E)` — apex (north) → SW → SE.
-  - `(inv + south) % 2 == 1` (south-pointing): `(v0, v1, v2) = (A, E, W)` — apex (south) → NE → NW.
+  - `(inv + south) % 2 == 0` (north-pointing): `(v0, v1, v2) = (A, W, E)`: apex (north) → SW → SE.
+  - `(inv + south) % 2 == 1` (south-pointing): `(v0, v1, v2) = (A, E, W)`: apex (south) → NE → NW.
 - In `bounds_xyz` / `boundary_xyz`, this guarantees outward-facing normals: `((v1 − v0) × (v2 − v0)) · centroid > 0` for every zone at every precision.
 
 **Curved edge sampling (`boundary` / `boundary_xyz`).** Two of every zone's three edges (`u = const` and `v = const`) are Collignon pseudo-meridians that curve in both `(lat, lon)` and 3D (unless `u == 0` or `v == 0` along an octant meridian), while the third (`u + v = const`) is a constant-latitude parallel (a small circle in 3D except on the equator). To match the true zone boundary, sample linearly in octant `(u, v)` space before inverse-projecting:
@@ -182,25 +182,25 @@ This yields exactly `3 * n` unique vertices in CCW order starting at `v0` (for `
 
 **Inverse projection edge cases:**
 
-- **Poles (`s = u + v == 0`):** Only the apex of a pole-touching zone (`10…0`–`80…0`) has `s == 0`; the other two corners have `s = 1 / 4^(p−1) > 0` and well-defined longitudes.
-  - `bounds_xyz` / `boundary_xyz`: no singularity — return exact `(0.0, 0.0, +1.0)` (octants `1–4`) or `(0.0, 0.0, −1.0)` (octants `5–8`). For non-pole points, compute the cylindrical radius as `r = s * sqrt(2.0 − s * s)` rather than `sqrt(1.0 − z * z)` to avoid precision loss near the poles at high precision.
+- **Poles (`s = u + v == 0`):** Only the apex of a pole-touching zone (`10…0`–`80…0`) has `s == 0`. The other two corners have `s = 1 / 4^(p−1) > 0` and well-defined longitudes.
+  - `bounds_xyz` / `boundary_xyz`: no singularity. Return exact `(0.0, 0.0, +1.0)` (octants `1–4`) or `(0.0, 0.0, −1.0)` (octants `5–8`). For non-pole points, compute the cylindrical radius as `r = s * sqrt(2.0 − s * s)` rather than `sqrt(1.0 − z * z)` to avoid precision loss near the poles at high precision.
   - `bounds` / `boundary`: return `(90.0, 0.0)` (north pole) or `(−90.0, 0.0)` (south pole) so adjacent polar zones share an identical vertex tuple. *(2D planar/GeoJSON adapters rendering in equirectangular or Web Mercator projection should expand the polar apex across `[lon_min, lon_max]` as a 4-vertex quad rather than plotting the raw 3-vertex triangle.)*
-- **Antimeridian (`±180°`):** Do **not** wrap `+180.0` to `−180.0` in `bounds` or `boundary`. Preserve each octant's closed interval `[lon_min, lon_max]` (`1/5`: `[−180, −90]`, `2/6`: `[−90, 0]`, `3/7`: `[0, 90]`, `4/8`: `[90, 180]`), yielding `lon ∈ [−180, 180]` (closed — unlike `to_lat_lon`'s half-open `[−180, 180)`). Every zone lies strictly within a single octant, never crosses the antimeridian, and is directly valid under GeoJSON (RFC 7946) exterior-ring rules.
-- **Floating-point output:** Keep raw IEEE 754 `float64` trig results with no special-case snapping (consistent with §2.3; note 1–2 ULP `libm` sensitivity on trig-computed coordinates, e.g., `sin(±π)` in `xyz`).
+- **Antimeridian (`±180°`):** Do **not** wrap `+180.0` to `−180.0` in `bounds` or `boundary`. Preserve each octant's closed interval `[lon_min, lon_max]` (`1/5`: `[−180, −90]`, `2/6`: `[−90, 0]`, `3/7`: `[0, 90]`, `4/8`: `[90, 180]`), yielding `lon ∈ [−180, 180]` (closed, unlike `to_lat_lon`'s half-open `[−180, 180)`). Every zone lies strictly within a single octant, never crosses the antimeridian, and is directly valid under GeoJSON (RFC 7946) exterior-ring rules.
+- **Floating-point output:** Keep raw IEEE 754 `float64` trig results with no special-case snapping (consistent with §2.3, noting 1–2 ULP `libm` sensitivity on trig-computed coordinates, e.g., `sin(±π)` in `xyz`).
 
 ### 4.2 Adjacency, Hierarchy & Code Utilities
 
-All helpers below normalize and validate `code` per §3 and return canonical lowercase unformatted codes (except `format`). Pure string/hierarchy operations SHOULD impose no hard precision cap; `to_int` / `from_int` are strictly `1–16` (`uint64`).
+All helpers below normalize and validate `code` per §3 and return canonical lowercase unformatted codes (except `format`). Pure string/hierarchy operations SHOULD impose no hard precision cap, while `to_int` / `from_int` are strictly `1–16` (`uint64`).
 
-- `parent(code) -> code | None` — returns `None` / null / empty option at `p = 1`, otherwise `code[:-1]`.
-- `children(code) -> (c0, ..., cf)` — fixed 16-tuple of child codes in ascending `0–f` order.
-- `edge_neighbors(code) -> (west, east, base)` — fixed 3-tuple of edge-adjacent neighbors in the zone's local `(u, v)` frame (`0 = west`, `1 = east`, `2 = base`).
-- `vertex_neighbors(code) -> tuple[code, ...]` — vertex-only neighbors (sharing exactly one corner, excluding the 3 edge neighbors), **lexicographically sorted**. Count is `3` at `p = 1`, `7` at the 24 octahedral corner-touching zones for `p >= 2` (4 around each pole and equatorial corner), and `9` elsewhere.
-- `all_neighbors(code) -> tuple[code, ...]` — union of `edge_neighbors` and `vertex_neighbors`, **lexicographically sorted**. Count is `6` at `p = 1`, `10` at corner-touching zones for `p >= 2`, and `12` elsewhere.
-- `normalize(code) -> code` — strips ASCII `'-'` and `' '` anywhere, lowercases, validates `^[1-8][0-9a-f]*$`, and returns the canonical code (or raises an error).
-- `is_valid(code) -> bool` — returns `true` iff `normalize(code)` succeeds.
-- `format(code) -> str` — normalizes `code`, then joins non-empty slices `[0:5]`, `[5:10]`, `[10:12]`, and `[12 + 4k : 16 + 4k]` (`k >= 0`) with `'-'` (e.g., `"1a4c9"`, `"1a4c9-e2b"`, `"1a4c9-e2b70-f3"`, `"1a4c9-e2b70-f3-84d2"`).
-- `to_int(code) -> uint64` / `from_int(n) -> code` *(optional, FR-12)* — lossless integer packing for precisions `1–16`; `to_int` rejects normalized codes longer than 16 chars, and `from_int` rejects booleans, non-integers, `n <= 0`, `n > 2⁶⁴ − 1`, and values whose top nonzero hex nibble is `9–f`.
+- `parent(code) -> code | None`: returns `None` / null / empty option at `p = 1`, otherwise `code[:-1]`.
+- `children(code) -> (c0, ..., cf)`: fixed 16-tuple of child codes in ascending `0–f` order.
+- `edge_neighbors(code) -> (west, east, base)`: fixed 3-tuple of edge-adjacent neighbors in the zone's local `(u, v)` frame (`0 = west`, `1 = east`, `2 = base`).
+- `vertex_neighbors(code) -> tuple[code, ...]`: vertex-only neighbors (sharing exactly one corner, excluding the 3 edge neighbors), **lexicographically sorted**. Count is `3` at `p = 1`, `7` at the 24 octahedral corner-touching zones for `p >= 2` (4 around each pole and equatorial corner), and `9` elsewhere.
+- `all_neighbors(code) -> tuple[code, ...]`: union of `edge_neighbors` and `vertex_neighbors`, **lexicographically sorted**. Count is `6` at `p = 1`, `10` at corner-touching zones for `p >= 2`, and `12` elsewhere.
+- `normalize(code) -> code`: strips ASCII `'-'` and `' '` anywhere, lowercases, validates `^[1-8][0-9a-f]*$`, and returns the canonical code (or raises an error).
+- `is_valid(code) -> bool`: returns `true` iff `normalize(code)` succeeds.
+- `format(code) -> str`: normalizes `code`, then joins non-empty slices `[0:5]`, `[5:10]`, `[10:12]`, and `[12 + 4k : 16 + 4k]` (`k >= 0`) with `'-'` (e.g., `"1a4c9"`, `"1a4c9-e2b"`, `"1a4c9-e2b70-f3"`, `"1a4c9-e2b70-f3-84d2"`).
+- `to_int(code) -> uint64` / `from_int(n) -> code` *(optional, FR-12)*: lossless integer packing for precisions `1–16`. `to_int` rejects normalized codes longer than 16 chars, and `from_int` rejects booleans, non-integers, `n <= 0`, `n > 2⁶⁴ − 1`, and values whose top nonzero hex nibble is `9–f`.
 
 **Edge-neighbor algorithm (`edge = 0: west, 1: east, 2: base`):**
 
@@ -261,11 +261,11 @@ vertex_neighbors(code) = tuple(sorted(all_set - edge_set))
 all_neighbors(code)    = tuple(sorted(all_set))
 ```
 
-No corner-degree special cases or lookup tables are required; the loop terminates naturally in 4 steps at the 6 octahedral vertices and 6 steps at every other vertex.
+No corner-degree special cases or lookup tables are required. The loop terminates naturally in 4 steps at the 6 octahedral vertices and 6 steps at every other vertex.
 
 ## 5. Test Vectors
 
-Shared, language-agnostic test vectors live in `test-vectors/`. Every implementation under `implementations/` should validate against the same canonical vectors — covering poles, equator/meridian crossings, exact boundary points, random points across precisions `1–16`, `bounds`/`boundary` outward CCW winding, `edge_neighbors`/`vertex_neighbors`/`all_neighbors` (`p = 1`, corner-touching zones at `p >= 2`, interior zones, and symmetry), normalization/`is_valid` edge cases, invalid inputs, and optional `to_int`/`from_int` rejection cases (`0`, `> 2⁶⁴ − 1`, `len > 16`, and leading nibble `9–f`).
+Shared, language-agnostic test vectors live in `test-vectors/`. Every implementation under `implementations/` should validate against the same canonical vectors, covering poles, equator/meridian crossings, exact boundary points, random points across precisions `1–16`, `bounds`/`boundary` outward CCW winding, `edge_neighbors`/`vertex_neighbors`/`all_neighbors` (`p = 1`, corner-touching zones at `p >= 2`, interior zones, and symmetry), normalization/`is_valid` edge cases, invalid inputs, and optional `to_int`/`from_int` rejection cases (`0`, `> 2⁶⁴ − 1`, `len > 16`, and leading nibble `9–f`).
 
 - **Code outputs** (`from_lat_lon`, `from_xyz`, `parent`, `children`, `*_neighbors`, `normalize`, `format`, `from_int`) and integer/boolean outputs (`to_int`, `is_valid`) MUST match **identically**.
 - **Floating-point outputs** (`to_lat_lon`, `to_xyz`, `bounds`, `bounds_xyz`, `boundary`, `boundary_xyz`) MUST match within **`1e-12` degrees** per coordinate for `(lat, lon)` and **`1e-14`** per component for unit `(x, y, z)` vectors (absorbing 1–2 ULP cross-`libm` trigonometric differences while remaining >100,000× tighter than a precision-16 zone).

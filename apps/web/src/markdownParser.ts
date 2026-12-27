@@ -105,7 +105,7 @@ export function parseInline(text: string): InlineNode[] {
       continue;
     }
 
-    // HTML comments (e.g. <!-- x-release-please-version -->) — hidden in rendered output
+    // HTML comments (e.g. <!-- x-release-please-version -->) are hidden in rendered output
     if (text.startsWith("<!--", i)) {
       const closeIdx = text.indexOf("-->", i + 4);
       if (closeIdx !== -1) {

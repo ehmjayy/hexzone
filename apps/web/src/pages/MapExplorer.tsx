@@ -736,7 +736,7 @@ export function MapExplorer({ theme, initialMapHash, onMapHashChange }: MapExplo
       }, COPY_FEEDBACK_MS);
     } else {
       setCopiedTarget(null);
-      setCopyError("Clipboard unavailable — copy manually.");
+      setCopyError("Clipboard unavailable, copy manually.");
       copyTimerRef.current = window.setTimeout(() => {
         setCopyError(null);
         copyTimerRef.current = null;
@@ -1072,7 +1072,7 @@ export function MapExplorer({ theme, initialMapHash, onMapHashChange }: MapExplo
 
           {basemapStatus === "fallback" && (
             <div className="status-pill" role="status">
-              Offline basemap — Hexzone grid active
+              Offline basemap (Hexzone grid active)
             </div>
           )}
           {basemapStatus === "tile-error" && (
@@ -1082,7 +1082,7 @@ export function MapExplorer({ theme, initialMapHash, onMapHashChange }: MapExplo
           )}
           {basemapStatus === "satellite-error" && (
             <div className="status-pill" role="status">
-              Satellite tiles failed — check tile proxy or network
+              Satellite tiles failed. Check tile proxy or network
             </div>
           )}
         </div>

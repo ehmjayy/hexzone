@@ -4,7 +4,7 @@
 
 ## 1. Precision 1: The 8 Octants
 
-Hexzone starts with an axis-aligned octahedron on a **pure unit sphere** (applicable to any globe; Earth is shown below): 4 triangular octants in the Northern Hemisphere (`1–4`) and 4 in the Southern Hemisphere (`5–8`), ordered west-to-east from `180°W`:
+Hexzone starts with an axis-aligned octahedron on a **pure unit sphere** (applicable to any globe, Earth is shown below): 4 triangular octants in the Northern Hemisphere (`1–4`) and 4 in the Southern Hemisphere (`5–8`), ordered west-to-east from `180°W`:
 
 ```text
       /\      /\      /\      /\
@@ -24,7 +24,7 @@ Hexzone starts with an axis-aligned octahedron on a **pure unit sphere** (applic
 
 ## 2. One Hex Digit = 16 Sub-Triangles
 
-Each octant is mapped onto a flat triangle via a **closed-form equal-area octant projection** (Collignon triangular baseline: `s = sqrt(1 - |z|)`, `t = lon_local / (π/2)`, `u = s * t`, `v = s * (1 - t)`). That flat triangle subdivides uniformly into a **4×4 grid of 16 equal-area child triangles** in a single precision step — 10 upright and 6 inverted across 4 rows (`1 + 3 + 5 + 7 = 16`):
+Each octant is mapped onto a flat triangle via a **closed-form equal-area octant projection** (Collignon triangular baseline: `s = sqrt(1 - |z|)`, `t = lon_local / (π/2)`, `u = s * t`, `v = s * (1 - t)`). That flat triangle subdivides uniformly into a **4×4 grid of 16 equal-area child triangles** in a single precision step (10 upright and 6 inverted across 4 rows, `1 + 3 + 5 + 7 = 16`):
 
 ```text
                 /\
