@@ -9,7 +9,7 @@ Hexzone versions the **specification** and each **implementation** independently
 | Specification & Test Vectors | `.` | `spec-vX.Y.Z` | `version.txt` | `SPEC.md`, `REQUIREMENTS.md`, `test-vectors/` archive, `SHA256SUMS.txt` |
 | TypeScript SDK (`hexzone`) | `implementations/ts` | `ts-vX.Y.Z` | `package.json` | Compiled `hexzone-<ver>.tgz` (ESM `.js` + `.d.ts`) |
 | Python SDK (`hexzone`) | `implementations/python` | `python-vX.Y.Z` | `pyproject.toml` | `hexzone-<ver>.whl` + `hexzone-<ver>.tar.gz` |
-| Docs & Explorer Website | `apps/demo` | *(continuous)* | — | Static site build (GitHub Pages / host) |
+| Docs & Explorer Website | `apps/web` | `web-vX.Y.Z` | `apps/web/package.json` | Beta (`beta.hexzone.org` on `main`) & Prod (`hexzone.org` via GitHub Pages on `release-please` merges) |
 
 Releases are published as **GitHub Releases** while package names and registries are being finalized. Once 2–3 additional implementations land and registry accounts are claimed, trusted publishing (OIDC) to npm, PyPI, crates.io, etc. will attach directly to the release tags.
 
@@ -57,4 +57,5 @@ Keep these three concepts separate:
 | `SPEC.md`, `REQUIREMENTS.md`, `test-vectors/`, `version.txt` | `spec` |
 | `implementations/ts/` | `ts` |
 | `implementations/python/` | `python` |
-| `docs/`, `apps/`, `.github/`, `README.md`, `LICENSE`, `VERSIONING.md` | None (unless explicitly scoped/changed in a component) |
+| `apps/web/` | `web` |
+| `docs/`, `apps/edge/`, `.github/`, `README.md`, `LICENSE`, `VERSIONING.md` | None (unless explicitly scoped/changed in a component) |

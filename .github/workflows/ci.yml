@@ -72,12 +72,12 @@ jobs:
         with:
           node-version: "22"
           cache: npm
-          cache-dependency-path: apps/demo/package-lock.json
-      - name: Install TypeScript compiler (from apps/demo devDeps)
-        working-directory: apps/demo
+          cache-dependency-path: apps/web/package-lock.json
+      - name: Install TypeScript compiler (from apps/web devDeps)
+        working-directory: apps/web
         run: npm ci
       - name: Build & typecheck TypeScript SDK (src/ -> dist/)
-        run: ./apps/demo/node_modules/.bin/tsc -p implementations/ts/tsconfig.build.json
+        run: ./apps/web/node_modules/.bin/tsc -p implementations/ts/tsconfig.build.json
       - name: Run TypeScript SDK tests
         working-directory: implementations/ts
         run: npm test
@@ -119,18 +119,18 @@ jobs:
         with:
           node-version: "22"
           cache: npm
-          cache-dependency-path: apps/demo/package-lock.json
+          cache-dependency-path: apps/web/package-lock.json
       - name: Install dependencies
-        working-directory: apps/demo
+        working-directory: apps/web
         run: npm ci
       - name: Typecheck
-        working-directory: apps/demo
+        working-directory: apps/web
         run: npm run typecheck
       - name: Test
-        working-directory: apps/demo
+        working-directory: apps/web
         run: npm test
       - name: Build
-        working-directory: apps/demo
+        working-directory: apps/web
         run: npm run build
 
   edge-worker:

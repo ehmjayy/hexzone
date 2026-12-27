@@ -26,7 +26,7 @@ jobs:
         with:
           node-version: "22"
           cache: npm
-          cache-dependency-path: apps/demo/package-lock.json
+          cache-dependency-path: apps/web/package-lock.json
 
       - uses: actions/setup-python@v5
         with:
@@ -42,8 +42,8 @@ jobs:
           tar -czf "artifacts/hexzone-unstable-${SHORT_SHA}-vectors.tar.gz" test-vectors/
 
           # TypeScript SDK
-          (cd apps/demo && npm ci)
-          ./apps/demo/node_modules/.bin/tsc -p implementations/ts/tsconfig.build.json
+          (cd apps/web && npm ci)
+          ./apps/web/node_modules/.bin/tsc -p implementations/ts/tsconfig.build.json
           (cd implementations/ts && npm test)
           cp LICENSE implementations/ts/LICENSE
           (cd implementations/ts && npm pack --pack-destination ../../artifacts)

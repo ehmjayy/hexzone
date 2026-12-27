@@ -63,6 +63,11 @@
           "path": "hexzone/__init__.py"
         }
       ]
+    },
+    "apps/web": {
+      "release-type": "node",
+      "component": "web",
+      "package-name": "hexzone-web"
     }
   }
 }

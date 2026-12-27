@@ -8,7 +8,7 @@ routes = [
 ]
 
 [vars]
-ALLOWED_ORIGINS = "https://hexzone.org,https://www.hexzone.org"
+ALLOWED_ORIGINS = "https://hexzone.org,https://www.hexzone.org,https://beta.hexzone.org"
 ARCGIS_REFERER = "https://hexzone.org/"
 
 # Secret (set with `npx wrangler secret put ARCGIS_API_KEY`):

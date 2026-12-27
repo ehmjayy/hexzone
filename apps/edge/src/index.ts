@@ -27,7 +27,8 @@ interface WorkerDeps {
 }
 
 const MAX_ZOOM = 19;
-const DEFAULT_ALLOWED_ORIGINS = "https://hexzone.org,https://www.hexzone.org";
+const DEFAULT_ALLOWED_ORIGINS =
+  "https://hexzone.org,https://www.hexzone.org,https://beta.hexzone.org";
 const DEFAULT_ARCGIS_REFERER = "https://hexzone.org/";
 const TILE_ROUTE_RE = /^\/tiles\/(\d{1,2})\/(\d{1,7})\/(\d{1,7})$/;
 const TILE_CACHE_CONTROL = "public, max-age=86400, s-maxage=604800";

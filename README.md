@@ -20,7 +20,8 @@ hexzone/
 │   └── CONCEPTS.md         # Illustrative diagrams and conceptual examples
 ├── test-vectors/           # Shared canonical JSON test vectors (schema 1.0)
 ├── apps/
-│   └── demo/               # Interactive globe/map explorer, docs, and resources site
+│   ├── edge/               # Cloudflare Worker proxy for optional satellite tiles
+│   └── web/                # Interactive globe/map explorer, docs, and resources site
 └── implementations/
     ├── python/             # Zero-dependency Python 3.10+ reference implementation
     └── ts/                 # Zero-dependency, browser-safe TypeScript SDK

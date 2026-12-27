@@ -1,19 +1,7 @@
 name: Deploy Docs & Explorer
 
 on:
-  push:
-    branches:
-      - main
-    paths:
-      - "apps/demo/**"
-      - "docs/**"
-      - "SPEC.md"
-      - "REQUIREMENTS.md"
-      - "test-vectors/**"
-      - "implementations/ts/src/**"
-      - "implementations/ts/README.md"
-      - "implementations/python/README.md"
-      - ".github/workflows/deploy-docs.yml"
+  workflow_call:
   workflow_dispatch:
 
 permissions:
@@ -35,14 +23,14 @@ jobs:
         with:
           node-version: "22"
           cache: npm
-          cache-dependency-path: apps/demo/package-lock.json
+          cache-dependency-path: apps/web/package-lock.json
       - uses: actions/configure-pages@v5
         id: pages
       - name: Install dependencies
-        working-directory: apps/demo
+        working-directory: apps/web
         run: npm ci
       - name: Build site
-        working-directory: apps/demo
+        working-directory: apps/web
         env:
           PAGES_BASE_PATH: ${{ steps.pages.outputs.base_path }}
           VITE_SATELLITE_TILE_URL: ${{ vars.VITE_SATELLITE_TILE_URL }}
@@ -50,7 +38,7 @@ jobs:
           VITE_BASE_PATH="${PAGES_BASE_PATH%/}/" npm run build
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: apps/demo/dist
+          path: apps/web/dist
 
   deploy:
     name: Deploy to GitHub Pages

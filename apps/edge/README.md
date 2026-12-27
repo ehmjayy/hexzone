@@ -2,7 +2,7 @@
 
 Cloudflare Worker serving `https://tiles.hexzone.org` as a secret-backed, edge-cached proxy for Hexzone's optional ArcGIS World Imagery satellite basemap.
 
-- Keeps `ARCGIS_API_KEY` strictly server-side as a Cloudflare Worker secret (never shipped in `apps/demo`'s browser bundle).
+- Keeps `ARCGIS_API_KEY` strictly server-side as a Cloudflare Worker secret (never shipped in `apps/web`'s browser bundle).
 - Enforces an exact `Origin` / `Referer` allowlist (`ALLOWED_ORIGINS`).
 - Validates `/tiles/{z}/{y}/{x}` integer bounds (`0 <= z <= 19`, `0 <= x, y < 2^z`).
 - Normalizes cache keys (ignoring query strings) and caches tiles at Cloudflare's edge (`7d` `s-maxage`, `1d` browser `max-age`).

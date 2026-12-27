@@ -30,20 +30,34 @@ jobs:
   attach-artifacts:
     name: Build & attach artifacts (${{ matrix.package }})
     needs: release-please
-    if: ${{ needs.release-please.outputs.releases_created == 'true' }}
+    if: ${{ needs.release-please.outputs.releases_created == 'true' && needs.release-please.outputs.paths_released != '["apps/web"]' }}
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
       matrix:
         package: ${{ fromJSON(needs.release-please.outputs.paths_released) }}
     steps:
+      - name: Check whether package attaches release assets
+        id: kind
+        env:
+          PKG: ${{ matrix.package }}
+        run: |
+          if [ "$PKG" = "apps/web" ]; then
+            echo "::notice::Skipping release asset upload for apps/web (deployed to hexzone.org via deploy-production)."
+            echo "upload=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "upload=true" >> "$GITHUB_OUTPUT"
+          fi
+
       - uses: actions/checkout@v4
+        if: steps.kind.outputs.upload == 'true'
         with:
           fetch-depth: 0
           fetch-tags: true
 
       - name: Resolve release tag for component
         id: meta
+        if: steps.kind.outputs.upload == 'true'
         env:
           PKG: ${{ matrix.package }}
         run: |
@@ -75,7 +89,7 @@ jobs:
           echo "slug=$SLUG" >> "$GITHUB_OUTPUT"
 
       - name: Build spec & test-vector artifacts
-        if: matrix.package == '.'
+        if: steps.kind.outputs.upload == 'true' && matrix.package == '.'
         env:
           TAG: ${{ steps.meta.outputs.tag }}
         run: |
@@ -86,20 +100,20 @@ jobs:
           mv "hexzone-${TAG}-SHA256SUMS.txt" artifacts/
 
       - uses: actions/setup-node@v4
-        if: matrix.package == 'implementations/ts'
+        if: steps.kind.outputs.upload == 'true' && matrix.package == 'implementations/ts'
         with:
           node-version: "22"
           cache: npm
-          cache-dependency-path: apps/demo/package-lock.json
+          cache-dependency-path: apps/web/package-lock.json
 
       - name: Build TypeScript SDK artifact
-        if: matrix.package == 'implementations/ts'
+        if: steps.kind.outputs.upload == 'true' && matrix.package == 'implementations/ts'
         env:
           TAG: ${{ steps.meta.outputs.tag }}
         run: |
           mkdir -p artifacts
-          (cd apps/demo && npm ci)
-          ./apps/demo/node_modules/.bin/tsc -p implementations/ts/tsconfig.build.json
+          (cd apps/web && npm ci)
+          ./apps/web/node_modules/.bin/tsc -p implementations/ts/tsconfig.build.json
           (cd implementations/ts && npm test)
           cp LICENSE implementations/ts/LICENSE
           (cd implementations/ts && npm pack --pack-destination ../../artifacts)
@@ -108,12 +122,12 @@ jobs:
           mv "hexzone-${TAG}-SHA256SUMS.txt" artifacts/
 
       - uses: actions/setup-python@v5
-        if: matrix.package == 'implementations/python'
+        if: steps.kind.outputs.upload == 'true' && matrix.package == 'implementations/python'
         with:
           python-version: "3.13"
 
       - name: Build Python SDK artifacts
-        if: matrix.package == 'implementations/python'
+        if: steps.kind.outputs.upload == 'true' && matrix.package == 'implementations/python'
         env:
           TAG: ${{ steps.meta.outputs.tag }}
         run: |
@@ -125,8 +139,19 @@ jobs:
           mv "hexzone-${TAG}-SHA256SUMS.txt" artifacts/
 
       - name: Upload artifacts to GitHub Release
+        if: steps.kind.outputs.upload == 'true'
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           TAG: ${{ steps.meta.outputs.tag }}
         run: |
           gh release upload "$TAG" artifacts/* --clobber
+
+  deploy-production:
+    name: Deploy production site (hexzone.org)
+    needs: release-please
+    if: ${{ needs.release-please.outputs.releases_created == 'true' && github.ref == 'refs/heads/main' }}
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    uses: ./.github/workflows/deploy-docs.yml

@@ -1,5 +1,6 @@
 import { Suspense, lazy, useCallback, useEffect, useState } from "react";
 import { SiteHeader } from "./components/SiteHeader.tsx";
+import { WelcomeModal } from "./components/WelcomeModal.tsx";
 import { MapExplorer } from "./pages/MapExplorer.tsx";
 import {
   buildFullPath,
@@ -14,6 +15,8 @@ import {
   saveThemePreference,
   type ThemeMode,
 } from "./theme.ts";
+import { serializeHashState } from "./urlState.ts";
+import { markWelcomeDismissed, shouldAutoOpenWelcome } from "./welcome.ts";
 
 const DocsPage = lazy(async () => {
   const mod = await import("./pages/DocsPage.tsx");
@@ -48,6 +51,12 @@ export function App() {
   );
   const [savedMapHash, setSavedMapHash] = useState<string>(() =>
     initial.route.page === "explorer" ? initial.hash : "",
+  );
+  const [welcomeOpen, setWelcomeOpen] = useState<boolean>(() =>
+    shouldAutoOpenWelcome({
+      page: initial.route.page,
+      mapHash: initial.route.page === "explorer" ? initial.hash : "",
+    }),
   );
 
   // Sync browser history back/forward navigation.
@@ -136,6 +145,30 @@ export function App() {
     setSavedMapHash(nextHash);
   }, []);
 
+  const handleOpenAbout = useCallback(() => {
+    setWelcomeOpen(true);
+  }, []);
+
+  const handleCloseWelcome = useCallback(() => {
+    markWelcomeDismissed();
+    setWelcomeOpen(false);
+  }, []);
+
+  const handleSelectWelcomeExample = useCallback(
+    (code: string) => {
+      const hash = serializeHashState({ code, proj: "globe", p: code.length });
+      markWelcomeDismissed();
+      setWelcomeOpen(false);
+      if (route.page === "explorer") {
+        setSavedMapHash(hash);
+        window.location.hash = hash;
+      } else {
+        handleNavigate("/", hash);
+      }
+    },
+    [handleNavigate, route.page],
+  );
+
   const shellClass =
     route.page === "explorer" ? "app-shell app-shell--map" : "app-shell app-shell--page";
 
@@ -147,6 +180,7 @@ export function App() {
         theme={theme}
         onThemeChange={handleThemeChange}
         onNavigate={handleNavigate}
+        onOpenAbout={handleOpenAbout}
       />
 
       {route.page === "explorer" && (
@@ -178,6 +212,15 @@ export function App() {
           />
         </Suspense>
       )}
+
+      <WelcomeModal
+        open={welcomeOpen}
+        route={route}
+        baseUrl={BASE_URL}
+        onClose={handleCloseWelcome}
+        onNavigate={handleNavigate}
+        onSelectExample={handleSelectWelcomeExample}
+      />
     </div>
   );
 }

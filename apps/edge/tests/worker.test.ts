@@ -151,6 +151,18 @@ describe("hexzone-edge worker", () => {
     assert.equal(res2.status, 200);
     assert.equal(res2.headers.get("Access-Control-Allow-Origin"), "https://www.hexzone.org");
     assert.equal(fetchCalls, 1);
+
+    // Beta origin is also allowed by default and shares the normalized cache entry.
+    const res3 = await handler(
+      new Request("https://tiles.hexzone.org/tiles/3/2/5", {
+        headers: { Origin: "https://beta.hexzone.org" },
+      }),
+      env,
+      ctx,
+    );
+    assert.equal(res3.status, 200);
+    assert.equal(res3.headers.get("Access-Control-Allow-Origin"), "https://beta.hexzone.org");
+    assert.equal(fetchCalls, 1);
   });
 
   it("never leaks ARCGIS_API_KEY on upstream errors", async () => {

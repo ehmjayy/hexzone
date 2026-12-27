@@ -7,12 +7,16 @@ import {
 } from "../routes.ts";
 import type { ThemeMode } from "../theme.ts";
 
+const IS_BETA =
+  import.meta.env.VITE_BETA === "true" || import.meta.env.VITE_BETA === "1";
+
 interface SiteHeaderProps {
   route: AppRoute;
   baseUrl: string;
   theme: ThemeMode;
   onThemeChange: (theme: ThemeMode) => void;
   onNavigate: (path: string, hash?: string) => void;
+  onOpenAbout: () => void;
 }
 
 export function SiteHeader({
@@ -21,6 +25,7 @@ export function SiteHeader({
   theme,
   onThemeChange,
   onNavigate,
+  onOpenAbout,
 }: SiteHeaderProps) {
   const handleLinkClick = (ev: MouseEvent<HTMLAnchorElement>, path: string) => {
     if (ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.altKey || ev.button !== 0) {
@@ -52,6 +57,7 @@ export function SiteHeader({
           <BrandMark className="site-brand-mark" />
           <span className="site-brand-title">Hexzone</span>
           <span className="site-version-pill mono">v0.1.0</span>
+          {IS_BETA && <span className="site-beta-pill mono">BETA</span>}
         </a>
 
         <nav className="site-nav" aria-label="Primary navigation">
@@ -90,6 +96,19 @@ export function SiteHeader({
         </nav>
 
         <div className="site-header-actions">
+          <button
+            type="button"
+            className="site-about-btn"
+            aria-label="About Hexzone"
+            title="About Hexzone"
+            onClick={onOpenAbout}
+          >
+            <svg viewBox="0 0 16 16" width="14" height="14" fill="currentColor" aria-hidden="true">
+              <path d="M8 15A7 7 0 1 1 8 1a7 7 0 0 1 0 14m0 1A8 8 0 1 0 8 0a8 8 0 0 0 0 16" />
+              <path d="m8.93 6.588-2.29.287-.082.38.45.083c.294.07.352.176.288.469l-.738 3.468c-.194.897.105 1.319.808 1.319.545 0 1.178-.252 1.465-.598l.088-.416c-.2.176-.492.246-.686.246-.275 0-.375-.193-.304-.533zM9 4.5a1 1 0 1 1-2 0 1 1 0 0 1 2 0" />
+            </svg>
+            <span className="site-about-label">About</span>
+          </button>
           <div className="theme-toggle" role="group" aria-label="Color theme">
             <button
               type="button"

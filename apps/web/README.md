@@ -1,4 +1,4 @@
-# Hexzone Website & Interactive Map Demo (`apps/demo`)
+# Hexzone Website & Interactive Explorer (`apps/web`)
 
 Published website and interactive map explorer powered by Vite, React, TypeScript, MapLibre GL JS v5, and the browser-safe TypeScript SDK in [`implementations/ts/`](../../implementations/ts/).
 
@@ -29,7 +29,7 @@ Published website and interactive map explorer powered by Vite, React, TypeScrip
 
 ## Commands
 
-Run from `apps/demo/`:
+Run from `apps/web/`:
 
 ```sh
 npm install
@@ -49,7 +49,7 @@ npm test
 
 ## Publishing & Static Hosting
 
-`npm run build` outputs a self-contained static site into `apps/demo/dist/`, including:
+`npm run build` outputs a self-contained static site into `apps/web/dist/`, including:
 - Pre-generated route entry HTMLs (`/docs/*`, `/resources/*`) and `404.html` SPA fallback.
 - `.nojekyll` for GitHub Pages compatibility.
 - Canonical `test-vectors/*.json`, `verify.mjs`, and `generate.py` copied under `dist/test-vectors/`.
