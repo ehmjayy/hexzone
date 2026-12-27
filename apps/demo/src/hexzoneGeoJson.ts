@@ -4,8 +4,9 @@
  * Implements the SPEC.md §4.1 projection rules:
  * - Swaps Hexzone `[lat, lon]` tuples to GeoJSON `[lon, lat]` and closes rings.
  * - Expands pole-touching zones (`10..0`–`80..0`) across `[lonMin, lonMax]` as a quad
- *   in `mercator` mode so polar zones render cleanly without pinching.
- * - Keeps curved triangles natively in `globe` mode.
+ *   in both `mercator` and `globe` modes so meridians stay straight into the poles
+ *   under Web Mercator GeoJSON tiling (MapLibre GL JS v5 rasterizes globe overlays
+ *   in Web Mercator space, clamping `±90°` to `±85.0511°`).
  * - Relies on the SDK's closed `[lonMin, lonMax]` octant intervals inside `[-180, 180]`.
  */
 
@@ -105,11 +106,11 @@ export function octantLonSpan(octant: number): [lonMin: number, lonMax: number] 
 /**
  * Converts a Hexzone zone code into a closed RFC 7946 GeoJSON Polygon (`[lon, lat]`).
  *
- * In `mercator` mode, pole-touching zones (`10..0`–`80..0`) expand their polar apex
- * into two corners spanning `[lonMin, lonMax]` at `±90°`, producing a CCW quad
- * (4 vertices + closing vertex when `segmentsPerEdge === 1`).
- *
- * In `globe` mode, the curved triangle is emitted directly with its apex at `[0, ±90]`.
+ * Pole-touching zones (`10..0`–`80..0`) expand their polar apex (`[±90, 0]`) into two
+ * corners spanning `[lonMin, lonMax]` at `±90°`, producing a CCW quad (4 vertices + closing
+ * vertex when `segmentsPerEdge === 1`). Doing this in both `mercator` and `globe` modes
+ * prevents MapLibre GL JS v5 from bending meridians sideways toward `lon = 0°` when it
+ * tiles GeoJSON in Web Mercator space.
  */
 export function zoneToPolygon(
   code: string,
@@ -120,7 +121,7 @@ export function zoneToPolygon(
   const segments = options.segmentsPerEdge ?? segmentsForPrecision(precision);
   const verts = boundary(canonical, segments); // [lat, lon], unclosed, apex first, CCW
 
-  if (options.projection === "mercator" && isPolarZone(canonical)) {
+  if (isPolarZone(canonical)) {
     const poleLat = verts[0][0];
     // For polar zones, edge 0 runs apex -> v1 (index `segments`) along the first meridian,
     // edge 1 runs along the base parallel to v2 (index `2 * segments`), and

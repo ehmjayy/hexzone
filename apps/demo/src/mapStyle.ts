@@ -1,8 +1,34 @@
-import type { SkySpecification, StyleSpecification } from "maplibre-gl";
+import type { RasterSourceSpecification, SkySpecification, StyleSpecification } from "maplibre-gl";
+
+export type BasemapMode = "map" | "satellite";
 
 export const OPENFREEMAP_DARK_STYLE = "https://tiles.openfreemap.org/styles/dark";
 
 export const OPENFREEMAP_FONT_STACK = ["Noto Sans Regular"];
+
+export const ARCGIS_IMAGERY_ATTRIBUTION =
+  'Powered by <a href="https://www.esri.com/" target="_blank" rel="noopener noreferrer">Esri</a> | Source: Esri, Maxar, Earthstar Geographics, and the GIS User Community';
+
+export const ARCGIS_IMAGERY_MAX_ZOOM = 19;
+
+/**
+ * Builds the ArcGIS Location Platform World Imagery raster tile URL template.
+ * Note: ArcGIS REST tile endpoints use `{z}/{y}/{x}` order.
+ */
+export function getArcGisImageryTileUrl(apiKey: string): string {
+  const token = encodeURIComponent(apiKey.trim());
+  return `https://ibasemaps-api.arcgis.com/arcgis/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}?token=${token}`;
+}
+
+export function createArcGisImagerySource(apiKey: string): RasterSourceSpecification {
+  return {
+    type: "raster",
+    tiles: [getArcGisImageryTileUrl(apiKey)],
+    tileSize: 256,
+    maxzoom: ARCGIS_IMAGERY_MAX_ZOOM,
+    attribution: ARCGIS_IMAGERY_ATTRIBUTION,
+  };
+}
 
 /**
  * Shared Earth-inspired dark palette (ocean blues, coastal greens, cloud white)
@@ -14,6 +40,7 @@ export const MAP_PALETTE = {
   graticuleMinor: "#4a6778",
   gridFill: "#4b9cd3",
   gridLine: "#b4cbd8",
+  gridLineSatellite: "#d8ecf7",
   selectedFill: "#2fb88c",
   selectedLine: "#58d6ad",
   edgeFill: "#4b9cd3",

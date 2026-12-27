@@ -69,8 +69,9 @@ describe("zoneToPolygon", () => {
   });
 
   it("uses adaptive segmentsPerEdge when omitted", () => {
+    // Precision 1 octants are polar, so the apex expands into 2 corners (+1 vertex).
     const p1 = zoneToPolygon("2", { projection: "globe" });
-    assert.equal(p1.coordinates[0].length, 3 * 8 + 1);
+    assert.equal(p1.coordinates[0].length, 3 * 8 + 2);
 
     const p2 = zoneToPolygon("2a", { projection: "globe" });
     assert.equal(p2.coordinates[0].length, 3 * 6 + 1);
@@ -85,23 +86,7 @@ describe("zoneToPolygon", () => {
     assert.equal(p8.coordinates[0].length, 3 * 1 + 1);
   });
 
-  it("emits curved triangles natively for polar zones in globe mode", () => {
-    for (const [code, poleLat] of [
-      ["10", 90],
-      ["40", 90],
-      ["50", -90],
-      ["80", -90],
-    ] as const) {
-      const segs = 4;
-      const poly = zoneToPolygon(code, { projection: "globe", segmentsPerEdge: segs });
-      const ring = poly.coordinates[0];
-      assert.equal(ring.length, 3 * segs + 1);
-      assert.deepEqual(ring[0], [0, poleLat]);
-      assert.deepEqual(ring[ring.length - 1], ring[0]);
-    }
-  });
-
-  it("expands polar apex into a closed CCW quad in mercator mode", () => {
+  it("expands polar apex into a closed CCW quad in both globe and mercator modes", () => {
     const cases: Array<{
       code: string;
       poleLat: number;
@@ -114,37 +99,41 @@ describe("zoneToPolygon", () => {
       { code: "80", poleLat: -90, lonMin: 90, lonMax: 180 },
     ];
 
-    for (const { code, poleLat, lonMin, lonMax } of cases) {
-      const poly = zoneToPolygon(code, { projection: "mercator", segmentsPerEdge: 1 });
-      const ring = poly.coordinates[0];
-      // 4-vertex quad + closing coordinate = 5 positions
-      assert.equal(ring.length, 5, `${code} mercator quad should have 5 coords`);
-      assert.deepEqual(ring[ring.length - 1], ring[0]);
+    for (const projection of ["globe", "mercator"] as const) {
+      for (const { code, poleLat, lonMin, lonMax } of cases) {
+        const poly = zoneToPolygon(code, { projection, segmentsPerEdge: 1 });
+        const ring = poly.coordinates[0];
+        // 4-vertex quad + closing coordinate = 5 positions
+        assert.equal(ring.length, 5, `${code} (${projection}) quad should have 5 coords`);
+        assert.deepEqual(ring[ring.length - 1], ring[0]);
 
-      // Two distinct vertices sit at the pole spanning [lonMin, lonMax]
-      const poleVerts = ring.slice(0, 4).filter(([, lat]) => lat === poleLat);
-      assert.equal(poleVerts.length, 2, `${code} should have 2 polar corners`);
-      const poleLons = poleVerts.map(([lon]) => lon).sort((a, b) => a - b);
-      assert.deepEqual(poleLons, [lonMin, lonMax]);
+        // Two distinct vertices sit at the pole spanning [lonMin, lonMax]
+        const poleVerts = ring.slice(0, 4).filter(([, lat]) => lat === poleLat);
+        assert.equal(poleVerts.length, 2, `${code} (${projection}) should have 2 polar corners`);
+        const poleLons = poleVerts.map(([lon]) => lon).sort((a, b) => a - b);
+        assert.deepEqual(poleLons, [lonMin, lonMax]);
 
-      // Verify CCW winding (positive signed area in lon-lat plane)
-      let twiceArea = 0;
-      for (let i = 0; i < ring.length - 1; i++) {
-        twiceArea += ring[i][0] * ring[i + 1][1] - ring[i + 1][0] * ring[i][1];
+        // Verify CCW winding (positive signed area in lon-lat plane)
+        let twiceArea = 0;
+        for (let i = 0; i < ring.length - 1; i++) {
+          twiceArea += ring[i][0] * ring[i + 1][1] - ring[i + 1][0] * ring[i][1];
+        }
+        assert.ok(twiceArea > 0, `${code} (${projection}) quad should be CCW (area=${twiceArea})`);
       }
-      assert.ok(twiceArea > 0, `${code} mercator quad should be CCW (area=${twiceArea})`);
     }
   });
 
-  it("keeps sampled edges on expanded polar quads in mercator mode", () => {
+  it("keeps sampled edges on expanded polar quads in both modes", () => {
     const segs = 4;
-    const poly = zoneToPolygon("10", { projection: "mercator", segmentsPerEdge: segs });
-    const ring = poly.coordinates[0];
-    // Original 3*segs unclosed vertices, with 1 pole apex replaced by 2 pole corners, plus closing vertex
-    assert.equal(ring.length, 3 * segs + 2);
-    assert.deepEqual(ring[0], [-180, 90]);
-    assert.deepEqual(ring[ring.length - 2], [-90, 90]);
-    assert.deepEqual(ring[ring.length - 1], ring[0]);
+    for (const projection of ["globe", "mercator"] as const) {
+      const poly = zoneToPolygon("10", { projection, segmentsPerEdge: segs });
+      const ring = poly.coordinates[0];
+      // Original 3*segs unclosed vertices, with 1 pole apex replaced by 2 pole corners, plus closing vertex
+      assert.equal(ring.length, 3 * segs + 2);
+      assert.deepEqual(ring[0], [-180, 90]);
+      assert.deepEqual(ring[ring.length - 2], [-90, 90]);
+      assert.deepEqual(ring[ring.length - 1], ring[0]);
+    }
   });
 
   it("keeps antimeridian-adjacent zones strictly inside [-180, 180]", () => {
@@ -156,11 +145,8 @@ describe("zoneToPolygon", () => {
           assert.ok(lon >= -180 && lon <= 180, `${code} (${projection}) lon out of range: ${lon}`);
           assert.ok(lat >= -90 && lat <= 90, `${code} (${projection}) lat out of range: ${lat}`);
         }
-        // Each zone stays inside a single 90-degree octant span (no ±180 wrap jumps).
-        // In globe mode, a polar zone's apex reports dummy lon=0 while non-pole vertices span the octant.
-        const lons = ring
-          .filter(([, lat]) => !(projection === "globe" && isPolarZone(code) && Math.abs(lat) === 90))
-          .map(([lon]) => lon);
+        // Every vertex stays inside a single 90-degree octant span (no ±180 or dummy lon=0 wrap jumps).
+        const lons = ring.map(([lon]) => lon);
         const span = Math.max(...lons) - Math.min(...lons);
         assert.ok(span <= 90 + 1e-9, `${code} (${projection}) span ${span} exceeds octant width`);
       }
