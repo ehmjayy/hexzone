@@ -132,3 +132,15 @@ jobs:
       - name: Build
         working-directory: apps/demo
         run: npm run build
+
+  edge-worker:
+    name: Edge Worker (apps/edge)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Run Edge Worker tests
+        working-directory: apps/edge
+        run: node --test tests/*.test.ts

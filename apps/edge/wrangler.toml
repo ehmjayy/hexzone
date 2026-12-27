@@ -1,0 +1,15 @@
+name = "hexzone-edge"
+main = "src/index.ts"
+compatibility_date = "2026-12-01"
+workers_dev = false
+
+routes = [
+  { pattern = "tiles.hexzone.org", custom_domain = true }
+]
+
+[vars]
+ALLOWED_ORIGINS = "https://hexzone.org,https://www.hexzone.org"
+ARCGIS_REFERER = "https://hexzone.org/"
+
+# Secret (set with `npx wrangler secret put ARCGIS_API_KEY`):
+# ARCGIS_API_KEY

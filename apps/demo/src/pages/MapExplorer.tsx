@@ -26,9 +26,11 @@ import {
   OPENFREEMAP_FONT_STACK,
   createArcGisImagerySource,
   createFallbackStyle,
+  createSatelliteImagerySource,
   getGlobeSky,
   getMapPalette,
   getOpenFreeMapStyle,
+  resolveSatelliteTileUrl,
   type BasemapMode,
 } from "../mapStyle.ts";
 import type { ThemeMode } from "../theme.ts";
@@ -57,8 +59,11 @@ const HIGHLIGHT_LINE_LAYER_ID = "hexzone-highlight-line";
 const LABEL_LAYER_ID = "hexzone-labels-text";
 const SATELLITE_LAYER_ID = "hexzone-satellite-layer";
 
-const ARCGIS_API_KEY = (import.meta.env.VITE_ARCGIS_API_KEY ?? "").trim();
-const HAS_SATELLITE_KEY = ARCGIS_API_KEY.length > 0;
+const SATELLITE_TILE_URL = resolveSatelliteTileUrl(
+  import.meta.env.VITE_SATELLITE_TILE_URL,
+  import.meta.env.VITE_ARCGIS_API_KEY,
+);
+const HAS_SATELLITE_KEY = SATELLITE_TILE_URL.length > 0;
 
 const EMPTY_POLYGONS: GeoJsonFeatureCollection<GeoJsonPolygon, ZoneFeatureProperties> = {
   type: "FeatureCollection",
@@ -316,15 +321,15 @@ function applyAtmosphere(map: MapLibreMap, projection: ProjectionMode, theme: Th
 function syncBasemapLayer(
   map: MapLibreMap,
   mode: BasemapMode,
-  apiKey: string,
+  tileUrl: string,
   theme: ThemeMode,
 ): void {
   const palette = getMapPalette(theme);
-  const isSatellite = mode === "satellite" && apiKey.length > 0;
+  const isSatellite = mode === "satellite" && tileUrl.length > 0;
 
   if (isSatellite) {
     if (!map.getSource(SATELLITE_SOURCE_ID)) {
-      map.addSource(SATELLITE_SOURCE_ID, createArcGisImagerySource(apiKey));
+      map.addSource(SATELLITE_SOURCE_ID, createSatelliteImagerySource(tileUrl));
     }
     if (!map.getLayer(SATELLITE_LAYER_ID)) {
       map.addLayer(
@@ -805,7 +810,7 @@ export function MapExplorer({ theme, initialMapHash, onMapHashChange }: MapExplo
       map.setProjection({ type: projectionRef.current });
       applyAtmosphere(map, projectionRef.current, themeRef.current);
       ensureOverlayLayers(map, themeRef.current);
-      syncBasemapLayer(map, basemapRef.current, ARCGIS_API_KEY, themeRef.current);
+      syncBasemapLayer(map, basemapRef.current, SATELLITE_TILE_URL, themeRef.current);
       if (!usingFallbackRef.current) {
         setBasemapStatus("online");
       }
@@ -953,7 +958,7 @@ export function MapExplorer({ theme, initialMapHash, onMapHashChange }: MapExplo
   useEffect(() => {
     const map = mapRef.current;
     if (!map || !styleReadyRef.current) return;
-    syncBasemapLayer(map, basemap, ARCGIS_API_KEY, themeRef.current);
+    syncBasemapLayer(map, basemap, SATELLITE_TILE_URL, themeRef.current);
     setBasemapStatus((prev) => {
       if (prev === "satellite-error") {
         return usingFallbackRef.current ? "fallback" : "online";
@@ -1077,7 +1082,7 @@ export function MapExplorer({ theme, initialMapHash, onMapHashChange }: MapExplo
           )}
           {basemapStatus === "satellite-error" && (
             <div className="status-pill" role="status">
-              Satellite tiles failed — check ArcGIS key or network
+              Satellite tiles failed — check tile proxy or network
             </div>
           )}
         </div>

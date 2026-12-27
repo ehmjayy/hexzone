@@ -26,14 +26,37 @@ export function getArcGisImageryTileUrl(apiKey: string): string {
   return `https://ibasemaps-api.arcgis.com/arcgis/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}?token=${token}`;
 }
 
-export function createArcGisImagerySource(apiKey: string): RasterSourceSpecification {
+export function createSatelliteImagerySource(tileUrlTemplate: string): RasterSourceSpecification {
   return {
     type: "raster",
-    tiles: [getArcGisImageryTileUrl(apiKey)],
+    tiles: [tileUrlTemplate.trim()],
     tileSize: 256,
     maxzoom: ARCGIS_IMAGERY_MAX_ZOOM,
     attribution: ARCGIS_IMAGERY_ATTRIBUTION,
   };
+}
+
+/**
+ * Resolves the satellite tile URL template.
+ * Prefers the keyless proxy URL (`VITE_SATELLITE_TILE_URL`, e.g. the Cloudflare Worker at
+ * `https://tiles.hexzone.org/tiles/{z}/{y}/{x}`) so no API key ships in the browser bundle,
+ * falling back to direct ArcGIS key URLs (`VITE_ARCGIS_API_KEY`) for local development.
+ */
+export function resolveSatelliteTileUrl(
+  proxyTileUrl: string | undefined,
+  arcGisApiKey: string | undefined,
+): string {
+  const proxy = (proxyTileUrl ?? "").trim();
+  if (proxy.length > 0) return proxy;
+
+  const key = (arcGisApiKey ?? "").trim();
+  if (key.length > 0) return getArcGisImageryTileUrl(key);
+
+  return "";
+}
+
+export function createArcGisImagerySource(apiKey: string): RasterSourceSpecification {
+  return createSatelliteImagerySource(getArcGisImageryTileUrl(apiKey));
 }
 
 export interface MapPalette {

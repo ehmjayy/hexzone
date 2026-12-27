@@ -11,10 +11,12 @@ import {
   OPENFREEMAP_LIGHT_STYLE,
   createArcGisImagerySource,
   createFallbackStyle,
+  createSatelliteImagerySource,
   getArcGisImageryTileUrl,
   getGlobeSky,
   getMapPalette,
   getOpenFreeMapStyle,
+  resolveSatelliteTileUrl,
 } from "../src/mapStyle.ts";
 
 describe("ArcGIS imagery helpers", () => {
@@ -35,6 +37,17 @@ describe("ArcGIS imagery helpers", () => {
     assert.deepEqual(src.tiles, [
       "https://ibasemaps-api.arcgis.com/arcgis/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}?token=test-token",
     ]);
+  });
+
+  it("prefers proxy tile URL over direct ArcGIS API key", () => {
+    const proxy = "https://tiles.hexzone.org/tiles/{z}/{y}/{x}";
+    assert.equal(resolveSatelliteTileUrl(`  ${proxy}  `, "ignored-key"), proxy);
+    assert.equal(
+      resolveSatelliteTileUrl("", "local-key"),
+      "https://ibasemaps-api.arcgis.com/arcgis/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}?token=local-key",
+    );
+    assert.equal(resolveSatelliteTileUrl(undefined, "   "), "");
+    assert.deepEqual(createSatelliteImagerySource(proxy).tiles, [proxy]);
   });
 });
 

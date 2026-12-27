@@ -45,6 +45,7 @@ jobs:
         working-directory: apps/demo
         env:
           PAGES_BASE_PATH: ${{ steps.pages.outputs.base_path }}
+          VITE_SATELLITE_TILE_URL: ${{ vars.VITE_SATELLITE_TILE_URL }}
         run: |
           VITE_BASE_PATH="${PAGES_BASE_PATH%/}/" npm run build
       - uses: actions/upload-pages-artifact@v3
