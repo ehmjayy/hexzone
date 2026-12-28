@@ -142,3 +142,21 @@ jobs:
           node-version: "22"
       - name: Run Edge Worker tests
         run: just edge::test
+
+  go:
+    name: Go SDK
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: extractions/setup-just@v2
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: implementations/go/go.mod
+          check-latest: true
+          cache: false
+      - name: Vet Go SDK
+        run: just go::vet
+      - name: Run Go unit and canonical vector tests
+        run: just go::test
+      - name: Build Go SDK
+        run: just go::build

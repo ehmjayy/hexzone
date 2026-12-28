@@ -7,6 +7,7 @@ set shell := ["sh", "-cu"]
 mod python 'implementations/python'
 mod rust 'implementations/rust'
 mod ts 'implementations/ts'
+mod go 'implementations/go'
 mod vectors 'test-vectors'
 mod web 'apps/web'
 mod edge 'apps/edge'
@@ -21,6 +22,8 @@ check:
     just rust::check
     just ts::build
     just ts::test
+    just go::vet
+    just go::test
     just vectors::verify
     just web::typecheck
     just web::test
@@ -31,15 +34,17 @@ test:
     just python::test
     just rust::test
     just ts::test
+    just go::test
     just vectors::verify
     just web::test
     just edge::test
 
-# Build Python package, Rust SDK, TypeScript SDK, and web app
+# Build Python package, Rust SDK, TypeScript SDK, Go SDK, and web app
 build:
     just python::build
     just rust::build
     just ts::build
+    just go::build
     just web::build
 
 # Run TypeScript typechecks for the SDK and web app
@@ -65,6 +70,7 @@ artifacts-unstable sha outdir='artifacts':
     just ts::artifacts "{{justfile_directory()}}/{{outdir}}"
     just python::artifacts "{{justfile_directory()}}/{{outdir}}"
     just rust::artifacts "{{justfile_directory()}}/{{outdir}}"
+    just go::artifacts "unstable-{{sha}}" "{{justfile_directory()}}/{{outdir}}"
     just vectors::verify
     just artifacts-checksum "unstable-{{sha}}" "{{outdir}}"
 
@@ -74,4 +80,5 @@ clean:
     just python::clean
     just rust::clean
     just ts::clean
+    just go::clean
     just web::clean
