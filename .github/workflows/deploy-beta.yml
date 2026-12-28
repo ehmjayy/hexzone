@@ -50,6 +50,8 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - uses: extractions/setup-just@v2
+
       - uses: actions/setup-node@v4
         with:
           node-version: "22"
@@ -69,25 +71,12 @@ jobs:
           fi
 
       - name: Install dependencies
-        working-directory: apps/web
-        run: npm ci
+        run: just web-install
 
       - name: Build beta site
-        working-directory: apps/web
         env:
-          VITE_BETA: "true"
-          VITE_BASE_PATH: "/"
           VITE_SATELLITE_TILE_URL: ${{ vars.VITE_SATELLITE_TILE_URL }}
-        run: |
-          npm run build
-          cat <<'EOF' > dist/_headers
-          /*
-            X-Robots-Tag: noindex, nofollow
-          EOF
-          cat <<'EOF' > dist/robots.txt
-          User-agent: *
-          Disallow: /
-          EOF
+        run: just web-build-beta
 
       - name: Deploy static assets via Wrangler
         if: steps.creds.outputs.ready == 'true'

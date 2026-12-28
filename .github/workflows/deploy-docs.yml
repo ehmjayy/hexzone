@@ -19,6 +19,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - uses: extractions/setup-just@v2
       - uses: actions/setup-node@v4
         with:
           node-version: "22"
@@ -27,15 +28,12 @@ jobs:
       - uses: actions/configure-pages@v5
         id: pages
       - name: Install dependencies
-        working-directory: apps/web
-        run: npm ci
+        run: just web-install
       - name: Build site
-        working-directory: apps/web
         env:
           PAGES_BASE_PATH: ${{ steps.pages.outputs.base_path }}
           VITE_SATELLITE_TILE_URL: ${{ vars.VITE_SATELLITE_TILE_URL }}
-        run: |
-          VITE_BASE_PATH="${PAGES_BASE_PATH%/}/" npm run build
+        run: just web-build "${PAGES_BASE_PATH%/}/"
       - uses: actions/upload-pages-artifact@v3
         with:
           path: apps/web/dist

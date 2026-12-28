@@ -49,50 +49,45 @@ jobs:
         python-version: ["3.10", "3.13"]
     steps:
       - uses: actions/checkout@v4
+      - uses: extractions/setup-just@v2
       - uses: actions/setup-python@v5
         with:
           python-version: ${{ matrix.python-version }}
       - name: Run Python unit & canonical vector tests
-        working-directory: implementations/python
-        run: python -m unittest discover -s tests -v
+        run: just python-test
       - name: Verify Python wheel & sdist build
         if: matrix.python-version == '3.13'
-        working-directory: implementations/python
         run: |
-          python -m pip install --upgrade pip build
-          python -m build
-          ls -la dist/
+          just python-build-setup
+          just python-build
+          ls -la implementations/python/dist/
 
   typescript:
     name: TypeScript SDK
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - uses: extractions/setup-just@v2
       - uses: actions/setup-node@v4
         with:
           node-version: "22"
           cache: npm
           cache-dependency-path: apps/web/package-lock.json
       - name: Install TypeScript compiler (from apps/web devDeps)
-        working-directory: apps/web
-        run: npm ci
+        run: just web-install
       - name: Build & typecheck TypeScript SDK (src/ -> dist/)
-        run: ./apps/web/node_modules/.bin/tsc -p implementations/ts/tsconfig.build.json
+        run: just ts-build
       - name: Run TypeScript SDK tests
-        working-directory: implementations/ts
-        run: npm test
+        run: just ts-test
       - name: Dry-run npm package archive
-        working-directory: implementations/ts
-        run: |
-          cp ../../LICENSE ./LICENSE
-          npm pack --dry-run
-          rm -f ./LICENSE
+        run: just ts-pack-dry
 
   spec-vectors:
     name: Canonical Test Vectors
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - uses: extractions/setup-just@v2
       - uses: actions/setup-node@v4
         with:
           node-version: "22"
@@ -100,47 +95,38 @@ jobs:
         with:
           python-version: "3.13"
       - name: Run independent Node.js spec verifier
-        run: node test-vectors/verify.mjs
+        run: just vectors-verify
       - name: Verify deterministic vector generation (same-runner)
-        run: |
-          python test-vectors/generate.py
-          rm -rf /tmp/vectors-run1 && cp -r test-vectors /tmp/vectors-run1
-          python test-vectors/generate.py
-          diff -ru /tmp/vectors-run1 test-vectors
-          node test-vectors/verify.mjs
-          git checkout -- test-vectors/
+        run: just vectors-check
 
   demo:
     name: Explorer & Docs Site
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - uses: extractions/setup-just@v2
       - uses: actions/setup-node@v4
         with:
           node-version: "22"
           cache: npm
           cache-dependency-path: apps/web/package-lock.json
       - name: Install dependencies
-        working-directory: apps/web
-        run: npm ci
+        run: just web-install
       - name: Typecheck
-        working-directory: apps/web
-        run: npm run typecheck
+        run: just web-typecheck
       - name: Test
-        working-directory: apps/web
-        run: npm test
+        run: just web-test
       - name: Build
-        working-directory: apps/web
-        run: npm run build
+        run: just web-build
 
   edge-worker:
     name: Edge Worker (apps/edge)
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - uses: extractions/setup-just@v2
       - uses: actions/setup-node@v4
         with:
           node-version: "22"
       - name: Run Edge Worker tests
-        working-directory: apps/edge
-        run: node --test tests/*.test.ts
+        run: just edge-test

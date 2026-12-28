@@ -23,13 +23,14 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - uses: extractions/setup-just@v2
+
       - uses: actions/setup-node@v4
         with:
           node-version: "22"
 
       - name: Run Edge Worker tests
-        working-directory: apps/edge
-        run: node --test tests/*.test.ts
+        run: just edge-test
 
       - name: Check Cloudflare credentials
         id: creds
@@ -56,5 +57,4 @@ jobs:
         if: steps.creds.outputs.ready == 'true'
         run: |
           sleep 3
-          curl -fsS https://tiles.hexzone.org/health
-          echo ""
+          just edge-health

@@ -22,6 +22,8 @@ jobs:
         with:
           fetch-depth: 1
 
+      - uses: extractions/setup-just@v2
+
       - uses: actions/setup-node@v4
         with:
           node-version: "22"
@@ -35,31 +37,7 @@ jobs:
       - name: Build all unstable artifacts
         run: |
           SHORT_SHA="$(git rev-parse --short HEAD)"
-          mkdir -p artifacts
-
-          # Spec & canonical test vectors
-          cp SPEC.md REQUIREMENTS.md LICENSE VERSIONING.md artifacts/
-          tar -czf "artifacts/hexzone-unstable-${SHORT_SHA}-vectors.tar.gz" test-vectors/
-
-          # TypeScript SDK
-          (cd apps/web && npm ci)
-          ./apps/web/node_modules/.bin/tsc -p implementations/ts/tsconfig.build.json
-          (cd implementations/ts && npm test)
-          cp LICENSE implementations/ts/LICENSE
-          (cd implementations/ts && npm pack --pack-destination ../../artifacts)
-          rm -f implementations/ts/LICENSE
-
-          # Python SDK
-          (cd implementations/python && python -m unittest discover -s tests -v)
-          python -m pip install --upgrade pip build
-          python -m build --outdir artifacts implementations/python
-
-          # Cross-language verification
-          node test-vectors/verify.mjs
-
-          # Checksums
-          (cd artifacts && sha256sum * > "../hexzone-unstable-${SHORT_SHA}-SHA256SUMS.txt")
-          mv "hexzone-unstable-${SHORT_SHA}-SHA256SUMS.txt" artifacts/
+          just artifacts-unstable "$SHORT_SHA"
           echo "short_sha=$SHORT_SHA" >> "$GITHUB_ENV"
 
       - name: Refresh rolling unstable prerelease

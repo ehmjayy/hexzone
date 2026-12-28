@@ -156,6 +156,9 @@ jobs:
           fetch-depth: 0
           fetch-tags: true
 
+      - uses: extractions/setup-just@v2
+        if: steps.kind.outputs.upload == 'true'
+
       - name: Resolve release tag for component
         id: meta
         if: steps.kind.outputs.upload == 'true'
@@ -194,11 +197,8 @@ jobs:
         env:
           TAG: ${{ steps.meta.outputs.tag }}
         run: |
-          mkdir -p artifacts
-          cp SPEC.md REQUIREMENTS.md LICENSE VERSIONING.md artifacts/
-          tar -czf "artifacts/hexzone-${TAG}-vectors.tar.gz" test-vectors/
-          (cd artifacts && sha256sum * > "../hexzone-${TAG}-SHA256SUMS.txt")
-          mv "hexzone-${TAG}-SHA256SUMS.txt" artifacts/
+          just artifacts-spec "$TAG"
+          just artifacts-checksum "$TAG"
 
       - uses: actions/setup-node@v4
         if: steps.kind.outputs.upload == 'true' && matrix.package == 'implementations/ts'
@@ -212,15 +212,8 @@ jobs:
         env:
           TAG: ${{ steps.meta.outputs.tag }}
         run: |
-          mkdir -p artifacts
-          (cd apps/web && npm ci)
-          ./apps/web/node_modules/.bin/tsc -p implementations/ts/tsconfig.build.json
-          (cd implementations/ts && npm test)
-          cp LICENSE implementations/ts/LICENSE
-          (cd implementations/ts && npm pack --pack-destination ../../artifacts)
-          rm -f implementations/ts/LICENSE
-          (cd artifacts && sha256sum * > "../hexzone-${TAG}-SHA256SUMS.txt")
-          mv "hexzone-${TAG}-SHA256SUMS.txt" artifacts/
+          just artifacts-ts
+          just artifacts-checksum "$TAG"
 
       - uses: actions/setup-python@v5
         if: steps.kind.outputs.upload == 'true' && matrix.package == 'implementations/python'
@@ -232,12 +225,8 @@ jobs:
         env:
           TAG: ${{ steps.meta.outputs.tag }}
         run: |
-          mkdir -p artifacts
-          (cd implementations/python && python -m unittest discover -s tests -v)
-          python -m pip install --upgrade pip build
-          python -m build --outdir artifacts implementations/python
-          (cd artifacts && sha256sum * > "../hexzone-${TAG}-SHA256SUMS.txt")
-          mv "hexzone-${TAG}-SHA256SUMS.txt" artifacts/
+          just artifacts-python
+          just artifacts-checksum "$TAG"
 
       - name: Upload artifacts to GitHub Release
         if: steps.kind.outputs.upload == 'true'

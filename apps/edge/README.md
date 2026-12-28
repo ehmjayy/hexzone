@@ -23,12 +23,12 @@ Cloudflare Worker serving `https://tiles.hexzone.org` as a secret-backed, edge-c
 
 ## Manual Deploy
 
-From `apps/edge/`:
+From the repository root using [`justfile`](../../justfile):
 
 ```sh
-npx wrangler login
-npx wrangler secret put ARCGIS_API_KEY
-npx wrangler deploy
+just edge-login
+just edge-secret-arcgis
+just edge-deploy
 ```
 
 Then enable the satellite toggle on GitHub Pages by setting the **repository variable** (not secret, it is just a public URL):
@@ -41,5 +41,5 @@ gh workflow run "Deploy Docs & Explorer" --ref main
 ## Testing
 
 ```sh
-node --test tests/*.test.ts
+just edge-test
 ```

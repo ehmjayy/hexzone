@@ -88,14 +88,14 @@ JavaScript `Number` loses integer precision above `2^53 - 1`, which breaks Hexzo
 
 ## Running Tests
 
-From `implementations/ts/`:
+From the repository root using [`justfile`](../../justfile):
 
 ```sh
-npm test
+just ts-test
 ```
 
-Or directly:
+Or to build and test together:
 
 ```sh
-node --test tests/*.test.ts
+just ts-build ts-test
 ```

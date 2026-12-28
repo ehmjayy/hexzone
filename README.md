@@ -73,18 +73,21 @@ zone_id = hexzone.to_int(code)
 assert hexzone.from_int(zone_id) == code
 ```
 
-## Verification
+## Verification & Commands (`justfile`)
 
-- **Python reference suite** (run from `implementations/python/`, verified 39/39 passing, including all canonical `test-vectors/`):
+All frequently used development, testing, build, CI/CD, and maintenance commands MUST go through the root [`justfile`](justfile). Run `just` (or `just --list`) to see every recipe.
 
-  ```sh
-  python -m unittest discover -s tests -v
-  ```
+```sh
+just check            # Run all tests, typechecks, and canonical vector verification
+just python-test      # Python reference suite (39/39 unittest tests)
+just ts-build ts-test # Build and test the TypeScript SDK
+just vectors-verify   # Cross-language verification (3672/3672 checks on Node.js)
+just web-dev          # Start the interactive explorer dev server
+just web-build        # Build the static explorer and docs site
+just edge-test        # Run Edge Worker tests
+just clean            # Remove build and artifact outputs
+```
 
-- **Cross-language verification (Phase 3)** (run from repository root, verified **3672/3672** passing, 0 failed on Node.js `v26.15.1`, with max deltas `7.105e-15°` lat vs `1e-12°` tol, `0.000e+0°` lon bit-for-bit, `1.110e-16` `xyz` vs `1e-14` tol):
-
-  ```sh
-  node test-vectors/verify.mjs
-  ```
+If `python` is not on your `PATH`, pass `PYTHON=/path/to/python` when running Python or vector-generation recipes (for example `PYTHON=/path/to/python just python-test`).
 
 See [test-vectors/README.md](test-vectors/README.md) for vector schema details, JSON portability rules, and cross-language tolerances.

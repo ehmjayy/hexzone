@@ -29,11 +29,11 @@ Published website and interactive map explorer powered by Vite, React, TypeScrip
 
 ## Commands
 
-Run from `apps/web/`:
+Use the root [`justfile`](../../justfile) from the repository root:
 
 ```sh
-npm install
-npm run dev
+just web-install
+just web-dev
 ```
 
 Vite prints the local URL (typically `http://localhost:5173/`).
@@ -41,10 +41,10 @@ Vite prints the local URL (typically `http://localhost:5173/`).
 Other checks:
 
 ```sh
-npx tsc --noEmit
-npx tsc -p ../../implementations/ts/tsconfig.build.json
-npm run build
-npm test
+just ts-build
+just web-typecheck
+just web-build
+just web-test
 ```
 
 ## Publishing & Static Hosting
