@@ -183,6 +183,10 @@ jobs:
               PREFIX="rust-v"
               SLUG="rust"
               ;;
+            "implementations/go")
+              PREFIX="implementations/go/v"
+              SLUG="go"
+              ;;
             *)
               echo "Unknown package path: $PKG" >&2
               exit 1
@@ -243,6 +247,22 @@ jobs:
         run: |
           just rust::artifacts "${{ github.workspace }}/artifacts"
           just artifacts-checksum "$TAG"
+
+      - uses: actions/setup-go@v5
+        if: steps.kind.outputs.upload == 'true' && matrix.package == 'implementations/go'
+        with:
+          go-version-file: implementations/go/go.mod
+          check-latest: true
+          cache: false
+
+      - name: Build Go SDK artifacts
+        if: steps.kind.outputs.upload == 'true' && matrix.package == 'implementations/go'
+        env:
+          TAG: ${{ steps.meta.outputs.tag }}
+        run: |
+          VER="${TAG#implementations/go/}"
+          just go::artifacts "$VER" "${{ github.workspace }}/artifacts"
+          just artifacts-checksum "go-$VER"
 
       - name: Upload artifacts to GitHub Release
         if: steps.kind.outputs.upload == 'true'

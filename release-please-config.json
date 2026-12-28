@@ -69,6 +69,21 @@
       "component": "rust",
       "package-name": "hexzone"
     },
+    "implementations/go": {
+      "release-type": "go",
+      "component": "implementations/go",
+      "tag-separator": "/",
+      "extra-files": [
+        {
+          "type": "generic",
+          "path": "hexzone.go"
+        },
+        {
+          "type": "generic",
+          "path": "README.md"
+        }
+      ]
+    },
     "apps/web": {
       "release-type": "node",
       "component": "web",

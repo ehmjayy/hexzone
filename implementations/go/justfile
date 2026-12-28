@@ -1,0 +1,37 @@
+# Hexzone Go SDK task runner
+# Run `just` or `just --list` to inspect available recipes.
+
+set shell := ["sh", "-cu"]
+
+go := env_var_or_default("GO", "go")
+
+# List available recipes
+default:
+    @just --list
+
+# Vet the Go SDK
+vet:
+    "{{go}}" vet ./...
+
+# Run Go SDK unit and canonical vector tests
+test:
+    "{{go}}" test -v ./...
+
+# Build the Go SDK
+build:
+    "{{go}}" build ./...
+
+# Pack the Go SDK tarball into outdir
+pack label outdir='dist':
+    set -eu; \
+    mkdir -p "{{outdir}}"; \
+    cp ../../LICENSE ./LICENSE; \
+    trap 'rm -f ./LICENSE' EXIT; \
+    tar -czf "{{outdir}}/hexzone-go-{{label}}.tar.gz" --exclude='go/dist' -C .. go
+
+# Vet, test, build, and pack Go SDK release artifact into outdir
+artifacts label outdir='dist': vet test build (pack label outdir)
+
+# Remove Go SDK build outputs and temporary license copy
+clean:
+    rm -rf dist LICENSE

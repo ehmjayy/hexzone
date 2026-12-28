@@ -36,6 +36,12 @@ jobs:
 
       - uses: dtolnay/rust-toolchain@stable
 
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: implementations/go/go.mod
+          check-latest: true
+          cache: false
+
       - name: Build all unstable artifacts
         run: |
           SHORT_SHA="$(git rev-parse --short HEAD)"
@@ -54,7 +60,7 @@ jobs:
             "- **Commit:** \`${GITHUB_SHA}\` (\`${SHORT_SHA}\`)" \
             "- **Built at:** \`${TIMESTAMP}\`" \
             '' \
-            'For vetted releases, use the latest stable (`spec-v*`, `ts-v*`, `python-v*`, `rust-v*`) or release candidate (`*-rc.*`) release.')"
+            'For vetted releases, use the latest stable (`spec-v*`, `ts-v*`, `python-v*`, `rust-v*`, `implementations/go/v*`) or release candidate (`*-rc.*`) release.')"
 
           # Move the rolling tag to current HEAD
           git tag -f unstable "$GITHUB_SHA"
