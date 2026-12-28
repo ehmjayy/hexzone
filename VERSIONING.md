@@ -9,6 +9,7 @@ Hexzone versions the **specification** and each **implementation** independently
 | Specification & Test Vectors | `.` | `spec-vX.Y.Z` | `version.txt` | `SPEC.md`, `REQUIREMENTS.md`, `test-vectors/` archive, `SHA256SUMS.txt` |
 | TypeScript SDK (`hexzone`) | `implementations/ts` | `ts-vX.Y.Z` | `package.json` | Compiled `hexzone-<ver>.tgz` (ESM `.js` + `.d.ts`) |
 | Python SDK (`hexzone`) | `implementations/python` | `python-vX.Y.Z` | `pyproject.toml` | `hexzone-<ver>.whl` + `hexzone-<ver>.tar.gz` |
+| Rust SDK (`hexzone`) | `implementations/rust` | `rust-vX.Y.Z` | `Cargo.toml` | `hexzone-<ver>.crate` |
 | Docs & Explorer Website | `apps/web` | `web-vX.Y.Z` | `apps/web/package.json` | Beta (`beta.hexzone.org` on `main`) & Prod (`hexzone.org` via GitHub Pages on `release-please` merges) |
 
 Releases are published as **GitHub Releases** while package names and registries are being finalized. Once 2–3 additional implementations land and registry accounts are claimed, trusted publishing (OIDC) to npm, PyPI, crates.io, etc. will attach directly to the release tags.
@@ -36,8 +37,8 @@ Keep these three concepts separate:
 
 ### Stable (`main` via `release-please`)
 1. PRs use Conventional Commit titles (enforced by CI) and squash-merge into `main`.
-2. `release-please` opens/updates an independent Release PR per modified component (`spec`, `ts`, `python`).
-3. Merging a Release PR creates the component tag (`spec-vX.Y.Z`, `ts-vX.Y.Z`, `python-vX.Y.Z`), builds artifacts, generates `SHA256SUMS.txt`, and publishes an **immutable GitHub Release**.
+2. `release-please` opens/updates an independent Release PR per modified component (`spec`, `ts`, `python`, `rust`).
+3. Merging a Release PR creates the component tag (`spec-vX.Y.Z`, `ts-vX.Y.Z`, `python-vX.Y.Z`, `rust-vX.Y.Z`), builds artifacts, generates `SHA256SUMS.txt`, and publishes an **immutable GitHub Release**.
 
 ### Release Candidates (`rc/*` or `release/*` branch via `release-please`)
 1. Create a short-lived branch (e.g., `rc/spec-1.0` or `release/v0.2`) from `main`.
@@ -57,5 +58,6 @@ Keep these three concepts separate:
 | `SPEC.md`, `REQUIREMENTS.md`, `test-vectors/`, `version.txt` | `spec` |
 | `implementations/ts/` | `ts` |
 | `implementations/python/` | `python` |
+| `implementations/rust/` | `rust` |
 | `apps/web/` | `web` |
 | `docs/`, `apps/edge/`, `.github/`, `README.md`, `LICENSE`, `VERSIONING.md` | None (unless explicitly scoped/changed in a component) |

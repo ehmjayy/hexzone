@@ -1,0 +1,22 @@
+[package]
+name = "hexzone"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.81"
+description = "Hierarchical base-16 spherical zoning system (Hexzone)"
+license = "Apache-2.0"
+repository = "https://github.com/ehmjayy/hexzone"
+homepage = "https://hexzone.org"
+readme = "README.md"
+keywords = ["hexzone", "geospatial", "spatial-index", "sphere", "grid"]
+categories = ["algorithms", "science::geo"]
+exclude = [
+    "CHANGELOG.md",
+    "justfile",
+    "tests/vectors.rs",
+    "tests/support/",
+]
+
+[dependencies]
+
+[dev-dependencies]

@@ -179,6 +179,10 @@ jobs:
               PREFIX="python-v"
               SLUG="python"
               ;;
+            "implementations/rust")
+              PREFIX="rust-v"
+              SLUG="rust"
+              ;;
             *)
               echo "Unknown package path: $PKG" >&2
               exit 1
@@ -227,6 +231,17 @@ jobs:
           TAG: ${{ steps.meta.outputs.tag }}
         run: |
           just python::artifacts "${{ github.workspace }}/artifacts"
+          just artifacts-checksum "$TAG"
+
+      - uses: dtolnay/rust-toolchain@stable
+        if: steps.kind.outputs.upload == 'true' && matrix.package == 'implementations/rust'
+
+      - name: Build Rust SDK artifact
+        if: steps.kind.outputs.upload == 'true' && matrix.package == 'implementations/rust'
+        env:
+          TAG: ${{ steps.meta.outputs.tag }}
+        run: |
+          just rust::artifacts "${{ github.workspace }}/artifacts"
           just artifacts-checksum "$TAG"
 
       - name: Upload artifacts to GitHub Release
