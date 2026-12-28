@@ -194,7 +194,7 @@ export function SiteHeader({
           >
             <BrandMark className="site-brand-mark" />
             <span className="site-brand-title">Hexzone</span>
-            <span className="site-version-pill mono">v0.1.0</span>
+            <span className="site-version-pill mono">v0.1.2</span>
             {IS_BETA && <span className="site-beta-pill mono">BETA</span>}
           </a>
 

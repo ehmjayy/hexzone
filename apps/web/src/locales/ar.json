@@ -167,10 +167,10 @@
         "description": "شرح مبسّط لأثمان Hexzone الكروية الثمانية، والتقسيم المثلثي 4×4، والانعكاس العمودي، والتكبير التدريجي، وتجميع 5-5-2."
       },
       "spec": {
-        "title": "مواصفات Hexzone (v0.1.0)",
+        "title": "مواصفات Hexzone (v0.1.2)",
         "shortTitle": "المواصفات",
-        "badge": "v0.1.0",
-        "description": "المواصفات الرياضية المعيارية v0.1.0 لهندسة الأثمان وإسقاط كولينيون متساوي المساحة وصيغة الترميز والتحويلات والحدود والجيران."
+        "badge": "v0.1.2",
+        "description": "المواصفات الرياضية المعيارية v0.1.2 لهندسة الأثمان وإسقاط كولينيون متساوي المساحة وصيغة الترميز والتحويلات والحدود والجيران."
       },
       "comparisons": {
         "title": "الأنظمة السابقة والمقارنات",
@@ -190,7 +190,7 @@
     "navAria": "التنقل بين الموارد",
     "kicker": "الموارد",
     "ctaTitle": "المواصفات المعيارية",
-    "ctaBody": "اقرأ معادلات v0.1.0 الرياضية وإسقاط كولينيون وقواعد الجيران.",
+    "ctaBody": "اقرأ معادلات v0.1.2 الرياضية وإسقاط كولينيون وقواعد الجيران.",
     "ctaButton": "قراءة SPEC.md",
     "heroPath": "التطبيقات والأدوات ومتجهات الاختبار",
     "heroTitle": "موارد وتطبيقات Hexzone",
@@ -207,7 +207,7 @@
         "title": "حزمة TypeScript",
         "shortTitle": "حزمة TypeScript",
         "badge": "المتصفح وNode",
-        "description": "تطبيق TypeScript بدون تبعيات وآمن للمتصفح لمواصفات Hexzone v0.1.0."
+        "description": "تطبيق TypeScript بدون تبعيات وآمن للمتصفح لمواصفات Hexzone v0.1.2."
       },
       "python": {
         "title": "مرجع Python",
@@ -215,11 +215,29 @@
         "badge": "Python 3.10+",
         "description": "تطبيق مرجعي باستخدام مكتبة Python القياسية بدون تبعيات ويجتاز 39/39 اختبار وحدة وجميع المتجهات المعيارية."
       },
+      "rust": {
+        "title": "حزمة Rust SDK",
+        "shortTitle": "حزمة Rust SDK",
+        "badge": "بلا تبعيات",
+        "description": "تطبيق Rust نقي بدون تبعيات مع حسابات f64 أصلية وحزم u64 وتتبع تكراري للجيران وأخطاء Result محددة النوع."
+      },
+      "go": {
+        "title": "حزمة Go SDK",
+        "shortTitle": "حزمة Go SDK",
+        "badge": "المكتبة القياسية",
+        "description": "تطبيق Go بدون تبعيات يعتمد على المكتبة القياسية فقط مع float64 وuint64 وإرجاع أخطاء صريح وتتبع تكراري."
+      },
+      "kotlin": {
+        "title": "حزمة Kotlin (JVM)",
+        "shortTitle": "Kotlin (JVM)",
+        "badge": "JVM 17+",
+        "description": "تطبيق Kotlin (JVM) بدون تبعيات مع حزم ULong ومساعدات توافق Java لأعداد long غير الموقّعة."
+      },
       "test-vectors": {
         "title": "متجهات الاختبار المعيارية",
         "shortTitle": "متجهات الاختبار",
         "badge": "Schema 1.0",
-        "description": "متجهات JSON مستقلة عن اللغة ومدقق مستقل عبر اللغات باستخدام Node.js (3,672 فحصًا)."
+        "description": "متجهات JSON مستقلة عن اللغة ومدقق مستقل عبر اللغات باستخدام Node.js (4,015 فحصًا)."
       }
     },
     "cards": {
@@ -228,12 +246,21 @@
       "tsDesc": "تطبيق TypeScript آمن للمتصفح مع تعبئة FR-12 باستخدام <code>BigInt</code> ومشي تكراري للجيران وبنية قابلة للمحو.",
       "pythonTitle": "مرجع Python",
       "pythonBadge": "39/39 اختبار",
-      "pythonDesc": "تطبيق مرجعي بدون تبعيات في Python 3.10+ يتحقق من مواصفات v0.1.0 الكاملة.",
+      "pythonDesc": "تطبيق مرجعي بدون تبعيات في Python 3.10+ يتحقق من مواصفات v0.1.2 الكاملة.",
+      "rustTitle": "حزمة Rust SDK",
+      "rustBadge": "بلا تبعيات",
+      "rustDesc": "Rust نقي مع <code>#![forbid(unsafe_code)]</code> وحزم <code>u64</code> أصلية وتتبع تكراري وأخطاء محددة النوع.",
+      "goTitle": "حزمة Go SDK",
+      "goBadge": "المكتبة القياسية",
+      "goDesc": "حزمة Go بالمكتبة القياسية فقط مع <code>float64</code> و<code>uint64</code> وإرجاع <code>(value, error)</code> وتتبع تكراري.",
+      "kotlinTitle": "حزمة Kotlin (JVM)",
+      "kotlinBadge": "JVM 17+",
+      "kotlinDesc": "حزمة Kotlin بلا تبعيات مع <code>ULong</code> ومساعدات توافق Java لأعداد <code>long</code> غير الموقّعة.",
       "vectorsTitle": "متجهات الاختبار المعيارية",
-      "vectorsBadge": "3,672 فحصًا",
+      "vectorsBadge": "4,015 فحصًا",
       "vectorsDesc": "متجهات JSON Schema 1.0 مستقلة عن اللغة مع مدقق Node.js مستقل (<code>verify.mjs</code>).",
       "specTitle": "المواصفات الرسمية",
-      "specBadge": "SPEC v0.1.0",
+      "specBadge": "SPEC v0.1.2",
       "specDesc": "معادلات مباشرة وعكسية مغلقة الشكل، وحسم تعادلات الحدود، وترتيب عكس عقارب الساعة، وتسامحات الفاصلة العائمة."
     },
     "converter": {
@@ -307,14 +334,14 @@
         "neighbors.json": "دوال parent وchildren وedge_neighbors وvertex_neighbors وall_neighbors عبر الأثمان والزوايا.",
         "codec.json": "دوال normalize وis_valid وformat (5-5-2 + -4) وتحويلات uint64 FR-12.",
         "invalid.json": "إحداثيات خارج النطاق، ورموز مشوّهة، وقيم غير نصية، وحدود uint64 غير صالحة.",
-        "verify.mjs": "مدقق مواصفات مستقل بدون تبعيات يجتاز 3,672/3,672 فحصًا معياريًا.",
+        "verify.mjs": "مدقق مواصفات مستقل بدون تبعيات يجتاز 4,015/4,015 فحصًا معياريًا.",
         "generate.py": "مولّد حتمي باستخدام مكتبة Python القياسية لجميع ملفات JSON الخمسة."
       }
     }
   },
   "meta": {
     "explorerTitle": "Hexzone: المستكشف التفاعلي للشبكة الكروية والمواصفات",
-    "explorerDescription": "مستكشف تفاعلي لكرة ثلاثية الأبعاد وخريطة ثنائية الأبعاد، ومواصفات v0.1.0 الرسمية، وحزم SDK، ومتجهات اختبار معيارية لنظام Hexzone بالأساس 16.",
+    "explorerDescription": "مستكشف تفاعلي لكرة ثلاثية الأبعاد وخريطة ثنائية الأبعاد، ومواصفات v0.1.2 الرسمية، وحزم SDK، ومتجهات اختبار معيارية لنظام Hexzone بالأساس 16.",
     "docsSuffix": "وثائق Hexzone",
     "resourcesSuffix": "موارد Hexzone"
   }

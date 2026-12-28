@@ -162,10 +162,10 @@
         "description": "Hexzone の 8 つの球面オクタント、4×4 三角形分割、上下反転ミラー、段階的ズーム、5-5-2 グループ化の直感的な解説。"
       },
       "spec": {
-        "title": "Hexzone 仕様書 (v0.1.0)",
+        "title": "Hexzone 仕様書 (v0.1.2)",
         "shortTitle": "仕様書",
-        "badge": "v0.1.0",
-        "description": "オクタント幾何、Collignon 等積投影、エンコード形式、変換式、境界、隣接規則を定義した v0.1.0 規範的数理仕様。"
+        "badge": "v0.1.2",
+        "description": "オクタント幾何、Collignon 等積投影、エンコード形式、変換式、境界、隣接規則を定義した v0.1.2 規範的数理仕様。"
       },
       "comparisons": {
         "title": "先行事例と比較",
@@ -185,7 +185,7 @@
     "navAria": "リソースナビゲーション",
     "kicker": "リソース",
     "ctaTitle": "規範的仕様書",
-    "ctaBody": "v0.1.0 の数式、Collignon 投影、隣接規則を確認できます。",
+    "ctaBody": "v0.1.2 の数式、Collignon 投影、隣接規則を確認できます。",
     "ctaButton": "SPEC.md を読む",
     "heroPath": "実装・ツール・テストベクター",
     "heroTitle": "Hexzone リソースと実装",
@@ -202,7 +202,7 @@
         "title": "TypeScript SDK",
         "shortTitle": "TypeScript SDK",
         "badge": "ブラウザ & Node",
-        "description": "依存関係ゼロでブラウザでも安全に動作する Hexzone v0.1.0 仕様の TypeScript 実装。"
+        "description": "依存関係ゼロでブラウザでも安全に動作する Hexzone v0.1.2 仕様の TypeScript 実装。"
       },
       "python": {
         "title": "Python リファレンス",
@@ -210,11 +210,29 @@
         "badge": "Python 3.10+",
         "description": "依存関係ゼロの Python 標準ライブラリによる参照実装。39/39 件の単体テストと全正規ベクターに合格。"
       },
+      "rust": {
+        "title": "Rust SDK",
+        "shortTitle": "Rust SDK",
+        "badge": "依存ゼロ",
+        "description": "ネイティブ f64 演算、u64 パック、反復的な隣接探索、型付き Result エラーを備えた依存関係ゼロの純粋な Rust 実装。"
+      },
+      "go": {
+        "title": "Go SDK",
+        "shortTitle": "Go SDK",
+        "badge": "標準ライブラリのみ",
+        "description": "float64、uint64、明示的なエラー戻り値、反復探索を備えた Go 標準ライブラリのみのゼロ依存実装。"
+      },
+      "kotlin": {
+        "title": "Kotlin (JVM) SDK",
+        "shortTitle": "Kotlin (JVM)",
+        "badge": "JVM 17+",
+        "description": "ULong パックと Java 向け符号なし long 相互運用ヘルパーを備えた依存関係ゼロの Kotlin (JVM) 実装。"
+      },
       "test-vectors": {
         "title": "正規テストベクター",
         "shortTitle": "テストベクター",
         "badge": "Schema 1.0",
-        "description": "言語非依存の JSON テストベクターと独立した Node.js 言語間検証スクリプト（3,672 チェック）。"
+        "description": "言語非依存の JSON テストベクターと独立した Node.js 言語間検証スクリプト（4,015 チェック）。"
       }
     },
     "cards": {
@@ -223,12 +241,21 @@
       "tsDesc": "<code>BigInt</code> による FR-12 パッキング、反復的な隣接探索、erasable syntax に対応したブラウザ対応 TypeScript 実装。",
       "pythonTitle": "Python リファレンス",
       "pythonBadge": "39/39 テスト",
-      "pythonDesc": "v0.1.0 仕様全体を検証する、依存関係ゼロの Python 3.10+ 標準ライブラリ参照実装。",
+      "pythonDesc": "v0.1.2 仕様全体を検証する、依存関係ゼロの Python 3.10+ 標準ライブラリ参照実装。",
+      "rustTitle": "Rust SDK",
+      "rustBadge": "依存ゼロ",
+      "rustDesc": "<code>#![forbid(unsafe_code)]</code> 採用の純粋な Rust、ネイティブ <code>u64</code> パック、反復探索、型付きエラー。",
+      "goTitle": "Go SDK",
+      "goBadge": "標準ライブラリのみ",
+      "goDesc": "標準ライブラリのみの Go SDK、<code>float64</code>/<code>uint64</code>、明示的な <code>(value, error)</code> 戻り値、反復探索。",
+      "kotlinTitle": "Kotlin (JVM) SDK",
+      "kotlinBadge": "JVM 17+",
+      "kotlinDesc": "<code>ULong</code> パックと Java 向け符号なし <code>long</code> 相互運用ヘルパーを備えた依存関係ゼロの Kotlin SDK。",
       "vectorsTitle": "正規テストベクター",
-      "vectorsBadge": "3,672 チェック",
+      "vectorsBadge": "4,015 チェック",
       "vectorsDesc": "Schema 1.0 準拠の言語非依存 JSON ベクターと独立した Node.js 言語間検証ツール (<code>verify.mjs</code>)。",
       "specTitle": "公式仕様書",
-      "specBadge": "SPEC v0.1.0",
+      "specBadge": "SPEC v0.1.2",
       "specDesc": "閉形式の順変換・逆変換式、境界タイブレーク、CCW 巻き方向、浮動小数点許容誤差。"
     },
     "converter": {
@@ -302,14 +329,14 @@
         "neighbors.json": "オクタントやコーナーをまたぐ parent、children、edge_neighbors、vertex_neighbors、all_neighbors。",
         "codec.json": "normalize、is_valid、format (5-5-2 + -4)、および FR-12 uint64 の to_int / from_int。",
         "invalid.json": "範囲外座標、不正なコード、非文字列、無効な uint64 境界値。",
-        "verify.mjs": "3,672/3,672 の正規チェックに合格する、依存関係ゼロの独立仕様検証スクリプト。",
+        "verify.mjs": "4,015/4,015 の正規チェックに合格する、依存関係ゼロの独立仕様検証スクリプト。",
         "generate.py": "5 つの正規テストベクター JSON ファイルを決定論的に生成する Python 標準ライブラリスクリプト。"
       }
     }
   },
   "meta": {
     "explorerTitle": "Hexzone: インタラクティブ球面グリッドエクスプローラーと仕様",
-    "explorerDescription": "Hexzone 16 進球面座標系のインタラクティブ 3D 地球儀・2D マップエクスプローラー、v0.1.0 公式仕様、SDK、正規テストベクター。",
+    "explorerDescription": "Hexzone 16 進球面座標系のインタラクティブ 3D 地球儀・2D マップエクスプローラー、v0.1.2 公式仕様、SDK、正規テストベクター。",
     "docsSuffix": "Hexzone ドキュメント",
     "resourcesSuffix": "Hexzone リソース"
   }

@@ -163,10 +163,10 @@
         "description": "Anschauliche Einführung in die 8 sphärischen Oktanten von Hexzone, die 4×4-Dreiecksunterteilung, die vertikale Spiegelung, den progressiven Zoom und die 5-5-2-Gruppierung."
       },
       "spec": {
-        "title": "Hexzone-Spezifikation (v0.1.0)",
+        "title": "Hexzone-Spezifikation (v0.1.2)",
         "shortTitle": "Spezifikation",
-        "badge": "v0.1.0",
-        "description": "Normative mathematische Spezifikation v0.1.0 zu Oktantengeometrie, flächentreuer Collignon-Projektion, Kodierungsformat, Umrechnungen, Grenzen und Nachbarn."
+        "badge": "v0.1.2",
+        "description": "Normative mathematische Spezifikation v0.1.2 zu Oktantengeometrie, flächentreuer Collignon-Projektion, Kodierungsformat, Umrechnungen, Grenzen und Nachbarn."
       },
       "comparisons": {
         "title": "Vorarbeiten und Vergleiche",
@@ -186,7 +186,7 @@
     "navAria": "Ressourcennavigation",
     "kicker": "Ressourcen",
     "ctaTitle": "Normative Spezifikation",
-    "ctaBody": "Lesen Sie die mathematischen Formeln zu v0.1.0, die Collignon-Projektion und die Nachbarschaftsregeln.",
+    "ctaBody": "Lesen Sie die mathematischen Formeln zu v0.1.2, die Collignon-Projektion und die Nachbarschaftsregeln.",
     "ctaButton": "SPEC.md lesen",
     "heroPath": "Implementierungen, Tools und Testvektoren",
     "heroTitle": "Hexzone-Ressourcen und Implementierungen",
@@ -203,13 +203,31 @@
         "title": "TypeScript-SDK",
         "shortTitle": "TypeScript-SDK",
         "badge": "Browser & Node",
-        "description": "Abhängigkeitsfreie, browsersichere TypeScript-Implementierung der Hexzone-Spezifikation v0.1.0."
+        "description": "Abhängigkeitsfreie, browsersichere TypeScript-Implementierung der Hexzone-Spezifikation v0.1.2."
       },
       "python": {
         "title": "Python-Referenz",
         "shortTitle": "Python-Referenz",
         "badge": "Python 3.10+",
         "description": "Abhängigkeitsfreie Referenzimplementierung mit der Python-Standardbibliothek, die 39/39 Komponententests und alle kanonischen Vektoren besteht."
+      },
+      "rust": {
+        "title": "Rust-SDK",
+        "shortTitle": "Rust-SDK",
+        "badge": "Null Abh.",
+        "description": "Abhängigkeitsfreie reine Rust-Implementierung mit nativer f64-Mathematik, u64-Packung, iterativer Nachbarschaftssuche und typisierten Result-Fehlern."
+      },
+      "go": {
+        "title": "Go-SDK",
+        "shortTitle": "Go-SDK",
+        "badge": "Nur Stdlib",
+        "description": "Abhängigkeitsfreie Go-Implementierung mit Standardbibliothek, float64, uint64, expliziten Fehlerrückgaben und iterativer Traversal."
+      },
+      "kotlin": {
+        "title": "Kotlin-SDK (JVM)",
+        "shortTitle": "Kotlin (JVM)",
+        "badge": "JVM 17+",
+        "description": "Abhängigkeitsfreie Kotlin-Implementierung (JVM) mit ULong-Packung und Java-Helfern für vorzeichenlose long-Werte."
       },
       "test-vectors": {
         "title": "Kanonische Testvektoren",
@@ -224,12 +242,21 @@
       "tsDesc": "Browsersichere TypeScript-Implementierung mit <code>BigInt</code>-Packung nach FR-12, iterativer Nachbarsuche und löschbarer Typ-Syntax.",
       "pythonTitle": "Python-Referenz",
       "pythonBadge": "39/39 Tests",
-      "pythonDesc": "Abhängigkeitsfreie Python-3.10+-Referenzimplementierung mit Standardbibliothek zur Validierung der gesamten Spezifikation v0.1.0.",
+      "pythonDesc": "Abhängigkeitsfreie Python-3.10+-Referenzimplementierung mit Standardbibliothek zur Validierung der gesamten Spezifikation v0.1.2.",
+      "rustTitle": "Rust-SDK",
+      "rustBadge": "Null Abh.",
+      "rustDesc": "Reines Rust mit <code>#![forbid(unsafe_code)]</code>, nativer <code>u64</code>-Packung, iterativer Suche und typisierten Fehlern.",
+      "goTitle": "Go-SDK",
+      "goBadge": "Nur Stdlib",
+      "goDesc": "Go-SDK nur mit Standardbibliothek, <code>float64</code>/<code>uint64</code>, explizitem <code>(value, error)</code> und iterativer Traversal.",
+      "kotlinTitle": "Kotlin-SDK (JVM)",
+      "kotlinBadge": "JVM 17+",
+      "kotlinDesc": "Abhängigkeitsfreies Kotlin-SDK mit <code>ULong</code>-Packung und Java-Interop für vorzeichenlose <code>long</code>-Werte.",
       "vectorsTitle": "Kanonische Testvektoren",
       "vectorsBadge": "3.672 Prüfungen",
       "vectorsDesc": "Sprachunabhängige JSON-Vektoren nach Schema 1.0 sowie unabhängiger sprachübergreifender Node.js-Prüfer (<code>verify.mjs</code>).",
       "specTitle": "Formale Spezifikation",
-      "specBadge": "SPEC v0.1.0",
+      "specBadge": "SPEC v0.1.2",
       "specDesc": "Geschlossene Vorwärts-/Rückwärtsgleichungen, Regelung für Grenzpunkte, CCW-Umlaufsinn und Gleitkommatoleranzen."
     },
     "converter": {
@@ -310,7 +337,7 @@
   },
   "meta": {
     "explorerTitle": "Hexzone: Interaktiver Explorer für das sphärische Raster und Spezifikation",
-    "explorerDescription": "Interaktiver 3D-Globus und 2D-Karten-Explorer, formale Spezifikation v0.1.0, SDKs und kanonische Testvektoren für das sphärische Hexzone-Koordinatensystem zur Basis 16.",
+    "explorerDescription": "Interaktiver 3D-Globus und 2D-Karten-Explorer, formale Spezifikation v0.1.2, SDKs und kanonische Testvektoren für das sphärische Hexzone-Koordinatensystem zur Basis 16.",
     "docsSuffix": "Hexzone-Doku",
     "resourcesSuffix": "Hexzone-Ressourcen"
   }

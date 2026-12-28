@@ -163,10 +163,10 @@
         "description": "Intuitive walkthrough of Hexzone's 8 spherical octants, 4×4 triangular subdivision, vertical mirror, progressive zoom, and 5-5-2 grouping."
       },
       "spec": {
-        "title": "Hexzone Specification (v0.1.0)",
+        "title": "Hexzone Specification (v0.1.2)",
         "shortTitle": "Specification",
-        "badge": "v0.1.0",
-        "description": "Normative v0.1.0 mathematical specification covering octant geometry, Collignon equal-area projection, encoding format, conversions, bounds, and neighbors."
+        "badge": "v0.1.2",
+        "description": "Normative v0.1.2 mathematical specification covering octant geometry, Collignon equal-area projection, encoding format, conversions, bounds, and neighbors."
       },
       "comparisons": {
         "title": "Prior Art & Comparisons",
@@ -186,7 +186,7 @@
     "navAria": "Resources navigation",
     "kicker": "Resources",
     "ctaTitle": "Normative Spec",
-    "ctaBody": "Read the v0.1.0 math formulas, Collignon projection, and neighbor rules.",
+    "ctaBody": "Read the v0.1.2 math formulas, Collignon projection, and neighbor rules.",
     "ctaButton": "Read SPEC.md",
     "heroPath": "Implementations, Tools & Test Vectors",
     "heroTitle": "Hexzone Resources & Implementations",
@@ -203,7 +203,7 @@
         "title": "TypeScript SDK",
         "shortTitle": "TypeScript SDK",
         "badge": "Browser & Node",
-        "description": "Zero-dependency, browser-safe TypeScript implementation of the Hexzone v0.1.0 specification."
+        "description": "Zero-dependency, browser-safe TypeScript implementation of the Hexzone v0.1.2 specification."
       },
       "python": {
         "title": "Python Reference",
@@ -211,11 +211,29 @@
         "badge": "Python 3.10+",
         "description": "Zero-dependency Python standard library reference implementation passing 39/39 unit tests and all canonical vectors."
       },
+      "rust": {
+        "title": "Rust SDK",
+        "shortTitle": "Rust SDK",
+        "badge": "Zero-dep",
+        "description": "Zero-dependency pure Rust implementation with native f64 math, u64 packing, iterative neighbor walks, and typed Result errors."
+      },
+      "go": {
+        "title": "Go SDK",
+        "shortTitle": "Go SDK",
+        "badge": "Stdlib only",
+        "description": "Zero-dependency Go standard library implementation using float64, uint64, explicit error returns, and iterative neighbor traversal."
+      },
+      "kotlin": {
+        "title": "Kotlin (JVM) SDK",
+        "shortTitle": "Kotlin (JVM)",
+        "badge": "JVM 17+",
+        "description": "Zero-dependency Kotlin (JVM) implementation with ULong packing and Java unsigned long interop helpers."
+      },
       "test-vectors": {
         "title": "Canonical Test Vectors",
         "shortTitle": "Test Vectors",
         "badge": "Schema 1.0",
-        "description": "Language-agnostic JSON test vectors and independent Node.js cross-language verifier (3,672 checks)."
+        "description": "Language-agnostic JSON test vectors and independent Node.js cross-language verifier (4,015 checks)."
       }
     },
     "cards": {
@@ -224,12 +242,21 @@
       "tsDesc": "Browser-safe TypeScript implementation with <code>BigInt</code> FR-12 packing, iterative neighbor walks, and erasable syntax.",
       "pythonTitle": "Python Reference",
       "pythonBadge": "39/39 tests",
-      "pythonDesc": "Zero-dependency Python 3.10+ stdlib reference implementation validating the complete v0.1.0 specification.",
+      "pythonDesc": "Zero-dependency Python 3.10+ stdlib reference implementation validating the complete v0.1.2 specification.",
+      "rustTitle": "Rust SDK",
+      "rustBadge": "Zero-dep",
+      "rustDesc": "Pure Rust with <code>#![forbid(unsafe_code)]</code>, native <code>u64</code> packing, iterative neighbor walks, and typed errors.",
+      "goTitle": "Go SDK",
+      "goBadge": "Stdlib only",
+      "goDesc": "Standard-library Go SDK with <code>float64</code>/<code>uint64</code>, explicit <code>(value, error)</code> returns, and iterative traversal.",
+      "kotlinTitle": "Kotlin (JVM) SDK",
+      "kotlinBadge": "JVM 17+",
+      "kotlinDesc": "Zero-dependency Kotlin SDK using <code>ULong</code> packing plus Java unsigned <code>long</code> interop helpers.",
       "vectorsTitle": "Canonical Test Vectors",
-      "vectorsBadge": "3,672 checks",
+      "vectorsBadge": "4,015 checks",
       "vectorsDesc": "Schema 1.0 language-agnostic JSON vectors plus independent Node.js cross-language verifier (<code>verify.mjs</code>).",
       "specTitle": "Formal Specification",
-      "specBadge": "SPEC v0.1.0",
+      "specBadge": "SPEC v0.1.2",
       "specDesc": "Closed-form forward/inverse equations, boundary tie-breaking, CCW winding, and floating-point tolerances."
     },
     "converter": {
@@ -303,14 +330,14 @@
         "neighbors.json": "parent, children, edge_neighbors, vertex_neighbors, and all_neighbors across octants & corners.",
         "codec.json": "normalize, is_valid, format (5-5-2 + -4), and FR-12 uint64 to_int / from_int.",
         "invalid.json": "Out-of-range coordinates, malformed codes, non-strings, and invalid uint64 bounds.",
-        "verify.mjs": "Zero-dependency independent spec verifier passing 3,672/3,672 canonical checks.",
+        "verify.mjs": "Zero-dependency independent spec verifier passing 4,015/4,015 canonical checks.",
         "generate.py": "Deterministic Python stdlib generator for all five canonical test vector JSON files."
       }
     }
   },
   "meta": {
     "explorerTitle": "Hexzone: Interactive Spherical Grid Explorer & Specification",
-    "explorerDescription": "Interactive 3D globe and 2D map explorer, formal v0.1.0 specification, SDKs, and canonical test vectors for the Hexzone base-16 spherical coordinate system.",
+    "explorerDescription": "Interactive 3D globe and 2D map explorer, formal v0.1.2 specification, SDKs, and canonical test vectors for the Hexzone base-16 spherical coordinate system.",
     "docsSuffix": "Hexzone Docs",
     "resourcesSuffix": "Hexzone Resources"
   }
