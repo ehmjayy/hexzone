@@ -26,7 +26,9 @@
     "lightTheme": "浅色",
     "lightThemeAria": "浅色主题",
     "languageAria": "语言",
-    "githubAria": "GitHub 上的 Hexzone（在新标签页中打开）"
+    "githubAria": "GitHub 上的 Hexzone（在新标签页中打开）",
+    "menuOpenAria": "打开导航菜单",
+    "menuCloseAria": "关闭导航菜单"
   },
   "welcome": {
     "title": "什么是 Hexzone？",

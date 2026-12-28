@@ -26,7 +26,9 @@
     "lightTheme": "Hell",
     "lightThemeAria": "Helles Farbschema",
     "languageAria": "Sprache",
-    "githubAria": "Hexzone auf GitHub (öffnet in einem neuen Tab)"
+    "githubAria": "Hexzone auf GitHub (öffnet in einem neuen Tab)",
+    "menuOpenAria": "Navigationsmenü öffnen",
+    "menuCloseAria": "Navigationsmenü schließen"
   },
   "welcome": {
     "title": "Was ist Hexzone?",
