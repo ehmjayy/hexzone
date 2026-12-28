@@ -1,4 +1,13 @@
-export const SUPPORTED_LOCALES = ["en", "es", "ar"] as const;
+export const SUPPORTED_LOCALES = [
+  "en",
+  "es",
+  "fr",
+  "de",
+  "pt-BR",
+  "zh-Hans",
+  "ja",
+  "ar",
+] as const;
 
 export type LocaleCode = (typeof SUPPORTED_LOCALES)[number];
 export type TextDirection = "ltr" | "rtl";
@@ -29,6 +38,41 @@ export const LOCALE_META: Record<LocaleCode, LocaleMeta> = {
     dir: "ltr",
     intlLocale: "es",
   },
+  fr: {
+    code: "fr",
+    nativeLabel: "Français",
+    shortLabel: "FR",
+    dir: "ltr",
+    intlLocale: "fr",
+  },
+  de: {
+    code: "de",
+    nativeLabel: "Deutsch",
+    shortLabel: "DE",
+    dir: "ltr",
+    intlLocale: "de",
+  },
+  "pt-BR": {
+    code: "pt-BR",
+    nativeLabel: "Português (Brasil)",
+    shortLabel: "PT",
+    dir: "ltr",
+    intlLocale: "pt-BR",
+  },
+  "zh-Hans": {
+    code: "zh-Hans",
+    nativeLabel: "简体中文",
+    shortLabel: "ZH",
+    dir: "ltr",
+    intlLocale: "zh-Hans",
+  },
+  ja: {
+    code: "ja",
+    nativeLabel: "日本語",
+    shortLabel: "JA",
+    dir: "ltr",
+    intlLocale: "ja",
+  },
   ar: {
     code: "ar",
     nativeLabel: "العربية",
@@ -37,6 +81,11 @@ export const LOCALE_META: Record<LocaleCode, LocaleMeta> = {
     intlLocale: "ar",
   },
 };
+
+const LOWER_TO_LOCALE: Record<string, LocaleCode> = {};
+for (const code of SUPPORTED_LOCALES) {
+  LOWER_TO_LOCALE[code.toLowerCase()] = code;
+}
 
 /**
  * Parses an unknown value or BCP 47 tag into a supported {@link LocaleCode},
@@ -50,14 +99,28 @@ export function parseLocale(raw: unknown): LocaleCode | null {
   if (!normalized) {
     return null;
   }
-  if ((SUPPORTED_LOCALES as readonly string[]).includes(normalized)) {
-    return normalized as LocaleCode;
+  const exact = LOWER_TO_LOCALE[normalized];
+  if (exact) {
+    return exact;
   }
-  const base = normalized.split("-")[0];
-  if ((SUPPORTED_LOCALES as readonly string[]).includes(base)) {
-    return base as LocaleCode;
+
+  const parts = normalized.split("-");
+  const base = parts[0];
+
+  if (base === "zh") {
+    const isTraditional =
+      parts.includes("hant") ||
+      parts.includes("tw") ||
+      parts.includes("hk") ||
+      parts.includes("mo");
+    return isTraditional ? null : "zh-Hans";
   }
-  return null;
+
+  if (base === "pt") {
+    return "pt-BR";
+  }
+
+  return LOWER_TO_LOCALE[base] ?? null;
 }
 
 /**
@@ -75,11 +138,12 @@ export function getBrowserLocale(): LocaleCode {
   if (typeof navigator === "undefined") {
     return DEFAULT_LOCALE;
   }
-  const candidates = Array.isArray(navigator.languages) && navigator.languages.length > 0
-    ? navigator.languages
-    : navigator.language
-      ? [navigator.language]
-      : [];
+  const candidates =
+    Array.isArray(navigator.languages) && navigator.languages.length > 0
+      ? navigator.languages
+      : navigator.language
+        ? [navigator.language]
+        : [];
 
   for (const candidate of candidates) {
     const matched = parseLocale(candidate);

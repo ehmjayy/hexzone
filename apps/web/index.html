@@ -28,13 +28,28 @@
           var cs = document.querySelector('meta[name="color-scheme"]');
           if (cs) cs.setAttribute("content", theme);
 
-          var supported = { en: "ltr", es: "ltr", ar: "rtl" };
+          var supported = {
+            en: ["en", "ltr"],
+            es: ["es", "ltr"],
+            fr: ["fr", "ltr"],
+            de: ["de", "ltr"],
+            "pt-br": ["pt-BR", "ltr"],
+            "zh-hans": ["zh-Hans", "ltr"],
+            ja: ["ja", "ltr"],
+            ar: ["ar", "rtl"]
+          };
           var pickLocale = function (raw) {
             if (!raw || typeof raw !== "string") return null;
             var norm = raw.trim().toLowerCase().replace(/_/g, "-");
-            if (supported[norm]) return norm;
-            var base = norm.split("-")[0];
-            return supported[base] ? base : null;
+            if (supported[norm]) return supported[norm];
+            var parts = norm.split("-");
+            var base = parts[0];
+            if (base === "zh") {
+              var trad = parts.indexOf("hant") !== -1 || parts.indexOf("tw") !== -1 || parts.indexOf("hk") !== -1 || parts.indexOf("mo") !== -1;
+              return trad ? null : supported["zh-hans"];
+            }
+            if (base === "pt") return supported["pt-br"];
+            return supported[base] ? supported[base] : null;
           };
           var savedLocale = pickLocale(localStorage.getItem("hexzone-locale"));
           var detectedLocale = savedLocale;
@@ -45,9 +60,9 @@
               if (detectedLocale) break;
             }
           }
-          var finalLocale = detectedLocale || "en";
-          root.lang = finalLocale;
-          root.dir = supported[finalLocale] || "ltr";
+          var chosen = detectedLocale || supported.en;
+          root.lang = chosen[0];
+          root.dir = chosen[1];
         } catch (e) {}
       })();
     </script>

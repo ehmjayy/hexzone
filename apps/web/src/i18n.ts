@@ -3,12 +3,20 @@ import { initReactI18next } from "react-i18next";
 import en from "./locales/en.json";
 import {
   DEFAULT_LOCALE,
+  SUPPORTED_LOCALES,
   applyLocaleToDocument,
   type LocaleCode,
 } from "./locale.ts";
 
-const localeLoaders: Record<Exclude<LocaleCode, "en">, () => Promise<{ default: typeof en }>> = {
+type LocaleBundle = { default: Record<string, unknown> };
+
+const localeLoaders: Record<Exclude<LocaleCode, "en">, () => Promise<LocaleBundle>> = {
   es: () => import("./locales/es.json"),
+  fr: () => import("./locales/fr.json"),
+  de: () => import("./locales/de.json"),
+  "pt-BR": () => import("./locales/pt-BR.json"),
+  "zh-Hans": () => import("./locales/zh-Hans.json"),
+  ja: () => import("./locales/ja.json"),
   ar: () => import("./locales/ar.json"),
 };
 
@@ -36,7 +44,7 @@ export function initI18n(initialLocale: LocaleCode): Promise<void> {
       },
       lng: DEFAULT_LOCALE,
       fallbackLng: DEFAULT_LOCALE,
-      supportedLngs: ["en", "es", "ar"],
+      supportedLngs: [...SUPPORTED_LOCALES],
       interpolation: {
         escapeValue: false,
       },

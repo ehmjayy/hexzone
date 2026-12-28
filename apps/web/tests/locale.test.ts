@@ -58,8 +58,21 @@ describe("locale helpers", () => {
     assert.equal(parseLocale("en"), "en");
     assert.equal(parseLocale("en-US"), "en");
     assert.equal(parseLocale("es_MX"), "es");
+    assert.equal(parseLocale("fr-CA"), "fr");
+    assert.equal(parseLocale("de-AT"), "de");
+    assert.equal(parseLocale("pt"), "pt-BR");
+    assert.equal(parseLocale("pt_BR"), "pt-BR");
+    assert.equal(parseLocale("pt-PT"), "pt-BR");
+    assert.equal(parseLocale("zh"), "zh-Hans");
+    assert.equal(parseLocale("zh-CN"), "zh-Hans");
+    assert.equal(parseLocale("zh-SG"), "zh-Hans");
+    assert.equal(parseLocale("zh-Hans-CN"), "zh-Hans");
+    assert.equal(parseLocale("zh-Hant"), null);
+    assert.equal(parseLocale("zh-TW"), null);
+    assert.equal(parseLocale("zh-HK"), null);
+    assert.equal(parseLocale("ja-JP"), "ja");
     assert.equal(parseLocale("AR-eg"), "ar");
-    assert.equal(parseLocale("fr"), null);
+    assert.equal(parseLocale("ko"), null);
     assert.equal(parseLocale(""), null);
     assert.equal(parseLocale(null), null);
     assert.equal(parseLocale(undefined), null);
@@ -68,6 +81,11 @@ describe("locale helpers", () => {
   it("reports directionality accurately", () => {
     assert.equal(getLocaleDir("en"), "ltr");
     assert.equal(getLocaleDir("es"), "ltr");
+    assert.equal(getLocaleDir("fr"), "ltr");
+    assert.equal(getLocaleDir("de"), "ltr");
+    assert.equal(getLocaleDir("pt-BR"), "ltr");
+    assert.equal(getLocaleDir("zh-Hans"), "ltr");
+    assert.equal(getLocaleDir("ja"), "ltr");
     assert.equal(getLocaleDir("ar"), "rtl");
   });
 
@@ -94,7 +112,7 @@ describe("locale helpers", () => {
     };
     Object.defineProperty(globalThis, "navigator", {
       configurable: true,
-      value: { languages: ["fr-FR", "es-ES", "en-US"], language: "fr-FR" },
+      value: { languages: ["ko-KR", "es-ES", "en-US"], language: "ko-KR" },
     });
 
     try {
@@ -151,9 +169,17 @@ describe("locale bundles", () => {
 
   it("keeps translated Markdown docs free of em dashes and semicolons in prose", () => {
     const i18nDocsDir = path.resolve(TESTS_DIR, "../../../docs/i18n");
-    const expectedDocs = ["concepts.md", "comparisons.md", "ts.md", "python.md", "test-vectors.md"];
+    const expectedByLocale: Record<Exclude<(typeof SUPPORTED_LOCALES)[number], "en">, string[]> = {
+      es: ["concepts.md", "comparisons.md", "ts.md", "python.md", "test-vectors.md"],
+      ar: ["concepts.md", "comparisons.md", "ts.md", "python.md", "test-vectors.md"],
+      fr: ["concepts.md", "comparisons.md"],
+      de: ["concepts.md", "comparisons.md"],
+      "pt-BR": ["concepts.md", "comparisons.md"],
+      "zh-Hans": ["concepts.md", "comparisons.md"],
+      ja: ["concepts.md", "comparisons.md"],
+    };
 
-    for (const locale of ["es", "ar"] as const) {
+    for (const [locale, expectedDocs] of Object.entries(expectedByLocale)) {
       for (const fileName of expectedDocs) {
         const filePath = path.join(i18nDocsDir, locale, fileName);
         assert.ok(fs.existsSync(filePath), `Missing translated doc: ${locale}/${fileName}`);
