@@ -1,4 +1,5 @@
 import { Fragment, type MouseEvent, type ReactNode, useState } from "react";
+import { useTranslation } from "react-i18next";
 import type { BlockNode, InlineNode } from "../markdownParser.ts";
 import { buildFullPath, resolveDocLink } from "../routes.ts";
 
@@ -10,6 +11,7 @@ interface MarkdownViewProps {
 }
 
 function CodeBlock({ lang, value }: { lang: string; value: string }) {
+  const { t } = useTranslation();
   const [copied, setCopied] = useState(false);
 
   const handleCopy = async () => {
@@ -27,7 +29,7 @@ function CodeBlock({ lang, value }: { lang: string; value: string }) {
       <div className="md-code-toolbar">
         <span className="md-code-lang mono">{lang}</span>
         <button type="button" className="md-copy-btn" onClick={() => void handleCopy()}>
-          {copied ? "Copied!" : "Copy"}
+          {copied ? t("common.copied") : t("common.copy")}
         </button>
       </div>
       <pre className="md-pre">
@@ -43,6 +45,7 @@ export function MarkdownView({
   baseUrl,
   onNavigate,
 }: MarkdownViewProps) {
+  const { t } = useTranslation();
   const handleLinkClick = (ev: MouseEvent<HTMLAnchorElement>, href: string) => {
     const resolved = resolveDocLink(href, sourceRepoPath);
     if (resolved.kind === "external") return;
@@ -131,7 +134,7 @@ export function MarkdownView({
               <a
                 href={`#${block.id}`}
                 className="md-anchor"
-                aria-label={`Link to ${block.text}`}
+                aria-label={t("markdown.linkToHeading", { heading: block.text })}
                 onClick={(ev) => handleLinkClick(ev, `#${block.id}`)}
               >
                 #

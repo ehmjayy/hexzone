@@ -1,0 +1,61 @@
+import i18n from "i18next";
+import { initReactI18next } from "react-i18next";
+import en from "./locales/en.json";
+import {
+  DEFAULT_LOCALE,
+  applyLocaleToDocument,
+  type LocaleCode,
+} from "./locale.ts";
+
+const localeLoaders: Record<Exclude<LocaleCode, "en">, () => Promise<{ default: typeof en }>> = {
+  es: () => import("./locales/es.json"),
+  ar: () => import("./locales/ar.json"),
+};
+
+async function ensureLocaleBundle(locale: LocaleCode): Promise<void> {
+  if (locale === "en" || i18n.hasResourceBundle(locale, "translation")) {
+    return;
+  }
+  const mod = await localeLoaders[locale]();
+  i18n.addResourceBundle(locale, "translation", mod.default, true, true);
+}
+
+let initPromise: Promise<void> | null = null;
+
+export function initI18n(initialLocale: LocaleCode): Promise<void> {
+  if (initPromise) {
+    return initPromise;
+  }
+
+  applyLocaleToDocument(initialLocale);
+
+  initPromise = (async () => {
+    await i18n.use(initReactI18next).init({
+      resources: {
+        en: { translation: en },
+      },
+      lng: DEFAULT_LOCALE,
+      fallbackLng: DEFAULT_LOCALE,
+      supportedLngs: ["en", "es", "ar"],
+      interpolation: {
+        escapeValue: false,
+      },
+      returnNull: false,
+    });
+
+    if (initialLocale !== DEFAULT_LOCALE) {
+      await ensureLocaleBundle(initialLocale);
+      await i18n.changeLanguage(initialLocale);
+    }
+  })();
+
+  return initPromise;
+}
+
+export async function loadAndSetLanguage(locale: LocaleCode): Promise<void> {
+  await ensureLocaleBundle(locale);
+  applyLocaleToDocument(locale);
+  await i18n.changeLanguage(locale);
+}
+
+export { i18n };

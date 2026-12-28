@@ -1,6 +1,7 @@
 import { type FormEvent, type KeyboardEvent, useEffect, useMemo, useRef, useState } from "react";
+import { Trans, useTranslation } from "react-i18next";
 import maplibregl from "maplibre-gl";
-import type { GeoJSONSource, Map as MapLibreMap } from "maplibre-gl";
+import type { GeoJSONSource, IControl, Map as MapLibreMap } from "maplibre-gl";
 import { format, fromLatLon, toLatLon } from "hexzone";
 import {
   zonesToFeatureCollection,
@@ -24,7 +25,7 @@ import {
 import {
   MAP_PALETTE,
   OPENFREEMAP_FONT_STACK,
-  createArcGisImagerySource,
+  applyBasemapLanguage,
   createFallbackStyle,
   createSatelliteImagerySource,
   getGlobeSky,
@@ -33,8 +34,9 @@ import {
   resolveSatelliteTileUrl,
   type BasemapMode,
 } from "../mapStyle.ts";
+import { LOCALE_META, getLocaleDir, type LocaleCode } from "../locale.ts";
 import type { ThemeMode } from "../theme.ts";
-import { parseSearchInput } from "../search.ts";
+import { parseSearchInput, type SearchErrorCode, type SearchErrorParams } from "../search.ts";
 import {
   GeocoderError,
   defaultGeocoder,
@@ -79,10 +81,15 @@ const STYLE_LOAD_TIMEOUT_MS = 6500;
 const MAX_LABEL_CELLS = 240;
 const COPY_FEEDBACK_MS = 1600;
 const EDGE_LABELS = ["W", "E", "B"] as const;
-const EDGE_NAMES = ["West neighbor", "East neighbor", "Base neighbor"] as const;
+const EDGE_NAME_KEYS = ["map.edgeWest", "map.edgeEast", "map.edgeBase"] as const;
 
 type BasemapStatus = "loading" | "online" | "fallback" | "tile-error" | "satellite-error";
 type CopyTarget = "code" | "canonical" | "uri" | "latlon" | "link" | null;
+
+type SearchErrorState =
+  | { kind: "search"; code: SearchErrorCode; params?: SearchErrorParams }
+  | { kind: "noPlaces"; query: string }
+  | { kind: "geocoder"; key: "geocoderErrors.timeout" | "geocoderErrors.network" | "geocoderErrors.rateLimit" | "geocoderErrors.http" | "geocoderErrors.invalidResponse" | "geocoderErrors.fallback"; status?: number };
 
 interface HoverState {
   code: string;
@@ -93,6 +100,7 @@ interface HoverState {
 
 interface MapExplorerProps {
   theme: ThemeMode;
+  locale: LocaleCode;
   initialMapHash: string;
   onMapHashChange: (hash: string) => void;
 }
@@ -429,13 +437,18 @@ function buildHighlightCollection(
   return { type: "FeatureCollection", features };
 }
 
-export function MapExplorer({ theme, initialMapHash, onMapHashChange }: MapExplorerProps) {
+export function MapExplorer({ theme, locale, initialMapHash, onMapHashChange }: MapExplorerProps) {
+  const { t } = useTranslation();
+  const dir = getLocaleDir(locale);
+  const intlLocale = LOCALE_META[locale].intlLocale;
   const initialHashRef = useRef(parseHashState(initialMapHash));
   const initialHash = initialHashRef.current;
 
   const containerRef = useRef<HTMLDivElement | null>(null);
   const searchInputRef = useRef<HTMLInputElement | null>(null);
   const mapRef = useRef<MapLibreMap | null>(null);
+  const navControlRef = useRef<IControl | null>(null);
+  const attribControlRef = useRef<IControl | null>(null);
   const geocodeAbortRef = useRef<AbortController | null>(null);
   const copyTimerRef = useRef<number | null>(null);
 
@@ -455,14 +468,14 @@ export function MapExplorer({ theme, initialMapHash, onMapHashChange }: MapExplo
 
   // Search & geocoder state (submit-only for Nominatim).
   const [searchQuery, setSearchQuery] = useState<string>("");
-  const [searchError, setSearchError] = useState<string | null>(null);
+  const [searchError, setSearchError] = useState<SearchErrorState | null>(null);
   const [isSearching, setIsSearching] = useState<boolean>(false);
   const [geocodeResults, setGeocodeResults] = useState<GeocodeResult[] | null>(null);
   const [ambiguousHexQuery, setAmbiguousHexQuery] = useState<string | null>(null);
 
   // Rich inspector UI state.
   const [copiedTarget, setCopiedTarget] = useState<CopyTarget>(null);
-  const [copyError, setCopyError] = useState<string | null>(null);
+  const [copyErrorVisible, setCopyErrorVisible] = useState<boolean>(false);
   const [childrenOpen, setChildrenOpen] = useState<boolean>(false);
   const [detailsOpen, setDetailsOpen] = useState<boolean>(() => {
     if (typeof window === "undefined" || typeof window.matchMedia !== "function") {
@@ -475,6 +488,7 @@ export function MapExplorer({ theme, initialMapHash, onMapHashChange }: MapExplo
   const projectionRef = useRef<ProjectionMode>(projection);
   const basemapRef = useRef<BasemapMode>(basemap);
   const themeRef = useRef<ThemeMode>(theme);
+  const localeRef = useRef<LocaleCode>(locale);
   const prevThemeRef = useRef<ThemeMode>(theme);
   const precisionOverrideRef = useRef<number | null>(precisionOverride);
   const activePrecisionRef = useRef<number>(activePrecision);
@@ -489,6 +503,7 @@ export function MapExplorer({ theme, initialMapHash, onMapHashChange }: MapExplo
   projectionRef.current = projection;
   basemapRef.current = basemap;
   themeRef.current = theme;
+  localeRef.current = locale;
   precisionOverrideRef.current = precisionOverride;
   activePrecisionRef.current = activePrecision;
   selectedCodeRef.current = selectedCode;
@@ -616,24 +631,37 @@ export function MapExplorer({ theme, initialMapHash, onMapHashChange }: MapExplo
       const results = await defaultGeocoder.search(query, {
         signal: controller.signal,
         limit: 5,
+        acceptLanguage: localeRef.current,
       });
       if (geocodeAbortRef.current !== controller) return;
       if (results.length === 0) {
-        setSearchError(`No places found for "${query}".`);
+        setSearchError({ kind: "noPlaces", query });
         setGeocodeResults(null);
       } else {
         setGeocodeResults(results);
       }
     } catch (err) {
       if (geocodeAbortRef.current !== controller) return;
-      if (err instanceof GeocoderError && err.code === "aborted") {
-        return;
+      if (err instanceof GeocoderError) {
+        if (err.code === "aborted") {
+          return;
+        }
+        if (err.code === "timeout") {
+          setSearchError({ kind: "geocoder", key: "geocoderErrors.timeout" });
+        } else if (err.code === "network") {
+          setSearchError({ kind: "geocoder", key: "geocoderErrors.network" });
+        } else if (err.code === "http" && err.status === 429) {
+          setSearchError({ kind: "geocoder", key: "geocoderErrors.rateLimit" });
+        } else if (err.code === "http") {
+          setSearchError({ kind: "geocoder", key: "geocoderErrors.http", status: err.status });
+        } else if (err.code === "invalid-response") {
+          setSearchError({ kind: "geocoder", key: "geocoderErrors.invalidResponse" });
+        } else {
+          setSearchError({ kind: "geocoder", key: "geocoderErrors.fallback" });
+        }
+      } else {
+        setSearchError({ kind: "geocoder", key: "geocoderErrors.fallback" });
       }
-      const message =
-        err instanceof Error
-          ? err.message
-          : "Address lookup failed. Try a Hexzone code or lat, lon.";
-      setSearchError(message);
     } finally {
       if (geocodeAbortRef.current === controller) {
         geocodeAbortRef.current = null;
@@ -657,7 +685,11 @@ export function MapExplorer({ theme, initialMapHash, onMapHashChange }: MapExplo
     }
 
     if (parsed.kind === "error") {
-      setSearchError(parsed.message);
+      setSearchError({
+        kind: "search",
+        code: parsed.errorCode,
+        params: parsed.errorParams,
+      });
       return;
     }
 
@@ -730,7 +762,7 @@ export function MapExplorer({ theme, initialMapHash, onMapHashChange }: MapExplo
       window.clearTimeout(copyTimerRef.current);
     }
     if (ok) {
-      setCopyError(null);
+      setCopyErrorVisible(false);
       setCopiedTarget(target);
       copyTimerRef.current = window.setTimeout(() => {
         setCopiedTarget(null);
@@ -738,9 +770,9 @@ export function MapExplorer({ theme, initialMapHash, onMapHashChange }: MapExplo
       }, COPY_FEEDBACK_MS);
     } else {
       setCopiedTarget(null);
-      setCopyError("Clipboard unavailable, copy manually.");
+      setCopyErrorVisible(true);
       copyTimerRef.current = window.setTimeout(() => {
-        setCopyError(null);
+        setCopyErrorVisible(false);
         copyTimerRef.current = null;
       }, COPY_FEEDBACK_MS * 1.5);
     }
@@ -781,8 +813,13 @@ export function MapExplorer({ theme, initialMapHash, onMapHashChange }: MapExplo
     });
     mapRef.current = map;
 
-    map.addControl(new maplibregl.NavigationControl({ showCompass: false }), "bottom-right");
-    map.addControl(new maplibregl.AttributionControl({ compact: true }), "bottom-right");
+    const controlPos = getLocaleDir(localeRef.current) === "rtl" ? "bottom-left" : "bottom-right";
+    const navControl = new maplibregl.NavigationControl({ showCompass: false });
+    const attribControl = new maplibregl.AttributionControl({ compact: true });
+    navControlRef.current = navControl;
+    attribControlRef.current = attribControl;
+    map.addControl(navControl, controlPos);
+    map.addControl(attribControl, controlPos);
 
     const clearStyleLoadTimer = () => {
       if (styleLoadTimerRef.current !== null) {
@@ -814,6 +851,7 @@ export function MapExplorer({ theme, initialMapHash, onMapHashChange }: MapExplo
       ensureOverlayLayers(map, themeRef.current);
       syncBasemapLayer(map, basemapRef.current, SATELLITE_TILE_URL, themeRef.current);
       if (!usingFallbackRef.current) {
+        applyBasemapLanguage(map, localeRef.current);
         setBasemapStatus("online");
       }
       syncGrid();
@@ -913,6 +951,8 @@ export function MapExplorer({ theme, initialMapHash, onMapHashChange }: MapExplo
       }
       container.removeEventListener("mouseleave", handleLeave);
       styleReadyRef.current = false;
+      navControlRef.current = null;
+      attribControlRef.current = null;
       map.remove();
       mapRef.current = null;
     };
@@ -975,6 +1015,28 @@ export function MapExplorer({ theme, initialMapHash, onMapHashChange }: MapExplo
     syncGrid();
   }, [precisionOverride]);
 
+  // Update basemap label language and control placement when locale changes.
+  useEffect(() => {
+    const map = mapRef.current;
+    if (!map) return;
+
+    if (styleReadyRef.current && !usingFallbackRef.current) {
+      applyBasemapLanguage(map, locale);
+    }
+
+    const pos = getLocaleDir(locale) === "rtl" ? "bottom-left" : "bottom-right";
+    if (navControlRef.current && attribControlRef.current) {
+      try {
+        map.removeControl(navControlRef.current);
+        map.removeControl(attribControlRef.current);
+      } catch {
+        // Ignore if control was not attached yet.
+      }
+      map.addControl(navControlRef.current, pos);
+      map.addControl(attribControlRef.current, pos);
+    }
+  }, [locale]);
+
   // Re-sync highlight layers when selection changes (e.g., Clear button).
   useEffect(() => {
     previewParentCodeRef.current = null;
@@ -1023,9 +1085,20 @@ export function MapExplorer({ theme, initialMapHash, onMapHashChange }: MapExplo
   }, []);
 
   const zoneInfo = useMemo(
-    () => (selectedCode ? getZoneInfo(selectedCode) : null),
-    [selectedCode],
+    () => (selectedCode ? getZoneInfo(selectedCode, intlLocale) : null),
+    [selectedCode, intlLocale],
   );
+
+  const searchErrorMessage = searchError
+    ? searchError.kind === "search"
+      ? t(`searchErrors.${searchError.code}`, { ...searchError.params })
+      : searchError.kind === "noPlaces"
+        ? t("map.noPlacesFound", { query: searchError.query })
+        : t(
+            searchError.key,
+            searchError.status !== undefined ? { status: searchError.status } : {},
+          )
+    : null;
 
   const shareableUrl = useMemo(() => {
     const hash = serializeHashState({
@@ -1057,34 +1130,33 @@ export function MapExplorer({ theme, initialMapHash, onMapHashChange }: MapExplo
 
   return (
     <main className="map-stage">
-      <div ref={containerRef} className="map-container" aria-label="Hexzone interactive map" />
+      <div ref={containerRef} className="map-container" aria-label={t("map.mapAria")} />
 
       <div className="hud-top-bar">
         <div className="hud-top-left">
-          <div className="telemetry-pill" aria-label="Viewport grid status">
+          <div className="telemetry-pill" aria-label={t("map.viewportStatusAria")}>
             <span className="telemetry-dot" aria-hidden="true" />
             <span className="mono">
-              p={activePrecision}
-              {precisionOverride === null ? " auto" : " locked"}
+              p={activePrecision} {precisionOverride === null ? t("map.modeAuto") : t("map.modeLocked")}
             </span>
             <span className="telemetry-sep">·</span>
-            <span className="mono">{gridCount} zones</span>
-            {capped && <span className="badge-warn">capped</span>}
+            <span className="mono">{t("map.zoneCount", { count: gridCount })}</span>
+            {capped && <span className="badge-warn">{t("map.capped")}</span>}
           </div>
 
           {basemapStatus === "fallback" && (
             <div className="status-pill" role="status">
-              Offline basemap (Hexzone grid active)
+              {t("map.statusFallback")}
             </div>
           )}
           {basemapStatus === "tile-error" && (
             <div className="status-pill" role="status">
-              Some map tiles failed to load
+              {t("map.statusTileError")}
             </div>
           )}
           {basemapStatus === "satellite-error" && (
             <div className="status-pill" role="status">
-              Satellite tiles failed. Check tile proxy or network
+              {t("map.statusSatelliteError")}
             </div>
           )}
         </div>
@@ -1096,8 +1168,8 @@ export function MapExplorer({ theme, initialMapHash, onMapHashChange }: MapExplo
               type="text"
               className="search-input"
               value={searchQuery}
-              placeholder="Hexzone code, lat/lon, or address…"
-              aria-label="Search Hexzone code, coordinates, or address"
+              placeholder={t("map.searchPlaceholder")}
+              aria-label={t("map.searchAria")}
               autoComplete="off"
               spellCheck={false}
               onChange={(ev) => {
@@ -1112,40 +1184,44 @@ export function MapExplorer({ theme, initialMapHash, onMapHashChange }: MapExplo
               <button
                 type="button"
                 className="search-clear-btn"
-                aria-label="Clear search"
+                aria-label={t("map.clearSearchAria")}
                 onClick={handleClearSearch}
               >
                 ×
               </button>
             )}
             <button type="submit" className="search-submit-btn" disabled={isSearching}>
-              {isSearching ? "…" : "Search"}
+              {isSearching ? "…" : t("common.search")}
             </button>
           </form>
 
           {ambiguousHexQuery && (
             <div className="search-chip-row">
               <span className="search-chip-note">
-                Matched zone <span className="mono">{format(ambiguousHexQuery)}</span>
+                <Trans
+                  i18nKey="map.matchedZone"
+                  values={{ code: format(ambiguousHexQuery) }}
+                  components={{ code: <span className="mono" dir="ltr" /> }}
+                />
               </span>
               <button
                 type="button"
                 className="search-alt-chip"
                 onClick={() => void runGeocode(ambiguousHexQuery)}
               >
-                Search as address instead
+                {t("map.searchAsAddress")}
               </button>
             </div>
           )}
 
-          {searchError && (
+          {searchErrorMessage && (
             <div className="search-feedback search-error" role="alert">
-              {searchError}
+              {searchErrorMessage}
             </div>
           )}
 
           {geocodeResults && (
-            <div className="search-results" role="listbox" aria-label="Address search results">
+            <div className="search-results" role="listbox" aria-label={t("map.searchResultsAria")}>
               {geocodeResults.map((result, idx) => (
                 <button
                   key={`${result.lat}-${result.lon}-${idx}`}
@@ -1156,7 +1232,7 @@ export function MapExplorer({ theme, initialMapHash, onMapHashChange }: MapExplo
                   onClick={() => handleSelectGeocodeResult(result)}
                 >
                   <span className="search-result-name">{result.displayName}</span>
-                  <span className="search-result-coords mono">
+                  <span className="search-result-coords mono" dir="ltr">
                     {formatCoord(result.lat)}, {formatCoord(result.lon)}
                   </span>
                 </button>
@@ -1167,14 +1243,14 @@ export function MapExplorer({ theme, initialMapHash, onMapHashChange }: MapExplo
         </div>
 
         <div className="hud-top-right">
-          <div className="control-group" role="group" aria-label="Map projection">
+          <div className="control-group" role="group" aria-label={t("map.projectionAria")}>
             <button
               type="button"
               className={`seg-btn${projection === "globe" ? " active" : ""}`}
               aria-pressed={projection === "globe"}
               onClick={() => setProjection("globe")}
             >
-              Globe
+              {t("map.globe")}
             </button>
             <button
               type="button"
@@ -1182,19 +1258,19 @@ export function MapExplorer({ theme, initialMapHash, onMapHashChange }: MapExplo
               aria-pressed={projection === "mercator"}
               onClick={() => setProjection("mercator")}
             >
-              2D
+              {t("map.flat2d")}
             </button>
           </div>
 
           {HAS_SATELLITE_KEY && (
-            <div className="control-group" role="group" aria-label="Basemap layer">
+            <div className="control-group" role="group" aria-label={t("map.basemapAria")}>
               <button
                 type="button"
                 className={`seg-btn${basemap === "map" ? " active" : ""}`}
                 aria-pressed={basemap === "map"}
                 onClick={() => setBasemap("map")}
               >
-                Map
+                {t("map.basemapMap")}
               </button>
               <button
                 type="button"
@@ -1202,23 +1278,23 @@ export function MapExplorer({ theme, initialMapHash, onMapHashChange }: MapExplo
                 aria-pressed={basemap === "satellite"}
                 onClick={() => setBasemap("satellite")}
               >
-                Satellite
+                {t("map.basemapSatellite")}
               </button>
             </div>
           )}
 
           <label className="control-group precision-control">
-            <span className="control-label">Precision</span>
+            <span className="control-label">{t("common.precision")}</span>
             <select
               className="precision-select"
-              aria-label="Precision level"
+              aria-label={t("map.precisionAria")}
               value={precisionOverride === null ? "auto" : String(precisionOverride)}
               onChange={(ev) => {
                 const value = ev.target.value;
                 setPrecisionOverride(value === "auto" ? null : Number(value));
               }}
             >
-              <option value="auto">Auto</option>
+              <option value="auto">{t("common.auto")}</option>
               {PRECISION_OPTIONS.map((p) => (
                 <option key={p} value={String(p)}>
                   {p}
@@ -1232,6 +1308,7 @@ export function MapExplorer({ theme, initialMapHash, onMapHashChange }: MapExplo
       {hoverInfo && (
         <div
           className="hover-tooltip"
+          dir="ltr"
           style={{ left: hoverInfo.x, top: hoverInfo.y }}
           aria-hidden="true"
         >
@@ -1244,8 +1321,8 @@ export function MapExplorer({ theme, initialMapHash, onMapHashChange }: MapExplo
           <div className={`inspector-card${detailsOpen ? " details-open" : ""}`}>
             <div className="inspector-header">
               <div className="inspector-title-wrap">
-                <div className="inspector-kicker">Selected zone</div>
-                <div className="inspector-code">{zoneInfo.formatted}</div>
+                <div className="inspector-kicker">{t("map.selectedZone")}</div>
+                <div className="inspector-code" dir="ltr">{zoneInfo.formatted}</div>
                 <div className="inspector-summary-line mono">
                   p={zoneInfo.precision} · {zoneInfo.areaLabel} · ~{zoneInfo.edgeLabel}
                 </div>
@@ -1255,41 +1332,41 @@ export function MapExplorer({ theme, initialMapHash, onMapHashChange }: MapExplo
                 className="clear-btn"
                 onClick={() => setSelectedCode(null)}
               >
-                Clear
+                {t("common.clear")}
               </button>
             </div>
 
-            <div className="copy-code-group" role="group" aria-label="Copy code formats">
-              <span className="copy-group-label">Copy code</span>
+            <div className="copy-code-group" role="group" aria-label={t("map.copyCodeAria")}>
+              <span className="copy-group-label">{t("map.copyCode")}</span>
               <div className="copy-code-row">
                 <button
                   type="button"
                   className={`mini-btn${copiedTarget === "code" ? " copied" : ""}`}
-                  title={`Copy human-readable format: ${zoneInfo.formatted}`}
+                  title={t("map.copyHumanTitle", { value: zoneInfo.formatted })}
                   onClick={() => void handleCopy("code", zoneInfo.formatted)}
                 >
-                  {copiedTarget === "code" ? "Copied!" : "Human"}
+                  {copiedTarget === "code" ? t("common.copied") : t("map.copyHumanLabel")}
                 </button>
                 <button
                   type="button"
                   className={`mini-btn${copiedTarget === "canonical" ? " copied" : ""}`}
-                  title={`Copy canonical format: ${zoneInfo.canonical}`}
+                  title={t("map.copyCanonicalTitle", { value: zoneInfo.canonical })}
                   onClick={() => void handleCopy("canonical", zoneInfo.canonical)}
                 >
-                  {copiedTarget === "canonical" ? "Copied!" : "Canonical"}
+                  {copiedTarget === "canonical" ? t("common.copied") : t("map.copyCanonicalLabel")}
                 </button>
                 <button
                   type="button"
                   className={`mini-btn${copiedTarget === "uri" ? " copied" : ""}`}
-                  title={`Copy canonical URI: ${zoneInfo.uri}`}
+                  title={t("map.copyUriTitle", { value: zoneInfo.uri })}
                   onClick={() => void handleCopy("uri", zoneInfo.uri)}
                 >
-                  {copiedTarget === "uri" ? "Copied!" : "URI"}
+                  {copiedTarget === "uri" ? t("common.copied") : t("map.copyUriLabel")}
                 </button>
               </div>
             </div>
 
-            <div className="copy-bar" role="group" aria-label="Copy location links">
+            <div className="copy-bar" role="group" aria-label={t("map.copyLinksAria")}>
               <button
                 type="button"
                 className={`mini-btn${copiedTarget === "latlon" ? " copied" : ""}`}
@@ -1300,18 +1377,18 @@ export function MapExplorer({ theme, initialMapHash, onMapHashChange }: MapExplo
                   )
                 }
               >
-                {copiedTarget === "latlon" ? "Copied!" : "Copy lat/lon"}
+                {copiedTarget === "latlon" ? t("common.copied") : t("map.copyLatLon")}
               </button>
               <button
                 type="button"
                 className={`mini-btn${copiedTarget === "link" ? " copied" : ""}`}
                 onClick={() => void handleCopy("link", shareableUrl)}
               >
-                {copiedTarget === "link" ? "Copied!" : "Copy link"}
+                {copiedTarget === "link" ? t("common.copied") : t("map.copyLink")}
               </button>
             </div>
 
-            {copyError && <div className="copy-error">{copyError}</div>}
+            {copyErrorVisible && <div className="copy-error">{t("map.copyError")}</div>}
 
             <button
               type="button"
@@ -1320,33 +1397,33 @@ export function MapExplorer({ theme, initialMapHash, onMapHashChange }: MapExplo
               aria-controls="inspector-details-body"
               onClick={() => setDetailsOpen((prev) => !prev)}
             >
-              <span>{detailsOpen ? "Hide details" : "Details & neighbors"}</span>
-              <span className="collapse-chevron">{detailsOpen ? "▾" : "▸"}</span>
+              <span>{detailsOpen ? t("map.hideDetails") : t("map.showDetails")}</span>
+              <span className="collapse-chevron">{detailsOpen ? "▾" : dir === "rtl" ? "◂" : "▸"}</span>
             </button>
 
             <div id="inspector-details-body" className="inspector-body">
               <dl className="inspector-rows">
-                <dt>Canonical</dt>
-                <dd className="mono">{zoneInfo.canonical}</dd>
-                <dt>URI</dt>
-                <dd className="mono">{zoneInfo.uri}</dd>
+                <dt>{t("map.canonical")}</dt>
+                <dd className="mono" dir="ltr">{zoneInfo.canonical}</dd>
+                <dt>{t("map.uri")}</dt>
+                <dd className="mono" dir="ltr">{zoneInfo.uri}</dd>
                 {zoneInfo.intHex && (
                   <>
-                    <dt>uint64 ID</dt>
-                    <dd className="mono">{zoneInfo.intHex}</dd>
+                    <dt>{t("map.uint64Id")}</dt>
+                    <dd className="mono" dir="ltr">{zoneInfo.intHex}</dd>
                   </>
                 )}
-                <dt>Precision</dt>
+                <dt>{t("common.precision")}</dt>
                 <dd className="mono">
                   {zoneInfo.precision}
-                  {capped && zoneInfo.precision === activePrecision ? " (grid capped)" : ""}
+                  {capped && zoneInfo.precision === activePrecision ? t("map.gridCappedSuffix") : ""}
                 </dd>
-                <dt>Approx. scale</dt>
+                <dt>{t("map.approxScale")}</dt>
                 <dd className="mono">
                   {zoneInfo.areaLabel} · ~{zoneInfo.edgeLabel}
                 </dd>
-                <dt>Centroid</dt>
-                <dd className="mono">
+                <dt>{t("map.centroid")}</dt>
+                <dd className="mono" dir="ltr">
                   {formatCoord(zoneInfo.centroid[0])}, {formatCoord(zoneInfo.centroid[1])}
                 </dd>
               </dl>
@@ -1357,14 +1434,20 @@ export function MapExplorer({ theme, initialMapHash, onMapHashChange }: MapExplo
                     type="button"
                     className="nav-btn"
                     disabled={!zoneInfo.parent}
-                    title={zoneInfo.parent ? `Go to parent ${format(zoneInfo.parent)}` : "Top-level octant"}
+                    title={
+                      zoneInfo.parent
+                        ? t("map.parentTitle", { code: format(zoneInfo.parent) })
+                        : t("map.topLevelOctant")
+                    }
                     onClick={handleStepParent}
                     onMouseEnter={() => {
                       if (zoneInfo.parent) handleHighlightPreview(zoneInfo.parent, true);
                     }}
                     onMouseLeave={() => handleHighlightPreview(null, true)}
                   >
-                    ↑ Parent{zoneInfo.parent ? ` (${zoneInfo.precision - 1})` : ""}
+                    {zoneInfo.parent
+                      ? t("map.parentBtnWithLevel", { level: zoneInfo.precision - 1 })
+                      : t("map.parentBtn")}
                   </button>
                   <button
                     type="button"
@@ -1372,31 +1455,34 @@ export function MapExplorer({ theme, initialMapHash, onMapHashChange }: MapExplo
                     disabled={zoneInfo.precision >= MAX_PRECISION}
                     title={
                       zoneInfo.precision >= MAX_PRECISION
-                        ? "Maximum precision reached"
-                        : `Zoom into precision ${zoneInfo.precision + 1} children`
+                        ? t("map.maxPrecisionReached")
+                        : t("map.zoomChildrenTitle", { level: zoneInfo.precision + 1 })
                     }
                     onClick={handleZoomToChildren}
                   >
-                    ↓ Zoom to children
+                    {t("map.zoomChildrenBtn")}
                   </button>
                 </div>
               </div>
 
               <div className="inspector-section">
-                <div className="section-label">Edge neighbors</div>
+                <div className="section-label">{t("map.edgeNeighbors")}</div>
                 <div className="edge-chips">
                   {zoneInfo.edgeNeighbors.map((neighbor, idx) => (
                     <button
                       key={`${EDGE_LABELS[idx]}-${neighbor}`}
                       type="button"
                       className="chip-btn"
-                      title={`${EDGE_NAMES[idx]}: ${format(neighbor)}`}
+                      title={t("map.edgeTitle", {
+                        name: t(EDGE_NAME_KEYS[idx]),
+                        code: format(neighbor),
+                      })}
                       onClick={() => focusZone(neighbor)}
                       onMouseEnter={() => handleHighlightPreview(neighbor)}
                       onMouseLeave={() => handleHighlightPreview(null)}
                     >
                       <span className="chip-dir">{EDGE_LABELS[idx]}</span>
-                      <span className="mono">{shortTrailingSegment(neighbor)}</span>
+                      <span className="mono" dir="ltr">{shortTrailingSegment(neighbor)}</span>
                     </button>
                   ))}
                 </div>
@@ -1409,11 +1495,11 @@ export function MapExplorer({ theme, initialMapHash, onMapHashChange }: MapExplo
                   aria-expanded={childrenOpen}
                   onClick={() => setChildrenOpen((prev) => !prev)}
                 >
-                  <span>Children (0–f)</span>
-                  <span className="collapse-chevron">{childrenOpen ? "▾" : "▸"}</span>
+                  <span>{t("map.childrenLabel")}</span>
+                  <span className="collapse-chevron">{childrenOpen ? "▾" : dir === "rtl" ? "◂" : "▸"}</span>
                 </button>
                 {childrenOpen && (
-                  <div className="children-grid">
+                  <div className="children-grid" dir="ltr">
                     {zoneInfo.children.map((child) => {
                       const digit = child[child.length - 1];
                       return (
@@ -1421,7 +1507,7 @@ export function MapExplorer({ theme, initialMapHash, onMapHashChange }: MapExplo
                           key={child}
                           type="button"
                           className="child-chip mono"
-                          title={`Select child ${format(child)}`}
+                          title={t("map.selectChildTitle", { code: format(child) })}
                           onClick={() => focusZone(child, { syncPrecisionLock: true })}
                           onMouseEnter={() => handleHighlightPreview(child)}
                           onMouseLeave={() => handleHighlightPreview(null)}
@@ -1437,25 +1523,25 @@ export function MapExplorer({ theme, initialMapHash, onMapHashChange }: MapExplo
               <div className="legend-row">
                 <span className="legend-item">
                   <span className="swatch swatch-selected" />
-                  Zone
+                  {t("map.legendZone")}
                 </span>
                 <span className="legend-item">
                   <span className="swatch swatch-edge" />
-                  Edge
+                  {t("map.legendEdge")}
                 </span>
                 <span className="legend-item">
                   <span className="swatch swatch-vertex" />
-                  Vertex
+                  {t("map.legendVertex")}
                 </span>
                 <span className="legend-item">
                   <span className="swatch swatch-parent" />
-                  Parent
+                  {t("map.legendParent")}
                 </span>
               </div>
             </div>
           </div>
         ) : (
-          <div className="hint-pill">Click any triangle or search above to inspect</div>
+          <div className="hint-pill">{t("map.emptyHint")}</div>
         )}
       </aside>
     </main>

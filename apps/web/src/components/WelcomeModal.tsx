@@ -1,4 +1,5 @@
 import { type MouseEvent, useEffect, useRef } from "react";
+import { Trans, useTranslation } from "react-i18next";
 import { BrandMark } from "./BrandMark.tsx";
 import { GITHUB_REPO_URL, buildFullPath, type AppRoute } from "../routes.ts";
 
@@ -31,6 +32,7 @@ export function WelcomeModal({
   onNavigate,
   onSelectExample,
 }: WelcomeModalProps) {
+  const { t } = useTranslation();
   const dialogRef = useRef<HTMLDivElement | null>(null);
   const primaryBtnRef = useRef<HTMLButtonElement | null>(null);
   const onCloseRef = useRef(onClose);
@@ -136,17 +138,17 @@ export function WelcomeModal({
             <div>
               <div className="welcome-title-row">
                 <h2 id="welcome-dialog-title" className="welcome-title">
-                  What is Hexzone?
+                  {t("welcome.title")}
                 </h2>
               </div>
-              <p className="welcome-subtitle">An open, simple grid for naming any place on a globe</p>
+              <p className="welcome-subtitle">{t("welcome.subtitle")}</p>
             </div>
           </div>
 
           <button
             type="button"
             className="welcome-close-btn"
-            aria-label="Close introduction"
+            aria-label={t("welcome.closeAria")}
             onClick={onClose}
           >
             <svg viewBox="0 0 16 16" width="14" height="14" fill="none" aria-hidden="true">
@@ -161,48 +163,42 @@ export function WelcomeModal({
         </div>
 
         <p id="welcome-dialog-description" className="welcome-lead">
-          Hexzone turns any spot on Earth (or any planet) into one short code. Start wide, then add
-          characters to zoom in from a hemisphere down to a doorway. Try{" "}
-          <button
-            type="button"
-            className="welcome-example-chip mono"
-            onClick={() => onSelectExample(EXAMPLE_CODE)}
-          >
-            {EXAMPLE_FORMATTED}
-          </button>
-          .
+          <Trans
+            i18nKey="welcome.lead"
+            values={{ example: EXAMPLE_FORMATTED }}
+            components={{
+              chip: (
+                <button
+                  type="button"
+                  className="welcome-example-chip mono"
+                  onClick={() => onSelectExample(EXAMPLE_CODE)}
+                />
+              ),
+            }}
+          />
         </p>
 
         <div className="welcome-sections">
           <div className="welcome-section">
-            <h3 className="welcome-section-title">Why it exists</h3>
+            <h3 className="welcome-section-title">{t("welcome.whyTitle")}</h3>
+            <p className="welcome-section-text">{t("welcome.whyBody")}</p>
+          </div>
+
+          <div className="welcome-section">
+            <h3 className="welcome-section-title">{t("welcome.compareTitle")}</h3>
             <p className="welcome-section-text">
-              Traditional map grids warp near the poles and date line, while modern global indexes
-              often need heavy libraries or closed word lists. Hexzone pairs even, pole-safe zones
-              with simple open math and short, grouped codes built for everyday use: easy to read,
-              remember, share, and pick a zone at any size.
+              <Trans i18nKey="welcome.compareBody" components={{ strong: <strong /> }} />
             </p>
           </div>
 
           <div className="welcome-section">
-            <h3 className="welcome-section-title">How it compares</h3>
-            <p className="welcome-section-text">
-              Like <strong>HTM</strong> and <strong>QTM</strong>, it divides a sphere into nested
-              triangles, using shorter hex codes. It's lighter to build than{" "}
-              <strong>S2</strong> or <strong>H3</strong>, stays consistent at the poles unlike{" "}
-              <strong>Geohash</strong> or <strong>Plus Codes</strong>, and unlike{" "}
-              <strong>what3words</strong>, it is open, language-free, and zooms smoothly.
-            </p>
-          </div>
-
-          <div className="welcome-section">
-            <h3 className="welcome-section-title">Great for</h3>
-            <ul className="welcome-chips" aria-label="Common use cases">
-              <li className="welcome-chip">Sharing locations</li>
-              <li className="welcome-chip">Spatial indexing &amp; analytics</li>
-              <li className="welcome-chip">Offline &amp; embedded apps</li>
-              <li className="welcome-chip">Mapping &amp; GIS</li>
-              <li className="welcome-chip">Planets &amp; 3D globes</li>
+            <h3 className="welcome-section-title">{t("welcome.greatForTitle")}</h3>
+            <ul className="welcome-chips" aria-label={t("welcome.useCasesAria")}>
+              <li className="welcome-chip">{t("welcome.useCases.sharing")}</li>
+              <li className="welcome-chip">{t("welcome.useCases.analytics")}</li>
+              <li className="welcome-chip">{t("welcome.useCases.offline")}</li>
+              <li className="welcome-chip">{t("welcome.useCases.gis")}</li>
+              <li className="welcome-chip">{t("welcome.useCases.planets")}</li>
             </ul>
           </div>
         </div>
@@ -214,35 +210,33 @@ export function WelcomeModal({
             className="welcome-btn-primary"
             onClick={handlePrimaryClick}
           >
-            {isExplorer ? "Explore the map" : "Open Explorer"}
+            {isExplorer ? t("welcome.exploreMap") : t("welcome.openExplorer")}
           </button>
           <a
             href={docsHref}
             className="welcome-btn-secondary"
             onClick={(ev) => handleDocLinkClick(ev, "/docs")}
           >
-            How it works
+            {t("welcome.howItWorks")}
           </a>
           <a
             href={comparisonsHref}
             className="welcome-btn-secondary"
             onClick={(ev) => handleDocLinkClick(ev, "/docs/comparisons")}
           >
-            Comparisons
+            {t("welcome.comparisons")}
           </a>
         </div>
 
         <div className="welcome-footer">
-          <span className="welcome-tip">
-            Click any triangle, zoom in to subdivide, or search a code or place.
-          </span>
+          <span className="welcome-tip">{t("welcome.tip")}</span>
           <a
             href={GITHUB_REPO_URL}
             target="_blank"
             rel="noopener noreferrer"
             className="welcome-footer-link"
           >
-            Apache-2.0 · GitHub ↗
+            {t("welcome.footerLink")}
           </a>
         </div>
       </div>

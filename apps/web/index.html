@@ -27,6 +27,27 @@
           if (tc) tc.setAttribute("content", bg);
           var cs = document.querySelector('meta[name="color-scheme"]');
           if (cs) cs.setAttribute("content", theme);
+
+          var supported = { en: "ltr", es: "ltr", ar: "rtl" };
+          var pickLocale = function (raw) {
+            if (!raw || typeof raw !== "string") return null;
+            var norm = raw.trim().toLowerCase().replace(/_/g, "-");
+            if (supported[norm]) return norm;
+            var base = norm.split("-")[0];
+            return supported[base] ? base : null;
+          };
+          var savedLocale = pickLocale(localStorage.getItem("hexzone-locale"));
+          var detectedLocale = savedLocale;
+          if (!detectedLocale) {
+            var langs = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language];
+            for (var i = 0; i < langs.length; i++) {
+              detectedLocale = pickLocale(langs[i]);
+              if (detectedLocale) break;
+            }
+          }
+          var finalLocale = detectedLocale || "en";
+          root.lang = finalLocale;
+          root.dir = supported[finalLocale] || "ltr";
         } catch (e) {}
       })();
     </script>

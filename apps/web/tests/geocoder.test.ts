@@ -50,11 +50,12 @@ describe("createNominatimGeocoder", () => {
     });
 
     assert.equal(geocoder.attribution, NOMINATIM_ATTRIBUTION);
-    const results = await geocoder.search("Tokyo Tower");
+    const results = await geocoder.search("Tokyo Tower", { acceptLanguage: "es" });
     assert.equal(results.length, 1);
     assert.equal(results[0].displayName, "Tokyo, Japan");
     assert.match(seenUrl, /format=jsonv2/);
     assert.match(seenUrl, /limit=5/);
+    assert.match(seenUrl, /accept-language=es/);
     assert.match(seenUrl, /q=Tokyo\+Tower|q=Tokyo%20Tower/);
   });
 

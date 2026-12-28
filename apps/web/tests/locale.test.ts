@@ -1,0 +1,151 @@
+import assert from "node:assert/strict";
+import fs from "node:fs";
+import path from "node:path";
+import { describe, it } from "node:test";
+import { fileURLToPath } from "node:url";
+import {
+  DEFAULT_LOCALE,
+  LOCALE_STORAGE_KEY,
+  SUPPORTED_LOCALES,
+  getBrowserLocale,
+  getInitialLocale,
+  getLocaleDir,
+  getStoredLocale,
+  parseLocale,
+  saveLocalePreference,
+} from "../src/locale.ts";
+
+const TESTS_DIR = path.dirname(fileURLToPath(import.meta.url));
+const LOCALES_DIR = path.resolve(TESTS_DIR, "../src/locales");
+
+function flattenKeys(obj: Record<string, unknown>, prefix = ""): string[] {
+  const keys: string[] = [];
+  for (const [k, v] of Object.entries(obj)) {
+    const next = prefix ? `${prefix}.${k}` : k;
+    if (v && typeof v === "object" && !Array.isArray(v)) {
+      keys.push(...flattenKeys(v as Record<string, unknown>, next));
+    } else {
+      keys.push(next);
+    }
+  }
+  return keys;
+}
+
+function getNormalizedKeySet(obj: Record<string, unknown>): Set<string> {
+  const set = new Set<string>();
+  for (const key of flattenKeys(obj)) {
+    set.add(key.replace(/_(zero|one|two|few|many|other)$/, "_<plural>"));
+  }
+  return set;
+}
+
+function getStringValues(obj: Record<string, unknown>): Array<[string, string]> {
+  const out: Array<[string, string]> = [];
+  for (const [k, v] of Object.entries(obj)) {
+    if (typeof v === "string") {
+      out.push([k, v]);
+    } else if (v && typeof v === "object" && !Array.isArray(v)) {
+      for (const [subK, subV] of getStringValues(v as Record<string, unknown>)) {
+        out.push([`${k}.${subK}`, subV]);
+      }
+    }
+  }
+  return out;
+}
+
+describe("locale helpers", () => {
+  it("parses exact and regional BCP 47 tags and rejects unsupported values", () => {
+    assert.equal(parseLocale("en"), "en");
+    assert.equal(parseLocale("en-US"), "en");
+    assert.equal(parseLocale("es_MX"), "es");
+    assert.equal(parseLocale("AR-eg"), "ar");
+    assert.equal(parseLocale("fr"), null);
+    assert.equal(parseLocale(""), null);
+    assert.equal(parseLocale(null), null);
+    assert.equal(parseLocale(undefined), null);
+  });
+
+  it("reports directionality accurately", () => {
+    assert.equal(getLocaleDir("en"), "ltr");
+    assert.equal(getLocaleDir("es"), "ltr");
+    assert.equal(getLocaleDir("ar"), "rtl");
+  });
+
+  it("falls back cleanly when window or navigator is unavailable", () => {
+    assert.equal(DEFAULT_LOCALE, "en");
+    assert.equal(LOCALE_STORAGE_KEY, "hexzone-locale");
+    assert.equal(getBrowserLocale(), "en");
+    assert.equal(getStoredLocale(), null);
+    assert.equal(getInitialLocale(), "en");
+  });
+
+  it("prefers stored locale over browser languages", () => {
+    const store = new Map<string, string>();
+    const prevWindow = (globalThis as { window?: unknown }).window;
+    const prevNavigator = (globalThis as { navigator?: unknown }).navigator;
+
+    (globalThis as { window?: unknown }).window = {
+      localStorage: {
+        getItem: (key: string) => store.get(key) ?? null,
+        setItem: (key: string, val: string) => {
+          store.set(key, val);
+        },
+      },
+    };
+    Object.defineProperty(globalThis, "navigator", {
+      configurable: true,
+      value: { languages: ["fr-FR", "es-ES", "en-US"], language: "fr-FR" },
+    });
+
+    try {
+      assert.equal(getBrowserLocale(), "es");
+      assert.equal(getInitialLocale(), "es");
+
+      saveLocalePreference("ar");
+      assert.equal(getStoredLocale(), "ar");
+      assert.equal(getInitialLocale(), "ar");
+    } finally {
+      if (prevWindow === undefined) {
+        delete (globalThis as { window?: unknown }).window;
+      } else {
+        (globalThis as { window?: unknown }).window = prevWindow;
+      }
+      if (prevNavigator === undefined) {
+        delete (globalThis as { navigator?: unknown }).navigator;
+      } else {
+        Object.defineProperty(globalThis, "navigator", {
+          configurable: true,
+          value: prevNavigator,
+        });
+      }
+    }
+  });
+});
+
+describe("locale bundles", () => {
+  it("keeps key parity with en.json and avoids em dashes and semicolons", () => {
+    const enJson = JSON.parse(
+      fs.readFileSync(path.join(LOCALES_DIR, "en.json"), "utf-8"),
+    ) as Record<string, unknown>;
+    const enKeys = getNormalizedKeySet(enJson);
+
+    for (const locale of SUPPORTED_LOCALES) {
+      const json = JSON.parse(
+        fs.readFileSync(path.join(LOCALES_DIR, `${locale}.json`), "utf-8"),
+      ) as Record<string, unknown>;
+      const keys = getNormalizedKeySet(json);
+
+      for (const expectedKey of enKeys) {
+        assert.ok(keys.has(expectedKey), `${locale}.json is missing key "${expectedKey}"`);
+      }
+      for (const actualKey of keys) {
+        assert.ok(enKeys.has(actualKey), `${locale}.json has extra key "${actualKey}"`);
+      }
+
+      for (const [k, value] of getStringValues(json)) {
+        assert.ok(!value.includes("—"), `${locale}.json key "${k}" contains an em dash`);
+        assert.ok(!value.includes(";"), `${locale}.json key "${k}" contains a semicolon`);
+      }
+    }
+  });
+});

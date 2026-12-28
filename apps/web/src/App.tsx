@@ -1,10 +1,17 @@
 import { Suspense, lazy, useCallback, useEffect, useState } from "react";
+import { useTranslation } from "react-i18next";
 import { SiteHeader } from "./components/SiteHeader.tsx";
 import { WelcomeModal } from "./components/WelcomeModal.tsx";
+import { loadAndSetLanguage } from "./i18n.ts";
+import {
+  DEFAULT_LOCALE,
+  applyLocaleToDocument,
+  saveLocalePreference,
+  type LocaleCode,
+} from "./locale.ts";
 import { MapExplorer } from "./pages/MapExplorer.tsx";
 import {
   buildFullPath,
-  getRouteMeta,
   parseAppRoute,
   type AppRoute,
 } from "./routes.ts";
@@ -30,6 +37,10 @@ const ResourcesPage = lazy(async () => {
 
 const BASE_URL = import.meta.env.BASE_URL ?? "/";
 
+interface AppProps {
+  initialLocale?: LocaleCode;
+}
+
 function getCurrentLocationState(): {
   route: AppRoute;
   hash: string;
@@ -40,10 +51,12 @@ function getCurrentLocationState(): {
   };
 }
 
-export function App() {
+export function App({ initialLocale = DEFAULT_LOCALE }: AppProps) {
+  const { t } = useTranslation();
   const initial = getCurrentLocationState();
   const [route, setRoute] = useState<AppRoute>(initial.route);
   const [theme, setTheme] = useState<ThemeMode>(getInitialTheme);
+  const [locale, setLocale] = useState<LocaleCode>(initialLocale);
   const [hashAnchor, setHashAnchor] = useState<string>(() =>
     initial.route.page !== "explorer" && initial.hash.startsWith("#")
       ? initial.hash.slice(1)
@@ -80,6 +93,10 @@ export function App() {
     applyThemeToDocument(theme);
   }, [theme]);
 
+  useEffect(() => {
+    applyLocaleToDocument(locale);
+  }, [locale]);
+
   // Follow system theme changes when no explicit preference is saved.
   useEffect(() => {
     if (typeof window === "undefined" || typeof window.matchMedia !== "function") {
@@ -100,15 +117,31 @@ export function App() {
     setTheme(nextTheme);
   }, []);
 
-  // Keep <title> and meta description updated per route.
+  const handleLocaleChange = useCallback((nextLocale: LocaleCode) => {
+    saveLocalePreference(nextLocale);
+    setLocale(nextLocale);
+    void loadAndSetLanguage(nextLocale);
+  }, []);
+
+  // Keep <title> and meta description updated per route and locale.
   useEffect(() => {
-    const meta = getRouteMeta(route);
-    document.title = meta.title;
+    let title = t("meta.explorerTitle");
+    let description = t("meta.explorerDescription");
+
+    if (route.page === "docs") {
+      title = `${t(`docs.items.${route.docId}.title`)} | ${t("meta.docsSuffix")}`;
+      description = t(`docs.items.${route.docId}.description`);
+    } else if (route.page === "resources") {
+      title = `${t(`resources.items.${route.section}.title`)} | ${t("meta.resourcesSuffix")}`;
+      description = t(`resources.items.${route.section}.description`);
+    }
+
+    document.title = title;
     const descEl = document.querySelector('meta[name="description"]');
     if (descEl) {
-      descEl.setAttribute("content", meta.description);
+      descEl.setAttribute("content", description);
     }
-  }, [route]);
+  }, [route, locale, t]);
 
   const handleNavigate = useCallback(
     (path: string, hash?: string) => {
@@ -178,7 +211,9 @@ export function App() {
         route={route}
         baseUrl={BASE_URL}
         theme={theme}
+        locale={locale}
         onThemeChange={handleThemeChange}
+        onLocaleChange={handleLocaleChange}
         onNavigate={handleNavigate}
         onOpenAbout={handleOpenAbout}
       />
@@ -186,28 +221,31 @@ export function App() {
       {route.page === "explorer" && (
         <MapExplorer
           theme={theme}
+          locale={locale}
           initialMapHash={savedMapHash}
           onMapHashChange={handleMapHashChange}
         />
       )}
 
       {route.page === "docs" && (
-        <Suspense fallback={<div className="page-loading">Loading documentation…</div>}>
+        <Suspense fallback={<div className="page-loading">{t("common.loadingDocs")}</div>}>
           <DocsPage
             docId={route.docId}
             hashAnchor={hashAnchor}
             baseUrl={BASE_URL}
+            locale={locale}
             onNavigate={handleNavigate}
           />
         </Suspense>
       )}
 
       {route.page === "resources" && (
-        <Suspense fallback={<div className="page-loading">Loading resources…</div>}>
+        <Suspense fallback={<div className="page-loading">{t("common.loadingResources")}</div>}>
           <ResourcesPage
             section={route.section}
             hashAnchor={hashAnchor}
             baseUrl={BASE_URL}
+            locale={locale}
             onNavigate={handleNavigate}
           />
         </Suspense>

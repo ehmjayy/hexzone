@@ -1,8 +1,10 @@
 import { type MouseEvent, useEffect, useMemo } from "react";
+import { useTranslation } from "react-i18next";
 import conceptsMarkdown from "../../../../docs/CONCEPTS.md?raw";
 import specMarkdown from "../../../../SPEC.md?raw";
 import comparisonsMarkdown from "../../../../docs/COMPARISONS.md?raw";
 import requirementsMarkdown from "../../../../REQUIREMENTS.md?raw";
+import { getLocaleDir, type LocaleCode } from "../locale.ts";
 import { parseMarkdown } from "../markdownParser.ts";
 import { MarkdownView } from "../components/MarkdownView.tsx";
 import {
@@ -16,6 +18,7 @@ interface DocsPageProps {
   docId: DocId;
   hashAnchor: string;
   baseUrl: string;
+  locale: LocaleCode;
   onNavigate: (path: string, hash?: string) => void;
 }
 
@@ -26,7 +29,12 @@ const DOC_SOURCES: Record<DocId, string> = {
   requirements: requirementsMarkdown,
 };
 
-export function DocsPage({ docId, hashAnchor, baseUrl, onNavigate }: DocsPageProps) {
+export function DocsPage({ docId, hashAnchor, baseUrl, locale, onNavigate }: DocsPageProps) {
+  const { t } = useTranslation();
+  const isRtl = getLocaleDir(locale) === "rtl";
+  const forwardArrow = isRtl ? "←" : "→";
+  const backArrow = isRtl ? "→" : "←";
+
   const currentIdx = Math.max(
     0,
     DOC_ROUTES.findIndex((doc) => doc.id === docId),
@@ -67,9 +75,9 @@ export function DocsPage({ docId, hashAnchor, baseUrl, onNavigate }: DocsPagePro
   return (
     <main className="page-shell">
       <div className="page-layout">
-        <aside className="page-sidebar" aria-label="Documentation navigation">
+        <aside className="page-sidebar" aria-label={t("docs.navAria")}>
           <div className="sidebar-section">
-            <div className="sidebar-kicker">Documentation</div>
+            <div className="sidebar-kicker">{t("docs.kicker")}</div>
             <nav className="sidebar-nav">
               {DOC_ROUTES.map((doc) => {
                 const active = doc.id === docId;
@@ -81,8 +89,8 @@ export function DocsPage({ docId, hashAnchor, baseUrl, onNavigate }: DocsPagePro
                     aria-current={active ? "page" : undefined}
                     onClick={(ev) => handleNavClick(ev, doc.path)}
                   >
-                    <span className="sidebar-link-title">{doc.shortTitle}</span>
-                    <span className="sidebar-badge mono">{doc.badge}</span>
+                    <span className="sidebar-link-title">{t(`docs.items.${doc.id}.shortTitle`)}</span>
+                    <span className="sidebar-badge mono">{t(`docs.items.${doc.id}.badge`)}</span>
                   </a>
                 );
               })}
@@ -90,16 +98,14 @@ export function DocsPage({ docId, hashAnchor, baseUrl, onNavigate }: DocsPagePro
           </div>
 
           <div className="sidebar-cta-card">
-            <div className="sidebar-cta-title">Interactive Globe</div>
-            <p className="sidebar-cta-text">
-              Explore live octants, sub-triangles, and neighbor edges on the 3D map.
-            </p>
+            <div className="sidebar-cta-title">{t("docs.ctaTitle")}</div>
+            <p className="sidebar-cta-text">{t("docs.ctaBody")}</p>
             <a
               href={buildFullPath("/", baseUrl)}
               className="sidebar-cta-btn"
               onClick={(ev) => handleNavClick(ev, "/")}
             >
-              Open Explorer →
+              {t("docs.ctaButton")} {forwardArrow}
             </a>
           </div>
         </aside>
@@ -107,7 +113,7 @@ export function DocsPage({ docId, hashAnchor, baseUrl, onNavigate }: DocsPagePro
         <article className="page-article">
           <div className="article-meta-bar">
             <div className="article-breadcrumbs">
-              <span className="article-badge mono">{currentDoc.badge}</span>
+              <span className="article-badge mono">{t(`docs.items.${currentDoc.id}.badge`)}</span>
               <span className="article-repo-path mono">{currentDoc.repoPath}</span>
             </div>
             <a
@@ -116,26 +122,36 @@ export function DocsPage({ docId, hashAnchor, baseUrl, onNavigate }: DocsPagePro
               rel="noopener noreferrer"
               className="article-source-link"
             >
-              View source on GitHub ↗
+              {t("docs.viewSource")}
             </a>
           </div>
 
-          <MarkdownView
-            blocks={parsed.blocks}
-            sourceRepoPath={currentDoc.repoPath}
-            baseUrl={baseUrl}
-            onNavigate={onNavigate}
-          />
+          {locale !== "en" && (
+            <div className="doc-locale-notice" role="note">
+              {t("common.englishOnlyNotice")}
+            </div>
+          )}
 
-          <nav className="doc-pager" aria-label="Document pagination">
+          <div lang="en" dir="ltr">
+            <MarkdownView
+              blocks={parsed.blocks}
+              sourceRepoPath={currentDoc.repoPath}
+              baseUrl={baseUrl}
+              onNavigate={onNavigate}
+            />
+          </div>
+
+          <nav className="doc-pager" aria-label={t("docs.pagerAria")}>
             {prevDoc ? (
               <a
                 href={buildFullPath(prevDoc.path, baseUrl)}
                 className="doc-pager-card"
                 onClick={(ev) => handleNavClick(ev, prevDoc.path)}
               >
-                <span className="doc-pager-dir">← Previous</span>
-                <span className="doc-pager-title">{prevDoc.title}</span>
+                <span className="doc-pager-dir">
+                  {backArrow} {t("docs.previous")}
+                </span>
+                <span className="doc-pager-title">{t(`docs.items.${prevDoc.id}.title`)}</span>
               </a>
             ) : (
               <div />
@@ -146,17 +162,19 @@ export function DocsPage({ docId, hashAnchor, baseUrl, onNavigate }: DocsPagePro
                 className="doc-pager-card doc-pager-next"
                 onClick={(ev) => handleNavClick(ev, nextDoc.path)}
               >
-                <span className="doc-pager-dir">Next →</span>
-                <span className="doc-pager-title">{nextDoc.title}</span>
+                <span className="doc-pager-dir">
+                  {t("docs.next")} {forwardArrow}
+                </span>
+                <span className="doc-pager-title">{t(`docs.items.${nextDoc.id}.title`)}</span>
               </a>
             )}
           </nav>
         </article>
 
         {tocItems.length > 0 && (
-          <aside className="page-toc" aria-label="On this page">
-            <div className="toc-title">On this page</div>
-            <ul className="toc-list">
+          <aside className="page-toc" aria-label={t("docs.tocAria")}>
+            <div className="toc-title">{t("docs.tocTitle")}</div>
+            <ul className="toc-list" lang="en" dir="ltr">
               {tocItems.map((entry) => (
                 <li
                   key={entry.id}

@@ -53,58 +53,66 @@ export function zoneEdgeMeters(precision: number): number {
   return Math.sqrt((4 * area) / Math.sqrt(3));
 }
 
-function formatScaled(value: number, unit: string): string {
+function formatScaled(value: number, unit: string, locale = "en-US"): string {
   if (value >= 1000) {
-    return `${Math.round(value).toLocaleString("en-US")} ${unit}`;
-  }
-  if (value >= 100) {
-    return `${value.toFixed(1)} ${unit}`;
+    const formatted = new Intl.NumberFormat(locale, {
+      maximumFractionDigits: 0,
+    }).format(Math.round(value));
+    return `${formatted} ${unit}`;
   }
   if (value >= 10) {
-    return `${value.toFixed(1)} ${unit}`;
+    const formatted = new Intl.NumberFormat(locale, {
+      minimumFractionDigits: 1,
+      maximumFractionDigits: 1,
+    }).format(value);
+    return `${formatted} ${unit}`;
   }
-  return `${value.toFixed(2)} ${unit}`;
+  const formatted = new Intl.NumberFormat(locale, {
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 2,
+  }).format(value);
+  return `${formatted} ${unit}`;
 }
 
 /**
  * Formats an area in square meters into a human-readable string (`km²`, `ha`, `m²`, `cm²`, `mm²`).
  */
-export function formatArea(sqMeters: number): string {
+export function formatArea(sqMeters: number, locale = "en-US"): string {
   if (!Number.isFinite(sqMeters) || sqMeters < 0) {
     throw new RangeError(`sqMeters must be a non-negative finite number, got ${sqMeters}`);
   }
   if (sqMeters >= 1_000_000) {
-    return formatScaled(sqMeters / 1_000_000, "km²");
+    return formatScaled(sqMeters / 1_000_000, "km²", locale);
   }
   if (sqMeters >= 10_000) {
-    return formatScaled(sqMeters / 10_000, "ha");
+    return formatScaled(sqMeters / 10_000, "ha", locale);
   }
   if (sqMeters >= 1) {
-    return formatScaled(sqMeters, "m²");
+    return formatScaled(sqMeters, "m²", locale);
   }
   if (sqMeters >= 1e-4) {
-    return formatScaled(sqMeters * 1e4, "cm²");
+    return formatScaled(sqMeters * 1e4, "cm²", locale);
   }
-  return formatScaled(sqMeters * 1e6, "mm²");
+  return formatScaled(sqMeters * 1e6, "mm²", locale);
 }
 
 /**
  * Formats a length in meters into a human-readable string (`km`, `m`, `cm`, `mm`).
  */
-export function formatLength(meters: number): string {
+export function formatLength(meters: number, locale = "en-US"): string {
   if (!Number.isFinite(meters) || meters < 0) {
     throw new RangeError(`meters must be a non-negative finite number, got ${meters}`);
   }
   if (meters >= 1000) {
-    return formatScaled(meters / 1000, "km");
+    return formatScaled(meters / 1000, "km", locale);
   }
   if (meters >= 1) {
-    return formatScaled(meters, "m");
+    return formatScaled(meters, "m", locale);
   }
   if (meters >= 0.01) {
-    return formatScaled(meters * 100, "cm");
+    return formatScaled(meters * 100, "cm", locale);
   }
-  return formatScaled(meters * 1000, "mm");
+  return formatScaled(meters * 1000, "mm", locale);
 }
 
 /**
@@ -140,7 +148,7 @@ export interface ZoneInfo {
 /**
  * Computes rich display metadata, scale metrics, and hierarchy/neighbor links for a zone.
  */
-export function getZoneInfo(code: string): ZoneInfo {
+export function getZoneInfo(code: string, locale = "en-US"): ZoneInfo {
   const canonical = normalize(code);
   const precision = canonical.length;
   const areaSqMeters = zoneAreaSqMeters(precision);
@@ -154,8 +162,8 @@ export function getZoneInfo(code: string): ZoneInfo {
     centroid: toLatLon(canonical),
     areaSqMeters,
     edgeMeters,
-    areaLabel: formatArea(areaSqMeters),
-    edgeLabel: formatLength(edgeMeters),
+    areaLabel: formatArea(areaSqMeters, locale),
+    edgeLabel: formatLength(edgeMeters, locale),
     parent: parent(canonical),
     children: children(canonical),
     edgeNeighbors: edgeNeighbors(canonical),

@@ -81,6 +81,11 @@ describe("formatArea and formatLength", () => {
     assert.equal(formatLength(0.0113), "1.13 cm");
     assert.equal(formatLength(0.00283), "2.83 mm");
   });
+
+  it("formats numbers using the provided locale", () => {
+    assert.equal(formatArea(3.62, "es"), "3,62 m²");
+    assert.equal(formatLength(10_008e3, "es"), "10.008 km");
+  });
 });
 
 describe("toIntHex and getZoneInfo", () => {

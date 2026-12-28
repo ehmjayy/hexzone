@@ -1,4 +1,9 @@
-import type { RasterSourceSpecification, SkySpecification, StyleSpecification } from "maplibre-gl";
+import type {
+  Map as MapLibreMap,
+  RasterSourceSpecification,
+  SkySpecification,
+  StyleSpecification,
+} from "maplibre-gl";
 import type { ThemeMode } from "./theme.ts";
 
 export type BasemapMode = "map" | "satellite";
@@ -8,6 +13,41 @@ export const OPENFREEMAP_LIGHT_STYLE = "https://tiles.openfreemap.org/styles/pos
 
 export function getOpenFreeMapStyle(theme: ThemeMode): string {
   return theme === "light" ? OPENFREEMAP_LIGHT_STYLE : OPENFREEMAP_DARK_STYLE;
+}
+
+/**
+ * Updates OpenFreeMap/OpenMapTiles symbol layers to prefer localized place names
+ * (`name:<lang>`) while keeping graceful fallback to Latin and default names.
+ */
+export function applyBasemapLanguage(map: MapLibreMap, locale: string): void {
+  const style = map.getStyle();
+  if (!style?.layers) return;
+
+  const baseLang = locale.trim().toLowerCase().split("-")[0] || "en";
+  const textField: unknown =
+    baseLang === "en"
+      ? ["coalesce", ["get", "name:en"], ["get", "name:latin"], ["get", "name"]]
+      : ["coalesce", ["get", `name:${baseLang}`], ["get", "name"], ["get", "name:latin"]];
+
+  for (const layer of style.layers) {
+    if (layer.type !== "symbol") continue;
+    if (layer.id.startsWith("hexzone-")) continue;
+
+    const layout = layer.layout as Record<string, unknown> | undefined;
+    const rawField = layout?.["text-field"];
+    if (!rawField) continue;
+
+    const serialized = JSON.stringify(rawField);
+    if (!serialized.includes("name")) continue;
+    // Skip layers that intentionally format shields/refs without place names
+    if (!serialized.includes('"name') && !serialized.includes("{name")) continue;
+
+    try {
+      map.setLayoutProperty(layer.id, "text-field", textField);
+    } catch {
+      // Ignore individual layer errors if a custom style uses incompatible expressions.
+    }
+  }
 }
 
 export const OPENFREEMAP_FONT_STACK = ["Noto Sans Regular"];

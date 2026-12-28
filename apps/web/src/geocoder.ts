@@ -23,6 +23,7 @@ export interface GeocodeOptions {
   signal?: AbortSignal;
   limit?: number;
   timeoutMs?: number;
+  acceptLanguage?: string;
 }
 
 export interface Geocoder {
@@ -133,6 +134,10 @@ export function createNominatimGeocoder(
         limit: String(limit),
         q: trimmed,
       });
+      const lang = options.acceptLanguage?.trim();
+      if (lang) {
+        params.set("accept-language", lang);
+      }
       const url = `${endpoint}?${params.toString()}`;
 
       const controller = new AbortController();

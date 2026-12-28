@@ -219,35 +219,45 @@ describe("parseSearchInput", () => {
   it("returns error for out-of-range or conflicting coordinates", () => {
     const highLat = parseSearchInput("91, 10");
     assert.equal(highLat.kind, "error");
+    assert.equal(highLat.errorCode, "lat-out-of-range");
+    assert.deepEqual(highLat.errorParams, { lat: 91 });
     assert.match(highLat.message, /latitude/i);
 
     const lowLat = parseSearchInput("-90.1, 0");
     assert.equal(lowLat.kind, "error");
+    assert.equal(lowLat.errorCode, "lat-out-of-range");
     assert.match(lowLat.message, /latitude/i);
 
     const highLon = parseSearchInput("37.7, 181");
     assert.equal(highLon.kind, "error");
+    assert.equal(highLon.errorCode, "lon-out-of-range");
     assert.match(highLon.message, /longitude/i);
 
     const bothBad = parseSearchInput("95, -200");
     assert.equal(bothBad.kind, "error");
+    assert.equal(bothBad.errorCode, "lat-and-lon-out-of-range");
     assert.match(bothBad.message, /latitude/i);
     assert.match(bothBad.message, /longitude/i);
 
     const cardinalBad = parseSearchInput("91° N, 10° E");
     assert.equal(cardinalBad.kind, "error");
+    assert.equal(cardinalBad.errorCode, "lat-out-of-range");
 
     const spaceBad = parseSearchInput("95 20");
     assert.equal(spaceBad.kind, "error");
+    assert.equal(spaceBad.errorCode, "lat-out-of-range");
 
     const dupLat = parseSearchInput("37N 12S");
     assert.equal(dupLat.kind, "error");
+    assert.equal(dupLat.errorCode, "duplicate-lat-cardinal");
 
     const dupLon = parseSearchInput("10E 20W");
     assert.equal(dupLon.kind, "error");
+    assert.equal(dupLon.errorCode, "duplicate-lon-cardinal");
 
     const signAndCardinal = parseSearchInput("-37° S, 122° W");
     assert.equal(signAndCardinal.kind, "error");
+    assert.equal(signAndCardinal.errorCode, "sign-and-cardinal-negative");
   });
 
   it("falls back to address queries for place names and invalid hex strings", () => {

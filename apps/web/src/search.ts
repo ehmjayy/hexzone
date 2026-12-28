@@ -11,11 +11,30 @@
 
 import { format, isValid, normalize, toUri } from "hexzone";
 
+export type SearchErrorCode =
+  | "ambiguous-direction"
+  | "sign-and-cardinal-negative"
+  | "sign-and-cardinal-positive"
+  | "invalid-number"
+  | "lat-and-lon-out-of-range"
+  | "lat-out-of-range"
+  | "lon-out-of-range"
+  | "duplicate-lat-cardinal"
+  | "duplicate-lon-cardinal";
+
+export interface SearchErrorParams {
+  token?: string;
+  cardinal?: string;
+  digits?: string;
+  lat?: number;
+  lon?: number;
+}
+
 export type SearchParseResult =
   | { kind: "empty" }
   | { kind: "hexzone"; canonical: string; formatted: string; uri: string; explicitUri: boolean; raw: string }
   | { kind: "latlon"; lat: number; lon: number; raw: string }
-  | { kind: "error"; message: string; raw: string }
+  | { kind: "error"; message: string; errorCode: SearchErrorCode; errorParams?: SearchErrorParams; raw: string }
   | { kind: "address"; query: string };
 
 const EXPLICIT_PREFIX_RE = /^(?:hexzone:|[\u0394\u2206\u25b2\u25b3\u25b4\u25b5\u25b6\u25b7\u25bc\u25bd\u25be\u25bf\u25c0\u25c1\u25ec\u27c1])/i;
@@ -31,7 +50,13 @@ interface ParsedCoordToken {
 const COORD_TOKEN_RE =
   /^([NSEW])?\s*([+-])?(\d+(?:\.\d+)?|\.\d+)\s*([°º])?\s*([NSEW])?$/i;
 
-function parseCoordToken(rawToken: string): ParsedCoordToken | { error: string } | null {
+interface TokenParseError {
+  error: string;
+  errorCode: SearchErrorCode;
+  errorParams?: SearchErrorParams;
+}
+
+function parseCoordToken(rawToken: string): ParsedCoordToken | TokenParseError | null {
   const token = rawToken.trim();
   if (!token) return null;
 
@@ -45,20 +70,36 @@ function parseCoordToken(rawToken: string): ParsedCoordToken | { error: string }
   const suffixCardinal = match[5]?.toUpperCase() as "N" | "S" | "E" | "W" | undefined;
 
   if (prefixCardinal && suffixCardinal) {
-    return { error: `Ambiguous direction in "${token}".` };
+    return {
+      error: `Ambiguous direction in "${token}".`,
+      errorCode: "ambiguous-direction",
+      errorParams: { token },
+    };
   }
 
   const cardinal = prefixCardinal ?? suffixCardinal ?? null;
   if (cardinal && sign === "-") {
-    return { error: `Do not combine a negative sign with cardinal direction "${cardinal}".` };
+    return {
+      error: `Do not combine a negative sign with cardinal direction "${cardinal}".`,
+      errorCode: "sign-and-cardinal-negative",
+      errorParams: { cardinal },
+    };
   }
   if (cardinal && sign === "+") {
-    return { error: `Do not combine "+" with cardinal direction "${cardinal}".` };
+    return {
+      error: `Do not combine "+" with cardinal direction "${cardinal}".`,
+      errorCode: "sign-and-cardinal-positive",
+      errorParams: { cardinal },
+    };
   }
 
   const mag = Number(digits);
   if (!Number.isFinite(mag)) {
-    return { error: `Invalid coordinate number "${digits}".` };
+    return {
+      error: `Invalid coordinate number "${digits}".`,
+      errorCode: "invalid-number",
+      errorParams: { digits },
+    };
   }
 
   let value = sign === "-" ? -mag : mag;
@@ -142,6 +183,8 @@ function validateLatLon(
     return {
       kind: "error",
       message: `Latitude (${lat}) must be in [-90, 90] and longitude (${lon}) must be in [-180, 180].`,
+      errorCode: "lat-and-lon-out-of-range",
+      errorParams: { lat, lon },
       raw,
     };
   }
@@ -149,6 +192,8 @@ function validateLatLon(
     return {
       kind: "error",
       message: `Latitude (${lat}) is out of range. Expected a value between -90 and 90.`,
+      errorCode: "lat-out-of-range",
+      errorParams: { lat },
       raw,
     };
   }
@@ -156,6 +201,8 @@ function validateLatLon(
     return {
       kind: "error",
       message: `Longitude (${lon}) is out of range. Expected a value between -180 and 180.`,
+      errorCode: "lon-out-of-range",
+      errorParams: { lon },
       raw,
     };
   }
@@ -174,10 +221,22 @@ function parseLatLon(
   if (!a || !b) return null;
 
   if ("error" in a) {
-    return { kind: "error", message: a.error, raw };
+    return {
+      kind: "error",
+      message: a.error,
+      errorCode: a.errorCode,
+      errorParams: a.errorParams,
+      raw,
+    };
   }
   if ("error" in b) {
-    return { kind: "error", message: b.error, raw };
+    return {
+      kind: "error",
+      message: b.error,
+      errorCode: b.errorCode,
+      errorParams: b.errorParams,
+      raw,
+    };
   }
 
   const hasExplicitMarker =
@@ -202,6 +261,7 @@ function parseLatLon(
       return {
         kind: "error",
         message: "Both coordinates specify latitude (N/S). Expected one latitude and one longitude.",
+        errorCode: "duplicate-lat-cardinal",
         raw,
       };
     }
@@ -209,6 +269,7 @@ function parseLatLon(
       return {
         kind: "error",
         message: "Both coordinates specify longitude (E/W). Expected one latitude and one longitude.",
+        errorCode: "duplicate-lon-cardinal",
         raw,
       };
     }
