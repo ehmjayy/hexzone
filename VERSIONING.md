@@ -11,6 +11,7 @@ Hexzone versions the **specification** and each **implementation** independently
 | Python SDK (`hexzone`) | `implementations/python` | `python-vX.Y.Z` | `pyproject.toml` | `hexzone-<ver>.whl` + `hexzone-<ver>.tar.gz` |
 | Rust SDK (`hexzone`) | `implementations/rust` | `rust-vX.Y.Z` | `Cargo.toml` | `hexzone-<ver>.crate` |
 | Go SDK (`hexzone`) | `implementations/go` | `implementations/go/vX.Y.Z` | `.release-please-manifest.json` + `hexzone.go` | Git submodule tag + `hexzone-go-<ver>.tar.gz` |
+| Kotlin SDK (`hexzone-kotlin`) | `implementations/kotlin` | `kotlin-vX.Y.Z` | `version.txt` + `build.gradle.kts` | `hexzone-kotlin-<ver>.jar` + `-sources.jar` (GitHub Releases initially, Maven Central later) |
 | Docs & Explorer Website | `apps/web` | `web-vX.Y.Z` | `apps/web/package.json` | Beta (`beta.hexzone.org` on `main`) & Prod (`hexzone.org` via GitHub Pages on `release-please` merges) |
 
 *Note:* Go module resolution requires subdirectory modules to use `<path>/vX.Y.Z` tags, so `implementations/go` sets `"tag-separator": "/"` in `release-please-config.json` while the other components keep `<component>-vX.Y.Z`.
@@ -40,8 +41,8 @@ Keep these three concepts separate:
 
 ### Stable (`main` via `release-please`)
 1. PRs use Conventional Commit titles (enforced by CI) and squash-merge into `main`.
-2. `release-please` opens/updates an independent Release PR per modified component (`spec`, `ts`, `python`, `rust`, `go`).
-3. Merging a Release PR creates the component tag (`spec-vX.Y.Z`, `ts-vX.Y.Z`, `python-vX.Y.Z`, `rust-vX.Y.Z`, `implementations/go/vX.Y.Z`), builds artifacts, generates `SHA256SUMS.txt`, and publishes an **immutable GitHub Release**.
+2. `release-please` opens/updates an independent Release PR per modified component (`spec`, `ts`, `python`, `rust`, `go`, `kotlin`).
+3. Merging a Release PR creates the component tag (`spec-vX.Y.Z`, `ts-vX.Y.Z`, `python-vX.Y.Z`, `rust-vX.Y.Z`, `implementations/go/vX.Y.Z`, `kotlin-vX.Y.Z`), builds artifacts, generates `SHA256SUMS.txt`, and publishes an **immutable GitHub Release**.
 
 ### Release Candidates (`rc/*` or `release/*` branch via `release-please`)
 1. Create a short-lived branch (e.g., `rc/spec-1.0` or `release/v0.2`) from `main`.
@@ -63,5 +64,6 @@ Keep these three concepts separate:
 | `implementations/python/` | `python` |
 | `implementations/rust/` | `rust` |
 | `implementations/go/` | `go` (`implementations/go/vX.Y.Z`) |
+| `implementations/kotlin/` | `kotlin` |
 | `apps/web/` | `web` |
 | `docs/`, `apps/edge/`, `.github/`, `README.md`, `LICENSE`, `VERSIONING.md` | None (unless explicitly scoped/changed in a component) |

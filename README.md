@@ -24,6 +24,7 @@ hexzone/
 │   └── web/                # Interactive globe/map explorer, docs, and resources site
 └── implementations/
     ├── go/                 # Zero-dependency Go implementation (stdlib only)
+    ├── kotlin/             # Zero-dependency Kotlin (JVM) SDK with Java interop
     ├── python/             # Zero-dependency Python 3.10+ reference implementation
     ├── rust/               # Zero-dependency Rust implementation
     └── ts/                 # Zero-dependency, browser-safe TypeScript SDK
@@ -39,6 +40,7 @@ hexzone/
 | [TypeScript (`hexzone`)](implementations/ts/README.md) | `0.1.0` | `0.1.0` | Active (browser-safe, Node & bundler ready) |
 | [Rust (`hexzone`)](implementations/rust/README.md) | `0.1.0` | `0.1.2` | Active (zero-dependency, iterative `neighbor()`, `u64` packing) |
 | [Go (`hexzone`)](implementations/go/README.md) | `0.1.0` | `0.1.2` | Active (stdlib only, iterative neighbor traversal) |
+| [Kotlin (`hexzone-kotlin`)](implementations/kotlin/README.md) | `0.1.2` | `0.1.2` | Active (JVM 17+, Gradle, Java interop) |
 
 - All 11 v1 design decisions are resolved in [REQUIREMENTS.md](REQUIREMENTS.md) and codified in [SPEC.md](SPEC.md).
 - Canonical language-agnostic test vectors live in [test-vectors/](test-vectors/README.md).

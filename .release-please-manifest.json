@@ -4,5 +4,6 @@
   "implementations/python": "0.1.2",
   "implementations/rust": "0.1.0",
   "implementations/go": "0.1.0",
+  "implementations/kotlin": "0.1.2",
   "apps/web": "0.1.2"
 }
