@@ -82,6 +82,18 @@ jobs:
       - name: Dry-run npm package archive
         run: just ts::pack-dry
 
+  rust:
+    name: Rust SDK
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: extractions/setup-just@v2
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: rustfmt, clippy
+      - name: Check formatting, lints, tests, docs, and packaging
+        run: just rust::check
+
   spec-vectors:
     name: Canonical Test Vectors
     runs-on: ubuntu-latest

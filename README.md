@@ -24,6 +24,7 @@ hexzone/
 │   └── web/                # Interactive globe/map explorer, docs, and resources site
 └── implementations/
     ├── python/             # Zero-dependency Python 3.10+ reference implementation
+    ├── rust/               # Zero-dependency Rust implementation
     └── ts/                 # Zero-dependency, browser-safe TypeScript SDK
 ```
 
@@ -35,6 +36,7 @@ hexzone/
 | --- | --- | --- | --- |
 | [Python (`hexzone`)](implementations/python/README.md) | `0.1.0` | `0.1.0` | Reference (39/39 `unittest` tests) |
 | [TypeScript (`hexzone`)](implementations/ts/README.md) | `0.1.0` | `0.1.0` | Active (browser-safe, Node & bundler ready) |
+| [Rust (`hexzone`)](implementations/rust/README.md) | `0.1.0` | `0.1.2` | Active (zero-dependency, iterative `neighbor()`, `u64` packing) |
 
 - All 11 v1 design decisions are resolved in [REQUIREMENTS.md](REQUIREMENTS.md) and codified in [SPEC.md](SPEC.md).
 - Canonical language-agnostic test vectors live in [test-vectors/](test-vectors/README.md).
@@ -75,11 +77,12 @@ assert hexzone.from_int(zone_id) == code
 
 ## Verification & Commands (`justfile`)
 
-All frequently used development, testing, build, CI/CD, and maintenance commands MUST go through `just`. Domain-specific recipes live in per-domain `justfile`s (`implementations/python/justfile`, `implementations/ts/justfile`, `test-vectors/justfile`, `apps/web/justfile`, `apps/edge/justfile`) and are imported by the thin root [`justfile`](justfile) via `mod`. Run `just` (or `just --list --list-submodules`) to see every module and recipe.
+All frequently used development, testing, build, CI/CD, and maintenance commands MUST go through `just`. Domain-specific recipes live in per-domain `justfile`s (`implementations/python/justfile`, `implementations/rust/justfile`, `implementations/ts/justfile`, `test-vectors/justfile`, `apps/web/justfile`, `apps/edge/justfile`) and are imported by the thin root [`justfile`](justfile) via `mod`. Run `just` (or `just --list --list-submodules`) to see every module and recipe.
 
 ```sh
 just check                 # Run all tests, typechecks, and canonical vector verification
 just python::test          # Python reference suite (39/39 unittest tests)
+just rust::check           # Format, Clippy, test, doc, and package checks for the Rust SDK
 just ts::build ts::test    # Build and test the TypeScript SDK
 just vectors::verify       # Cross-language verification (3672/3672 checks on Node.js)
 just web::dev              # Start the interactive explorer dev server

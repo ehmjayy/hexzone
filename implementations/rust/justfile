@@ -1,0 +1,46 @@
+# Hexzone Rust SDK task runner
+# Run `just` or `just --list` to inspect available recipes.
+
+set shell := ["sh", "-cu"]
+
+# List available recipes
+default:
+    @just --list
+
+# Check Rust formatting without modifying files
+fmt-check:
+    cargo fmt --check
+
+# Run Clippy lints across all Rust targets
+clippy:
+    cargo clippy --all-targets -- -D warnings
+
+# Run Rust unit, property, and canonical vector tests
+test:
+    cargo test
+
+# Build the Rust SDK crate
+build:
+    cargo build
+
+# Build Rust API docs with warnings denied
+doc:
+    RUSTDOCFLAGS="-D warnings" cargo doc --no-deps
+
+# Verify Rust crate packaging contents without compiling the tarball
+pack-dry *flags:
+    cargo package --no-verify --list {{flags}}
+
+# Run formatting, Clippy, tests, docs, and packaging checks for the Rust SDK
+check: fmt-check clippy test doc pack-dry
+
+# Test and package the Rust SDK crate into outdir
+artifacts outdir='dist': test
+    set -eu; \
+    mkdir -p "{{outdir}}"; \
+    cargo package; \
+    cp target/package/hexzone-*.crate "{{outdir}}/"
+
+# Remove Rust build and packaging outputs
+clean:
+    rm -rf target dist
