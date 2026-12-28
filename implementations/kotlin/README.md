@@ -8,17 +8,21 @@ Zero-dependency Kotlin (JVM) implementation of the [Hexzone v0.1.2 specification
 
 ## Quick Start
 
-From `implementations/kotlin/`:
+Use [`implementations/kotlin/justfile`](justfile) standalone or via the root [`justfile`](../../justfile) module:
 
-```powershell
-# Windows
-.\gradlew.bat check
+```sh
+# From repo root
+just kotlin::check   # Compile, build JARs, and run all tests
+just kotlin::test    # Run JUnit 5 tests (vectors, interop, deep traversal)
+just kotlin::build   # Assemble JAR and sources JAR
 
-# Linux / macOS
-./gradlew check
+# Standalone from implementations/kotlin/
+cd implementations/kotlin && just test
 ```
 
-Build outputs are placed under `build/libs/` (`hexzone-kotlin-<version>.jar` and `-sources.jar`).
+If invoking Gradle directly inside `implementations/kotlin/`, use `.\gradlew.bat check` on Windows or `./gradlew check` on Linux / macOS.
+
+Build outputs are placed under `build/libs/` (`hexzone-kotlin-<version>.jar` and `-sources.jar`). Run `just kotlin::artifacts` (or `just artifacts` inside `implementations/kotlin/`) to copy them into `dist/`.
 
 ## Kotlin Usage
 
