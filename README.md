@@ -50,7 +50,8 @@ import hexzone
 
 code = hexzone.from_lat_lon(37.7749, -122.4194, 12)
 lat, lon = hexzone.to_lat_lon(code)
-pretty = hexzone.format(code)            # 5-5-2 grouping, then -4 chunks
+pretty = hexzone.format(code)            # △ + 5-5-2 grouping, then -4 chunks
+uri = hexzone.to_uri(code)               # hexzone:<canonical>
 
 # 3D unit-sphere Cartesian API
 x, y, z = hexzone.to_xyz(code)

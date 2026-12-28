@@ -26,13 +26,15 @@ import {
   parent,
   toInt,
   toLatLon,
+  toUri,
   toXyz,
   vertexNeighbors,
 } from "hexzone";
 
 const code = fromLatLon(37.7749, -122.4194, 12); // alias: encode
 const [lat, lon] = toLatLon(code);               // alias: decode
-const pretty = format(code);                     // 5-5-2 grouping, then -4 chunks
+const pretty = format(code);                     // △ + 5-5-2 grouping, then -4 chunks
+const uri = toUri(code);                         // hexzone:<canonical>
 
 // 3D unit-sphere Cartesian API
 const xyz = toXyz(code);
@@ -64,13 +66,13 @@ const back: string = fromInt(zoneId);
 - **Coordinate conversions:** `fromLatLon` (`encode`), `toLatLon` (`decode`), `fromXyz`, `toXyz`
 - **Geometry & rendering:** `bounds`, `boundsXyz`, `boundary(code, segmentsPerEdge = 1)`, `boundaryXyz(code, segmentsPerEdge = 1)`
 - **Hierarchy & adjacency:** `parent`, `children`, `edgeNeighbors`, `vertexNeighbors`, `allNeighbors`
-- **Code utilities & FR-12:** `normalize`, `isValid`, `format`, `toInt`, `fromInt`
+- **Code utilities & FR-12:** `normalize`, `isValid`, `format`, `toUri`, `toInt`, `fromInt`
 
 ## Validation & Error Conventions
 
 - **`TypeError`** is thrown for wrong input types (e.g., non-string `code`, non-number coordinates, non-integer or boolean `precision` / `segmentsPerEdge`, non-`bigint` input to `fromInt`).
 - **`RangeError`** is thrown for out-of-range or invalid values (e.g., `NaN`/`±Infinity`, `lat ∉ [-90, 90]`, `lon ∉ [-180, 180]`, zero vector `(0, 0, 0)`, `precision < 1`, `segmentsPerEdge < 1`, malformed codes, `toInt` with `len > 16`, or `fromInt` with `<= 0n`, `> (1n << 64n) - 1n`, or leading nibble `9..f`).
-- Every code-accepting function calls `normalize(code)` first: strips ASCII `"-"` and `" "` anywhere, validates ASCII `/^[1-8][0-9a-fA-F]*$/` **before** lowercasing (rejecting Unicode lookalikes, tabs, newlines, `0x`, `_`, etc.).
+- Every code-accepting function calls `normalize(code)` first: optionally strips a single leading ASCII `hexzone:` URI scheme prefix (case-insensitive) or a single leading Unicode triangle symbol from the `SPEC.md` §3 set (optionally preceded by ASCII spaces), strips ASCII `"-"` and `" "` anywhere in the remainder, validates ASCII `/^[1-8][0-9a-fA-F]*$/` **before** lowercasing (rejecting Unicode lookalikes, tabs, newlines, `0x`, `_`, `^`, `|>`, etc.).
 - Output components add `+ 0` where needed so `-0` is never emitted.
 
 ## `BigInt` & FR-12 Notes

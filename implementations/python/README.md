@@ -11,7 +11,8 @@ import hexzone
 
 code = hexzone.from_lat_lon(37.7749, -122.4194, 12)
 lat, lon = hexzone.to_lat_lon(code)
-pretty = hexzone.format(code)            # 5-5-2 grouping, then -4 chunks
+pretty = hexzone.format(code)            # △ + 5-5-2 grouping, then -4 chunks
+uri = hexzone.to_uri(code)               # hexzone:<canonical>
 
 # 3D unit-sphere Cartesian API
 x, y, z = hexzone.to_xyz(code)
@@ -38,7 +39,7 @@ assert hexzone.from_int(zone_id) == code
 - **Coordinate conversions:** `from_lat_lon` (`encode`), `to_lat_lon` (`decode`), `from_xyz`, `to_xyz`
 - **Geometry & rendering:** `bounds`, `bounds_xyz`, `boundary`, `boundary_xyz`
 - **Hierarchy & adjacency:** `parent`, `children`, `edge_neighbors`, `vertex_neighbors`, `all_neighbors`
-- **Code utilities & FR-12:** `normalize`, `is_valid`, `format`, `to_int`, `from_int`
+- **Code utilities & FR-12:** `normalize`, `is_valid`, `format`, `to_uri`, `to_int`, `from_int`
 
 ## Precision Notes
 
