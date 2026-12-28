@@ -1,6 +1,6 @@
 {
   "name": "hexzone",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Zero-dependency, browser-safe TypeScript implementation of the Hexzone v0.1.0 spherical zoning specification.",
   "private": true,
   "type": "module",

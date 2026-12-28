@@ -1,5 +1,18 @@
 # Changelog
 
+## [0.1.2](https://github.com/ehmjayy/hexzone/compare/ts-v0.1.1...ts-v0.1.2) (2026-12-28)
+
+
+### Features
+
+* add triangle display prefix and 3 copy code options ([d66bc29](https://github.com/ehmjayy/hexzone/commit/d66bc2929dfc0caaf2c4f7a27d494dfe9e59a180))
+* remove space after triangle display prefix ([1207a1f](https://github.com/ehmjayy/hexzone/commit/1207a1f6e3832baecd50e5dce4b22bf107c63aa1))
+
+
+### Documentation
+
+* sync triangle display prefix and URI helpers across docs ([e08797d](https://github.com/ehmjayy/hexzone/commit/e08797d256dd61fbe4f5d9f4ff65226ca3bb3c79))
+
 ## [0.1.1](https://github.com/ehmjayy/hexzone/compare/ts-v0.1.0...ts-v0.1.1) (2026-12-28)
 
 
