@@ -134,18 +134,18 @@ Note the boundary caveat: just like any hierarchical grid (including Geohash and
 
 ## 5. Display Grouping (`5-5-2`)
 
-The canonical stored code is an unformatted lowercase string matching `^[1-8][0-9a-f]*$` (e.g., `1a4c9e2b70f3`), which keeps sorting, storage, and prefix matching simple. For human display and sharing, **`△` + `5-5-2`** grouping aligns cleanly with everyday scales (with `-4` chunks beyond 12 characters, e.g., `△ 1a4c9-e2b70-f3-84d2` at `p = 16`):
+The canonical stored code is an unformatted lowercase string matching `^[1-8][0-9a-f]*$` (e.g., `1a4c9e2b70f3`), which keeps sorting, storage, and prefix matching simple. For human display and sharing, **`△` + `5-5-2`** grouping aligns cleanly with everyday scales (with `-4` chunks beyond 12 characters, e.g., `△1a4c9-e2b70-f3-84d2` at `p = 16`):
 
 ```text
-△ 1a4c9 - e2b70 - f3
-    │       │     └── 12 chars (~3.6 m², ~2.9 m edge): door / room / vehicle
-    │       └──────── 10 chars (~928 m², ~46 m edge):  building / lot
-    └────────────────  5 chars (~973 km², ~47 km edge): metro / large city
+△1a4c9 - e2b70 - f3
+   │       │     └── 12 chars (~3.6 m², ~2.9 m edge): door / room / vehicle
+   │       └──────── 10 chars (~928 m², ~46 m edge):  building / lot
+   └────────────────  5 chars (~973 km², ~47 km edge): metro / large city
 ```
 
-- **Partial codes stay natural:** `△ 1a4c9` (metro), `△ 1a4c9-e2b` (neighborhood/block), `△ 1a4c9-e2b70` (building), `△ 1a4c9-e2b70-f3` (door/vehicle).
-- **House note:** A ~58 m² house zone is **11 chars** (`△ 1a4c9-e2b70-f`), sitting inside the final 2-char group, while 12 chars narrows to a room, front door, or parking spot.
-- **Alternative uniform style (`4-4-4`):** `△ 1a4c-9e2b-70f3` gives even visual rhythm and 16-bit alignment, though its intermediate breaks (region / several blocks) are less practical for everyday sharing.
-- **Human display prefix (`△`):** `format()` emits the canonical Unicode triangle symbol `△` (`U+25B3`) followed by a space and `5-5-2` grouping (e.g., `△ 1a4c9-e2b70-f3`). Decoders also accept other common Unicode triangle glyphs (such as `Δ`, `∆`, `▲`, `▽`, `▼`, `◁`, `▷`) on input, while rejecting non-triangle ASCII approximations like `^`, `<`, `>`, or `|>`.
+- **Partial codes stay natural:** `△1a4c9` (metro), `△1a4c9-e2b` (neighborhood/block), `△1a4c9-e2b70` (building), `△1a4c9-e2b70-f3` (door/vehicle).
+- **House note:** A ~58 m² house zone is **11 chars** (`△1a4c9-e2b70-f`), sitting inside the final 2-char group, while 12 chars narrows to a room, front door, or parking spot.
+- **Alternative uniform style (`4-4-4`):** `△1a4c-9e2b-70f3` gives even visual rhythm and 16-bit alignment, though its intermediate breaks (region / several blocks) are less practical for everyday sharing.
+- **Human display prefix (`△`):** `format()` emits the canonical Unicode triangle symbol `△` (`U+25B3`) directly before `5-5-2` grouping with no space (e.g., `△1a4c9-e2b70-f3`). Decoders also accept other common Unicode triangle glyphs (such as `Δ`, `∆`, `▲`, `▽`, `▼`, `◁`, `▷`) and optional spaces on input, while rejecting non-triangle ASCII approximations like `^`, `<`, `>`, or `|>`.
 - **URI prefix (`hexzone:`):** For sharing, deep links, and unambiguous parsing in free text, prepend the `hexzone:` URI scheme (e.g., `hexzone:1a4c9e2b70f3` canonical, or `hexzone:1a4c9-e2b70-f3` accepted on input). No `//` authority is used, mirroring `geo:` URIs (RFC 5870).
-- **Decoding:** Decoders optionally strip a single leading ASCII `hexzone:` scheme prefix (case-insensitive) or a single leading Unicode triangle symbol from [SPEC.md §3](../SPEC.md#3-encoding-format) (optionally preceded by ASCII spaces), strip ASCII hyphens (`-`) and ASCII spaces (`' '`) anywhere in the remainder, validate strictly against ASCII `^[1-8][0-9a-fA-F]*$`, and lowercase (rejecting `0x`, `_`, `hexzone://`, `^`, `|>`, and other characters). Encoders emit the unformatted canonical string by default, with optional helpers for `△ 5-5-2` display formatting and `hexzone:<canonical>` URIs.
+- **Decoding:** Decoders optionally strip a single leading ASCII `hexzone:` scheme prefix (case-insensitive) or a single leading Unicode triangle symbol from [SPEC.md §3](../SPEC.md#3-encoding-format) (optionally preceded by ASCII spaces), strip ASCII hyphens (`-`) and ASCII spaces (`' '`) anywhere in the remainder, validate strictly against ASCII `^[1-8][0-9a-fA-F]*$`, and lowercase (rejecting `0x`, `_`, `hexzone://`, `^`, `|>`, and other characters). Encoders emit the unformatted canonical string by default, with optional helpers for `△5-5-2` display formatting and `hexzone:<canonical>` URIs.

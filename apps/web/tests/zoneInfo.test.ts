@@ -104,7 +104,7 @@ describe("toIntHex and getZoneInfo", () => {
 
     const deep = getZoneInfo("2A5C9-E2");
     assert.equal(deep.canonical, "2a5c9e2");
-    assert.equal(deep.formatted, "\u25b3 2a5c9-e2");
+    assert.equal(deep.formatted, "\u25b32a5c9-e2");
     assert.equal(deep.uri, "hexzone:2a5c9e2");
     assert.equal(deep.precision, 7);
     assert.equal(deep.parent, "2a5c9e");

@@ -64,9 +64,14 @@
       "description": "ASCII-space-padded hexzone: URI"
     },
     {
-      "input": "\u25b3 1a4c9-e2b70-f3",
+      "input": "\u25b31a4c9-e2b70-f3",
       "expected": "1a4c9e2b70f3",
       "description": "Canonical white triangle display format"
+    },
+    {
+      "input": "\u25b3 1a4c9-e2b70-f3",
+      "expected": "1a4c9e2b70f3",
+      "description": "White triangle prefix with optional space"
     },
     {
       "input": "  \u03941A4C9-E2B70-F3  ",
@@ -629,133 +634,133 @@
   "format": [
     {
       "input": "1",
-      "expected": "\u25b3 1",
+      "expected": "\u25b31",
       "length": 1,
       "description": "Length 1"
     },
     {
       "input": "1a",
-      "expected": "\u25b3 1a",
+      "expected": "\u25b31a",
       "length": 2,
       "description": "Length 2"
     },
     {
       "input": "1a4",
-      "expected": "\u25b3 1a4",
+      "expected": "\u25b31a4",
       "length": 3,
       "description": "Length 3"
     },
     {
       "input": "1a4c",
-      "expected": "\u25b3 1a4c",
+      "expected": "\u25b31a4c",
       "length": 4,
       "description": "Length 4"
     },
     {
       "input": "1a4c9",
-      "expected": "\u25b3 1a4c9",
+      "expected": "\u25b31a4c9",
       "length": 5,
       "description": "Length 5"
     },
     {
       "input": "1a4c9e",
-      "expected": "\u25b3 1a4c9-e",
+      "expected": "\u25b31a4c9-e",
       "length": 6,
       "description": "Length 6"
     },
     {
       "input": "1a4c9e2",
-      "expected": "\u25b3 1a4c9-e2",
+      "expected": "\u25b31a4c9-e2",
       "length": 7,
       "description": "Length 7"
     },
     {
       "input": "1a4c9e2b",
-      "expected": "\u25b3 1a4c9-e2b",
+      "expected": "\u25b31a4c9-e2b",
       "length": 8,
       "description": "Length 8"
     },
     {
       "input": "1a4c9e2b7",
-      "expected": "\u25b3 1a4c9-e2b7",
+      "expected": "\u25b31a4c9-e2b7",
       "length": 9,
       "description": "Length 9"
     },
     {
       "input": "1a4c9e2b70",
-      "expected": "\u25b3 1a4c9-e2b70",
+      "expected": "\u25b31a4c9-e2b70",
       "length": 10,
       "description": "Length 10"
     },
     {
       "input": "1a4c9e2b70f",
-      "expected": "\u25b3 1a4c9-e2b70-f",
+      "expected": "\u25b31a4c9-e2b70-f",
       "length": 11,
       "description": "Length 11"
     },
     {
       "input": "1a4c9e2b70f3",
-      "expected": "\u25b3 1a4c9-e2b70-f3",
+      "expected": "\u25b31a4c9-e2b70-f3",
       "length": 12,
       "description": "Length 12"
     },
     {
       "input": "1a4c9e2b70f38",
-      "expected": "\u25b3 1a4c9-e2b70-f3-8",
+      "expected": "\u25b31a4c9-e2b70-f3-8",
       "length": 13,
       "description": "Length 13"
     },
     {
       "input": "1a4c9e2b70f384",
-      "expected": "\u25b3 1a4c9-e2b70-f3-84",
+      "expected": "\u25b31a4c9-e2b70-f3-84",
       "length": 14,
       "description": "Length 14"
     },
     {
       "input": "1a4c9e2b70f384d",
-      "expected": "\u25b3 1a4c9-e2b70-f3-84d",
+      "expected": "\u25b31a4c9-e2b70-f3-84d",
       "length": 15,
       "description": "Length 15"
     },
     {
       "input": "1a4c9e2b70f384d2",
-      "expected": "\u25b3 1a4c9-e2b70-f3-84d2",
+      "expected": "\u25b31a4c9-e2b70-f3-84d2",
       "length": 16,
       "description": "Length 16"
     },
     {
       "input": "1a4c9e2b70f384d2a",
-      "expected": "\u25b3 1a4c9-e2b70-f3-84d2-a",
+      "expected": "\u25b31a4c9-e2b70-f3-84d2-a",
       "length": 17,
       "description": "Extended length 17"
     },
     {
       "input": "1a4c9e2b70f384d2abcd",
-      "expected": "\u25b3 1a4c9-e2b70-f3-84d2-abcd",
+      "expected": "\u25b31a4c9-e2b70-f3-84d2-abcd",
       "length": 20,
       "description": "Extended length 20"
     },
     {
       "input": "1a4c9e2b70f384d2abcd9",
-      "expected": "\u25b3 1a4c9-e2b70-f3-84d2-abcd-9",
+      "expected": "\u25b31a4c9-e2b70-f3-84d2-abcd-9",
       "length": 21,
       "description": "Extended length 21"
     },
     {
       "input": "1A4C9 E2B70-F384D2",
-      "expected": "\u25b3 1a4c9-e2b70-f3-84d2",
+      "expected": "\u25b31a4c9-e2b70-f3-84d2",
       "length": 16,
       "description": "Formatted uppercase input"
     },
     {
       "input": "hexzone:1A4C9 E2B70-F384D2",
-      "expected": "\u25b3 1a4c9-e2b70-f3-84d2",
+      "expected": "\u25b31a4c9-e2b70-f3-84d2",
       "length": 16,
       "description": "URI-prefixed formatted uppercase input"
     },
     {
       "input": "\u0394 1A4C9 E2B70-F384D2",
-      "expected": "\u25b3 1a4c9-e2b70-f3-84d2",
+      "expected": "\u25b31a4c9-e2b70-f3-84d2",
       "length": 16,
       "description": "Delta-prefixed input normalizes to canonical white triangle"
     }

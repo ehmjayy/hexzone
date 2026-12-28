@@ -89,7 +89,7 @@ function format(code) {
   for (let i = 12; i < c.length; i += 4) {
     parts.push(c.slice(i, i + 4));
   }
-  return `${DISPLAY_SYMBOL} ${parts.join("-")}`;
+  return `${DISPLAY_SYMBOL}${parts.join("-")}`;
 }
 
 function to_uri(code) {

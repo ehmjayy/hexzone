@@ -661,7 +661,8 @@ def _build_codec() -> dict[str, Any]:
         {"input": "HEXZONE:1A4C9-E2B70-F3", "expected": "1a4c9e2b70f3", "description": "Uppercase hexzone: URI with grouping"},
         {"input": "HexZone: 1a 4c-9", "expected": "1a4c9", "description": "Mixed-case hexzone: URI with spaces and hyphens"},
         {"input": "  hexzone:1a4c  ", "expected": "1a4c", "description": "ASCII-space-padded hexzone: URI"},
-        {"input": "\u25b3 1a4c9-e2b70-f3", "expected": "1a4c9e2b70f3", "description": "Canonical white triangle display format"},
+        {"input": "\u25b31a4c9-e2b70-f3", "expected": "1a4c9e2b70f3", "description": "Canonical white triangle display format"},
+        {"input": "\u25b3 1a4c9-e2b70-f3", "expected": "1a4c9e2b70f3", "description": "White triangle prefix with optional space"},
         {"input": "  \u03941A4C9-E2B70-F3  ", "expected": "1a4c9e2b70f3", "description": "Greek Delta triangle prefix"},
         {"input": "\u2206 1a4c9", "expected": "1a4c9", "description": "Increment triangle prefix"},
         {"input": "\u25b21a4c9", "expected": "1a4c9", "description": "Black up-pointing triangle prefix"},
@@ -793,7 +794,7 @@ def _build_codec() -> dict[str, Any]:
     format_cases.append(
         {
             "input": "1A4C9 E2B70-F384D2",
-            "expected": "\u25b3 1a4c9-e2b70-f3-84d2",
+            "expected": "\u25b31a4c9-e2b70-f3-84d2",
             "length": 16,
             "description": "Formatted uppercase input",
         }
@@ -801,7 +802,7 @@ def _build_codec() -> dict[str, Any]:
     format_cases.append(
         {
             "input": "hexzone:1A4C9 E2B70-F384D2",
-            "expected": "\u25b3 1a4c9-e2b70-f3-84d2",
+            "expected": "\u25b31a4c9-e2b70-f3-84d2",
             "length": 16,
             "description": "URI-prefixed formatted uppercase input",
         }
@@ -809,7 +810,7 @@ def _build_codec() -> dict[str, Any]:
     format_cases.append(
         {
             "input": "\u0394 1A4C9 E2B70-F384D2",
-            "expected": "\u25b3 1a4c9-e2b70-f3-84d2",
+            "expected": "\u25b31a4c9-e2b70-f3-84d2",
             "length": 16,
             "description": "Delta-prefixed input normalizes to canonical white triangle",
         }

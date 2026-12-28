@@ -370,7 +370,7 @@ describe("Property, unit, high-precision, and browser-safety tests", () => {
     assert.equal(norm, "1a4c9e2b70f3");
     assert.notEqual(raw, norm);
     assert.equal(norm, hexzone.normalize(norm));
-    assert.equal(hexzone.format(norm), "\u25b3 1a4c9-e2b70-f3");
+    assert.equal(hexzone.format(norm), "\u25b31a4c9-e2b70-f3");
     assert.equal(hexzone.isValid(raw), true);
     assert.equal(hexzone.isValid(norm), true);
     assert.equal(hexzone.isValid("1\t2"), false);

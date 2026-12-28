@@ -27,6 +27,7 @@ class TestNormalizationAndValidation(unittest.TestCase):
         self.assertEqual(hexzone.normalize("hexzone:1a4c9e2b70f3"), "1a4c9e2b70f3")
         self.assertEqual(hexzone.normalize("HEXZONE:1A4C9-E2B70-F3"), "1a4c9e2b70f3")
         self.assertEqual(hexzone.normalize("  HexZone: 1a 4c-9  "), "1a4c9")
+        self.assertEqual(hexzone.normalize("\u25b31a4c9-e2b70-f3"), "1a4c9e2b70f3")
         self.assertEqual(hexzone.normalize("\u25b3 1a4c9-e2b70-f3"), "1a4c9e2b70f3")
         self.assertEqual(hexzone.normalize("  \u0394 1A4C9-E2B70-F3  "), "1a4c9e2b70f3")
 
@@ -149,20 +150,20 @@ class TestNormalizationAndValidation(unittest.TestCase):
 class TestFormat(unittest.TestCase):
     def test_format_grouping(self) -> None:
         cases = [
-            ("1", "\u25b3 1"),
-            ("1a4c", "\u25b3 1a4c"),
-            ("1a4c9", "\u25b3 1a4c9"),
-            ("1a4c9e", "\u25b3 1a4c9-e"),
-            ("1a4c9e2b", "\u25b3 1a4c9-e2b"),
-            ("1a4c9e2b70", "\u25b3 1a4c9-e2b70"),
-            ("1a4c9e2b70f", "\u25b3 1a4c9-e2b70-f"),
-            ("1a4c9e2b70f3", "\u25b3 1a4c9-e2b70-f3"),
-            ("1a4c9e2b70f38", "\u25b3 1a4c9-e2b70-f3-8"),
-            ("1a4c9e2b70f384d2", "\u25b3 1a4c9-e2b70-f3-84d2"),
-            ("1a4c9e2b70f384d2a", "\u25b3 1a4c9-e2b70-f3-84d2-a"),
-            ("1a4c9e2b70f384d2abcd", "\u25b3 1a4c9-e2b70-f3-84d2-abcd"),
-            ("1A4C9 E2B70-F384D2", "\u25b3 1a4c9-e2b70-f3-84d2"),
-            ("\u0394 1A4C9 E2B70-F384D2", "\u25b3 1a4c9-e2b70-f3-84d2"),
+            ("1", "\u25b31"),
+            ("1a4c", "\u25b31a4c"),
+            ("1a4c9", "\u25b31a4c9"),
+            ("1a4c9e", "\u25b31a4c9-e"),
+            ("1a4c9e2b", "\u25b31a4c9-e2b"),
+            ("1a4c9e2b70", "\u25b31a4c9-e2b70"),
+            ("1a4c9e2b70f", "\u25b31a4c9-e2b70-f"),
+            ("1a4c9e2b70f3", "\u25b31a4c9-e2b70-f3"),
+            ("1a4c9e2b70f38", "\u25b31a4c9-e2b70-f3-8"),
+            ("1a4c9e2b70f384d2", "\u25b31a4c9-e2b70-f3-84d2"),
+            ("1a4c9e2b70f384d2a", "\u25b31a4c9-e2b70-f3-84d2-a"),
+            ("1a4c9e2b70f384d2abcd", "\u25b31a4c9-e2b70-f3-84d2-abcd"),
+            ("1A4C9 E2B70-F384D2", "\u25b31a4c9-e2b70-f3-84d2"),
+            ("\u0394 1A4C9 E2B70-F384D2", "\u25b31a4c9-e2b70-f3-84d2"),
         ]
         for raw, expected in cases:
             with self.subTest(raw=raw):

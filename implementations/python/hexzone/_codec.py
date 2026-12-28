@@ -65,18 +65,18 @@ def is_valid(code: object) -> bool:
 
 
 def format(code: str) -> str:
-    """Format a Hexzone code as ``△ `` followed by ``5-5-2`` display grouping and ``-4`` chunks."""
+    """Format a Hexzone code as ``△`` directly before ``5-5-2`` display grouping and ``-4`` chunks."""
     c = normalize(code)
     n = len(c)
     if n <= 5:
-        return f"{_DISPLAY_SYMBOL} {c}"
+        return f"{_DISPLAY_SYMBOL}{c}"
     parts = [c[:5], c[5:10]]
     if n > 10:
         parts.append(c[10:12])
     if n > 12:
         for i in range(12, n, 4):
             parts.append(c[i : i + 4])
-    return f"{_DISPLAY_SYMBOL} {'-'.join(parts)}"
+    return f"{_DISPLAY_SYMBOL}{'-'.join(parts)}"
 
 
 def to_uri(code: str) -> str:

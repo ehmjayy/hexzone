@@ -87,14 +87,14 @@ export function isValid(code: unknown): boolean {
 }
 
 /**
- * Format a Hexzone code as `△ ` followed by `5-5-2` display grouping through
+ * Format a Hexzone code as `△` directly before `5-5-2` display grouping through
  * 12 characters and `-4` chunks for extended precisions (no trailing hyphens).
  */
 export function format(code: string): string {
   const c = normalize(code);
   const n = c.length;
   if (n <= 5) {
-    return `${DISPLAY_SYMBOL} ${c}`;
+    return `${DISPLAY_SYMBOL}${c}`;
   }
   const parts = [c.slice(0, 5), c.slice(5, 10)];
   if (n > 10) {
@@ -103,7 +103,7 @@ export function format(code: string): string {
   for (let i = 12; i < n; i += 4) {
     parts.push(c.slice(i, i + 4));
   }
-  return `${DISPLAY_SYMBOL} ${parts.join("-")}`;
+  return `${DISPLAY_SYMBOL}${parts.join("-")}`;
 }
 
 /**
