@@ -162,10 +162,10 @@
         "description": "直观了解 Hexzone 的 8 个球面八分面、4×4 三角形细分、垂直镜像、渐进缩放与 5-5-2 分组。"
       },
       "spec": {
-        "title": "Hexzone 规范 (v0.1.0)",
+        "title": "Hexzone 规范 (v0.1.2)",
         "shortTitle": "规范",
-        "badge": "v0.1.0",
-        "description": "v0.1.0 规范性数学说明，涵盖八分面几何、Collignon 等面积投影、编码格式、坐标转换、边界与邻格。"
+        "badge": "v0.1.2",
+        "description": "v0.1.2 规范性数学说明，涵盖八分面几何、Collignon 等面积投影、编码格式、坐标转换、边界与邻格。"
       },
       "comparisons": {
         "title": "既有方案与对比",
@@ -185,7 +185,7 @@
     "navAria": "资源导航",
     "kicker": "资源",
     "ctaTitle": "规范性文档",
-    "ctaBody": "查阅 v0.1.0 数学公式、Collignon 投影及邻格计算规则。",
+    "ctaBody": "查阅 v0.1.2 数学公式、Collignon 投影及邻格计算规则。",
     "ctaButton": "阅读 SPEC.md",
     "heroPath": "实现、工具与测试向量",
     "heroTitle": "Hexzone 资源与实现",
@@ -202,7 +202,7 @@
         "title": "TypeScript SDK",
         "shortTitle": "TypeScript SDK",
         "badge": "浏览器与 Node",
-        "description": "零依赖、浏览器安全的 Hexzone v0.1.0 规范 TypeScript 实现。"
+        "description": "零依赖、浏览器安全的 Hexzone v0.1.2 规范 TypeScript 实现。"
       },
       "python": {
         "title": "Python 参考实现",
@@ -210,11 +210,29 @@
         "badge": "Python 3.10+",
         "description": "零依赖 Python 标准库参考实现，通过 39/39 项单元测试和全部规范向量。"
       },
+      "rust": {
+        "title": "Rust SDK",
+        "shortTitle": "Rust SDK",
+        "badge": "零依赖",
+        "description": "纯 Rust 零依赖实现，提供原生 f64 数学计算、u64 打包、迭代邻格遍历与强类型 Result 错误处理。"
+      },
+      "go": {
+        "title": "Go SDK",
+        "shortTitle": "Go SDK",
+        "badge": "仅标准库",
+        "description": "仅使用 Go 标准库的零依赖实现，采用 float64、uint64、显式错误返回与迭代邻格遍历。"
+      },
+      "kotlin": {
+        "title": "Kotlin (JVM) SDK",
+        "shortTitle": "Kotlin (JVM)",
+        "badge": "JVM 17+",
+        "description": "零依赖 Kotlin (JVM) 实现，支持 ULong 打包并提供 Java 无符号 long 互操作辅助函数。"
+      },
       "test-vectors": {
         "title": "规范测试向量",
         "shortTitle": "测试向量",
         "badge": "Schema 1.0",
-        "description": "语言无关的 JSON 测试向量与独立的 Node.js 跨语言校验器（3,672 项检查）。"
+        "description": "语言无关的 JSON 测试向量与独立的 Node.js 跨语言校验器（4,015 项检查）。"
       }
     },
     "cards": {
@@ -223,12 +241,21 @@
       "tsDesc": "兼容浏览器的 TypeScript 实现，支持 <code>BigInt</code> FR-12 打包、迭代邻格遍历和可擦除语法。",
       "pythonTitle": "Python 参考实现",
       "pythonBadge": "39/39 测试通过",
-      "pythonDesc": "基于 Python 3.10+ 标准库的零依赖参考实现，验证完整的 v0.1.0 规范。",
+      "pythonDesc": "基于 Python 3.10+ 标准库的零依赖参考实现，验证完整的 v0.1.2 规范。",
+      "rustTitle": "Rust SDK",
+      "rustBadge": "零依赖",
+      "rustDesc": "纯 Rust 实现（<code>#![forbid(unsafe_code)]</code>），原生 <code>u64</code> 打包、迭代遍历与强类型错误。",
+      "goTitle": "Go SDK",
+      "goBadge": "仅标准库",
+      "goDesc": "仅依赖标准库的 Go SDK，支持 <code>float64</code>/<code>uint64</code>、显式 <code>(value, error)</code> 与迭代遍历。",
+      "kotlinTitle": "Kotlin (JVM) SDK",
+      "kotlinBadge": "JVM 17+",
+      "kotlinDesc": "零依赖 Kotlin SDK，提供 <code>ULong</code> 打包及 Java 无符号 <code>long</code> 互操作辅助方法。",
       "vectorsTitle": "规范测试向量",
-      "vectorsBadge": "3,672 项检查",
+      "vectorsBadge": "4,015 项检查",
       "vectorsDesc": "Schema 1.0 语言无关 JSON 向量与独立 Node.js 跨语言校验器（<code>verify.mjs</code>）。",
       "specTitle": "正式规范",
-      "specBadge": "SPEC v0.1.0",
+      "specBadge": "SPEC v0.1.2",
       "specDesc": "闭式正反算公式、边界平局处理、逆时针绕序与浮点容差。"
     },
     "converter": {
@@ -302,14 +329,14 @@
         "neighbors.json": "跨八分面与角点的 parent、children、edge_neighbors、vertex_neighbors 与 all_neighbors。",
         "codec.json": "normalize、is_valid、format（5-5-2 + -4）以及 FR-12 uint64 的 to_int / from_int。",
         "invalid.json": "超范围坐标、格式错误编码、非字符串输入与无效 uint64 边界。",
-        "verify.mjs": "零依赖独立规范校验器，通过全部 3,672/3,672 项规范检查。",
+        "verify.mjs": "零依赖独立规范校验器，通过全部 4,015/4,015 项规范检查。",
         "generate.py": "用于生成全部五个规范测试向量 JSON 文件的确定性 Python 标准库脚本。"
       }
     }
   },
   "meta": {
     "explorerTitle": "Hexzone：交互式球面网格浏览器与规范",
-    "explorerDescription": "Hexzone 十六进制球面坐标系的交互式 3D 球体与 2D 地图浏览器、正式 v0.1.0 规范、SDK 与规范测试向量。",
+    "explorerDescription": "Hexzone 十六进制球面坐标系的交互式 3D 球体与 2D 地图浏览器、正式 v0.1.2 规范、SDK 与规范测试向量。",
     "docsSuffix": "Hexzone 文档",
     "resourcesSuffix": "Hexzone 资源"
   }

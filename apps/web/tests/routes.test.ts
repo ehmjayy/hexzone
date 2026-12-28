@@ -31,6 +31,9 @@ describe("parseAppRoute and buildFullPath", () => {
     assert.deepEqual(parseAppRoute("/resources"), { page: "resources", section: "overview" });
     assert.deepEqual(parseAppRoute("/resources/ts"), { page: "resources", section: "ts" });
     assert.deepEqual(parseAppRoute("/resources/python"), { page: "resources", section: "python" });
+    assert.deepEqual(parseAppRoute("/resources/rust"), { page: "resources", section: "rust" });
+    assert.deepEqual(parseAppRoute("/resources/go"), { page: "resources", section: "go" });
+    assert.deepEqual(parseAppRoute("/resources/kotlin"), { page: "resources", section: "kotlin" });
     assert.deepEqual(parseAppRoute("/resources/test-vectors"), {
       page: "resources",
       section: "test-vectors",
@@ -39,6 +42,9 @@ describe("parseAppRoute and buildFullPath", () => {
     assert.equal(routeToPath({ page: "explorer" }), "/");
     assert.equal(routeToPath({ page: "docs", docId: "spec" }), "/docs/spec");
     assert.equal(routeToPath({ page: "resources", section: "python" }), "/resources/python");
+    assert.equal(routeToPath({ page: "resources", section: "rust" }), "/resources/rust");
+    assert.equal(routeToPath({ page: "resources", section: "go" }), "/resources/go");
+    assert.equal(routeToPath({ page: "resources", section: "kotlin" }), "/resources/kotlin");
 
     assert.equal(buildFullPath("/docs/spec", "/"), "/docs/spec");
     assert.equal(buildFullPath("/", "/hexzone/"), "/hexzone/");
@@ -63,6 +69,24 @@ describe("resolveDocLink", () => {
     assert.deepEqual(resolveDocLink("implementations/python/README.md", "SPEC.md"), {
       kind: "internal",
       path: "/resources/python",
+      hash: "",
+    });
+
+    assert.deepEqual(resolveDocLink("implementations/rust/README.md", "SPEC.md"), {
+      kind: "internal",
+      path: "/resources/rust",
+      hash: "",
+    });
+
+    assert.deepEqual(resolveDocLink("implementations/go/README.md", "SPEC.md"), {
+      kind: "internal",
+      path: "/resources/go",
+      hash: "",
+    });
+
+    assert.deepEqual(resolveDocLink("implementations/kotlin/README.md", "SPEC.md"), {
+      kind: "internal",
+      path: "/resources/kotlin",
       hash: "",
     });
 

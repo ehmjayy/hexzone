@@ -13,6 +13,9 @@ import {
 } from "hexzone";
 import tsReadmeMarkdown from "../../../../implementations/ts/README.md?raw";
 import pythonReadmeMarkdown from "../../../../implementations/python/README.md?raw";
+import rustReadmeMarkdown from "../../../../implementations/rust/README.md?raw";
+import goReadmeMarkdown from "../../../../implementations/go/README.md?raw";
+import kotlinReadmeMarkdown from "../../../../implementations/kotlin/README.md?raw";
 import vectorsReadmeMarkdown from "../../../../test-vectors/README.md?raw";
 import {
   getCachedLocalizedDoc,
@@ -430,6 +433,9 @@ export function ResourcesPage({
     if (showingTranslation) return parseMarkdown(localizedMarkdown);
     if (section === "ts") return parseMarkdown(tsReadmeMarkdown);
     if (section === "python") return parseMarkdown(pythonReadmeMarkdown);
+    if (section === "rust") return parseMarkdown(rustReadmeMarkdown);
+    if (section === "go") return parseMarkdown(goReadmeMarkdown);
+    if (section === "kotlin") return parseMarkdown(kotlinReadmeMarkdown);
     if (section === "test-vectors") return parseMarkdown(vectorsReadmeMarkdown);
     return null;
   }, [section, showingTranslation, localizedMarkdown]);
@@ -503,7 +509,7 @@ export function ResourcesPage({
             <div className="resources-overview">
               <header className="resources-hero">
                 <div className="article-breadcrumbs">
-                  <span className="article-badge mono">v0.1.0</span>
+                  <span className="article-badge mono">v0.1.2</span>
                   <span className="article-repo-path">{t("resources.heroPath")}</span>
                 </div>
                 <h1 className="resources-h1">{t("resources.heroTitle")}</h1>
@@ -540,6 +546,57 @@ export function ResourcesPage({
                   <p className="resource-card-desc">{t("resources.cards.pythonDesc")}</p>
                   <span className="resource-card-link mono" dir="ltr">
                     implementations/python →
+                  </span>
+                </a>
+
+                <a
+                  href={buildFullPath("/resources/rust", baseUrl)}
+                  className="resource-card"
+                  onClick={(ev) => handleNavClick(ev, "/resources/rust")}
+                >
+                  <div className="resource-card-top">
+                    <span className="resource-card-title">{t("resources.cards.rustTitle")}</span>
+                    <span className="sidebar-badge mono">{t("resources.cards.rustBadge")}</span>
+                  </div>
+                  <p className="resource-card-desc">
+                    <Trans i18nKey="resources.cards.rustDesc" components={{ code: <code /> }} />
+                  </p>
+                  <span className="resource-card-link mono" dir="ltr">
+                    implementations/rust →
+                  </span>
+                </a>
+
+                <a
+                  href={buildFullPath("/resources/go", baseUrl)}
+                  className="resource-card"
+                  onClick={(ev) => handleNavClick(ev, "/resources/go")}
+                >
+                  <div className="resource-card-top">
+                    <span className="resource-card-title">{t("resources.cards.goTitle")}</span>
+                    <span className="sidebar-badge mono">{t("resources.cards.goBadge")}</span>
+                  </div>
+                  <p className="resource-card-desc">
+                    <Trans i18nKey="resources.cards.goDesc" components={{ code: <code /> }} />
+                  </p>
+                  <span className="resource-card-link mono" dir="ltr">
+                    implementations/go →
+                  </span>
+                </a>
+
+                <a
+                  href={buildFullPath("/resources/kotlin", baseUrl)}
+                  className="resource-card"
+                  onClick={(ev) => handleNavClick(ev, "/resources/kotlin")}
+                >
+                  <div className="resource-card-top">
+                    <span className="resource-card-title">{t("resources.cards.kotlinTitle")}</span>
+                    <span className="sidebar-badge mono">{t("resources.cards.kotlinBadge")}</span>
+                  </div>
+                  <p className="resource-card-desc">
+                    <Trans i18nKey="resources.cards.kotlinDesc" components={{ code: <code /> }} />
+                  </p>
+                  <span className="resource-card-link mono" dir="ltr">
+                    implementations/kotlin →
                   </span>
                 </a>
 

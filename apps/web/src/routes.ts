@@ -3,7 +3,14 @@
  */
 
 export type DocId = "concepts" | "spec" | "comparisons" | "requirements";
-export type ResourceSectionId = "overview" | "ts" | "python" | "test-vectors";
+export type ResourceSectionId =
+  | "overview"
+  | "ts"
+  | "python"
+  | "rust"
+  | "go"
+  | "kotlin"
+  | "test-vectors";
 
 export type AppRoute =
   | { page: "explorer" }
@@ -42,12 +49,12 @@ export const DOC_ROUTES: ReadonlyArray<{
   {
     id: "spec",
     path: "/docs/spec",
-    title: "Hexzone Specification (v0.1.0)",
+    title: "Hexzone Specification (v0.1.2)",
     shortTitle: "Specification",
-    badge: "v0.1.0",
+    badge: "v0.1.2",
     repoPath: "SPEC.md",
     description:
-      "Normative v0.1.0 mathematical specification covering octant geometry, Collignon equal-area projection, encoding format, conversions, bounds, and neighbors.",
+      "Normative v0.1.2 mathematical specification covering octant geometry, Collignon equal-area projection, encoding format, conversions, bounds, and neighbors.",
   },
   {
     id: "comparisons",
@@ -98,7 +105,7 @@ export const RESOURCE_ROUTES: ReadonlyArray<{
     badge: "Browser & Node",
     repoPath: "implementations/ts/README.md",
     description:
-      "Zero-dependency, browser-safe TypeScript implementation of the Hexzone v0.1.0 specification.",
+      "Zero-dependency, browser-safe TypeScript implementation of the Hexzone v0.1.2 specification.",
   },
   {
     id: "python",
@@ -111,6 +118,36 @@ export const RESOURCE_ROUTES: ReadonlyArray<{
       "Zero-dependency Python standard library reference implementation passing 39/39 unit tests and all canonical vectors.",
   },
   {
+    id: "rust",
+    path: "/resources/rust",
+    title: "Rust SDK",
+    shortTitle: "Rust SDK",
+    badge: "Zero-dep",
+    repoPath: "implementations/rust/README.md",
+    description:
+      "Zero-dependency pure Rust implementation with native f64 math, u64 packing, iterative neighbor walks, and typed Result errors.",
+  },
+  {
+    id: "go",
+    path: "/resources/go",
+    title: "Go SDK",
+    shortTitle: "Go SDK",
+    badge: "Stdlib only",
+    repoPath: "implementations/go/README.md",
+    description:
+      "Zero-dependency Go standard library implementation using float64, uint64, explicit error returns, and iterative neighbor traversal.",
+  },
+  {
+    id: "kotlin",
+    path: "/resources/kotlin",
+    title: "Kotlin (JVM) SDK",
+    shortTitle: "Kotlin (JVM)",
+    badge: "JVM 17+",
+    repoPath: "implementations/kotlin/README.md",
+    description:
+      "Zero-dependency Kotlin (JVM) implementation with ULong packing and Java unsigned long interop helpers.",
+  },
+  {
     id: "test-vectors",
     path: "/resources/test-vectors",
     title: "Canonical Test Vectors",
@@ -118,7 +155,7 @@ export const RESOURCE_ROUTES: ReadonlyArray<{
     badge: "Schema 1.0",
     repoPath: "test-vectors/README.md",
     description:
-      "Language-agnostic JSON test vectors and independent Node.js cross-language verifier (3,672 checks).",
+      "Language-agnostic JSON test vectors and independent Node.js cross-language verifier (4,015 checks).",
   },
 ];
 
@@ -127,7 +164,7 @@ export const STATIC_ROUTE_META: ReadonlyArray<RouteMeta> = [
     path: "/",
     title: "Hexzone: Interactive Spherical Grid Explorer & Specification",
     description:
-      "Interactive 3D globe and 2D map explorer, formal v0.1.0 specification, SDKs, and canonical test vectors for the Hexzone base-16 spherical coordinate system.",
+      "Interactive 3D globe and 2D map explorer, formal v0.1.2 specification, SDKs, and canonical test vectors for the Hexzone base-16 spherical coordinate system.",
   },
   ...DOC_ROUTES.map((doc) => ({
     path: doc.path,
@@ -193,6 +230,15 @@ export function parseAppRoute(pathname: string, baseUrl = "/"): AppRoute {
   if (routePath === "/resources/python") {
     return { page: "resources", section: "python" };
   }
+  if (routePath === "/resources/rust") {
+    return { page: "resources", section: "rust" };
+  }
+  if (routePath === "/resources/go") {
+    return { page: "resources", section: "go" };
+  }
+  if (routePath === "/resources/kotlin") {
+    return { page: "resources", section: "kotlin" };
+  }
   if (routePath === "/resources/test-vectors") {
     return { page: "resources", section: "test-vectors" };
   }
@@ -231,6 +277,9 @@ const REPO_DOC_TO_SITE_PATH: Record<string, string> = {
   "docs/COMPARISONS.md": "/docs/comparisons",
   "implementations/ts/README.md": "/resources/ts",
   "implementations/python/README.md": "/resources/python",
+  "implementations/rust/README.md": "/resources/rust",
+  "implementations/go/README.md": "/resources/go",
+  "implementations/kotlin/README.md": "/resources/kotlin",
   "test-vectors/README.md": "/resources/test-vectors",
   "README.md": "/docs",
 };
