@@ -12,7 +12,7 @@ interface WelcomeModalProps {
 }
 
 const EXAMPLE_CODE = "175bc875c73f";
-const EXAMPLE_FORMATTED = "175bc-875c7-3f";
+const EXAMPLE_FORMATTED = "\u25b3 175bc-875c7-3f";
 
 const FOCUSABLE_SELECTOR = [
   "a[href]",
