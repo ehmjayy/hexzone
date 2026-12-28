@@ -1,6 +1,6 @@
-# Hexzone Specification (v0.1.1) <!-- x-release-please-version -->
+# Hexzone Specification (v0.1.2) <!-- x-release-please-version -->
 
-> **Status:** v0.1.1 <!-- x-release-please-version -->: all 11 v1 design decisions from [REQUIREMENTS.md](REQUIREMENTS.md) are resolved and reflected here. Implemented in [implementations/python/](implementations/python/README.md) and [implementations/ts/](implementations/ts/README.md) with canonical test vectors in [test-vectors/](test-vectors/README.md). See [VERSIONING.md](VERSIONING.md) for SemVer and release-channel rules (`v1.0.0` is reserved until stability is proven across additional independent implementations).
+> **Status:** v0.1.2 <!-- x-release-please-version -->: all 11 v1 design decisions from [REQUIREMENTS.md](REQUIREMENTS.md) are resolved and reflected here. Implemented in [implementations/python/](implementations/python/README.md) and [implementations/ts/](implementations/ts/README.md) with canonical test vectors in [test-vectors/](test-vectors/README.md). See [VERSIONING.md](VERSIONING.md) for SemVer and release-channel rules (`v1.0.0` is reserved until stability is proven across additional independent implementations).
 
 ## 1. Overview
 

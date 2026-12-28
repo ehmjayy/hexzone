@@ -12,7 +12,7 @@ A layered base-16 (hexadecimal) coordinate system built on a spherical octahedro
 hexzone/
 ├── README.md               # Project overview, quick start, and verification
 ├── REQUIREMENTS.md         # Functional/non-functional requirements and decisions log
-├── SPEC.md                 # Formal v0.1.1 specification (geometry, encoding, conversions) <!-- x-release-please-version -->
+├── SPEC.md                 # Formal v0.1.2 specification (geometry, encoding, conversions) <!-- x-release-please-version -->
 ├── VERSIONING.md           # Independent versioning, SemVer rules, and release channels
 ├── LICENSE                 # Apache License 2.0
 ├── docs/
@@ -29,7 +29,7 @@ hexzone/
 
 ## Status
 
-**Spec `v0.1.1` <!-- x-release-please-version -->, Python reference, TypeScript SDK, and interactive explorer complete.** *(Reserving `spec-v1.0.0` until stability is proven across additional independent implementations. See [VERSIONING.md](VERSIONING.md).)*
+**Spec `v0.1.2` <!-- x-release-please-version -->, Python reference, TypeScript SDK, and interactive explorer complete.** *(Reserving `spec-v1.0.0` until stability is proven across additional independent implementations. See [VERSIONING.md](VERSIONING.md).)*
 
 | Implementation | Package Version | Spec Version | Status |
 | --- | --- | --- | --- |
