@@ -212,7 +212,8 @@ jobs:
         env:
           TAG: ${{ steps.meta.outputs.tag }}
         run: |
-          just artifacts-ts
+          just web::install
+          just ts::artifacts "${{ github.workspace }}/artifacts"
           just artifacts-checksum "$TAG"
 
       - uses: actions/setup-python@v5
@@ -225,7 +226,7 @@ jobs:
         env:
           TAG: ${{ steps.meta.outputs.tag }}
         run: |
-          just artifacts-python
+          just python::artifacts "${{ github.workspace }}/artifacts"
           just artifacts-checksum "$TAG"
 
       - name: Upload artifacts to GitHub Release

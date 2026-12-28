@@ -28,12 +28,12 @@ jobs:
       - uses: actions/configure-pages@v5
         id: pages
       - name: Install dependencies
-        run: just web-install
+        run: just web::install
       - name: Build site
         env:
           PAGES_BASE_PATH: ${{ steps.pages.outputs.base_path }}
           VITE_SATELLITE_TILE_URL: ${{ vars.VITE_SATELLITE_TILE_URL }}
-        run: just web-build "${PAGES_BASE_PATH%/}/"
+        run: just web::build "${PAGES_BASE_PATH%/}/"
       - uses: actions/upload-pages-artifact@v3
         with:
           path: apps/web/dist

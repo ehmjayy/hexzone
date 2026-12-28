@@ -59,24 +59,24 @@ Each invalid case carries `"error": "value_error"` or `"error": "type_error"`. P
 [verify.mjs](verify.mjs) is a zero-dependency ES module verifier implemented directly from [SPEC.md](../SPEC.md) (without porting the Python reference implementation) to satisfy **NFR-1** and cross-check every canonical vector in a second runtime/`libm`:
 
 ```sh
-just vectors-verify
+just vectors::verify
 ```
 
 It validates all five JSON files (`coordinates.json`, `geometry.json`, `neighbors.json`, `codec.json`, `invalid.json`), asserts `p = 1..16` coverage across `from_lat_lon`, `from_xyz`, `to_int`, and `from_int`, reports the maximum observed `(lat, lon)` and `(x, y, z)` deltas, and exits `0` iff every check passes.
 
 ## Regenerating
 
-From the repository root using [`justfile`](../justfile):
+From `test-vectors/` using [`justfile`](justfile) (or from the repository root with `just vectors::generate`):
 
 ```sh
-just vectors-generate
+just generate
 ```
 
 On Windows with the uv-managed interpreter used in this repo:
 
 ```powershell
 $env:PYTHON = "C:\Users\txagg\AppData\Roaming\uv\python\cpython-3.14.7-windows-x86_64-none\python.exe"
-just vectors-generate
+just generate
 ```
 
 `generate.py` uses fixed `random.Random` seeds, LF line endings, and ASCII-escaped Unicode, so re-running it produces byte-for-byte identical output.

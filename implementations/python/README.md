@@ -50,15 +50,15 @@ assert hexzone.from_int(zone_id) == code
 
 ## Running Tests
 
-From the repository root using [`justfile`](../../justfile):
+From `implementations/python/` using [`justfile`](justfile) (or from the repository root with `just python::test`):
 
 ```sh
-just python-test
+just test
 ```
 
 If `python` is not on your `PATH`, set `PYTHON`:
 
 ```powershell
 $env:PYTHON = "C:\Users\txagg\AppData\Roaming\uv\python\cpython-3.14.7-windows-x86_64-none\python.exe"
-just python-test
+just test
 ```

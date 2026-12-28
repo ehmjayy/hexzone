@@ -1,0 +1,31 @@
+# Hexzone Python reference implementation task runner
+# Run `just` or `just --list` to inspect available recipes.
+
+set shell := ["sh", "-cu"]
+
+python := env_var_or_default("PYTHON", "python")
+
+# List available recipes
+default:
+    @just --list
+
+# Run Python unit and canonical vector tests
+test:
+    "{{python}}" -m unittest discover -s tests -v
+
+# Install or upgrade the Python build frontend
+build-setup:
+    "{{python}}" -m pip install --upgrade pip build
+
+# Build Python wheel and sdist into outdir
+build outdir='dist':
+    "{{python}}" -m build --outdir "{{outdir}}"
+
+# Test, install build tooling, and build release artifacts into outdir
+artifacts outdir='dist': test build-setup
+    mkdir -p "{{outdir}}"
+    "{{python}}" -m build --outdir "{{outdir}}"
+
+# Remove Python build and packaging outputs
+clean:
+    rm -rf dist build *.egg-info

@@ -30,7 +30,7 @@ jobs:
           node-version: "22"
 
       - name: Run Edge Worker tests
-        run: just edge-test
+        run: just edge::test
 
       - name: Check Cloudflare credentials
         id: creds
@@ -57,4 +57,4 @@ jobs:
         if: steps.creds.outputs.ready == 'true'
         run: |
           sleep 3
-          just edge-health
+          just edge::health

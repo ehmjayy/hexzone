@@ -1,0 +1,30 @@
+# Hexzone canonical test vectors task runner
+# Run `just` or `just --list` to inspect available recipes.
+
+set shell := ["sh", "-cu"]
+
+python := env_var_or_default("PYTHON", "python")
+
+# List available recipes
+default:
+    @just --list
+
+# Run independent Node.js spec verifier against canonical test vectors
+verify:
+    node verify.mjs
+
+# Regenerate canonical JSON test vectors
+generate:
+    "{{python}}" generate.py
+
+# Verify deterministic test-vector generation on the same runner
+check:
+    set -eu; \
+    tmp_dir="$(mktemp -d)"; \
+    trap 'rm -rf "$tmp_dir"' EXIT; \
+    "{{python}}" generate.py; \
+    cp -r . "$tmp_dir/vectors-run1"; \
+    "{{python}}" generate.py; \
+    diff -ru "$tmp_dir/vectors-run1" .; \
+    node verify.mjs; \
+    git checkout -- .

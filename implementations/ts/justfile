@@ -1,0 +1,40 @@
+# Hexzone TypeScript SDK task runner
+# Run `just` or `just --list` to inspect available recipes.
+
+set shell := ["sh", "-cu"]
+
+npm := if os() == "windows" { "npm.cmd" } else { "npm" }
+
+# List available recipes
+default:
+    @just --list
+
+# Build and typecheck the TypeScript SDK (src/ -> dist/)
+build:
+    ../../apps/web/node_modules/.bin/tsc -p tsconfig.build.json
+
+# Run TypeScript SDK tests
+test:
+    {{npm}} test
+
+# Dry-run npm package archive for the TypeScript SDK
+pack-dry:
+    set -eu; \
+    cp ../../LICENSE ./LICENSE; \
+    trap 'rm -f ./LICENSE' EXIT; \
+    {{npm}} pack --dry-run
+
+# Pack the TypeScript SDK tarball into outdir
+pack outdir='dist':
+    set -eu; \
+    mkdir -p "{{outdir}}"; \
+    cp ../../LICENSE ./LICENSE; \
+    trap 'rm -f ./LICENSE' EXIT; \
+    {{npm}} pack --pack-destination "{{outdir}}"
+
+# Build, test, and pack TypeScript SDK release artifact into outdir
+artifacts outdir='dist': build test (pack outdir)
+
+# Remove TypeScript SDK build outputs and temporary license copy
+clean:
+    rm -rf dist LICENSE

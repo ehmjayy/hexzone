@@ -1,0 +1,32 @@
+# Hexzone Edge Worker task runner
+# Run `just` or `just --list` to inspect available recipes.
+
+set shell := ["sh", "-cu"]
+
+npx := if os() == "windows" { "npx.cmd" } else { "npx" }
+edge_health_url := env_var_or_default("EDGE_HEALTH_URL", "https://tiles.hexzone.org/health")
+
+# List available recipes
+default:
+    @just --list
+
+# Run Edge Worker tests
+test:
+    node --test tests/*.test.ts
+
+# Authenticate Wrangler CLI
+login:
+    {{npx}} wrangler login
+
+# Set the ARCGIS_API_KEY Cloudflare Worker secret
+secret-arcgis:
+    {{npx}} wrangler secret put ARCGIS_API_KEY
+
+# Deploy the Edge Worker via Wrangler
+deploy:
+    {{npx}} wrangler deploy
+
+# Check the live Edge Worker health endpoint
+health url=edge_health_url:
+    curl -fsS "{{url}}"
+    printf '\n'

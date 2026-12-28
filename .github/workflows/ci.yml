@@ -54,12 +54,12 @@ jobs:
         with:
           python-version: ${{ matrix.python-version }}
       - name: Run Python unit & canonical vector tests
-        run: just python-test
+        run: just python::test
       - name: Verify Python wheel & sdist build
         if: matrix.python-version == '3.13'
         run: |
-          just python-build-setup
-          just python-build
+          just python::build-setup
+          just python::build
           ls -la implementations/python/dist/
 
   typescript:
@@ -74,13 +74,13 @@ jobs:
           cache: npm
           cache-dependency-path: apps/web/package-lock.json
       - name: Install TypeScript compiler (from apps/web devDeps)
-        run: just web-install
+        run: just web::install
       - name: Build & typecheck TypeScript SDK (src/ -> dist/)
-        run: just ts-build
+        run: just ts::build
       - name: Run TypeScript SDK tests
-        run: just ts-test
+        run: just ts::test
       - name: Dry-run npm package archive
-        run: just ts-pack-dry
+        run: just ts::pack-dry
 
   spec-vectors:
     name: Canonical Test Vectors
@@ -95,9 +95,9 @@ jobs:
         with:
           python-version: "3.13"
       - name: Run independent Node.js spec verifier
-        run: just vectors-verify
+        run: just vectors::verify
       - name: Verify deterministic vector generation (same-runner)
-        run: just vectors-check
+        run: just vectors::check
 
   demo:
     name: Explorer & Docs Site
@@ -111,13 +111,13 @@ jobs:
           cache: npm
           cache-dependency-path: apps/web/package-lock.json
       - name: Install dependencies
-        run: just web-install
+        run: just web::install
       - name: Typecheck
-        run: just web-typecheck
+        run: just web::typecheck
       - name: Test
-        run: just web-test
+        run: just web::test
       - name: Build
-        run: just web-build
+        run: just web::build
 
   edge-worker:
     name: Edge Worker (apps/edge)
@@ -129,4 +129,4 @@ jobs:
         with:
           node-version: "22"
       - name: Run Edge Worker tests
-        run: just edge-test
+        run: just edge::test

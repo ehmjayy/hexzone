@@ -1,0 +1,56 @@
+# Hexzone web explorer and docs site task runner
+# Run `just` or `just --list` to inspect available recipes.
+
+set shell := ["sh", "-cu"]
+
+npm := if os() == "windows" { "npm.cmd" } else { "npm" }
+npx := if os() == "windows" { "npx.cmd" } else { "npx" }
+vite_base_path := env_var_or_default("VITE_BASE_PATH", "/")
+vite_beta := env_var_or_default("VITE_BETA", "")
+vite_satellite_tile_url := env_var_or_default("VITE_SATELLITE_TILE_URL", "")
+
+# List available recipes
+default:
+    @just --list
+
+# Install web app dependencies (locked)
+install:
+    {{npm}} ci
+
+# Install web app dependencies (mutable)
+install-dev:
+    {{npm}} install
+
+# Start the Vite dev server for the web app
+dev:
+    {{npm}} run dev
+
+# Preview the built web app locally
+preview:
+    {{npm}} run preview
+
+# Typecheck the web app
+typecheck:
+    {{npm}} run typecheck
+
+# Run web app tests
+test:
+    {{npm}} test
+
+# Build the static web app into dist
+build base_path=vite_base_path:
+    VITE_BASE_PATH="{{base_path}}" VITE_BETA="{{vite_beta}}" VITE_SATELLITE_TILE_URL="{{vite_satellite_tile_url}}" {{npm}} run build
+
+# Build the beta site with noindex headers and robots.txt
+build-beta:
+    VITE_BETA="true" VITE_BASE_PATH="/" VITE_SATELLITE_TILE_URL="{{vite_satellite_tile_url}}" {{npm}} run build
+    printf '/*\n  X-Robots-Tag: noindex, nofollow\n' > dist/_headers
+    printf 'User-agent: *\nDisallow: /\n' > dist/robots.txt
+
+# Deploy the web app via Wrangler
+deploy:
+    {{npx}} wrangler deploy
+
+# Remove web app build outputs
+clean:
+    rm -rf dist

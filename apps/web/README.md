@@ -29,23 +29,24 @@ Published website and interactive map explorer powered by Vite, React, TypeScrip
 
 ## Commands
 
-Use the root [`justfile`](../../justfile) from the repository root:
+Run from `apps/web/` using [`justfile`](justfile):
 
 ```sh
-just web-install
-just web-dev
+just install
+just dev
 ```
 
 Vite prints the local URL (typically `http://localhost:5173/`).
 
-Other checks:
+Other checks (from `apps/web/`):
 
 ```sh
-just ts-build
-just web-typecheck
-just web-build
-just web-test
+just typecheck
+just build
+just test
 ```
+
+From the repository root, prefix with `web::` (for example `just web::dev`, `just web::typecheck`, `just web::build`, `just web::test`, and `just ts::build`).
 
 ## Publishing & Static Hosting
 

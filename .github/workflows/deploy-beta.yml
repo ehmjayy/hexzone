@@ -71,12 +71,12 @@ jobs:
           fi
 
       - name: Install dependencies
-        run: just web-install
+        run: just web::install
 
       - name: Build beta site
         env:
           VITE_SATELLITE_TILE_URL: ${{ vars.VITE_SATELLITE_TILE_URL }}
-        run: just web-build-beta
+        run: just web::build-beta
 
       - name: Deploy static assets via Wrangler
         if: steps.creds.outputs.ready == 'true'

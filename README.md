@@ -75,19 +75,21 @@ assert hexzone.from_int(zone_id) == code
 
 ## Verification & Commands (`justfile`)
 
-All frequently used development, testing, build, CI/CD, and maintenance commands MUST go through the root [`justfile`](justfile). Run `just` (or `just --list`) to see every recipe.
+All frequently used development, testing, build, CI/CD, and maintenance commands MUST go through `just`. Domain-specific recipes live in per-domain `justfile`s (`implementations/python/justfile`, `implementations/ts/justfile`, `test-vectors/justfile`, `apps/web/justfile`, `apps/edge/justfile`) and are imported by the thin root [`justfile`](justfile) via `mod`. Run `just` (or `just --list --list-submodules`) to see every module and recipe.
 
 ```sh
-just check            # Run all tests, typechecks, and canonical vector verification
-just python-test      # Python reference suite (39/39 unittest tests)
-just ts-build ts-test # Build and test the TypeScript SDK
-just vectors-verify   # Cross-language verification (3672/3672 checks on Node.js)
-just web-dev          # Start the interactive explorer dev server
-just web-build        # Build the static explorer and docs site
-just edge-test        # Run Edge Worker tests
-just clean            # Remove build and artifact outputs
+just check                 # Run all tests, typechecks, and canonical vector verification
+just python::test          # Python reference suite (39/39 unittest tests)
+just ts::build ts::test    # Build and test the TypeScript SDK
+just vectors::verify       # Cross-language verification (3672/3672 checks on Node.js)
+just web::dev              # Start the interactive explorer dev server
+just web::build            # Build the static explorer and docs site
+just edge::test            # Run Edge Worker tests
+just clean                 # Remove build and artifact outputs across all domains
 ```
 
-If `python` is not on your `PATH`, pass `PYTHON=/path/to/python` when running Python or vector-generation recipes (for example `PYTHON=/path/to/python just python-test`).
+You can also run recipes standalone inside any domain directory (for example `cd test-vectors && just verify` or `cd apps/web && just dev`).
+
+If `python` is not on your `PATH`, pass `PYTHON=/path/to/python` when running Python or vector-generation recipes (for example `PYTHON=/path/to/python just python::test`).
 
 See [test-vectors/README.md](test-vectors/README.md) for vector schema details, JSON portability rules, and cross-language tolerances.
