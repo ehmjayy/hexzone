@@ -1,0 +1,31 @@
+# Hexzone Kotlin (JVM) SDK task runner
+# Run `just` or `just --list` to inspect available recipes.
+
+set shell := ["sh", "-cu"]
+
+gradlew := if os() == "windows" { "./gradlew.bat" } else { "./gradlew" }
+
+# List available recipes
+default:
+    @just --list
+
+# Run Kotlin (JVM) compile, JAR build, and tests
+check:
+    {{gradlew}} check --no-daemon
+
+# Run Kotlin (JVM) unit, interop, and canonical vector tests
+test:
+    {{gradlew}} test --no-daemon
+
+# Build Kotlin (JVM) JAR and sources JAR
+build:
+    {{gradlew}} assemble --no-daemon
+
+# Check, build JARs, and copy release artifacts into outdir
+artifacts outdir='dist': check build
+    mkdir -p "{{outdir}}"
+    cp build/libs/*.jar "{{outdir}}/"
+
+# Remove Kotlin build and packaging outputs
+clean:
+    rm -rf build dist

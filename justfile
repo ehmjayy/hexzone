@@ -8,6 +8,7 @@ mod python 'implementations/python'
 mod rust 'implementations/rust'
 mod ts 'implementations/ts'
 mod go 'implementations/go'
+mod kotlin 'implementations/kotlin'
 mod vectors 'test-vectors'
 mod web 'apps/web'
 mod edge 'apps/edge'
@@ -24,6 +25,7 @@ check:
     just ts::test
     just go::vet
     just go::test
+    just kotlin::check
     just vectors::verify
     just web::typecheck
     just web::test
@@ -35,16 +37,18 @@ test:
     just rust::test
     just ts::test
     just go::test
+    just kotlin::test
     just vectors::verify
     just web::test
     just edge::test
 
-# Build Python package, Rust SDK, TypeScript SDK, Go SDK, and web app
+# Build Python package, Rust SDK, TypeScript SDK, Go SDK, Kotlin JARs, and web app
 build:
     just python::build
     just rust::build
     just ts::build
     just go::build
+    just kotlin::build
     just web::build
 
 # Run TypeScript typechecks for the SDK and web app
@@ -81,4 +85,5 @@ clean:
     just rust::clean
     just ts::clean
     just go::clean
+    just kotlin::clean
     just web::clean

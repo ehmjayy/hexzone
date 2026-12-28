@@ -24,6 +24,7 @@ hexzone/
 │   └── web/                # Interactive globe/map explorer, docs, and resources site
 └── implementations/
     ├── go/                 # Zero-dependency Go implementation (stdlib only)
+    ├── kotlin/             # Zero-dependency Kotlin (JVM) SDK with Java interop
     ├── python/             # Zero-dependency Python 3.10+ reference implementation
     ├── rust/               # Zero-dependency Rust implementation
     └── ts/                 # Zero-dependency, browser-safe TypeScript SDK
@@ -39,6 +40,7 @@ hexzone/
 | [TypeScript (`hexzone`)](implementations/ts/README.md) | `0.1.0` | `0.1.0` | Active (browser-safe, Node & bundler ready) |
 | [Rust (`hexzone`)](implementations/rust/README.md) | `0.1.0` | `0.1.2` | Active (zero-dependency, iterative `neighbor()`, `u64` packing) |
 | [Go (`hexzone`)](implementations/go/README.md) | `0.1.0` | `0.1.2` | Active (stdlib only, iterative neighbor traversal) |
+| [Kotlin (`hexzone-kotlin`)](implementations/kotlin/README.md) | `0.1.2` | `0.1.2` | Active (JVM 17+, Gradle, Java interop) |
 
 - All 11 v1 design decisions are resolved in [REQUIREMENTS.md](REQUIREMENTS.md) and codified in [SPEC.md](SPEC.md).
 - Canonical language-agnostic test vectors live in [test-vectors/](test-vectors/README.md).
@@ -79,7 +81,7 @@ assert hexzone.from_int(zone_id) == code
 
 ## Verification & Commands (`justfile`)
 
-All frequently used development, testing, build, CI/CD, and maintenance commands MUST go through `just`. Domain-specific recipes live in per-domain `justfile`s (`implementations/python/justfile`, `implementations/rust/justfile`, `implementations/ts/justfile`, `implementations/go/justfile`, `test-vectors/justfile`, `apps/web/justfile`, `apps/edge/justfile`) and are imported by the thin root [`justfile`](justfile) via `mod`. Run `just` (or `just --list --list-submodules`) to see every module and recipe.
+All frequently used development, testing, build, CI/CD, and maintenance commands MUST go through `just`. Domain-specific recipes live in per-domain `justfile`s (`implementations/python/justfile`, `implementations/rust/justfile`, `implementations/ts/justfile`, `implementations/go/justfile`, `implementations/kotlin/justfile`, `test-vectors/justfile`, `apps/web/justfile`, `apps/edge/justfile`) and are imported by the thin root [`justfile`](justfile) via `mod`. Run `just` (or `just --list --list-submodules`) to see every module and recipe.
 
 ```sh
 just check                 # Run all tests, typechecks, and canonical vector verification
@@ -87,6 +89,7 @@ just python::test          # Python reference suite (39/39 unittest tests)
 just rust::check           # Format, Clippy, test, doc, and package checks for the Rust SDK
 just ts::build ts::test    # Build and test the TypeScript SDK
 just go::vet go::test      # Vet and test the Go SDK
+just kotlin::check         # Build and test the Kotlin (JVM) SDK
 just vectors::verify       # Cross-language verification (3672/3672 checks on Node.js)
 just web::dev              # Start the interactive explorer dev server
 just web::build            # Build the static explorer and docs site
