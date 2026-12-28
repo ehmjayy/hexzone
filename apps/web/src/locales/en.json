@@ -9,7 +9,8 @@
     "precision": "Precision",
     "auto": "Auto",
     "github": "GitHub",
-    "englishOnlyNotice": "This documentation page is currently available in English only. View the source file on GitHub for the latest reference."
+    "englishOnlyNotice": "This documentation page is currently available in English only. View the source file on GitHub for the latest reference.",
+    "translatedDocNotice": "Translated from the English source document. For exact normative details, check the source file on GitHub."
   },
   "header": {
     "brandAria": "Hexzone home, Interactive Explorer",

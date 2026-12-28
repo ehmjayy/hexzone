@@ -9,7 +9,8 @@
     "precision": "Precisión",
     "auto": "Auto",
     "github": "GitHub",
-    "englishOnlyNotice": "Esta página de documentación solo está disponible en inglés por ahora. Consulta el archivo fuente en GitHub para la referencia más reciente."
+    "englishOnlyNotice": "Esta página de documentación solo está disponible en inglés por ahora. Consulta el archivo fuente en GitHub para la referencia más reciente.",
+    "translatedDocNotice": "Traducido desde el documento fuente en inglés. Para detalles normativos exactos, consulta el archivo fuente en GitHub."
   },
   "header": {
     "brandAria": "Inicio de Hexzone, Explorador interactivo",

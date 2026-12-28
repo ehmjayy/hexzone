@@ -14,6 +14,11 @@ import {
 import tsReadmeMarkdown from "../../../../implementations/ts/README.md?raw";
 import pythonReadmeMarkdown from "../../../../implementations/python/README.md?raw";
 import vectorsReadmeMarkdown from "../../../../test-vectors/README.md?raw";
+import {
+  getCachedLocalizedDoc,
+  hasLocalizedDoc,
+  loadLocalizedDoc,
+} from "../docLoader.ts";
 import { LOCALE_META, getLocaleDir, type LocaleCode } from "../locale.ts";
 import { parseMarkdown } from "../markdownParser.ts";
 import { MarkdownView } from "../components/MarkdownView.tsx";
@@ -389,12 +394,45 @@ export function ResourcesPage({
   const forwardArrow = getLocaleDir(locale) === "rtl" ? "←" : "→";
   const activeRoute = RESOURCE_ROUTES.find((r) => r.id === section) ?? RESOURCE_ROUTES[0];
 
+  const docKey = section === "overview" ? null : section;
+  const isLocalizedAvailable = docKey !== null && hasLocalizedDoc(locale, docKey);
+  const [localizedMarkdown, setLocalizedMarkdown] = useState<string | null>(() =>
+    docKey ? getCachedLocalizedDoc(locale, docKey) : null,
+  );
+
+  useEffect(() => {
+    if (!docKey || !isLocalizedAvailable) {
+      setLocalizedMarkdown(null);
+      return;
+    }
+    const cached = getCachedLocalizedDoc(locale, docKey);
+    if (cached !== null) {
+      setLocalizedMarkdown(cached);
+      return;
+    }
+    let cancelled = false;
+    void loadLocalizedDoc(locale, docKey).then((content) => {
+      if (!cancelled) {
+        setLocalizedMarkdown(content);
+      }
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, [locale, docKey, isLocalizedAvailable]);
+
+  const showingTranslation = locale !== "en" && docKey !== null && localizedMarkdown !== null;
+  const contentLang = showingTranslation ? locale : "en";
+  const contentDir = showingTranslation ? getLocaleDir(locale) : "ltr";
+
   const markdownSource = useMemo(() => {
+    if (section === "overview") return null;
+    if (showingTranslation) return parseMarkdown(localizedMarkdown);
     if (section === "ts") return parseMarkdown(tsReadmeMarkdown);
     if (section === "python") return parseMarkdown(pythonReadmeMarkdown);
     if (section === "test-vectors") return parseMarkdown(vectorsReadmeMarkdown);
     return null;
-  }, [section]);
+  }, [section, showingTranslation, localizedMarkdown]);
 
   useEffect(() => {
     if (!hashAnchor) {
@@ -650,10 +688,12 @@ export function ResourcesPage({
                 <>
                   {locale !== "en" && (
                     <div className="doc-locale-notice" role="note">
-                      {t("common.englishOnlyNotice")}
+                      {showingTranslation
+                        ? t("common.translatedDocNotice")
+                        : t("common.englishOnlyNotice")}
                     </div>
                   )}
-                  <div lang="en" dir="ltr">
+                  <div lang={contentLang} dir={contentDir}>
                     <MarkdownView
                       blocks={markdownSource.blocks}
                       sourceRepoPath={activeRoute.repoPath}

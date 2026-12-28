@@ -148,4 +148,32 @@ describe("locale bundles", () => {
       }
     }
   });
+
+  it("keeps translated Markdown docs free of em dashes and semicolons in prose", () => {
+    const i18nDocsDir = path.resolve(TESTS_DIR, "../../../docs/i18n");
+    const expectedDocs = ["concepts.md", "comparisons.md", "ts.md", "python.md", "test-vectors.md"];
+
+    for (const locale of ["es", "ar"] as const) {
+      for (const fileName of expectedDocs) {
+        const filePath = path.join(i18nDocsDir, locale, fileName);
+        assert.ok(fs.existsSync(filePath), `Missing translated doc: ${locale}/${fileName}`);
+        const content = fs.readFileSync(filePath, "utf-8");
+        assert.ok(content.trim().length > 100, `Translated doc seems empty: ${locale}/${fileName}`);
+
+        const lines = content.split(/\r?\n/);
+        let inCodeFence = false;
+        for (let i = 0; i < lines.length; i++) {
+          const line = lines[i];
+          if (/^```/.test(line.trim())) {
+            inCodeFence = !inCodeFence;
+            continue;
+          }
+          if (inCodeFence) continue;
+          const prose = line.replace(/`[^`]*`/g, "");
+          assert.ok(!prose.includes("—"), `${locale}/${fileName}:${i + 1} contains an em dash`);
+          assert.ok(!prose.includes(";"), `${locale}/${fileName}:${i + 1} contains a semicolon`);
+        }
+      }
+    }
+  });
 });

@@ -1,9 +1,14 @@
-import { type MouseEvent, useEffect, useMemo } from "react";
+import { type MouseEvent, useEffect, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import conceptsMarkdown from "../../../../docs/CONCEPTS.md?raw";
 import specMarkdown from "../../../../SPEC.md?raw";
 import comparisonsMarkdown from "../../../../docs/COMPARISONS.md?raw";
 import requirementsMarkdown from "../../../../REQUIREMENTS.md?raw";
+import {
+  getCachedLocalizedDoc,
+  hasLocalizedDoc,
+  loadLocalizedDoc,
+} from "../docLoader.ts";
 import { getLocaleDir, type LocaleCode } from "../locale.ts";
 import { parseMarkdown } from "../markdownParser.ts";
 import { MarkdownView } from "../components/MarkdownView.tsx";
@@ -43,7 +48,38 @@ export function DocsPage({ docId, hashAnchor, baseUrl, locale, onNavigate }: Doc
   const prevDoc = currentIdx > 0 ? DOC_ROUTES[currentIdx - 1] : null;
   const nextDoc = currentIdx < DOC_ROUTES.length - 1 ? DOC_ROUTES[currentIdx + 1] : null;
 
-  const parsed = useMemo(() => parseMarkdown(DOC_SOURCES[docId]), [docId]);
+  const isLocalizedAvailable = hasLocalizedDoc(locale, docId);
+  const [localizedMarkdown, setLocalizedMarkdown] = useState<string | null>(() =>
+    getCachedLocalizedDoc(locale, docId),
+  );
+
+  useEffect(() => {
+    if (!isLocalizedAvailable) {
+      setLocalizedMarkdown(null);
+      return;
+    }
+    const cached = getCachedLocalizedDoc(locale, docId);
+    if (cached !== null) {
+      setLocalizedMarkdown(cached);
+      return;
+    }
+    let cancelled = false;
+    void loadLocalizedDoc(locale, docId).then((content) => {
+      if (!cancelled) {
+        setLocalizedMarkdown(content);
+      }
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, [locale, docId, isLocalizedAvailable]);
+
+  const showingTranslation = locale !== "en" && localizedMarkdown !== null;
+  const activeMarkdown = showingTranslation ? localizedMarkdown : DOC_SOURCES[docId];
+  const contentLang = showingTranslation ? locale : "en";
+  const contentDir = showingTranslation ? getLocaleDir(locale) : "ltr";
+
+  const parsed = useMemo(() => parseMarkdown(activeMarkdown), [activeMarkdown]);
 
   const tocItems = useMemo(
     () => parsed.toc.filter((entry) => entry.level === 2 || entry.level === 3),
@@ -128,11 +164,13 @@ export function DocsPage({ docId, hashAnchor, baseUrl, locale, onNavigate }: Doc
 
           {locale !== "en" && (
             <div className="doc-locale-notice" role="note">
-              {t("common.englishOnlyNotice")}
+              {showingTranslation
+                ? t("common.translatedDocNotice")
+                : t("common.englishOnlyNotice")}
             </div>
           )}
 
-          <div lang="en" dir="ltr">
+          <div lang={contentLang} dir={contentDir}>
             <MarkdownView
               blocks={parsed.blocks}
               sourceRepoPath={currentDoc.repoPath}
@@ -174,7 +212,7 @@ export function DocsPage({ docId, hashAnchor, baseUrl, locale, onNavigate }: Doc
         {tocItems.length > 0 && (
           <aside className="page-toc" aria-label={t("docs.tocAria")}>
             <div className="toc-title">{t("docs.tocTitle")}</div>
-            <ul className="toc-list" lang="en" dir="ltr">
+            <ul className="toc-list" lang={contentLang} dir={contentDir}>
               {tocItems.map((entry) => (
                 <li
                   key={entry.id}
