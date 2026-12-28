@@ -23,7 +23,7 @@ from ._neighbors import (
     vertex_neighbors,
 )
 
-__version__ = "0.1.1"  # x-release-please-version
+__version__ = "0.1.2"  # x-release-please-version
 SPEC_VERSION = "0.1.0"
 
 __all__ = [
