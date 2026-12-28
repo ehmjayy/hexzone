@@ -1,5 +1,22 @@
 # Changelog
 
+## [0.1.2](https://github.com/ehmjayy/hexzone/compare/web-v0.1.1...web-v0.1.2) (2026-12-28)
+
+
+### Features
+
+* add triangle display prefix and 3 copy code options ([d66bc29](https://github.com/ehmjayy/hexzone/commit/d66bc2929dfc0caaf2c4f7a27d494dfe9e59a180))
+* **docs,web:** add lazy localized Markdown loader with es and ar docs ([d0e23ae](https://github.com/ehmjayy/hexzone/commit/d0e23ae6325cc2b0d1a9bf6b9c1dddba69ae4a49))
+* **i18n:** add fr, de, pt-BR, zh-Hans, and ja UI and guides ([dde6cc0](https://github.com/ehmjayy/hexzone/commit/dde6cc03b1c44ea5bf6b2f644bbcaafc070f7703))
+* remove space after triangle display prefix ([1207a1f](https://github.com/ehmjayy/hexzone/commit/1207a1f6e3832baecd50e5dce4b22bf107c63aa1))
+* **web:** add i18n with i18next, RTL support, and en/es/ar locales ([7246e74](https://github.com/ehmjayy/hexzone/commit/7246e74d00ec2334829a9082fa1efc5284156267))
+* **web:** add triangle prefix to welcome dialog example code ([4a6188f](https://github.com/ehmjayy/hexzone/commit/4a6188fba6672d6320dc9eb629ff35c7e30229e5))
+
+
+### Documentation
+
+* sync triangle display prefix and URI helpers across docs ([e08797d](https://github.com/ehmjayy/hexzone/commit/e08797d256dd61fbe4f5d9f4ff65226ca3bb3c79))
+
 ## [0.1.1](https://github.com/ehmjayy/hexzone/compare/web-v0.1.0...web-v0.1.1) (2026-12-28)
 
 

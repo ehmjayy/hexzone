@@ -2,5 +2,5 @@
   ".": "0.1.2",
   "implementations/ts": "0.1.2",
   "implementations/python": "0.1.2",
-  "apps/web": "0.1.1"
+  "apps/web": "0.1.2"
 }
