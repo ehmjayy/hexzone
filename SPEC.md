@@ -1,6 +1,6 @@
 # Hexzone Specification (v0.1.2) <!-- x-release-please-version -->
 
-> **Status:** v0.1.2 <!-- x-release-please-version -->: all 11 v1 design decisions from [REQUIREMENTS.md](REQUIREMENTS.md) are resolved and reflected here. Implemented in [implementations/python/](implementations/python/README.md) and [implementations/ts/](implementations/ts/README.md) with canonical test vectors in [test-vectors/](test-vectors/README.md). See [VERSIONING.md](VERSIONING.md) for SemVer and release-channel rules (`v1.0.0` is reserved until stability is proven across additional independent implementations).
+> **Status (non-normative):** v0.1.2 <!-- x-release-please-version -->: all 11 v1 design decisions from [REQUIREMENTS.md](REQUIREMENTS.md) are resolved and reflected here. Implemented in [implementations/python/](implementations/python/README.md) and [implementations/ts/](implementations/ts/README.md) with canonical test vectors in [test-vectors/](test-vectors/README.md). See [VERSIONING.md](VERSIONING.md) for SemVer and release-channel rules (`v1.0.0` is reserved until stability is proven across additional independent implementations).
 
 ## 1. Overview
 
@@ -10,6 +10,22 @@ Hexzone is a hierarchical, base-16 spherical zoning system (focused on Earth, ap
 - Increase spatial accuracy monotonically as hexadecimal characters are appended.
 - Support fast mathematical conversion to and from standard coordinate systems (starting with latitude/longitude and unit-sphere Cartesian vectors).
 - Remain simple enough to implement natively or generate cleanly across popular programming languages.
+
+### 1.1 Conventions & Normative Language
+
+The key words MUST, MUST NOT, REQUIRED, SHALL, SHALL NOT, SHOULD, SHOULD NOT, RECOMMENDED, NOT RECOMMENDED, MAY, and OPTIONAL in this document are to be interpreted as described in BCP 14 (RFC 2119, RFC 8174) when, and only when, they appear in all capitals, as shown here.
+
+Text labeled *Note (non-normative)*, the Status banner, rationale explanations, and illustrative examples are informative only. All floating-point rules assume IEEE 754 binary64 (`float64`) semantics unless stated otherwise.
+
+### 1.2 Terminology
+
+- **Octant:** One of the 8 top-level spherical triangles forming the axis-aligned octahedron (`1–4` northern hemisphere, `5–8` southern hemisphere).
+- **Zone:** A spherical triangle at any precision level represented by a Hexzone code (an octant at `p = 1`, or a recursively subdivided sub-triangle for `p >= 2`).
+- **Precision (`p`):** Total count of hexadecimal digits in a canonical Hexzone code (`p >= 1`), representing `p - 1` subdivision steps below the octant.
+- **Canonical code:** An unformatted lowercase ASCII string matching `^[1-8][0-9a-f]*$`.
+- **Local frame:** A zone's triangular coordinate space `(u, v)` with `u >= 0`, `v >= 0`, `u + v <= 1`, apex at `(0, 0)`, west edge `u = 0`, east edge `v = 0`, and base `u + v = 1`.
+- **Parity:** A zone's spherical orientation (`0` when north-pointing, `1` when south-pointing).
+- **Centroid:** The deterministic representative point of a zone, decoded bottom-up from local `(u, v) = (1/3, 1/3)` through the inverse octant projection.
 
 ## 2. Geometry
 
@@ -27,7 +43,7 @@ Octant identifiers are single digits **`1–8`**, ordered west-to-east from `−
 - **Northern Hemisphere (`1–4`):** `1` `[−180°, −90°)`, `2` `[−90°, 0°)`, `3` `[0°, 90°)`, `4` `[90°, 180°)`
 - **Southern Hemisphere (`5–8`):** `5` `[−180°, −90°)`, `6` `[−90°, 0°)`, `7` `[0°, 90°)`, `8` `[90°, 180°)`
 
-Using `1–8` avoids leading zeros and makes `int(code, 16)` a lossless, self-delimiting `uint64` ID for precisions `1–16`.
+*Note (non-normative):* Using `1–8` avoids leading zeros and makes `int(code, 16)` a lossless, self-delimiting `uint64` ID for precisions `1–16`.
 
 ### 2.2 Recursive Subdivision
 
@@ -104,7 +120,7 @@ if c is even:  j = r - i;      (u, v) = ((i + u) / 4,     (j + v) / 4)
 else:          j = r - 1 - i;  (u, v) = ((i + 1 - v) / 4, (j + 1 - u) / 4)
 ```
 
-**Neighbor quick reference** (supports **FR-13**, full algorithm and helper API in §4.2):
+**Neighbor quick reference (non-normative summary, normative algorithm and API in §4.2):**
 
 Local edges are `west` (`u = 0`), `east` (`v = 0`), and `base` (`u + v = 1`). Every transition pairs `west ↔ east` or `base ↔ base`:
 
@@ -125,13 +141,42 @@ The octant-meridian rule applies when all subdivision digits of `parent` lie on 
 - **Octant identifier:** `1`–`8` (`1–4` North, `5–8` South, west-to-east from `−180°`).
 - **Subdivision digits:** lowercase base-16 hexadecimal (`0`–`9`, `a`–`f`).
 - **Canonical format:** unformatted string matching `^[1-8][0-9a-f]*$`, with no `0x` prefix, no separators, and no checksum.
-- **Input normalization:** *Every* code-accepting function (`to_lat_lon`, `to_xyz`, `bounds`, `bounds_xyz`, `boundary`, `boundary_xyz`, `parent`, `children`, `edge_neighbors`, `vertex_neighbors`, `all_neighbors`, `format`, `normalize`, `to_uri`, `to_int`) runs the same normalization step first: optionally strip a single leading prefix (optionally preceded by ASCII spaces `' '`), where that prefix is either the ASCII URI scheme `hexzone:` (case-insensitive per RFC 3986) or one Unicode triangle symbol from the closed set `{△, Δ, ∆, ▲, ▵, ▴, ▽, ▼, ▿, ▾, ◁, ◀, ▷, ▶, ◬, ⟁}` (`U+25B3`, `U+0394`, `U+2206`, `U+25B2`, `U+25B5`, `U+25B4`, `U+25BD`, `U+25BC`, `U+25BF`, `U+25BE`, `U+25C1`, `U+25C0`, `U+25B7`, `U+25B6`, `U+25EC`, `U+27C1`). Then strip ASCII hyphens (`-`) and ASCII spaces (`' '`) anywhere in the remaining text, validate strictly against ASCII `^[1-8][0-9a-fA-F]*$`, and lowercase. All other characters (including `\t`, `\n`, `\r`, `0x`, `_`, dots, slashes, `hexzone://`, duplicate or combined prefixes such as `hexzone:△`, non-triangle ASCII approximations such as `^`, `<`, `>`, or `|>`, other URI schemes such as `hz:` or `geo:`, and other Unicode dashes/whitespace/lookalikes) are rejected (**FR-9**). Output codes are always canonical lowercase unformatted strings (except `format`, which emits the human-readable triangle + display grouping, and `to_uri`, which prepends `hexzone:`).
-- **URI form (optional, FR-14):** The canonical URI scheme is `hexzone` (without a `//` authority component, mirroring RFC 5870 `geo:` URIs). `to_uri(code)` normalizes `code` and returns `hexzone:<canonical>` (e.g., `hexzone:1a4c9e2b70f3`). Hyphenated, spaced, and mixed-case `hexzone:` URIs (e.g., `hexzone:1a4c9-e2b70-f3`) are accepted as valid non-canonical inputs and normalize identically to `hexzone:<canonical>`, while `to_uri(code)` always emits the canonical unhyphenated lowercase form. Future URI protocol revisions may define optional query parameters or fragments, so v0.1.0 decoders reject any `?`, `#`, `/`, or extra `:` characters until formally specified.
+- **Formal grammar (RFC 5234 ABNF):** The ABNF below is the primary syntax definition for canonical codes, display grouping, `hexzone:` URIs, and accepted input strings (the regexes and prose in this section summarize the same rules).
+
+```abnf
+octant         = %x31-38                            ; ASCII '1'-'8'
+hexdig-lower   = %x30-39 / %x61-66                  ; ASCII '0'-'9', 'a'-'f'
+hexdig-any     = hexdig-lower / %x41-46             ; plus ASCII 'A'-'F'
+sep            = %x20 / %x2D                        ; ASCII space ' ' or hyphen '-'
+
+canonical-code = octant *hexdig-lower
+hexzone-uri    = "hexzone:" canonical-code          ; scheme is case-insensitive
+
+tri-symbol     = %x25B3 / %x0394 / %x2206 / %x25B2
+               / %x25B5 / %x25B4 / %x25BD / %x25BC
+               / %x25BF / %x25BE / %x25C1 / %x25C0
+               / %x25B7 / %x25B6 / %x25EC / %x27C1
+
+display-code   = %x25B3 display-body                ; U+25B3 '△', no space after
+display-body   = octant *4hexdig-lower
+               / octant 4hexdig-lower %x2D 1*5hexdig-lower
+               / octant 4hexdig-lower %x2D 5hexdig-lower %x2D 1*2hexdig-lower
+               / octant 4hexdig-lower %x2D 5hexdig-lower %x2D 2hexdig-lower
+                 *( %x2D 4hexdig-lower ) %x2D 1*4hexdig-lower
+
+input-code     = *%x20 [ "hexzone:" / tri-symbol ]
+                 *sep octant *( *sep hexdig-any ) *sep
+```
+
+- **Input normalization:** *Every* implemented code-accepting function (`to_lat_lon`, `to_xyz`, `bounds`, `bounds_xyz`, `boundary`, `boundary_xyz`, `parent`, `children`, `edge_neighbors`, `vertex_neighbors`, `all_neighbors`, `format`, `normalize`, `to_uri`, `to_int`) MUST run the same normalization step first: optionally strip a single leading prefix (optionally preceded by ASCII spaces `' '`), where that prefix is either the ASCII URI scheme `hexzone:` (case-insensitive per RFC 3986) or one Unicode triangle symbol from the closed set `{△, Δ, ∆, ▲, ▵, ▴, ▽, ▼, ▿, ▾, ◁, ◀, ▷, ▶, ◬, ⟁}` (`U+25B3`, `U+0394`, `U+2206`, `U+25B2`, `U+25B5`, `U+25B4`, `U+25BD`, `U+25BC`, `U+25BF`, `U+25BE`, `U+25C1`, `U+25C0`, `U+25B7`, `U+25B6`, `U+25EC`, `U+27C1`). Then strip ASCII hyphens (`-`) and ASCII spaces (`' '`) anywhere in the remaining text, validate strictly against ASCII `^[1-8][0-9a-fA-F]*$`, and lowercase. All other characters (including `\t`, `\n`, `\r`, `0x`, `_`, dots, slashes, `hexzone://`, duplicate or combined prefixes such as `hexzone:△`, non-triangle ASCII approximations such as `^`, `<`, `>`, or `|>`, other URI schemes such as `hz:` or `geo:`, and other Unicode dashes/whitespace/lookalikes) MUST be rejected. Output codes MUST be canonical lowercase unformatted strings (except `format`, which emits the human-readable triangle + display grouping, and `to_uri`, which prepends `hexzone:`).
+- **URI form (optional serialization, required input acceptance):** The canonical URI scheme is `hexzone` (without a `//` authority component, mirroring RFC 5870 `geo:` URIs). `to_uri(code)` normalizes `code` and MUST emit `hexzone:<canonical>` (e.g., `hexzone:1a4c9e2b70f3`). Hyphenated, spaced, and mixed-case `hexzone:` URIs (e.g., `hexzone:1a4c9-e2b70-f3`) MUST be accepted as valid non-canonical inputs and normalize identically to `hexzone:<canonical>`. Future URI protocol revisions may define optional query parameters or fragments, so decoders conforming to this version of the specification MUST reject any `?`, `#`, `/`, or extra `:` characters until formally specified.
 - **Validation predicate:** `is_valid(code)` returns `true` iff `normalize(code)` succeeds (i.e., accepts formatted, triangle-prefixed, and `hexzone:`-prefixed inputs matching the normalization rule above, and returns `false` without raising on empty/separator-only/prefix-only strings, invalid characters, or, in dynamically typed languages, non-string inputs). Callers checking whether a string is already strictly canonical compare `code == normalize(code)`.
 - **Display grouping (optional):** `△` (`U+25B3` WHITE UP-POINTING TRIANGLE, with no space after it) followed directly by `5-5-2` grouping for precisions `1–12` (e.g., `△1a4c9-e2b70-f3`), then `-4` chunks beyond 12 characters (e.g., `△1a4c9-e2b70-f3-84d2` at `p = 16`), emitting no trailing hyphens on partial lengths. `△` is the single canonical display symbol. Other triangle glyphs in the closed input set above (and optional spaces after them) are accepted on input only.
-- **Compact integer form (optional, FR-12):** For precisions `1–16` only, `to_int(code)` normalizes `code` (rejecting normalized codes with `len > 16`) and encodes directly as `uint64` (`int(code, 16)`) with no leading zeros, no cross-precision collisions, `parent = id >> 4`, and `precision = ceil(bit_length / 4)`. `from_int(n)` MUST reject booleans, non-integers, `n <= 0`, `n > 2⁶⁴ − 1`, and any integer whose most significant nonzero hex nibble is `9–f`.
+- **Compact integer form (optional):** For precisions `1–16` only, `to_int(code)` normalizes `code` (rejecting normalized codes with `len > 16`) and encodes directly as `uint64` (`int(code, 16)`) with no leading zeros, no cross-precision collisions, `parent = id >> 4`, and `precision = ceil(bit_length / 4)`. `from_int(n)` MUST reject booleans, non-integers, `n <= 0`, `n > 2⁶⁴ − 1`, and any integer whose most significant nonzero hex nibble is `9–f`.
 
 ## 4. Coordinate Conversions
+
+This section defines the language-neutral Reference API Profile built on the geometry (§2) and encoding format (§3). Function and parameter names adapt to each language's casing conventions.
 
 - Reference sphere/body model: **Pure unit sphere** core (input `(lat, lon)` treated directly as spherical coordinates). Ellipsoidal/authalic conversion (e.g., WGS84 on Earth or oblate planets) is an optional body-profile adapter outside core.
 - Naming convention: `from_<system>(...) -> code` and `to_<system>(code) -> ...` (adapted to each language's casing convention), with `encode` / `decode` as aliases for `from_lat_lon` / `to_lat_lon`.
@@ -154,7 +199,7 @@ The octant-meridian rule applies when all subdivision digits of `parent` lie on 
 - `boundary(code, segments_per_edge=1) -> list[(lat, lon)]`
 - `boundary_xyz(code, segments_per_edge=1) -> list[(x, y, z)]`
 
-All four functions normalize and validate `code` per §3. `boundary` and `boundary_xyz` additionally require `segments_per_edge` to be a positive integer (`>= 1`, rejecting `0`, negative values, booleans, and non-integers per **FR-9**). Return values are **unclosed** rings (the starting vertex is not repeated at the end). Adapters for formats requiring closed rings (e.g., GeoJSON, WKT) append `vertices[0]`.
+All four functions MUST normalize and validate `code` per §3. `boundary` and `boundary_xyz` additionally MUST require `segments_per_edge` to be a positive integer (`>= 1`, rejecting `0`, negative values, booleans, and non-integers). Return values are **unclosed** rings (the starting vertex is not repeated at the end). Adapters for formats requiring closed rings (e.g., GeoJSON, WKT) append `vertices[0]`.
 
 **Starting vertex & global winding order.** Every zone at every precision has one unique-latitude vertex (its local apex `(0, 0)`) and two equal-latitude vertices (local `(0, 1)` and `(1, 0)`, connected by a constant-latitude parallel `u + v = const`).
 
@@ -185,7 +230,7 @@ This yields exactly `3 * n` unique vertices in CCW order starting at `v0` (for `
 
 - **Poles (`s = u + v == 0`):** Only the apex of a pole-touching zone (`10…0`–`80…0`) has `s == 0`. The other two corners have `s = 1 / 4^(p−1) > 0` and well-defined longitudes.
   - `bounds_xyz` / `boundary_xyz`: no singularity. Return exact `(0.0, 0.0, +1.0)` (octants `1–4`) or `(0.0, 0.0, −1.0)` (octants `5–8`). For non-pole points, compute the cylindrical radius as `r = s * sqrt(2.0 − s * s)` rather than `sqrt(1.0 − z * z)` to avoid precision loss near the poles at high precision.
-  - `bounds` / `boundary`: return `(90.0, 0.0)` (north pole) or `(−90.0, 0.0)` (south pole) so adjacent polar zones share an identical vertex tuple. *(2D planar/GeoJSON adapters rendering in equirectangular or Web Mercator projection should expand the polar apex across `[lon_min, lon_max]` as a 4-vertex quad rather than plotting the raw 3-vertex triangle.)*
+  - `bounds` / `boundary`: return `(90.0, 0.0)` (north pole) or `(−90.0, 0.0)` (south pole) so adjacent polar zones share an identical vertex tuple. *Note (non-normative): 2D planar/GeoJSON adapters rendering in equirectangular or Web Mercator projection should expand the polar apex across `[lon_min, lon_max]` as a 4-vertex quad rather than plotting the raw 3-vertex triangle.*
 - **Antimeridian (`±180°`):** Do **not** wrap `+180.0` to `−180.0` in `bounds` or `boundary`. Preserve each octant's closed interval `[lon_min, lon_max]` (`1/5`: `[−180, −90]`, `2/6`: `[−90, 0]`, `3/7`: `[0, 90]`, `4/8`: `[90, 180]`), yielding `lon ∈ [−180, 180]` (closed, unlike `to_lat_lon`'s half-open `[−180, 180)`). Every zone lies strictly within a single octant, never crosses the antimeridian, and is directly valid under GeoJSON (RFC 7946) exterior-ring rules.
 - **Floating-point output:** Keep raw IEEE 754 `float64` trig results with no special-case snapping (consistent with §2.3, noting 1–2 ULP `libm` sensitivity on trig-computed coordinates, e.g., `sin(±π)` in `xyz`).
 
@@ -198,11 +243,11 @@ All helpers below normalize and validate `code` per §3 and return canonical low
 - `edge_neighbors(code) -> (west, east, base)`: fixed 3-tuple of edge-adjacent neighbors in the zone's local `(u, v)` frame (`0 = west`, `1 = east`, `2 = base`).
 - `vertex_neighbors(code) -> tuple[code, ...]`: vertex-only neighbors (sharing exactly one corner, excluding the 3 edge neighbors), **lexicographically sorted**. Count is `3` at `p = 1`, `7` at the 24 octahedral corner-touching zones for `p >= 2` (4 around each pole and equatorial corner), and `9` elsewhere.
 - `all_neighbors(code) -> tuple[code, ...]`: union of `edge_neighbors` and `vertex_neighbors`, **lexicographically sorted**. Count is `6` at `p = 1`, `10` at corner-touching zones for `p >= 2`, and `12` elsewhere.
-- `normalize(code) -> code`: optionally strips a single leading `hexzone:` ASCII URI scheme prefix (case-insensitive) or a single leading Unicode triangle symbol from the closed set in §3 (optionally preceded by ASCII `' '`), strips ASCII `'-'` and `' '` anywhere in the remainder, validates strictly against ASCII `^[1-8][0-9a-fA-F]*$` before lowercasing, and returns the canonical code (or raises an error).
+- `normalize(code) -> code`: applies the input normalization and validation rules defined in §3 and returns the canonical lowercase code (or raises an error).
 - `is_valid(code) -> bool`: returns `true` iff `normalize(code)` succeeds.
 - `format(code) -> str`: normalizes `code`, then joins non-empty slices `[0:5]`, `[5:10]`, `[10:12]`, and `[12 + 4k : 16 + 4k]` (`k >= 0`) with `'-'` and prepends `"△"` (e.g., `"△1a4c9"`, `"△1a4c9-e2b"`, `"△1a4c9-e2b70-f3"`, `"△1a4c9-e2b70-f3-84d2"`).
 - `to_uri(code) -> str`: normalizes `code` and returns the canonical URI string `"hexzone:" + canonical` (e.g., `"hexzone:1a4c9e2b70f3"`).
-- `to_int(code) -> uint64` / `from_int(n) -> code` *(optional, FR-12)*: lossless integer packing for precisions `1–16`. `to_int` rejects normalized codes longer than 16 chars, and `from_int` rejects booleans, non-integers, `n <= 0`, `n > 2⁶⁴ − 1`, and values whose top nonzero hex nibble is `9–f`.
+- `to_int(code) -> uint64` / `from_int(n) -> code` *(optional)*: lossless integer packing for precisions `1–16`. `to_int` MUST reject normalized codes longer than 16 chars, and `from_int` MUST reject booleans, non-integers, `n <= 0`, `n > 2⁶⁴ − 1`, and values whose top nonzero hex nibble is `9–f`.
 
 **Edge-neighbor algorithm (`edge = 0: west, 1: east, 2: base`):**
 
@@ -267,7 +312,52 @@ No corner-degree special cases or lookup tables are required. The loop terminate
 
 ## 5. Test Vectors
 
-Shared, language-agnostic test vectors live in `test-vectors/`. Every implementation under `implementations/` should validate against the same canonical vectors, covering poles, equator/meridian crossings, exact boundary points, random points across precisions `1–16`, `bounds`/`boundary` outward CCW winding, `edge_neighbors`/`vertex_neighbors`/`all_neighbors` (`p = 1`, corner-touching zones at `p >= 2`, interior zones, and symmetry), normalization/`is_valid` edge cases, invalid inputs, and optional `to_int`/`from_int` rejection cases (`0`, `> 2⁶⁴ − 1`, `len > 16`, and leading nibble `9–f`).
+Shared, language-agnostic test vectors live in `test-vectors/`. Every conforming implementation MUST validate against the canonical vectors for the Core requirements and for every optional profile it implements, covering poles, equator/meridian crossings, exact boundary points, random points across precisions `1–16`, `bounds`/`boundary` outward CCW winding, `edge_neighbors`/`vertex_neighbors`/`all_neighbors` (`p = 1`, corner-touching zones at `p >= 2`, interior zones, and symmetry), normalization/`is_valid` edge cases, invalid inputs, and optional `to_int`/`from_int` rejection cases (`0`, `> 2⁶⁴ − 1`, `len > 16`, and leading nibble `9–f`).
 
 - **Code outputs** (`from_lat_lon`, `from_xyz`, `parent`, `children`, `*_neighbors`, `normalize`, `format`, `to_uri`, `from_int`) and integer/boolean outputs (`to_int`, `is_valid`) MUST match **identically**.
 - **Floating-point outputs** (`to_lat_lon`, `to_xyz`, `bounds`, `bounds_xyz`, `boundary`, `boundary_xyz`) MUST match within **`1e-12` degrees** per coordinate for `(lat, lon)` and **`1e-14`** per component for unit `(x, y, z)` vectors (absorbing 1–2 ULP cross-`libm` trigonometric differences while remaining >100,000× tighter than a precision-16 zone).
+
+## 6. Conformance
+
+An implementation claims conformance with this version of the Hexzone specification by satisfying **Core** and, for any optional profile it exposes, satisfying that profile completely.
+
+### 6.1 Core (Required)
+
+- Implement the octant mapping, equal-area projection, subdivision ordering, and inverse math of §2.
+- Emit canonical lowercase codes and implement the full input normalization and `is_valid` contract of §3 (including accepting `hexzone:` URI and closed-set triangle prefixes on input).
+- Implement `from_lat_lon` / `to_lat_lon` (aliases `encode` / `decode` SHOULD be provided), `from_xyz` / `to_xyz`, `bounds` / `bounds_xyz`, `boundary` / `boundary_xyz`, `parent`, `children`, `edge_neighbors`, `vertex_neighbors`, `all_neighbors`, `normalize`, and `is_valid` per §4.
+- Support precisions `1–16` with deterministic `float64` results and pass all corresponding canonical test vectors in §5.
+
+### 6.2 Optional Profiles
+
+Any implementation providing an optional profile below MUST meet all normative rules for that profile and pass its corresponding canonical test vectors (§5):
+
+- **Display formatting:** `format(code)` emitting `△` (`U+25B3`) with `5-5-2` grouping and `-4` chunks (§3, §4.2).
+- **URI serialization:** `to_uri(code)` emitting canonical `hexzone:<canonical>` (§3, §4.2).
+- **Compact integer packing:** `to_int(code)` and `from_int(n)` for precisions `1–16` as `uint64` (§3, §4.2).
+- **Extended precision (`p > 16`):** Best-effort `float64` coordinate APIs (without cross-language determinism guarantees) or an explicit range error at a cap `>= 16` (§4).
+- **Body and coordinate adapters:** Non-spherical body profiles (such as WGS84 authalic latitude), `[0, 360)` east longitude helpers, or converters for external grids and GIS formats (§4).
+
+## 7. Security & Limits Considerations
+
+- **Unbounded input length and recursion depth:** Because pure string and hierarchy operations (§4.2) SHOULD impose no hard precision cap, applications processing untrusted input SHOULD enforce an application-level maximum code length or precision limit to prevent memory exhaustion. Implementations of the recursive `neighbor()` algorithm (§4.2) SHOULD use an iterative formulation or bound recursion depth when accepting arbitrary lengths to avoid stack overflow.
+- **Confusable and malformed input:** Restricting normalization to ASCII characters after removing a single prefix from the closed set (§3) prevents smuggling of control characters, Unicode dashes, non-breaking spaces, zero-width characters, and visually confusable non-triangle glyphs.
+- **URI parsing:** Rejecting `?`, `#`, `/`, and extra `:` characters prevents authority/path confusion (such as `hexzone://`) and unstandardized parameter injection.
+- **Integer overflow and precision loss:** Enforcing `1 <= n <= 2⁶⁴ − 1` and rejecting booleans, non-integers, and top nibbles `9–f` in `from_int` prevents silent overflow or truncation. Languages whose default numeric type lacks exact 64-bit unsigned integers (such as JavaScript `Number`) MUST use an exact integer representation (such as `BigInt`) for `to_int` / `from_int`.
+- **Non-finite coordinates:** Rejecting `NaN`, `±Infinity`, out-of-range `(lat, lon)`, and `(0, 0, 0)` avoids undefined quadrant selection and non-terminating arithmetic.
+
+## 8. References
+
+### 8.1 Normative References
+
+- **BCP 14 / RFC 2119:** Bradner, S., *Key words for use in RFCs to Indicate Requirement Levels*, March 1997.
+- **BCP 14 / RFC 8174:** Leiba, B., *Ambiguity of Uppercase vs Lowercase in RFC 2119 Key Words*, May 2017.
+- **RFC 3986:** Berners-Lee, T., Fielding, R., and L. Masinter, *Uniform Resource Identifier (URI): Generic Syntax*, January 2005.
+- **RFC 5234:** Crocker, D., Ed., and P. Overell, *Augmented BNF for Syntax Specifications: ABNF*, January 2008.
+- **IEEE 754-2019:** *IEEE Standard for Floating-Point Arithmetic*, July 2019.
+
+### 8.2 Informative References
+
+- **RFC 5870:** Mayrhofer, A., and C. Spanring, *A Uniform Resource Identifier for Geographic Locations ('geo' URI)*, June 2010.
+- **RFC 7946:** Butler, H., Daly, M., Doyle, A., Gillies, S., Hagen, S., and T. Schaub, *The GeoJSON Format*, August 2016.
+- **Collignon projection:** Collignon, É., *Recherches sur la représentation plane de la surface du globe terrestre*, 1865.
