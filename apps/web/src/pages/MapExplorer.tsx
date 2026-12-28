@@ -82,7 +82,7 @@ const EDGE_LABELS = ["W", "E", "B"] as const;
 const EDGE_NAMES = ["West neighbor", "East neighbor", "Base neighbor"] as const;
 
 type BasemapStatus = "loading" | "online" | "fallback" | "tile-error" | "satellite-error";
-type CopyTarget = "code" | "uri" | "latlon" | "link" | null;
+type CopyTarget = "code" | "canonical" | "uri" | "latlon" | "link" | null;
 
 interface HoverState {
   code: string;
@@ -1259,21 +1259,37 @@ export function MapExplorer({ theme, initialMapHash, onMapHashChange }: MapExplo
               </button>
             </div>
 
-            <div className="copy-bar" role="group" aria-label="Copy zone values">
-              <button
-                type="button"
-                className={`mini-btn${copiedTarget === "code" ? " copied" : ""}`}
-                onClick={() => void handleCopy("code", zoneInfo.formatted)}
-              >
-                {copiedTarget === "code" ? "Copied!" : "Copy code"}
-              </button>
-              <button
-                type="button"
-                className={`mini-btn${copiedTarget === "uri" ? " copied" : ""}`}
-                onClick={() => void handleCopy("uri", zoneInfo.uri)}
-              >
-                {copiedTarget === "uri" ? "Copied!" : "Copy URI"}
-              </button>
+            <div className="copy-code-group" role="group" aria-label="Copy code formats">
+              <span className="copy-group-label">Copy code</span>
+              <div className="copy-code-row">
+                <button
+                  type="button"
+                  className={`mini-btn${copiedTarget === "code" ? " copied" : ""}`}
+                  title={`Copy human-readable format: ${zoneInfo.formatted}`}
+                  onClick={() => void handleCopy("code", zoneInfo.formatted)}
+                >
+                  {copiedTarget === "code" ? "Copied!" : "Human"}
+                </button>
+                <button
+                  type="button"
+                  className={`mini-btn${copiedTarget === "canonical" ? " copied" : ""}`}
+                  title={`Copy canonical format: ${zoneInfo.canonical}`}
+                  onClick={() => void handleCopy("canonical", zoneInfo.canonical)}
+                >
+                  {copiedTarget === "canonical" ? "Copied!" : "Canonical"}
+                </button>
+                <button
+                  type="button"
+                  className={`mini-btn${copiedTarget === "uri" ? " copied" : ""}`}
+                  title={`Copy canonical URI: ${zoneInfo.uri}`}
+                  onClick={() => void handleCopy("uri", zoneInfo.uri)}
+                >
+                  {copiedTarget === "uri" ? "Copied!" : "URI"}
+                </button>
+              </div>
+            </div>
+
+            <div className="copy-bar" role="group" aria-label="Copy location links">
               <button
                 type="button"
                 className={`mini-btn${copiedTarget === "latlon" ? " copied" : ""}`}

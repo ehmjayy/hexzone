@@ -661,6 +661,14 @@ def _build_codec() -> dict[str, Any]:
         {"input": "HEXZONE:1A4C9-E2B70-F3", "expected": "1a4c9e2b70f3", "description": "Uppercase hexzone: URI with grouping"},
         {"input": "HexZone: 1a 4c-9", "expected": "1a4c9", "description": "Mixed-case hexzone: URI with spaces and hyphens"},
         {"input": "  hexzone:1a4c  ", "expected": "1a4c", "description": "ASCII-space-padded hexzone: URI"},
+        {"input": "\u25b3 1a4c9-e2b70-f3", "expected": "1a4c9e2b70f3", "description": "Canonical white triangle display format"},
+        {"input": "  \u03941A4C9-E2B70-F3  ", "expected": "1a4c9e2b70f3", "description": "Greek Delta triangle prefix"},
+        {"input": "\u2206 1a4c9", "expected": "1a4c9", "description": "Increment triangle prefix"},
+        {"input": "\u25b21a4c9", "expected": "1a4c9", "description": "Black up-pointing triangle prefix"},
+        {"input": "\u25bd 1a4c9", "expected": "1a4c9", "description": "White down-pointing triangle prefix"},
+        {"input": "\u25bc 1a4c9", "expected": "1a4c9", "description": "Black down-pointing triangle prefix"},
+        {"input": "\u25c1 1a4c9", "expected": "1a4c9", "description": "White left-pointing triangle prefix"},
+        {"input": "\u25b7 1a4c9", "expected": "1a4c9", "description": "White right-pointing triangle prefix"},
     ]
 
     is_valid_cases: list[dict[str, Any]] = [
@@ -675,6 +683,22 @@ def _build_codec() -> dict[str, Any]:
         {"input": "hexzone:1", "expected": True, "category": "valid_uri", "description": "Minimal hexzone: URI"},
         {"input": "HEXZONE:1A4C9-E2B70-F3", "expected": True, "category": "valid_uri", "description": "Uppercase formatted hexzone: URI"},
         {"input": "  HexZone: 2 a b  ", "expected": True, "category": "valid_uri", "description": "Padded mixed-case hexzone: URI"},
+        {"input": "\u25b3 1a4c9-e2b70-f3", "expected": True, "category": "valid_triangle", "description": "Canonical white triangle prefix"},
+        {"input": "\u0394 1a4c9", "expected": True, "category": "valid_triangle", "description": "Greek Delta prefix"},
+        {"input": "\u22061a4c9", "expected": True, "category": "valid_triangle", "description": "Increment operator prefix"},
+        {"input": "\u25b2 1a4c9", "expected": True, "category": "valid_triangle", "description": "Black up triangle prefix"},
+        {"input": "\u25b5 1a4c9", "expected": True, "category": "valid_triangle", "description": "White small up triangle prefix"},
+        {"input": "\u25b4 1a4c9", "expected": True, "category": "valid_triangle", "description": "Black small up triangle prefix"},
+        {"input": "\u25bd 1a4c9", "expected": True, "category": "valid_triangle", "description": "White down triangle prefix"},
+        {"input": "\u25bc 1a4c9", "expected": True, "category": "valid_triangle", "description": "Black down triangle prefix"},
+        {"input": "\u25bf 1a4c9", "expected": True, "category": "valid_triangle", "description": "White small down triangle prefix"},
+        {"input": "\u25be 1a4c9", "expected": True, "category": "valid_triangle", "description": "Black small down triangle prefix"},
+        {"input": "\u25c1 1a4c9", "expected": True, "category": "valid_triangle", "description": "White left triangle prefix"},
+        {"input": "\u25c0 1a4c9", "expected": True, "category": "valid_triangle", "description": "Black left triangle prefix"},
+        {"input": "\u25b7 1a4c9", "expected": True, "category": "valid_triangle", "description": "White right triangle prefix"},
+        {"input": "\u25b6 1a4c9", "expected": True, "category": "valid_triangle", "description": "Black right triangle prefix"},
+        {"input": "\u25ec 1a4c9", "expected": True, "category": "valid_triangle", "description": "Triangle with dot prefix"},
+        {"input": "\u27c1 1a4c9", "expected": True, "category": "valid_triangle", "description": "Nested white triangle prefix"},
         # Empty & separator-only
         {"input": "", "expected": False, "category": "empty", "description": "Empty string"},
         {"input": "   ", "expected": False, "category": "empty", "description": "Spaces only"},
@@ -703,6 +727,16 @@ def _build_codec() -> dict[str, Any]:
         {"input": "\nhexzone:1a", "expected": False, "category": "invalid_uri", "description": "Leading newline before scheme"},
         {"input": "hexzone:1a\n", "expected": False, "category": "invalid_uri", "description": "Trailing newline after URI"},
         {"input": "h\uff45xzone:1a", "expected": False, "category": "invalid_uri", "description": "Fullwidth 'e' inside scheme"},
+        # Invalid triangle / ASCII approximations
+        {"input": "\u25b3", "expected": False, "category": "invalid_triangle", "description": "Triangle prefix with empty code"},
+        {"input": "\u25b3\u25b3 1a", "expected": False, "category": "invalid_triangle", "description": "Duplicate triangle prefix"},
+        {"input": "hexzone:\u25b3 1a", "expected": False, "category": "invalid_triangle", "description": "Combined URI and triangle prefix"},
+        {"input": "\u25b3 hexzone:1a", "expected": False, "category": "invalid_triangle", "description": "Combined triangle and URI prefix"},
+        {"input": "1a\u25b32b", "expected": False, "category": "invalid_triangle", "description": "Triangle symbol inside code"},
+        {"input": "^1a", "expected": False, "category": "invalid_triangle", "description": "ASCII caret rejected"},
+        {"input": "|>1a", "expected": False, "category": "invalid_triangle", "description": "ASCII pipe-gt rejected"},
+        {"input": ">1a", "expected": False, "category": "invalid_triangle", "description": "ASCII gt rejected"},
+        {"input": "<1a", "expected": False, "category": "invalid_triangle", "description": "ASCII lt rejected"},
         # Disallowed characters & whitespace
         {"input": "0x1a", "expected": False, "category": "bad_char", "description": "0x prefix"},
         {"input": "1a_2b", "expected": False, "category": "bad_char", "description": "Underscore"},
@@ -759,7 +793,7 @@ def _build_codec() -> dict[str, Any]:
     format_cases.append(
         {
             "input": "1A4C9 E2B70-F384D2",
-            "expected": "1a4c9-e2b70-f3-84d2",
+            "expected": "\u25b3 1a4c9-e2b70-f3-84d2",
             "length": 16,
             "description": "Formatted uppercase input",
         }
@@ -767,9 +801,17 @@ def _build_codec() -> dict[str, Any]:
     format_cases.append(
         {
             "input": "hexzone:1A4C9 E2B70-F384D2",
-            "expected": "1a4c9-e2b70-f3-84d2",
+            "expected": "\u25b3 1a4c9-e2b70-f3-84d2",
             "length": 16,
             "description": "URI-prefixed formatted uppercase input",
+        }
+    )
+    format_cases.append(
+        {
+            "input": "\u0394 1A4C9 E2B70-F384D2",
+            "expected": "\u25b3 1a4c9-e2b70-f3-84d2",
+            "length": 16,
+            "description": "Delta-prefixed input normalizes to canonical white triangle",
         }
     )
 
@@ -957,6 +999,11 @@ def _build_invalid() -> dict[str, Any]:
         {"code": "hexzone:1a#top", "error": "value_error", "description": "URI fragment rejected in v0.1.0"},
         {"code": "\nhexzone:1a", "error": "value_error", "description": "Leading newline before URI scheme"},
         {"code": "h\uff45xzone:1a", "error": "value_error", "description": "Fullwidth 'e' inside URI scheme"},
+        {"code": "\u25b3", "error": "value_error", "description": "Triangle prefix with empty code"},
+        {"code": "\u25b3\u25b3 1a", "error": "value_error", "description": "Duplicate triangle prefix"},
+        {"code": "hexzone:\u25b3 1a", "error": "value_error", "description": "Combined URI and triangle prefix"},
+        {"code": "^1a", "error": "value_error", "description": "ASCII caret rejected"},
+        {"code": "|>1a", "error": "value_error", "description": "ASCII pipe-gt rejected"},
         {"code": "1a\t2b", "error": "value_error", "description": "Tab"},
         {"code": "1a\n", "error": "value_error", "description": "Trailing newline"},
         {"input_note": "Unicode en dash", "code": "1a\u20132b", "error": "value_error", "description": "Unicode en dash"},

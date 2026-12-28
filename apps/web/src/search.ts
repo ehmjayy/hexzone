@@ -3,7 +3,7 @@
  *
  * Classifies user input into:
  * - `empty`: blank / whitespace-only input
- * - `hexzone`: valid Hexzone code (formatted, spaced, uppercase, or `hexzone:` URI)
+ * - `hexzone`: valid Hexzone code (formatted, triangle-prefixed, spaced, uppercase, or `hexzone:` URI)
  * - `latlon`: decimal, space-separated, signed, degree, or cardinal coordinates
  * - `error`: coordinate-like input with out-of-range or ambiguous values
  * - `address`: fallback free-text query for explicit-submit geocoding
@@ -18,7 +18,7 @@ export type SearchParseResult =
   | { kind: "error"; message: string; raw: string }
   | { kind: "address"; query: string };
 
-const EXPLICIT_HEXZONE_URI_RE = /^hexzone:/i;
+const EXPLICIT_PREFIX_RE = /^(?:hexzone:|[\u0394\u2206\u25b2\u25b3\u25b4\u25b5\u25b6\u25b7\u25bc\u25bd\u25be\u25bf\u25c0\u25c1\u25ec\u27c1])/i;
 
 interface ParsedCoordToken {
   value: number;
@@ -229,7 +229,7 @@ function parseLatLon(
  * always treated as coordinates rather than stripped Hexzone codes.
  * Plain ambiguous hex strings like `"100"`, `"42"`, or `"12 34"` match `hexzone`
  * first. The UI offers a one-click "Search as address instead" action unless
- * the input carries an explicit `hexzone:` URI prefix.
+ * the input carries an explicit `hexzone:` URI or triangle prefix.
  */
 export function parseSearchInput(input: string): SearchParseResult {
   const raw = input.trim();
@@ -249,7 +249,7 @@ export function parseSearchInput(input: string): SearchParseResult {
       canonical,
       formatted: format(canonical),
       uri: toUri(canonical),
-      explicitUri: EXPLICIT_HEXZONE_URI_RE.test(raw),
+      explicitUri: EXPLICIT_PREFIX_RE.test(raw),
       raw,
     };
   }

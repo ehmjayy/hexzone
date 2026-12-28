@@ -5,7 +5,9 @@ from __future__ import annotations
 import math
 import re
 
-_URI_PREFIX_RE = re.compile(r" *hexzone:", re.ASCII | re.IGNORECASE)
+_DISPLAY_SYMBOL = "\u25b3"
+_TRIANGLE_CHARS = "\u0394\u2206\u25b2\u25b3\u25b4\u25b5\u25b6\u25b7\u25bc\u25bd\u25be\u25bf\u25c0\u25c1\u25ec\u27c1"
+_PREFIX_RE = re.compile(rf" *(?:hexzone:|[{_TRIANGLE_CHARS}])", re.ASCII | re.IGNORECASE)
 _VALID_UNCASED_RE = re.compile(r"[1-8][0-9a-fA-F]*", re.ASCII)
 _URI_SCHEME = "hexzone:"
 _OCTANT_CHARS = frozenset("12345678")
@@ -35,16 +37,17 @@ def _require_finite_real(value: object, name: str) -> float:
 
 
 def normalize(code: str) -> str:
-    """Normalize and validate a Hexzone code or ``hexzone:`` URI.
+    """Normalize and validate a Hexzone code, triangle-prefixed code, or ``hexzone:`` URI.
 
-    Optionally strips a leading ASCII ``hexzone:`` URI scheme prefix
-    (case-insensitive, optionally preceded by ASCII spaces ``' '``), strips
-    ASCII hyphens (``'-'``) and spaces (``' '``) anywhere in the remainder,
-    validates strictly against ASCII ``^[1-8][0-9a-fA-F]*$``, and lowercases.
+    Optionally strips a single leading ASCII ``hexzone:`` URI scheme prefix
+    (case-insensitive) or a single leading Unicode triangle symbol from the
+    SPEC.md §3 set (optionally preceded by ASCII spaces ``' '``), strips ASCII
+    hyphens (``'-'``) and spaces (``' '``) anywhere in the remainder, validates
+    strictly against ASCII ``^[1-8][0-9a-fA-F]*$``, and lowercases.
     """
     if not isinstance(code, str):
         raise TypeError(f"code must be a str, got {type(code).__name__}")
-    match = _URI_PREFIX_RE.match(code)
+    match = _PREFIX_RE.match(code)
     body = code[match.end() :] if match else code
     cleaned = body.replace("-", "").replace(" ", "")
     if not _VALID_UNCASED_RE.fullmatch(cleaned):
@@ -62,18 +65,18 @@ def is_valid(code: object) -> bool:
 
 
 def format(code: str) -> str:
-    """Format a Hexzone code using ``5-5-2`` display grouping, then ``-4`` chunks."""
+    """Format a Hexzone code as ``△ `` followed by ``5-5-2`` display grouping and ``-4`` chunks."""
     c = normalize(code)
     n = len(c)
     if n <= 5:
-        return c
+        return f"{_DISPLAY_SYMBOL} {c}"
     parts = [c[:5], c[5:10]]
     if n > 10:
         parts.append(c[10:12])
     if n > 12:
         for i in range(12, n, 4):
             parts.append(c[i : i + 4])
-    return "-".join(parts)
+    return f"{_DISPLAY_SYMBOL} {'-'.join(parts)}"
 
 
 def to_uri(code: str) -> str:

@@ -16,7 +16,9 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
 const HEX = "0123456789abcdef";
-const URI_PREFIX_RE = /^ *[Hh][Ee][Xx][Zz][Oo][Nn][Ee]:/;
+const DISPLAY_SYMBOL = "\u25b3";
+const TRIANGLE_CHARS = "\u0394\u2206\u25b2\u25b3\u25b4\u25b5\u25b6\u25b7\u25bc\u25bd\u25be\u25bf\u25c0\u25c1\u25ec\u27c1";
+const PREFIX_RE = new RegExp(`^ *(?:[Hh][Ee][Xx][Zz][Oo][Nn][Ee]:|[${TRIANGLE_CHARS}])`);
 const ASCII_CODE_RE = /^[1-8][0-9a-fA-F]*$/;
 const URI_SCHEME = "hexzone:";
 const MAX_UINT64 = (1n << 64n) - 1n;
@@ -58,8 +60,8 @@ function normalize(code) {
   if (typeof code !== "string") {
     throw new TypeError("code must be a string");
   }
-  // Optionally strip a leading ASCII-space-padded hexzone: URI scheme (case-insensitive).
-  const body = code.replace(URI_PREFIX_RE, "");
+  // Optionally strip a single leading hexzone: URI scheme or Unicode triangle symbol.
+  const body = code.replace(PREFIX_RE, "");
   // Strip ASCII hyphen ('-') and ASCII space (' ') only.
   const stripped = body.replace(/[- ]/g, "");
   // Validate strict ASCII hex BEFORE lowercasing to reject Unicode case-fold lookalikes.
@@ -87,7 +89,7 @@ function format(code) {
   for (let i = 12; i < c.length; i += 4) {
     parts.push(c.slice(i, i + 4));
   }
-  return parts.join("-");
+  return `${DISPLAY_SYMBOL} ${parts.join("-")}`;
 }
 
 function to_uri(code) {

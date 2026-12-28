@@ -286,7 +286,7 @@ function CodeConverterWidget({
 
       <div className="converter-grid">
         <div className="converter-stat">
-          <span className="converter-label">Formatted (5-5-2)</span>
+          <span className="converter-label">Human-readable (△ 5-5-2)</span>
           <span className="converter-value mono">{format(details.info.canonical)}</span>
         </div>
         <div className="converter-stat">

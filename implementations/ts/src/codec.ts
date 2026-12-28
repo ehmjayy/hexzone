@@ -4,7 +4,9 @@
  * Implements SPEC.md §3 and §4.2 (FR-9, FR-12, FR-14).
  */
 
-const URI_PREFIX_RE = /^ *[Hh][Ee][Xx][Zz][Oo][Nn][Ee]:/;
+const DISPLAY_SYMBOL = "\u25b3";
+const TRIANGLE_CHARS = "\u0394\u2206\u25b2\u25b3\u25b4\u25b5\u25b6\u25b7\u25bc\u25bd\u25be\u25bf\u25c0\u25c1\u25ec\u27c1";
+const PREFIX_RE = new RegExp(`^ *(?:[Hh][Ee][Xx][Zz][Oo][Nn][Ee]:|[${TRIANGLE_CHARS}])`);
 const VALID_UNCASED_ASCII_RE = /^[1-8][0-9a-fA-F]*$/;
 const URI_SCHEME = "hexzone:";
 const MAX_UINT64 = (1n << 64n) - 1n;
@@ -48,10 +50,11 @@ function describeType(value: unknown): string {
 }
 
 /**
- * Normalize and validate a Hexzone code or `hexzone:` URI.
+ * Normalize and validate a Hexzone code, triangle-prefixed code, or `hexzone:` URI.
  *
- * Optionally strips a leading ASCII `hexzone:` URI scheme prefix
- * (case-insensitive, optionally preceded by ASCII spaces `' '`), strips ASCII
+ * Optionally strips a single leading ASCII `hexzone:` URI scheme prefix
+ * (case-insensitive) or a single leading Unicode triangle symbol from the
+ * SPEC.md §3 set (optionally preceded by ASCII spaces `' '`), strips ASCII
  * hyphens (`'-'`) and ASCII spaces (`' '`) anywhere in the remainder,
  * validates strictly against ASCII `^[1-8][0-9a-fA-F]*$` before lowercasing
  * (rejecting Unicode case-fold lookalikes and all other characters), and
@@ -63,7 +66,7 @@ export function normalize(code: string): string {
   if (typeof code !== "string") {
     throw new TypeError(`code must be a string, got ${describeType(code)}`);
   }
-  const body = code.replace(URI_PREFIX_RE, "");
+  const body = code.replace(PREFIX_RE, "");
   const stripped = body.replace(/[- ]/g, "");
   if (!VALID_UNCASED_ASCII_RE.test(stripped)) {
     throw new RangeError(`invalid Hexzone code: ${JSON.stringify(code)}`);
@@ -84,14 +87,14 @@ export function isValid(code: unknown): boolean {
 }
 
 /**
- * Format a Hexzone code with `5-5-2` display grouping through 12 characters,
- * followed by `-4` chunks for extended precisions (no trailing hyphens).
+ * Format a Hexzone code as `△ ` followed by `5-5-2` display grouping through
+ * 12 characters and `-4` chunks for extended precisions (no trailing hyphens).
  */
 export function format(code: string): string {
   const c = normalize(code);
   const n = c.length;
   if (n <= 5) {
-    return c;
+    return `${DISPLAY_SYMBOL} ${c}`;
   }
   const parts = [c.slice(0, 5), c.slice(5, 10)];
   if (n > 10) {
@@ -100,7 +103,7 @@ export function format(code: string): string {
   for (let i = 12; i < n; i += 4) {
     parts.push(c.slice(i, i + 4));
   }
-  return parts.join("-");
+  return `${DISPLAY_SYMBOL} ${parts.join("-")}`;
 }
 
 /**

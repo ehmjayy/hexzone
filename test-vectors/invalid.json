@@ -585,6 +585,31 @@
       "description": "Fullwidth 'e' inside URI scheme"
     },
     {
+      "code": "\u25b3",
+      "error": "value_error",
+      "description": "Triangle prefix with empty code"
+    },
+    {
+      "code": "\u25b3\u25b3 1a",
+      "error": "value_error",
+      "description": "Duplicate triangle prefix"
+    },
+    {
+      "code": "hexzone:\u25b3 1a",
+      "error": "value_error",
+      "description": "Combined URI and triangle prefix"
+    },
+    {
+      "code": "^1a",
+      "error": "value_error",
+      "description": "ASCII caret rejected"
+    },
+    {
+      "code": "|>1a",
+      "error": "value_error",
+      "description": "ASCII pipe-gt rejected"
+    },
+    {
       "code": "1a\t2b",
       "error": "value_error",
       "description": "Tab"
