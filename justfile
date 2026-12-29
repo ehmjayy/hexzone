@@ -71,13 +71,18 @@ artifacts-spec label outdir='artifacts':
 # Build all rolling unstable artifacts and generate checksums
 artifacts-unstable sha outdir='artifacts':
     just artifacts-spec "unstable-{{sha}}" "{{outdir}}"
-    just web::install
+    just ts::install
     just ts::artifacts "{{justfile_directory()}}/{{outdir}}"
     just python::artifacts "{{justfile_directory()}}/{{outdir}}"
     just rust::artifacts "{{justfile_directory()}}/{{outdir}}"
     just go::artifacts "unstable-{{sha}}" "{{justfile_directory()}}/{{outdir}}"
+    just kotlin::artifacts "{{justfile_directory()}}/{{outdir}}"
     just vectors::verify
     just artifacts-checksum "unstable-{{sha}}" "{{outdir}}"
+
+# Rebase open release-please PRs conflicting only on .release-please-manifest.json
+release-rebase-prs base='main':
+    sh scripts/rebase-release-prs.sh "{{base}}"
 
 # Remove build and artifact outputs across all domains
 clean:

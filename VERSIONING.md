@@ -6,7 +6,7 @@ Hexzone versions the **specification** and each **implementation** independently
 
 | Component | Path | Tag Format | Version Source | Artifact |
 | --- | --- | --- | --- | --- |
-| Specification & Test Vectors | `.` | `spec-vX.Y.Z` | `version.txt` | `SPEC.md`, `REQUIREMENTS.md`, `test-vectors/` archive, `SHA256SUMS.txt` |
+| Specification & Test Vectors | `.` | `spec-vX.Y.Z` | `version.txt` | `SPEC.md`, `REQUIREMENTS.md`, `test-vectors/` archive, `hexzone-<label>-SHA256SUMS.txt` |
 | TypeScript SDK (`hexzone`) | `implementations/ts` | `ts-vX.Y.Z` | `package.json` | Compiled `hexzone-<ver>.tgz` (ESM `.js` + `.d.ts`) |
 | Python SDK (`hexzone`) | `implementations/python` | `python-vX.Y.Z` | `pyproject.toml` | `hexzone-<ver>.whl` + `hexzone-<ver>.tar.gz` |
 | Rust SDK (`hexzone`) | `implementations/rust` | `rust-vX.Y.Z` | `Cargo.toml` | `hexzone-<ver>.crate` |
@@ -16,7 +16,7 @@ Hexzone versions the **specification** and each **implementation** independently
 
 *Note:* Go module resolution requires subdirectory modules to use `<path>/vX.Y.Z` tags, so `implementations/go` sets `"tag-separator": "/"` in `release-please-config.json` while the other components keep `<component>-vX.Y.Z`.
 
-Releases are published as **GitHub Releases** while package names and registries are being finalized. Once 2–3 additional implementations land and registry accounts are claimed, trusted publishing (OIDC) to npm, PyPI, crates.io, etc. will attach directly to the release tags.
+Releases are published as **GitHub Releases** and, starting at `v1.0.0`, attach to public package registries (PyPI, npm, crates.io, Go module proxy tags, and Maven Central via Sonatype Central Portal) using OIDC trusted publishing where supported.
 
 ## 2. Three Distinct Version Numbers
 
@@ -42,7 +42,7 @@ Keep these three concepts separate:
 ### Stable (`main` via `release-please`)
 1. PRs use Conventional Commit titles (enforced by CI) and squash-merge into `main`.
 2. `release-please` opens/updates an independent Release PR per modified component (`spec`, `ts`, `python`, `rust`, `go`, `kotlin`).
-3. Merging a Release PR creates the component tag (`spec-vX.Y.Z`, `ts-vX.Y.Z`, `python-vX.Y.Z`, `rust-vX.Y.Z`, `implementations/go/vX.Y.Z`, `kotlin-vX.Y.Z`), builds artifacts, generates `SHA256SUMS.txt`, and publishes an **immutable GitHub Release**.
+3. Merging a Release PR creates the component tag (`spec-vX.Y.Z`, `ts-vX.Y.Z`, `python-vX.Y.Z`, `rust-vX.Y.Z`, `implementations/go/vX.Y.Z`, `kotlin-vX.Y.Z`), builds artifacts, generates `hexzone-<label>-SHA256SUMS.txt`, and publishes an **immutable GitHub Release**.
 
 ### Release Candidates (`rc/*` or `release/*` branch via `release-please`)
 1. Create a short-lived branch (e.g., `rc/spec-1.0` or `release/v0.2`) from `main`.

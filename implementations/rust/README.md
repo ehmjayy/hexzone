@@ -1,6 +1,6 @@
 # Hexzone Rust SDK
 
-Zero-dependency Rust implementation of the [Hexzone specification](../../SPEC.md) (`v0.1.3`).
+Zero-dependency Rust implementation of the [Hexzone specification](https://github.com/ehmjayy/hexzone/blob/main/SPEC.md) (`v0.1.3`).
 
 - Pure Rust using only the Rust standard library (`std`-only), with `#![forbid(unsafe_code)]` and zero runtime or dev dependencies.
 - Native IEEE 754 `f64` math with non-negative zero normalization on outputs.
@@ -11,11 +11,11 @@ Zero-dependency Rust implementation of the [Hexzone specification](../../SPEC.md
 
 ## Quick Start
 
-Add `hexzone` as a path dependency in your `Cargo.toml`:
+Add `hexzone` as a dependency in your `Cargo.toml`:
 
 ```toml
 [dependencies]
-hexzone = { path = "path/to/hexzone/implementations/rust" }
+hexzone = "0.1"
 ```
 
 Example usage:
@@ -83,7 +83,7 @@ All code-accepting functions normalize and validate input per `SPEC.md` §3 (opt
 
 ## Verification
 
-Run Rust checks standalone from `implementations/rust/` via [`justfile`](justfile), or from the repo root using `just rust::<recipe>`:
+Run Rust checks standalone from `implementations/rust/` via [`justfile`](https://github.com/ehmjayy/hexzone/blob/main/implementations/rust/justfile), or from the repo root using `just rust::<recipe>`:
 
 ```sh
 # Standalone (from implementations/rust/)
@@ -104,4 +104,4 @@ just rust::test
 
 ## Versioning
 
-This crate is versioned independently as `rust-vX.Y.Z` via `release-please`. See [VERSIONING.md](../../VERSIONING.md) for SemVer and release-channel rules.
+This crate is versioned independently as `rust-vX.Y.Z` via `release-please`. See [VERSIONING.md](https://github.com/ehmjayy/hexzone/blob/main/VERSIONING.md) for SemVer and release-channel rules.

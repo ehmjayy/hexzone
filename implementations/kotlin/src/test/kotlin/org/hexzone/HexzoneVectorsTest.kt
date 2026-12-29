@@ -562,10 +562,7 @@ class HexzoneVectorsTest {
                 // Out of uint64 range: verify string conversion to ULong is rejected
                 assertThrows(
                     NumberFormatException::class.java,
-                    {
-                        value.toString().toULong()
-                        Unit
-                    },
+                    { val ignored = value.toString().toULong() },
                     "invalid.from_int[$i] ${tc.getString("description")}",
                 )
                 continue

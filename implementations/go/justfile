@@ -25,13 +25,11 @@ build:
 pack label outdir='dist':
     set -eu; \
     mkdir -p "{{outdir}}"; \
-    cp ../../LICENSE ./LICENSE; \
-    trap 'rm -f ./LICENSE' EXIT; \
     tar -czf "{{outdir}}/hexzone-go-{{label}}.tar.gz" --exclude='go/dist' -C .. go
 
 # Vet, test, build, and pack Go SDK release artifact into outdir
 artifacts label outdir='dist': vet test build (pack label outdir)
 
-# Remove Go SDK build outputs and temporary license copy
+# Remove Go SDK build outputs
 clean:
-    rm -rf dist LICENSE
+    rm -rf dist
