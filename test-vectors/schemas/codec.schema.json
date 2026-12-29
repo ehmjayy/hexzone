@@ -1,0 +1,118 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://hexzone.dev/schemas/test-vectors/codec.schema.json",
+  "title": "Hexzone Codec Test Vectors",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "spec_version",
+    "spec_ref",
+    "description",
+    "normalize",
+    "is_valid",
+    "format",
+    "to_uri",
+    "to_int",
+    "from_int"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": { "type": "string", "const": "1.0" },
+    "spec_version": { "type": "string", "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+" },
+    "spec_ref": { "type": "string" },
+    "description": { "type": "string" },
+    "normalize": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["input", "expected", "description"],
+        "additionalProperties": false,
+        "properties": {
+          "input": { "type": "string" },
+          "expected": { "$ref": "#/$defs/canonicalCode" },
+          "description": { "type": "string" }
+        }
+      }
+    },
+    "is_valid": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["input", "expected", "category", "description"],
+        "additionalProperties": false,
+        "properties": {
+          "input": {},
+          "expected": { "type": "boolean" },
+          "category": { "type": "string" },
+          "description": { "type": "string" }
+        }
+      }
+    },
+    "format": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["input", "expected", "length", "description"],
+        "additionalProperties": false,
+        "properties": {
+          "input": { "type": "string" },
+          "expected": { "type": "string" },
+          "length": { "type": "integer", "minimum": 1 },
+          "description": { "type": "string" }
+        }
+      }
+    },
+    "to_uri": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["input", "expected", "description"],
+        "additionalProperties": false,
+        "properties": {
+          "input": { "type": "string" },
+          "expected": { "type": "string", "pattern": "^hexzone:[1-8][0-9a-f]*$" },
+          "description": { "type": "string" }
+        }
+      }
+    },
+    "to_int": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["code", "precision", "expected", "expected_hex", "description"],
+        "additionalProperties": false,
+        "properties": {
+          "code": { "type": "string" },
+          "precision": { "type": "integer", "minimum": 1, "maximum": 16 },
+          "expected": { "type": "string", "pattern": "^[0-9]+$" },
+          "expected_hex": { "type": "string", "pattern": "^0x[1-8][0-9a-f]*$" },
+          "description": { "type": "string" }
+        }
+      }
+    },
+    "from_int": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["input", "input_hex", "precision", "expected", "description"],
+        "additionalProperties": false,
+        "properties": {
+          "input": { "type": "string", "pattern": "^[0-9]+$" },
+          "input_hex": { "type": "string", "pattern": "^0x[1-8][0-9a-f]*$" },
+          "precision": { "type": "integer", "minimum": 1, "maximum": 16 },
+          "expected": { "$ref": "#/$defs/canonicalCode" },
+          "description": { "type": "string" }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "canonicalCode": { "type": "string", "pattern": "^[1-8][0-9a-f]*$" }
+  }
+}

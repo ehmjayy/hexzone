@@ -1,0 +1,91 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://hexzone.dev/schemas/test-vectors/neighbors.schema.json",
+  "title": "Hexzone Neighbors Test Vectors",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "spec_version",
+    "spec_ref",
+    "description",
+    "parent",
+    "children",
+    "neighbors"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": { "type": "string", "const": "1.0" },
+    "spec_version": { "type": "string", "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+" },
+    "spec_ref": { "type": "string" },
+    "description": { "type": "string" },
+    "parent": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["code", "expected", "description"],
+        "additionalProperties": false,
+        "properties": {
+          "code": { "type": "string", "minLength": 1 },
+          "expected": {
+            "oneOf": [
+              { "$ref": "#/$defs/canonicalCode" },
+              { "type": "null" }
+            ]
+          },
+          "description": { "type": "string" }
+        }
+      }
+    },
+    "children": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["code", "expected", "description"],
+        "additionalProperties": false,
+        "properties": {
+          "code": { "type": "string", "minLength": 1 },
+          "expected": {
+            "type": "array",
+            "minItems": 16,
+            "maxItems": 16,
+            "items": { "$ref": "#/$defs/canonicalCode" }
+          },
+          "description": { "type": "string" }
+        }
+      }
+    },
+    "neighbors": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["category", "description", "code", "edge_neighbors", "vertex_neighbors", "all_neighbors"],
+        "additionalProperties": false,
+        "properties": {
+          "category": { "type": "string" },
+          "description": { "type": "string" },
+          "code": { "type": "string", "minLength": 1 },
+          "edge_neighbors": {
+            "type": "array",
+            "minItems": 3,
+            "maxItems": 3,
+            "items": { "$ref": "#/$defs/canonicalCode" }
+          },
+          "vertex_neighbors": {
+            "type": "array",
+            "items": { "$ref": "#/$defs/canonicalCode" }
+          },
+          "all_neighbors": {
+            "type": "array",
+            "items": { "$ref": "#/$defs/canonicalCode" }
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "canonicalCode": { "type": "string", "pattern": "^[1-8][0-9a-f]*$" }
+  }
+}

@@ -1,0 +1,130 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://hexzone.dev/schemas/test-vectors/coordinates.schema.json",
+  "title": "Hexzone Coordinates Test Vectors",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "spec_version",
+    "spec_ref",
+    "description",
+    "tolerances",
+    "from_lat_lon",
+    "from_xyz",
+    "to_lat_lon",
+    "to_xyz"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": { "type": "string", "const": "1.0" },
+    "spec_version": { "type": "string", "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+" },
+    "spec_ref": { "type": "string" },
+    "description": { "type": "string" },
+    "tolerances": { "$ref": "#/$defs/tolerances" },
+    "from_lat_lon": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["category", "description", "lat", "lon", "precision", "expected"],
+        "additionalProperties": false,
+        "properties": {
+          "category": { "type": "string" },
+          "description": { "type": "string" },
+          "lat": { "$ref": "#/$defs/floatInput" },
+          "lon": { "$ref": "#/$defs/floatInput" },
+          "precision": { "type": "integer", "minimum": 1 },
+          "expected": { "$ref": "#/$defs/canonicalCode" }
+        }
+      }
+    },
+    "from_xyz": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["category", "description", "x", "y", "z", "precision", "expected"],
+        "additionalProperties": false,
+        "properties": {
+          "category": { "type": "string" },
+          "description": { "type": "string" },
+          "x": { "$ref": "#/$defs/floatInput" },
+          "y": { "$ref": "#/$defs/floatInput" },
+          "z": { "$ref": "#/$defs/floatInput" },
+          "precision": { "type": "integer", "minimum": 1 },
+          "expected": { "$ref": "#/$defs/canonicalCode" }
+        }
+      }
+    },
+    "to_lat_lon": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["category", "description", "code", "expected", "assert_no_negative_zero"],
+        "additionalProperties": false,
+        "properties": {
+          "category": { "type": "string" },
+          "description": { "type": "string" },
+          "code": { "type": "string", "minLength": 1 },
+          "expected": { "$ref": "#/$defs/latLon" },
+          "assert_no_negative_zero": { "type": "boolean" }
+        }
+      }
+    },
+    "to_xyz": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["category", "description", "code", "expected", "assert_no_negative_zero"],
+        "additionalProperties": false,
+        "properties": {
+          "category": { "type": "string" },
+          "description": { "type": "string" },
+          "code": { "type": "string", "minLength": 1 },
+          "expected": { "$ref": "#/$defs/vec3" },
+          "assert_no_negative_zero": { "type": "boolean" }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "canonicalCode": { "type": "string", "pattern": "^[1-8][0-9a-f]*$" },
+    "tolerances": {
+      "type": "object",
+      "required": ["lat_lon_deg", "xyz"],
+      "additionalProperties": false,
+      "properties": {
+        "lat_lon_deg": { "type": "number", "exclusiveMinimum": 0 },
+        "xyz": { "type": "number", "exclusiveMinimum": 0 }
+      }
+    },
+    "specialFloat": {
+      "type": "object",
+      "required": ["special"],
+      "additionalProperties": false,
+      "properties": {
+        "special": { "type": "string", "enum": ["nan", "inf", "-inf", "-0.0"] }
+      }
+    },
+    "floatInput": {
+      "oneOf": [
+        { "type": "number" },
+        { "$ref": "#/$defs/specialFloat" }
+      ]
+    },
+    "latLon": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 2,
+      "items": { "type": "number" }
+    },
+    "vec3": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 3,
+      "items": { "type": "number" }
+    }
+  }
+}

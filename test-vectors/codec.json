@@ -1,5 +1,6 @@
 {
   "schema_version": "1.0",
+  "spec_version": "0.1.3",
   "spec_ref": "SPEC.md \u00a75",
   "description": "Canonical codec vectors (normalize, is_valid, format, to_uri, to_int, from_int). Integer values are encoded as strings for JSON/JS safety.",
   "normalize": [
@@ -89,6 +90,16 @@
       "description": "Black up-pointing triangle prefix"
     },
     {
+      "input": "\u25b51a4c9",
+      "expected": "1a4c9",
+      "description": "White small up triangle prefix"
+    },
+    {
+      "input": "\u25b41a4c9",
+      "expected": "1a4c9",
+      "description": "Black small up triangle prefix"
+    },
+    {
       "input": "\u25bd 1a4c9",
       "expected": "1a4c9",
       "description": "White down-pointing triangle prefix"
@@ -99,14 +110,64 @@
       "description": "Black down-pointing triangle prefix"
     },
     {
+      "input": "\u25bf1a4c9",
+      "expected": "1a4c9",
+      "description": "White small down triangle prefix"
+    },
+    {
+      "input": "\u25be1a4c9",
+      "expected": "1a4c9",
+      "description": "Black small down triangle prefix"
+    },
+    {
       "input": "\u25c1 1a4c9",
       "expected": "1a4c9",
       "description": "White left-pointing triangle prefix"
     },
     {
+      "input": "\u25c0 1a4c9",
+      "expected": "1a4c9",
+      "description": "Black left-pointing triangle prefix"
+    },
+    {
       "input": "\u25b7 1a4c9",
       "expected": "1a4c9",
       "description": "White right-pointing triangle prefix"
+    },
+    {
+      "input": "\u25b6 1a4c9",
+      "expected": "1a4c9",
+      "description": "Black right-pointing triangle prefix"
+    },
+    {
+      "input": "\u25ec 1a4c9",
+      "expected": "1a4c9",
+      "description": "Triangle with dot prefix"
+    },
+    {
+      "input": "\u27c1 1a4c9",
+      "expected": "1a4c9",
+      "description": "Nested white triangle prefix"
+    },
+    {
+      "input": "hexzone:-1a",
+      "expected": "1a",
+      "description": "ABNF: hyphen after hexzone: prefix"
+    },
+    {
+      "input": "\u25b3-1a",
+      "expected": "1a",
+      "description": "ABNF: hyphen after triangle prefix"
+    },
+    {
+      "input": "---1a4c---",
+      "expected": "1a4c",
+      "description": "ABNF: leading and trailing hyphens"
+    },
+    {
+      "input": "hexzone: 1a4c",
+      "expected": "1a4c",
+      "description": "ABNF: space after hexzone: prefix"
     }
   ],
   "is_valid": [
@@ -390,13 +451,19 @@
       "input": "hexzone:1a?p=4",
       "expected": false,
       "category": "invalid_uri",
-      "description": "Query string rejected in v0.1.0"
+      "description": "URI query string rejected"
     },
     {
       "input": "hexzone:1a#top",
       "expected": false,
       "category": "invalid_uri",
-      "description": "Fragment rejected in v0.1.0"
+      "description": "URI fragment rejected"
+    },
+    {
+      "input": "hexzone:/1a",
+      "expected": false,
+      "category": "invalid_uri",
+      "description": "Single slash after scheme rejected"
     },
     {
       "input": "\nhexzone:1a",
@@ -417,6 +484,30 @@
       "description": "Fullwidth 'e' inside scheme"
     },
     {
+      "input": "hexzone:-1a",
+      "expected": true,
+      "category": "valid_abnf",
+      "description": "ABNF: hyphen after hexzone: prefix"
+    },
+    {
+      "input": "\u25b3-1a",
+      "expected": true,
+      "category": "valid_abnf",
+      "description": "ABNF: hyphen after triangle prefix"
+    },
+    {
+      "input": "---1a4c---",
+      "expected": true,
+      "category": "valid_abnf",
+      "description": "ABNF: leading and trailing hyphens"
+    },
+    {
+      "input": "hexzone: 1a4c",
+      "expected": true,
+      "category": "valid_abnf",
+      "description": "ABNF: space after hexzone: prefix"
+    },
+    {
       "input": "\u25b3",
       "expected": false,
       "category": "invalid_triangle",
@@ -427,6 +518,24 @@
       "expected": false,
       "category": "invalid_triangle",
       "description": "Duplicate triangle prefix"
+    },
+    {
+      "input": "-\u25b31a",
+      "expected": false,
+      "category": "invalid_triangle",
+      "description": "Hyphen before triangle prefix rejected"
+    },
+    {
+      "input": "\ud83d\udd3a1a",
+      "expected": false,
+      "category": "invalid_triangle",
+      "description": "Emoji red triangle rejected"
+    },
+    {
+      "input": "\u25b3\ufe0f1a",
+      "expected": false,
+      "category": "invalid_triangle",
+      "description": "Triangle with variation selector rejected"
     },
     {
       "input": "hexzone:\u25b3 1a",
@@ -495,6 +604,12 @@
       "description": "Slash"
     },
     {
+      "input": "1a:2b",
+      "expected": false,
+      "category": "bad_char",
+      "description": "Colon inside code"
+    },
+    {
       "input": "1g",
       "expected": false,
       "category": "bad_char",
@@ -529,6 +644,42 @@
       "expected": false,
       "category": "bad_whitespace",
       "description": "Leading newline"
+    },
+    {
+      "input": "1a\u200b2b",
+      "expected": false,
+      "category": "unicode",
+      "description": "Zero-width space U+200B"
+    },
+    {
+      "input": "\ufeff1a",
+      "expected": false,
+      "category": "unicode",
+      "description": "BOM U+FEFF"
+    },
+    {
+      "input": "1a\u00002b",
+      "expected": false,
+      "category": "bad_char",
+      "description": "NUL byte U+0000"
+    },
+    {
+      "input": "1\u0430",
+      "expected": false,
+      "category": "unicode",
+      "description": "Cyrillic small letter a U+0430"
+    },
+    {
+      "input": "1\u0441",
+      "expected": false,
+      "category": "unicode",
+      "description": "Cyrillic small letter es U+0441"
+    },
+    {
+      "input": "\uff11a",
+      "expected": false,
+      "category": "unicode",
+      "description": "Fullwidth digit one U+FF11"
     },
     {
       "input": "1a\u20132b",
@@ -790,6 +941,16 @@
       "input": "  1a 4c 9  ",
       "expected": "hexzone:1a4c9",
       "description": "Space-separated code"
+    },
+    {
+      "input": "1a4c9e2b70f384d2a",
+      "expected": "hexzone:1a4c9e2b70f384d2a",
+      "description": "Extended precision p=17 URI"
+    },
+    {
+      "input": "1a4c9e2b70f384d2abcd",
+      "expected": "hexzone:1a4c9e2b70f384d2abcd",
+      "description": "Extended precision p=20 URI"
     }
   ],
   "to_int": [
@@ -927,32 +1088,46 @@
       "description": "Precision 12"
     },
     {
-      "code": "1ffffffffffff",
+      "code": "1a4c9e2b70f38",
       "precision": 13,
-      "expected": "562949953421311",
-      "expected_hex": "0x1ffffffffffff",
-      "description": "Precision 13 (< 2^53 safe int)"
-    },
-    {
-      "code": "2000000000000",
-      "precision": 13,
-      "expected": "562949953421312",
-      "expected_hex": "0x2000000000000",
-      "description": "Precision 13 (exact 2^53 boundary)"
+      "expected": "462661975740216",
+      "expected_hex": "0x1a4c9e2b70f38",
+      "description": "Precision 13 representative"
     },
     {
       "code": "8ffffffffffff",
       "precision": 13,
       "expected": "2533274790395903",
       "expected_hex": "0x8ffffffffffff",
-      "description": "Precision 13 (> 2^53)"
+      "description": "Precision 13 max"
     },
     {
-      "code": "1a4c9e2b70f384",
+      "code": "1fffffffffffff",
       "precision": 14,
-      "expected": "7402591611843460",
-      "expected_hex": "0x1a4c9e2b70f384",
-      "description": "Precision 14"
+      "expected": "9007199254740991",
+      "expected_hex": "0x1fffffffffffff",
+      "description": "Precision 14 (2^53 - 1, max safe JS integer)"
+    },
+    {
+      "code": "20000000000000",
+      "precision": 14,
+      "expected": "9007199254740992",
+      "expected_hex": "0x20000000000000",
+      "description": "Precision 14 (exact 2^53 boundary)"
+    },
+    {
+      "code": "20000000000001",
+      "precision": 14,
+      "expected": "9007199254740993",
+      "expected_hex": "0x20000000000001",
+      "description": "Precision 14 (2^53 + 1, first unsafe JS integer)"
+    },
+    {
+      "code": "8fffffffffffff",
+      "precision": 14,
+      "expected": "40532396646334463",
+      "expected_hex": "0x8fffffffffffff",
+      "description": "Precision 14 max"
     },
     {
       "code": "1a4c9e2b70f384d",
@@ -1125,32 +1300,46 @@
       "description": "Precision 12"
     },
     {
-      "input": "562949953421311",
-      "input_hex": "0x1ffffffffffff",
+      "input": "462661975740216",
+      "input_hex": "0x1a4c9e2b70f38",
       "precision": 13,
-      "expected": "1ffffffffffff",
-      "description": "Precision 13 (< 2^53 safe int)"
-    },
-    {
-      "input": "562949953421312",
-      "input_hex": "0x2000000000000",
-      "precision": 13,
-      "expected": "2000000000000",
-      "description": "Precision 13 (exact 2^53 boundary)"
+      "expected": "1a4c9e2b70f38",
+      "description": "Precision 13 representative"
     },
     {
       "input": "2533274790395903",
       "input_hex": "0x8ffffffffffff",
       "precision": 13,
       "expected": "8ffffffffffff",
-      "description": "Precision 13 (> 2^53)"
+      "description": "Precision 13 max"
     },
     {
-      "input": "7402591611843460",
-      "input_hex": "0x1a4c9e2b70f384",
+      "input": "9007199254740991",
+      "input_hex": "0x1fffffffffffff",
       "precision": 14,
-      "expected": "1a4c9e2b70f384",
-      "description": "Precision 14"
+      "expected": "1fffffffffffff",
+      "description": "Precision 14 (2^53 - 1, max safe JS integer)"
+    },
+    {
+      "input": "9007199254740992",
+      "input_hex": "0x20000000000000",
+      "precision": 14,
+      "expected": "20000000000000",
+      "description": "Precision 14 (exact 2^53 boundary)"
+    },
+    {
+      "input": "9007199254740993",
+      "input_hex": "0x20000000000001",
+      "precision": 14,
+      "expected": "20000000000001",
+      "description": "Precision 14 (2^53 + 1, first unsafe JS integer)"
+    },
+    {
+      "input": "40532396646334463",
+      "input_hex": "0x8fffffffffffff",
+      "precision": 14,
+      "expected": "8fffffffffffff",
+      "description": "Precision 14 max"
     },
     {
       "input": "118441465789495373",

@@ -22,6 +22,7 @@ if str(PYTHON_IMPL) not in sys.path:
 import hexzone  # noqa: E402
 
 SCHEMA_VERSION = "1.0"
+SPEC_VERSION = (REPO_ROOT / "version.txt").read_text(encoding="utf-8").strip()
 TOLERANCES = {
     "lat_lon_deg": 1e-12,
     "xyz": 1e-14,
@@ -61,8 +62,14 @@ def _sample_uv_distance_to_edge(code: str, lat: float, lon: float) -> float:
         return 0.0
     if lon == 180.0:
         lon = -180.0
-    q = min(3, math.floor((lon + 180.0) / 90.0))
-    lon_min = -180.0 + 90.0 * q
+    if lon < -90.0:
+        lon_min = -180.0
+    elif lon < 0.0:
+        lon_min = -90.0
+    elif lon < 90.0:
+        lon_min = 0.0
+    else:
+        lon_min = 90.0
     t = (lon - lon_min) / 90.0
     s = math.sqrt(2.0) * math.sin((90.0 - abs(lat)) * (math.pi / 360.0))
     u = s * t
@@ -97,9 +104,11 @@ def _sample_xyz_distance_to_edge(code: str, x: float, y: float, z: float) -> flo
         t = math.atan2(abs(y), abs(x)) / half_pi
     else:
         t = math.atan2(abs(x), abs(y)) / half_pi
-    r_xy = math.hypot(x, y)
-    norm = math.hypot(r_xy, z)
-    s = (r_xy / norm) / math.sqrt(1.0 + (abs(z) / norm))
+    m = max(abs(x), abs(y), abs(z))
+    xp, yp, zp = x / m, y / m, z / m
+    r_xy = math.hypot(xp, yp)
+    norm = math.hypot(r_xy, zp)
+    s = (r_xy / norm) / math.sqrt(1.0 + (abs(zp) / norm))
     u = s * t
     v = s * (1.0 - t)
     min_margin = min(u, v, 1.0 - (u + v))
@@ -122,6 +131,7 @@ def _sample_xyz_distance_to_edge(code: str, x: float, y: float, z: float) -> flo
 def _header(description: str, include_tolerances: bool = True) -> dict[str, Any]:
     doc: dict[str, Any] = {
         "schema_version": SCHEMA_VERSION,
+        "spec_version": SPEC_VERSION,
         "spec_ref": "SPEC.md §5",
         "description": description,
     }
@@ -190,9 +200,46 @@ def _build_coordinates() -> dict[str, Any]:
         (0.0, 135.0, 4, "octant 4 t=1/2"),
         (0.0, 157.5, 4, "octant 4 t=3/4"),
         (0.0, 168.75, 4, "octant 4 t=7/8"),
+        # Southern-hemisphere, interior, and inverted-triangle dyadic boundaries
+        (-0.0, -135.0, 4, "lat=-0.0 stays northern octant 1, t=1/2"),
+        (-0.0, 45.0, 4, "lat=-0.0 stays northern octant 3, t=1/2"),
+        (0.0, -0.0, 1, "lon=-0.0 maps to octant 3"),
+        (0.0, -0.0, 4, "lon=-0.0 maps to octant 3 at p=4"),
+        (-45.0, -135.0, 4, "Southern octant 5 interior dyadic t=1/2"),
+        (-45.0, -135.0, 8, "Southern octant 5 interior dyadic t=1/2 at p=8"),
+        (-30.0, -45.0, 4, "Southern octant 6 dyadic t=1/2"),
+        (-30.0, 45.0, 6, "Southern octant 7 inverted-region dyadic t=1/2"),
+        (-45.0, 135.0, 4, "Southern octant 8 dyadic t=1/2"),
+        (30.0, 112.5, 5, "Northern interior t=1/4"),
+        (30.0, -157.5, 5, "Northern interior t=1/4"),
+        (-30.0, -157.5, 4, "Southern octant 5 interior dyadic t=1/4"),
+        (-30.0, -112.5, 4, "Southern octant 5 interior dyadic t=3/4"),
+        (30.0, -135.0, 4, "Northern interior row-2 dyadic t=1/2"),
+        (-30.0, -135.0, 4, "Southern interior row-2 dyadic t=1/2"),
     ]
     for lat, lon, p, note in dyadic_cases:
         add_ll(lat, lon, p, "dyadic_boundary", note)
+
+    # Near-pole non-polar forward vectors (catches catastrophic cancellation in sqrt(1 - |sin(lat)|))
+    near_pole_ll = [
+        (89.999999, 0.0, 16, "Near north pole non-polar lat=89.999999"),
+        (-89.999999, 45.0, 16, "Near south pole non-polar lat=-89.999999"),
+        (89.999999, -135.0, 12, "Near north pole non-polar octant 1"),
+    ]
+    for lat, lon, p, note in near_pole_ll:
+        add_ll(lat, lon, p, "near_pole", note)
+
+    # P0 math regression vectors (SPEC.md §2.2 exact degree quadrant thresholds)
+    regression_ll = [
+        (0.0, -1e-15, 4, "lon=-1e-15 must stay in octant 2, not round to 3"),
+        (45.0, -1e-15, 8, "lon=-1e-15 at mid-lat must stay in octant 2"),
+        (0.0, 90.0 - 1.4210854715202004e-14, 4, "lon 1 ULP below 90.0 stays in octant 3"),
+        (30.0, 90.0 - 1.4210854715202004e-14, 8, "lon 1 ULP below 90.0 at lat=30 stays in octant 3"),
+        (0.0, 179.99999999999997, 4, "lon 1 ULP below +180.0 stays in octant 4"),
+        (-25.0, 179.99999999999997, 8, "lon 1 ULP below +180.0 south stays in octant 8"),
+    ]
+    for lat, lon, p, note in regression_ll:
+        add_ll(lat, lon, p, "regression", note)
 
     # Well-known real-world points
     landmarks = [
@@ -272,9 +319,42 @@ def _build_coordinates() -> dict[str, Any]:
         (0.0, -1.0, 1e-6, 4, "octant 2 just north of -y axis"),
         (1.0, 0.0, 1e-6, 4, "octant 3 just north of +x axis"),
         (0.0, 1.0, 1e-6, 4, "octant 4 just north of +y axis"),
+        # Equatorial octahedral vertices at p > 1 and signed-zero axes
+        (-1.0, 0.0, 0.0, 4, "octant 1 equator vertex (-x) at p=4"),
+        (0.0, -1.0, 0.0, 4, "octant 2 equator vertex (-y) at p=4"),
+        (1.0, 0.0, 0.0, 4, "octant 3 equator vertex (+x) at p=4"),
+        (0.0, 1.0, 0.0, 4, "octant 4 equator vertex (+y) at p=4"),
+        (-1.0, 0.0, 0.0, 8, "octant 1 equator vertex (-x) at p=8"),
+        (0.0, -1.0, 0.0, 8, "octant 2 equator vertex (-y) at p=8"),
+        (1.0, 0.0, 0.0, 8, "octant 3 equator vertex (+x) at p=8"),
+        (0.0, 1.0, 0.0, 8, "octant 4 equator vertex (+y) at p=8"),
+        (-1.0, -0.0, -0.0, 4, "signed-zero (-1, -0, -0)"),
+        (1.0, -0.0, -0.0, 4, "signed-zero (1, -0, -0)"),
+        (-0.0, -1.0, -0.0, 4, "signed-zero (-0, -1, -0)"),
+        (-0.0, 1.0, -0.0, 4, "signed-zero (-0, 1, -0)"),
     ]
     for x, y, z, p, note in axis_cases:
         add_xyz(x, y, z, p, "axis_meridian", note)
+
+    # Near-pole non-polar forward vectors (catches catastrophic cancellation in sqrt(1 - |z|/norm))
+    near_pole_xyz = [
+        (1e-8, 2e-8, 1.0, 16, "Near north pole non-polar xyz=(1e-8, 2e-8, 1.0)"),
+        (1e-8, 2e-8, -1.0, 16, "Near south pole non-polar xyz=(1e-8, 2e-8, -1.0)"),
+    ]
+    for x, y, z, p, note in near_pole_xyz:
+        add_xyz(x, y, z, p, "near_pole", note)
+
+    # P0 math regression vectors (SPEC.md §2.2 seam sign + hypot overflow prescaling)
+    regression_xyz = [
+        (-1.0, 1e-17, 0.0, 4, "(-1, +1e-17, 0) stays in octant 4"),
+        (-1.0, -1e-17, 0.0, 4, "(-1, -1e-17, 0) stays in octant 1"),
+        (-1.0, 1e-17, 0.5, 8, "(-1, +1e-17, 0.5) stays in octant 4"),
+        (-1.0, -1e-17, -0.5, 8, "(-1, -1e-17, -0.5) stays in octant 5"),
+        (1.5e308, 1.5e308, 1.5e308, 12, "Near DBL_MAX vector requires max-component prescaling"),
+        (-1.5e308, 1.5e308, -1.5e308, 8, "Near DBL_MAX negative vector requires max-component prescaling"),
+    ]
+    for x, y, z, p, note in regression_xyz:
+        add_xyz(x, y, z, p, "regression", note)
 
     # Diagonal, arbitrary non-unit, and extreme finite magnitudes
     diag_cases = [
@@ -345,9 +425,11 @@ def _build_coordinates() -> dict[str, Any]:
         sample_codes.append((full_upright[:p], "precision_sweep", f"Precision {p} sample A"))
         sample_codes.append((full_inverted[:p], "precision_sweep", f"Precision {p} sample B"))
 
-    # Add explicit formatted/uppercase input checks
+    # Add explicit formatted/uppercase, URI, and triangle-prefixed input checks
     sample_codes.append(("1A4C9-E2B70-F3", "formatted_input", "Hyphenated uppercase input"))
     sample_codes.append(("  5-0 0-F  ", "formatted_input", "Spaced hyphenated uppercase input"))
+    sample_codes.append(("hexzone:1a4c9-e2b70", "uri_input", "Valid hexzone: URI input"))
+    sample_codes.append(("\u25b31a4c9-e2b70", "triangle_input", "Valid triangle-prefixed input"))
 
     to_lat_lon: list[dict[str, Any]] = []
     to_xyz: list[dict[str, Any]] = []
@@ -418,6 +500,8 @@ def _build_geometry() -> dict[str, Any]:
         ("1999", "antimeridian_west", "Closed [-180, -90] in octant 1 p=4"),
         ("5999", "antimeridian_west", "Closed [-180, -90] in octant 5 p=4"),
         ("1A-4C", "formatted_input", "Formatted uppercase input"),
+        ("hexzone:1A-4C", "uri_input", "Valid hexzone: URI input"),
+        ("\u25b3 1A-4C", "triangle_input", "Valid triangle-prefixed input"),
     ]:
         bounds_codes.append((code, cat, note))
 
@@ -470,7 +554,7 @@ def _build_geometry() -> dict[str, Any]:
     boundary: list[dict[str, Any]] = []
     boundary_xyz: list[dict[str, Any]] = []
     for code, cat, note in boundary_targets:
-        for segs in (1, 2, 4):
+        for segs in (1, 2, 3, 4, 5):
             ring = hexzone.boundary(code, segs)
             ring_xyz = hexzone.boundary_xyz(code, segs)
             assert _check_no_negative_zero(ring), f"-0.0 in boundary({code!r}, {segs})"
@@ -505,6 +589,10 @@ def _build_geometry() -> dict[str, Any]:
         {"a": "2b5c", "b": hexzone.edge_neighbors("2b5c")[0], "segments_per_edge": 4, "description": "Higher-precision west edge"},
         {"a": "2b5c", "b": hexzone.edge_neighbors("2b5c")[1], "segments_per_edge": 4, "description": "Higher-precision east edge"},
         {"a": "2b5c", "b": hexzone.edge_neighbors("2b5c")[2], "segments_per_edge": 4, "description": "Higher-precision base edge"},
+        {"a": "3a", "b": "3b", "segments_per_edge": 3, "description": "Same-parent edge with non-power-of-2 n=3"},
+        {"a": "3a", "b": "34", "segments_per_edge": 5, "description": "Same-parent base edge with non-power-of-2 n=5"},
+        {"a": "1", "b": "5", "segments_per_edge": 3, "description": "Equator shared edge with n=3"},
+        {"a": "2b5c", "b": hexzone.edge_neighbors("2b5c")[0], "segments_per_edge": 5, "description": "Higher-precision west edge with n=5"},
     ]
 
     doc = _header(
@@ -599,8 +687,12 @@ def _build_neighbors() -> dict[str, Any]:
         ("43f", "octant_meridian_east", "Octant east meridian p=3 (same orientation)"),
         ("324", "parent_edge_opposite", "Interior parent west edge (opposite orientation)"),
         ("361", "parent_edge_opposite", "Interior parent west edge 1<->8 (opposite orientation)"),
+        ("364", "parent_edge_opposite", "Interior parent west edge 4<->3 (opposite orientation)"),
+        ("323", "parent_edge_opposite", "Interior parent east edge 3<->4 (opposite orientation)"),
         ("328", "parent_edge_opposite", "Interior parent east edge 8<->1 (opposite orientation)"),
         ("210", "octant_meridian_west", "Octant west meridian p=3 (0<->0, same orientation)"),
+        ("211", "octant_meridian_west", "Octant west meridian p=3 (1<->3, same orientation)"),
+        ("333", "octant_meridian_east", "Octant east meridian p=3 (3<->1, same orientation)"),
         ("360", "parent_edge_opposite", "Interior parent west edge 0<->f (opposite orientation)"),
         ("369", "parent_edge_opposite", "Interior parent west edge 9<->0 (opposite orientation)"),
         ("1a9", "parent_base_edge", "Base edge across parents (9<->9)"),
@@ -612,7 +704,11 @@ def _build_neighbors() -> dict[str, Any]:
         ("5b", "equator_crossing", "South equator-touching interior zone"),
         ("5d", "equator_crossing", "South equator-touching interior zone"),
         ("1a4c9e2b70f384d2", "interior_p16", "Interior zone at p=16"),
+        ("1a4c9e2b70f384d2a", "extended_p17", "Extended precision p=17 neighbor check"),
+        ("1a4c9e2b70f384d2abcd", "extended_p20", "Extended precision p=20 neighbor check"),
         ("  3A-5F  ", "formatted_input", "Formatted uppercase neighbor input"),
+        ("hexzone:3a-5f", "uri_input", "Valid hexzone: URI neighbor input"),
+        ("\u25b33a-5f", "triangle_input", "Valid triangle-prefixed neighbor input"),
     ]
     neighbor_targets.extend(interior_cases)
 
@@ -666,10 +762,23 @@ def _build_codec() -> dict[str, Any]:
         {"input": "  \u03941A4C9-E2B70-F3  ", "expected": "1a4c9e2b70f3", "description": "Greek Delta triangle prefix"},
         {"input": "\u2206 1a4c9", "expected": "1a4c9", "description": "Increment triangle prefix"},
         {"input": "\u25b21a4c9", "expected": "1a4c9", "description": "Black up-pointing triangle prefix"},
+        {"input": "\u25b51a4c9", "expected": "1a4c9", "description": "White small up triangle prefix"},
+        {"input": "\u25b41a4c9", "expected": "1a4c9", "description": "Black small up triangle prefix"},
         {"input": "\u25bd 1a4c9", "expected": "1a4c9", "description": "White down-pointing triangle prefix"},
         {"input": "\u25bc 1a4c9", "expected": "1a4c9", "description": "Black down-pointing triangle prefix"},
+        {"input": "\u25bf1a4c9", "expected": "1a4c9", "description": "White small down triangle prefix"},
+        {"input": "\u25be1a4c9", "expected": "1a4c9", "description": "Black small down triangle prefix"},
         {"input": "\u25c1 1a4c9", "expected": "1a4c9", "description": "White left-pointing triangle prefix"},
+        {"input": "\u25c0 1a4c9", "expected": "1a4c9", "description": "Black left-pointing triangle prefix"},
         {"input": "\u25b7 1a4c9", "expected": "1a4c9", "description": "White right-pointing triangle prefix"},
+        {"input": "\u25b6 1a4c9", "expected": "1a4c9", "description": "Black right-pointing triangle prefix"},
+        {"input": "\u25ec 1a4c9", "expected": "1a4c9", "description": "Triangle with dot prefix"},
+        {"input": "\u27c1 1a4c9", "expected": "1a4c9", "description": "Nested white triangle prefix"},
+        # Accepted ABNF edge cases (SPEC.md §3)
+        {"input": "hexzone:-1a", "expected": "1a", "description": "ABNF: hyphen after hexzone: prefix"},
+        {"input": "\u25b3-1a", "expected": "1a", "description": "ABNF: hyphen after triangle prefix"},
+        {"input": "---1a4c---", "expected": "1a4c", "description": "ABNF: leading and trailing hyphens"},
+        {"input": "hexzone: 1a4c", "expected": "1a4c", "description": "ABNF: space after hexzone: prefix"},
     ]
 
     is_valid_cases: list[dict[str, Any]] = [
@@ -723,14 +832,23 @@ def _build_codec() -> dict[str, Any]:
         {"input": "-hexzone:1a", "expected": False, "category": "invalid_uri", "description": "Hyphen before scheme"},
         {"input": "hz:1a", "expected": False, "category": "invalid_uri", "description": "Short alias scheme rejected"},
         {"input": "geo:1a", "expected": False, "category": "invalid_uri", "description": "Other URI scheme rejected"},
-        {"input": "hexzone:1a?p=4", "expected": False, "category": "invalid_uri", "description": "Query string rejected in v0.1.0"},
-        {"input": "hexzone:1a#top", "expected": False, "category": "invalid_uri", "description": "Fragment rejected in v0.1.0"},
+        {"input": "hexzone:1a?p=4", "expected": False, "category": "invalid_uri", "description": "URI query string rejected"},
+        {"input": "hexzone:1a#top", "expected": False, "category": "invalid_uri", "description": "URI fragment rejected"},
+        {"input": "hexzone:/1a", "expected": False, "category": "invalid_uri", "description": "Single slash after scheme rejected"},
         {"input": "\nhexzone:1a", "expected": False, "category": "invalid_uri", "description": "Leading newline before scheme"},
         {"input": "hexzone:1a\n", "expected": False, "category": "invalid_uri", "description": "Trailing newline after URI"},
         {"input": "h\uff45xzone:1a", "expected": False, "category": "invalid_uri", "description": "Fullwidth 'e' inside scheme"},
-        # Invalid triangle / ASCII approximations
+        # Accepted ABNF edge cases (SPEC.md §3)
+        {"input": "hexzone:-1a", "expected": True, "category": "valid_abnf", "description": "ABNF: hyphen after hexzone: prefix"},
+        {"input": "\u25b3-1a", "expected": True, "category": "valid_abnf", "description": "ABNF: hyphen after triangle prefix"},
+        {"input": "---1a4c---", "expected": True, "category": "valid_abnf", "description": "ABNF: leading and trailing hyphens"},
+        {"input": "hexzone: 1a4c", "expected": True, "category": "valid_abnf", "description": "ABNF: space after hexzone: prefix"},
+        # Invalid triangle / ASCII approximations / emoji
         {"input": "\u25b3", "expected": False, "category": "invalid_triangle", "description": "Triangle prefix with empty code"},
         {"input": "\u25b3\u25b3 1a", "expected": False, "category": "invalid_triangle", "description": "Duplicate triangle prefix"},
+        {"input": "-\u25b31a", "expected": False, "category": "invalid_triangle", "description": "Hyphen before triangle prefix rejected"},
+        {"input": "\U0001f53a1a", "expected": False, "category": "invalid_triangle", "description": "Emoji red triangle rejected"},
+        {"input": "\u25b3\ufe0f1a", "expected": False, "category": "invalid_triangle", "description": "Triangle with variation selector rejected"},
         {"input": "hexzone:\u25b3 1a", "expected": False, "category": "invalid_triangle", "description": "Combined URI and triangle prefix"},
         {"input": "\u25b3 hexzone:1a", "expected": False, "category": "invalid_triangle", "description": "Combined triangle and URI prefix"},
         {"input": "1a\u25b32b", "expected": False, "category": "invalid_triangle", "description": "Triangle symbol inside code"},
@@ -743,13 +861,20 @@ def _build_codec() -> dict[str, Any]:
         {"input": "1a_2b", "expected": False, "category": "bad_char", "description": "Underscore"},
         {"input": "1a.2b", "expected": False, "category": "bad_char", "description": "Dot"},
         {"input": "1a/2b", "expected": False, "category": "bad_char", "description": "Slash"},
+        {"input": "1a:2b", "expected": False, "category": "bad_char", "description": "Colon inside code"},
         {"input": "1g", "expected": False, "category": "bad_char", "description": "Non-hex letter"},
         {"input": "1a\t2b", "expected": False, "category": "bad_whitespace", "description": "Tab"},
         {"input": "1a\n2b", "expected": False, "category": "bad_whitespace", "description": "Embedded newline"},
         {"input": "1a\r2b", "expected": False, "category": "bad_whitespace", "description": "Carriage return"},
         {"input": "1a\n", "expected": False, "category": "bad_whitespace", "description": "Trailing newline"},
         {"input": "\n1a", "expected": False, "category": "bad_whitespace", "description": "Leading newline"},
-        # Unicode lookalikes
+        # Unicode lookalikes & invisible control chars (SPEC.md §7)
+        {"input": "1a\u200b2b", "expected": False, "category": "unicode", "description": "Zero-width space U+200B"},
+        {"input": "\ufeff1a", "expected": False, "category": "unicode", "description": "BOM U+FEFF"},
+        {"input": "1a\x002b", "expected": False, "category": "bad_char", "description": "NUL byte U+0000"},
+        {"input": "1\u0430", "expected": False, "category": "unicode", "description": "Cyrillic small letter a U+0430"},
+        {"input": "1\u0441", "expected": False, "category": "unicode", "description": "Cyrillic small letter es U+0441"},
+        {"input": "\uff11a", "expected": False, "category": "unicode", "description": "Fullwidth digit one U+FF11"},
         {"input": "1a\u20132b", "expected": False, "category": "unicode", "description": "En dash U+2013"},
         {"input": "1a\u20142b", "expected": False, "category": "unicode", "description": "Em dash U+2014"},
         {"input": "1a\u22122b", "expected": False, "category": "unicode", "description": "Minus sign U+2212"},
@@ -822,6 +947,8 @@ def _build_codec() -> dict[str, Any]:
         {"input": "1A4C9-E2B70-F3-84D2", "expected": "hexzone:1a4c9e2b70f384d2", "description": "Formatted uppercase p=16"},
         {"input": "HEXZONE:1A4C9-E2B70-F3", "expected": "hexzone:1a4c9e2b70f3", "description": "Already prefixed uppercase URI"},
         {"input": "  1a 4c 9  ", "expected": "hexzone:1a4c9", "description": "Space-separated code"},
+        {"input": "1a4c9e2b70f384d2a", "expected": "hexzone:1a4c9e2b70f384d2a", "description": "Extended precision p=17 URI"},
+        {"input": "1a4c9e2b70f384d2abcd", "expected": "hexzone:1a4c9e2b70f384d2abcd", "description": "Extended precision p=20 URI"},
     ]
 
     # FR-12 compact integer packing (JSON-safe strings!)
@@ -840,9 +967,13 @@ def _build_codec() -> dict[str, Any]:
         if p == 8:
             int_codes.append(("8fffffff", "Precision 8 max (32-bit boundary)"))
         elif p == 13:
-            int_codes.append(("1ffffffffffff", "Precision 13 (< 2^53 safe int)"))
-            int_codes.append(("2000000000000", "Precision 13 (exact 2^53 boundary)"))
-            int_codes.append(("8ffffffffffff", "Precision 13 (> 2^53)"))
+            int_codes.append((sample_16[:13], "Precision 13 representative"))
+            int_codes.append(("8ffffffffffff", "Precision 13 max"))
+        elif p == 14:
+            int_codes.append(("1fffffffffffff", "Precision 14 (2^53 - 1, max safe JS integer)"))
+            int_codes.append(("20000000000000", "Precision 14 (exact 2^53 boundary)"))
+            int_codes.append(("20000000000001", "Precision 14 (2^53 + 1, first unsafe JS integer)"))
+            int_codes.append(("8fffffffffffff", "Precision 14 max"))
         elif p == 16:
             int_codes.append((sample_16, "Precision 16 representative"))
             int_codes.append(("8fffffffffffffff", "Max valid uint64 Hexzone code"))
@@ -940,6 +1071,15 @@ def _build_invalid() -> dict[str, Any]:
         {"lat": 0.0, "lon": 0.0, "precision": None, "error": "type_error", "description": "precision = null"},
         {"lat": 0.0, "lon": 0.0, "precision": [], "error": "type_error", "description": "precision = array"},
         {"lat": 0.0, "lon": 0.0, "precision": {}, "error": "type_error", "description": "precision = object"},
+        # Pole short-circuit validation order
+        {"lat": 90.0, "lon": 200.0, "precision": 4, "error": "value_error", "description": "Pole with out-of-range lon=200 must still reject"},
+        {"lat": 90.0, "lon": {"special": "nan"}, "precision": 4, "error": "value_error", "description": "Pole with lon=NaN must still reject"},
+        {"lat": 90.0, "lon": 0.0, "precision": 0, "error": "value_error", "description": "Pole with precision=0 must still reject"},
+        # Non-finite precision
+        {"lat": 0.0, "lon": 0.0, "precision": {"special": "nan"}, "error": "type_error", "description": "precision = NaN"},
+        {"lat": 0.0, "lon": 0.0, "precision": {"special": "inf"}, "error": "type_error", "description": "precision = +Inf"},
+        {"lat": 0.0, "lon": 0.0, "precision": {"special": "-inf"}, "error": "type_error", "description": "precision = -Inf"},
+        {"lat": 0.0, "lon": 0.0, "precision": {"special": "-0.0"}, "error": "type_error", "description": "precision = -0.0"},
     ]
 
     from_xyz: list[dict[str, Any]] = [
@@ -963,6 +1103,13 @@ def _build_invalid() -> dict[str, Any]:
         {"x": 1.0, "y": 0.0, "z": 0.0, "precision": False, "error": "type_error", "description": "precision = false"},
         {"x": 1.0, "y": 0.0, "z": 0.0, "precision": "2", "error": "type_error", "description": "precision = string"},
         {"x": 1.0, "y": 0.0, "z": 0.0, "precision": None, "error": "type_error", "description": "precision = null"},
+        # Pole short-circuit validation order
+        {"x": 0.0, "y": 0.0, "z": 1.0, "precision": 0, "error": "value_error", "description": "Polar xyz with precision=0 must still reject"},
+        # Non-finite precision
+        {"x": 1.0, "y": 0.0, "z": 0.0, "precision": {"special": "nan"}, "error": "type_error", "description": "precision = NaN"},
+        {"x": 1.0, "y": 0.0, "z": 0.0, "precision": {"special": "inf"}, "error": "type_error", "description": "precision = +Inf"},
+        {"x": 1.0, "y": 0.0, "z": 0.0, "precision": {"special": "-inf"}, "error": "type_error", "description": "precision = -Inf"},
+        {"x": 1.0, "y": 0.0, "z": 0.0, "precision": {"special": "-0.0"}, "error": "type_error", "description": "precision = -0.0"},
     ]
 
     boundary_segments: list[dict[str, Any]] = [
@@ -976,6 +1123,10 @@ def _build_invalid() -> dict[str, Any]:
         {"code": "1", "segments_per_edge": None, "error": "type_error", "description": "segments_per_edge = null"},
         {"code": "1", "segments_per_edge": [], "error": "type_error", "description": "segments_per_edge = array"},
         {"code": "1", "segments_per_edge": {}, "error": "type_error", "description": "segments_per_edge = object"},
+        {"code": "1", "segments_per_edge": {"special": "nan"}, "error": "type_error", "description": "segments_per_edge = NaN"},
+        {"code": "1", "segments_per_edge": {"special": "inf"}, "error": "type_error", "description": "segments_per_edge = +Inf"},
+        {"code": "1", "segments_per_edge": {"special": "-inf"}, "error": "type_error", "description": "segments_per_edge = -Inf"},
+        {"code": "1", "segments_per_edge": {"special": "-0.0"}, "error": "type_error", "description": "segments_per_edge = -0.0"},
     ]
 
     code_inputs: list[dict[str, Any]] = [
@@ -996,18 +1147,29 @@ def _build_invalid() -> dict[str, Any]:
         {"code": "hexzone :1a", "error": "value_error", "description": "Space before colon in URI scheme"},
         {"code": "-hexzone:1a", "error": "value_error", "description": "Hyphen before URI scheme"},
         {"code": "hz:1a", "error": "value_error", "description": "Short alias URI scheme"},
-        {"code": "hexzone:1a?p=4", "error": "value_error", "description": "URI query string rejected in v0.1.0"},
-        {"code": "hexzone:1a#top", "error": "value_error", "description": "URI fragment rejected in v0.1.0"},
+        {"code": "hexzone:1a?p=4", "error": "value_error", "description": "URI query string rejected"},
+        {"code": "hexzone:1a#top", "error": "value_error", "description": "URI fragment rejected"},
+        {"code": "hexzone:/1a", "error": "value_error", "description": "Single slash after URI scheme rejected"},
         {"code": "\nhexzone:1a", "error": "value_error", "description": "Leading newline before URI scheme"},
         {"code": "h\uff45xzone:1a", "error": "value_error", "description": "Fullwidth 'e' inside URI scheme"},
         {"code": "\u25b3", "error": "value_error", "description": "Triangle prefix with empty code"},
         {"code": "\u25b3\u25b3 1a", "error": "value_error", "description": "Duplicate triangle prefix"},
+        {"code": "-\u25b31a", "error": "value_error", "description": "Hyphen before triangle prefix rejected"},
+        {"code": "\U0001f53a1a", "error": "value_error", "description": "Emoji red triangle rejected"},
+        {"code": "\u25b3\ufe0f1a", "error": "value_error", "description": "Triangle with variation selector rejected"},
         {"code": "hexzone:\u25b3 1a", "error": "value_error", "description": "Combined URI and triangle prefix"},
         {"code": "^1a", "error": "value_error", "description": "ASCII caret rejected"},
         {"code": "|>1a", "error": "value_error", "description": "ASCII pipe-gt rejected"},
+        {"code": "1a:2b", "error": "value_error", "description": "Colon inside code"},
         {"code": "1a\t2b", "error": "value_error", "description": "Tab"},
         {"code": "1a\n", "error": "value_error", "description": "Trailing newline"},
-        {"input_note": "Unicode en dash", "code": "1a\u20132b", "error": "value_error", "description": "Unicode en dash"},
+        {"code": "1a\u200b2b", "error": "value_error", "description": "Zero-width space U+200B"},
+        {"code": "\ufeff1a", "error": "value_error", "description": "BOM U+FEFF"},
+        {"code": "1a\x002b", "error": "value_error", "description": "NUL byte U+0000"},
+        {"code": "1\u0430", "error": "value_error", "description": "Cyrillic small letter a U+0430"},
+        {"code": "1\u0441", "error": "value_error", "description": "Cyrillic small letter es U+0441"},
+        {"code": "\uff11a", "error": "value_error", "description": "Fullwidth digit one U+FF11"},
+        {"code": "1a\u20132b", "error": "value_error", "description": "Unicode en dash"},
         {"code": "1a\u00a02b", "error": "value_error", "description": "Unicode NBSP"},
         {"code": "1\uff41", "error": "value_error", "description": "Fullwidth 'a'"},
         {"code": "1\u212a", "error": "value_error", "description": "Kelvin sign"},
@@ -1056,6 +1218,17 @@ def _build_invalid() -> dict[str, Any]:
                     "description": f"Leading nibble {nibble:x} at length {length}",
                 }
             )
+    # Leading nibbles 9..e with nonzero trailing digits
+    for nibble in range(0x9, 0xF):
+        val = (nibble << 60) | 0x0123456789ABCDEF
+        from_int_invalid.append(
+            {
+                "input": {"bigint": str(val)},
+                "hex": f"0x{val:x}",
+                "error": "value_error",
+                "description": f"Leading nibble {nibble:x} with non-zero trailing digits",
+            }
+        )
 
     doc = _header(
         "Canonical invalid-input vectors across all APIs. Non-finite floats use {\"special\": ...}; integers in from_int use {\"bigint\": \"...\"}.",
@@ -1088,13 +1261,20 @@ def _build_invalid() -> dict[str, Any]:
     return doc
 
 
-def _write_json(filename: str, payload: dict[str, Any]) -> None:
-    path = OUT_DIR / filename
+def _write_json(filename: str, payload: dict[str, Any], out_dir: Path = OUT_DIR) -> None:
+    path = out_dir / filename
     text = json.dumps(payload, indent=2, ensure_ascii=True) + "\n"
     path.write_text(text, encoding="utf-8", newline="\n")
 
 
 def main() -> None:
+    out_dir = OUT_DIR
+    args = sys.argv[1:]
+    if len(args) == 2 and args[0] == "--out-dir":
+        out_dir = Path(args[1])
+        out_dir.mkdir(parents=True, exist_ok=True)
+    elif args:
+        raise SystemExit("Usage: generate.py [--out-dir <path>]")
     files = {
         "coordinates.json": _build_coordinates(),
         "geometry.json": _build_geometry(),
@@ -1103,7 +1283,7 @@ def main() -> None:
         "invalid.json": _build_invalid(),
     }
     for name, payload in files.items():
-        _write_json(name, payload)
+        _write_json(name, payload, out_dir)
         print(f"wrote {name}")
 
 

@@ -140,9 +140,15 @@ def from_lat_lon(lat: float, lon: float, precision: int) -> str:
         return "1" + "0" * (p - 1)
     if lat_f == -90.0:
         return "5" + "0" * (p - 1)
-    q = min(3, math.floor((lon_f + 180.0) / 90.0))
+    if lon_f < -90.0:
+        q, lon_min = 0, -180.0
+    elif lon_f < 0.0:
+        q, lon_min = 1, -90.0
+    elif lon_f < 90.0:
+        q, lon_min = 2, 0.0
+    else:
+        q, lon_min = 3, 90.0
     octant = (5 if lat_f < 0.0 else 1) + q
-    lon_min = -180.0 + 90.0 * q
     t = (lon_f - lon_min) / 90.0
     s = _SQRT2 * math.sin((90.0 - abs(lat_f)) * _COLAT_FACTOR)
     u = s * t
@@ -180,9 +186,11 @@ def from_xyz(x: float, y: float, z: float, precision: int) -> str:
         q = 3
         t = math.atan2(abs(xf), abs(yf)) / _HALF_PI
     octant = (5 if zf < 0.0 else 1) + q
-    r_xy = math.hypot(xf, yf)
-    norm = math.hypot(r_xy, zf)
-    s = (r_xy / norm) / math.sqrt(1.0 + (abs(zf) / norm))
+    m = max(abs(xf), abs(yf), abs(zf))
+    xp, yp, zp = xf / m, yf / m, zf / m
+    r_xy = math.hypot(xp, yp)
+    norm = math.hypot(r_xy, zp)
+    s = (r_xy / norm) / math.sqrt(1.0 + (abs(zp) / norm))
     u = s * t
     v = s * (1.0 - t)
     return _encode_octant(octant, u, v, p)

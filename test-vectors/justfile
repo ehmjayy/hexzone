@@ -13,18 +13,24 @@ default:
 verify:
     node verify.mjs
 
+# Run independent arbitrary-precision oracle and JSON schema validator
+oracle:
+    "{{python}}" oracle.py
+
 # Regenerate canonical JSON test vectors
 generate:
     "{{python}}" generate.py
 
-# Verify deterministic test-vector generation on the same runner
+# Verify determinism, committed-file drift (allowing 1-2 ULP cross-libm diffs on floats), oracle, and Node.js verifier
 check:
     set -eu; \
     tmp_dir="$(mktemp -d)"; \
     trap 'rm -rf "$tmp_dir"' EXIT; \
-    "{{python}}" generate.py; \
-    cp -r . "$tmp_dir/vectors-run1"; \
-    "{{python}}" generate.py; \
-    diff -ru "$tmp_dir/vectors-run1" .; \
-    node verify.mjs; \
-    git checkout -- .
+    "{{python}}" generate.py --out-dir "$tmp_dir/run1"; \
+    "{{python}}" generate.py --out-dir "$tmp_dir/run2"; \
+    diff -ru "$tmp_dir/run1" "$tmp_dir/run2"; \
+    for f in neighbors.json codec.json invalid.json; do \
+      diff -u "$f" "$tmp_dir/run1/$f"; \
+    done; \
+    "{{python}}" oracle.py --compare-dir "$tmp_dir/run1"; \
+    node verify.mjs

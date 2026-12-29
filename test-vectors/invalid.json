@@ -1,5 +1,6 @@
 {
   "schema_version": "1.0",
+  "spec_version": "0.1.3",
   "spec_ref": "SPEC.md \u00a75",
   "description": "Canonical invalid-input vectors across all APIs. Non-finite floats use {\"special\": ...}; integers in from_int use {\"bigint\": \"...\"}.",
   "code_accepting_apis": [
@@ -242,6 +243,65 @@
       "precision": {},
       "error": "type_error",
       "description": "precision = object"
+    },
+    {
+      "lat": 90.0,
+      "lon": 200.0,
+      "precision": 4,
+      "error": "value_error",
+      "description": "Pole with out-of-range lon=200 must still reject"
+    },
+    {
+      "lat": 90.0,
+      "lon": {
+        "special": "nan"
+      },
+      "precision": 4,
+      "error": "value_error",
+      "description": "Pole with lon=NaN must still reject"
+    },
+    {
+      "lat": 90.0,
+      "lon": 0.0,
+      "precision": 0,
+      "error": "value_error",
+      "description": "Pole with precision=0 must still reject"
+    },
+    {
+      "lat": 0.0,
+      "lon": 0.0,
+      "precision": {
+        "special": "nan"
+      },
+      "error": "type_error",
+      "description": "precision = NaN"
+    },
+    {
+      "lat": 0.0,
+      "lon": 0.0,
+      "precision": {
+        "special": "inf"
+      },
+      "error": "type_error",
+      "description": "precision = +Inf"
+    },
+    {
+      "lat": 0.0,
+      "lon": 0.0,
+      "precision": {
+        "special": "-inf"
+      },
+      "error": "type_error",
+      "description": "precision = -Inf"
+    },
+    {
+      "lat": 0.0,
+      "lon": 0.0,
+      "precision": {
+        "special": "-0.0"
+      },
+      "error": "type_error",
+      "description": "precision = -0.0"
     }
   ],
   "from_xyz": [
@@ -414,6 +474,54 @@
       "precision": null,
       "error": "type_error",
       "description": "precision = null"
+    },
+    {
+      "x": 0.0,
+      "y": 0.0,
+      "z": 1.0,
+      "precision": 0,
+      "error": "value_error",
+      "description": "Polar xyz with precision=0 must still reject"
+    },
+    {
+      "x": 1.0,
+      "y": 0.0,
+      "z": 0.0,
+      "precision": {
+        "special": "nan"
+      },
+      "error": "type_error",
+      "description": "precision = NaN"
+    },
+    {
+      "x": 1.0,
+      "y": 0.0,
+      "z": 0.0,
+      "precision": {
+        "special": "inf"
+      },
+      "error": "type_error",
+      "description": "precision = +Inf"
+    },
+    {
+      "x": 1.0,
+      "y": 0.0,
+      "z": 0.0,
+      "precision": {
+        "special": "-inf"
+      },
+      "error": "type_error",
+      "description": "precision = -Inf"
+    },
+    {
+      "x": 1.0,
+      "y": 0.0,
+      "z": 0.0,
+      "precision": {
+        "special": "-0.0"
+      },
+      "error": "type_error",
+      "description": "precision = -0.0"
     }
   ],
   "boundary_segments": [
@@ -476,6 +584,38 @@
       "segments_per_edge": {},
       "error": "type_error",
       "description": "segments_per_edge = object"
+    },
+    {
+      "code": "1",
+      "segments_per_edge": {
+        "special": "nan"
+      },
+      "error": "type_error",
+      "description": "segments_per_edge = NaN"
+    },
+    {
+      "code": "1",
+      "segments_per_edge": {
+        "special": "inf"
+      },
+      "error": "type_error",
+      "description": "segments_per_edge = +Inf"
+    },
+    {
+      "code": "1",
+      "segments_per_edge": {
+        "special": "-inf"
+      },
+      "error": "type_error",
+      "description": "segments_per_edge = -Inf"
+    },
+    {
+      "code": "1",
+      "segments_per_edge": {
+        "special": "-0.0"
+      },
+      "error": "type_error",
+      "description": "segments_per_edge = -0.0"
     }
   ],
   "code_inputs": [
@@ -567,12 +707,17 @@
     {
       "code": "hexzone:1a?p=4",
       "error": "value_error",
-      "description": "URI query string rejected in v0.1.0"
+      "description": "URI query string rejected"
     },
     {
       "code": "hexzone:1a#top",
       "error": "value_error",
-      "description": "URI fragment rejected in v0.1.0"
+      "description": "URI fragment rejected"
+    },
+    {
+      "code": "hexzone:/1a",
+      "error": "value_error",
+      "description": "Single slash after URI scheme rejected"
     },
     {
       "code": "\nhexzone:1a",
@@ -595,6 +740,21 @@
       "description": "Duplicate triangle prefix"
     },
     {
+      "code": "-\u25b31a",
+      "error": "value_error",
+      "description": "Hyphen before triangle prefix rejected"
+    },
+    {
+      "code": "\ud83d\udd3a1a",
+      "error": "value_error",
+      "description": "Emoji red triangle rejected"
+    },
+    {
+      "code": "\u25b3\ufe0f1a",
+      "error": "value_error",
+      "description": "Triangle with variation selector rejected"
+    },
+    {
       "code": "hexzone:\u25b3 1a",
       "error": "value_error",
       "description": "Combined URI and triangle prefix"
@@ -610,6 +770,11 @@
       "description": "ASCII pipe-gt rejected"
     },
     {
+      "code": "1a:2b",
+      "error": "value_error",
+      "description": "Colon inside code"
+    },
+    {
       "code": "1a\t2b",
       "error": "value_error",
       "description": "Tab"
@@ -618,6 +783,36 @@
       "code": "1a\n",
       "error": "value_error",
       "description": "Trailing newline"
+    },
+    {
+      "code": "1a\u200b2b",
+      "error": "value_error",
+      "description": "Zero-width space U+200B"
+    },
+    {
+      "code": "\ufeff1a",
+      "error": "value_error",
+      "description": "BOM U+FEFF"
+    },
+    {
+      "code": "1a\u00002b",
+      "error": "value_error",
+      "description": "NUL byte U+0000"
+    },
+    {
+      "code": "1\u0430",
+      "error": "value_error",
+      "description": "Cyrillic small letter a U+0430"
+    },
+    {
+      "code": "1\u0441",
+      "error": "value_error",
+      "description": "Cyrillic small letter es U+0441"
+    },
+    {
+      "code": "\uff11a",
+      "error": "value_error",
+      "description": "Fullwidth digit one U+FF11"
     },
     {
       "code": "1a\u20132b",
@@ -1663,6 +1858,54 @@
       "hex": "0xf000000000000000",
       "error": "value_error",
       "description": "Leading nibble f at length 16"
+    },
+    {
+      "input": {
+        "bigint": "10458279070678109679"
+      },
+      "hex": "0x9123456789abcdef",
+      "error": "value_error",
+      "description": "Leading nibble 9 with non-zero trailing digits"
+    },
+    {
+      "input": {
+        "bigint": "11611200575284956655"
+      },
+      "hex": "0xa123456789abcdef",
+      "error": "value_error",
+      "description": "Leading nibble a with non-zero trailing digits"
+    },
+    {
+      "input": {
+        "bigint": "12764122079891803631"
+      },
+      "hex": "0xb123456789abcdef",
+      "error": "value_error",
+      "description": "Leading nibble b with non-zero trailing digits"
+    },
+    {
+      "input": {
+        "bigint": "13917043584498650607"
+      },
+      "hex": "0xc123456789abcdef",
+      "error": "value_error",
+      "description": "Leading nibble c with non-zero trailing digits"
+    },
+    {
+      "input": {
+        "bigint": "15069965089105497583"
+      },
+      "hex": "0xd123456789abcdef",
+      "error": "value_error",
+      "description": "Leading nibble d with non-zero trailing digits"
+    },
+    {
+      "input": {
+        "bigint": "16222886593712344559"
+      },
+      "hex": "0xe123456789abcdef",
+      "error": "value_error",
+      "description": "Leading nibble e with non-zero trailing digits"
     }
   ]
 }
