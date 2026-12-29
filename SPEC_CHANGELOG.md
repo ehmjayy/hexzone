@@ -1,5 +1,19 @@
 # Changelog
 
+## [0.1.3](https://github.com/ehmjayy/hexzone/compare/spec-v0.1.2...spec-v0.1.3) (2026-12-28)
+
+
+### Features
+
+* **go:** add Go implementation under implementations/go ([#18](https://github.com/ehmjayy/hexzone/issues/18)) ([bba4280](https://github.com/ehmjayy/hexzone/commit/bba4280b1169680a091ae11e2501c13b5e1f94f4))
+* **kotlin:** add Kotlin (JVM) implementation ([#19](https://github.com/ehmjayy/hexzone/issues/19)) ([4b483ed](https://github.com/ehmjayy/hexzone/commit/4b483edbe8220ac27fdace00e50465018579ce49))
+* **rust:** add Rust implementation under implementations/rust ([#20](https://github.com/ehmjayy/hexzone/issues/20)) ([845c0b0](https://github.com/ehmjayy/hexzone/commit/845c0b012b7308576137c9a11f633a4a13d6c6ed))
+
+
+### Documentation
+
+* **spec:** standardize SPEC.md and align REQUIREMENTS.md ([637fe76](https://github.com/ehmjayy/hexzone/commit/637fe764ebcbd9902418ac6cba95479cdb93440a))
+
 ## [0.1.2](https://github.com/ehmjayy/hexzone/compare/spec-v0.1.1...spec-v0.1.2) (2026-12-28)
 
 

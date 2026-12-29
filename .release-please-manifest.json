@@ -1,5 +1,5 @@
 {
-  ".": "0.1.2",
+  ".": "0.1.3",
   "implementations/ts": "0.1.2",
   "implementations/python": "0.1.2",
   "implementations/rust": "0.1.0",
