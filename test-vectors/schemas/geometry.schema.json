@@ -1,0 +1,149 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://hexzone.dev/schemas/test-vectors/geometry.schema.json",
+  "title": "Hexzone Geometry Test Vectors",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "spec_version",
+    "spec_ref",
+    "description",
+    "tolerances",
+    "bounds",
+    "bounds_xyz",
+    "boundary",
+    "boundary_xyz",
+    "shared_edge_pairs"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": { "type": "string", "const": "1.0" },
+    "spec_version": { "type": "string", "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+" },
+    "spec_ref": { "type": "string" },
+    "description": { "type": "string" },
+    "tolerances": { "$ref": "#/$defs/tolerances" },
+    "bounds": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["category", "description", "code", "expected", "assert_no_negative_zero"],
+        "additionalProperties": false,
+        "properties": {
+          "category": { "type": "string" },
+          "description": { "type": "string" },
+          "code": { "type": "string", "minLength": 1 },
+          "expected": {
+            "type": "array",
+            "minItems": 3,
+            "maxItems": 3,
+            "items": { "$ref": "#/$defs/latLon" }
+          },
+          "assert_no_negative_zero": { "type": "boolean" }
+        }
+      }
+    },
+    "bounds_xyz": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["category", "description", "code", "expected", "assert_no_negative_zero"],
+        "additionalProperties": false,
+        "properties": {
+          "category": { "type": "string" },
+          "description": { "type": "string" },
+          "code": { "type": "string", "minLength": 1 },
+          "expected": {
+            "type": "array",
+            "minItems": 3,
+            "maxItems": 3,
+            "items": { "$ref": "#/$defs/vec3" }
+          },
+          "assert_no_negative_zero": { "type": "boolean" }
+        }
+      }
+    },
+    "boundary": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["category", "description", "code", "segments_per_edge", "expected", "assert_no_negative_zero"],
+        "additionalProperties": false,
+        "properties": {
+          "category": { "type": "string" },
+          "description": { "type": "string" },
+          "code": { "type": "string", "minLength": 1 },
+          "segments_per_edge": { "type": "integer", "minimum": 1 },
+          "expected": {
+            "type": "array",
+            "minItems": 3,
+            "items": { "$ref": "#/$defs/latLon" }
+          },
+          "assert_no_negative_zero": { "type": "boolean" }
+        }
+      }
+    },
+    "boundary_xyz": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["category", "description", "code", "segments_per_edge", "expected", "assert_no_negative_zero"],
+        "additionalProperties": false,
+        "properties": {
+          "category": { "type": "string" },
+          "description": { "type": "string" },
+          "code": { "type": "string", "minLength": 1 },
+          "segments_per_edge": { "type": "integer", "minimum": 1 },
+          "expected": {
+            "type": "array",
+            "minItems": 3,
+            "items": { "$ref": "#/$defs/vec3" }
+          },
+          "assert_no_negative_zero": { "type": "boolean" }
+        }
+      }
+    },
+    "shared_edge_pairs": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["a", "b", "segments_per_edge", "description"],
+        "additionalProperties": false,
+        "properties": {
+          "a": { "$ref": "#/$defs/canonicalCode" },
+          "b": { "$ref": "#/$defs/canonicalCode" },
+          "segments_per_edge": { "type": "integer", "minimum": 1 },
+          "description": { "type": "string" }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "canonicalCode": { "type": "string", "pattern": "^[1-8][0-9a-f]*$" },
+    "tolerances": {
+      "type": "object",
+      "required": ["lat_lon_deg", "xyz"],
+      "additionalProperties": false,
+      "properties": {
+        "lat_lon_deg": { "type": "number", "exclusiveMinimum": 0 },
+        "xyz": { "type": "number", "exclusiveMinimum": 0 }
+      }
+    },
+    "latLon": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 2,
+      "items": { "type": "number" }
+    },
+    "vec3": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 3,
+      "items": { "type": "number" }
+    }
+  }
+}

@@ -171,9 +171,16 @@ pub fn from_lat_lon(lat: f64, lon: f64, precision: usize) -> Result<String, Hexz
         return Ok(pole_code(if lat > 0.0 { b'1' } else { b'5' }, precision));
     }
 
-    let q = (((lon + 180.0) / 90.0).floor() as u8).min(3);
+    let (q, lon_min) = if lon < -90.0 {
+        (0u8, -180.0)
+    } else if lon < 0.0 {
+        (1u8, -90.0)
+    } else if lon < 90.0 {
+        (2u8, 0.0)
+    } else {
+        (3u8, 90.0)
+    };
     let octant = if lat < 0.0 { 5 } else { 1 } + q;
-    let lon_min = -180.0 + 90.0 * f64::from(q);
     let t = (lon - lon_min) / 90.0;
     let s = SQRT_2 * ((90.0 - lat.abs()) * (PI / 360.0)).sin();
     Ok(encode_from_uv(octant, s * t, s * (1.0 - t), precision))
@@ -225,9 +232,11 @@ pub fn from_xyz(x: f64, y: f64, z: f64, precision: usize) -> Result<String, Hexz
     };
 
     let octant = if z < 0.0 { 5 } else { 1 } + q;
-    let r_xy = x.hypot(y);
-    let norm = r_xy.hypot(z);
-    let s = (r_xy / norm) / (1.0 + (z.abs() / norm)).sqrt();
+    let m = x.abs().max(y.abs()).max(z.abs());
+    let (xp, yp, zp) = (x / m, y / m, z / m);
+    let r_xy = xp.hypot(yp);
+    let norm = r_xy.hypot(zp);
+    let s = (r_xy / norm) / (1.0 + (zp.abs() / norm)).sqrt();
     Ok(encode_from_uv(octant, s * t, s * (1.0 - t), precision))
 }
 

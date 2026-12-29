@@ -1,5 +1,6 @@
 {
   "schema_version": "1.0",
+  "spec_version": "0.1.3",
   "spec_ref": "SPEC.md \u00a75",
   "description": "Canonical hierarchy and neighbor vectors (parent, children, edge_neighbors, vertex_neighbors, all_neighbors).",
   "parent": [
@@ -2058,6 +2059,76 @@
     },
     {
       "category": "parent_edge_opposite",
+      "description": "Interior parent west edge 4<->3 (opposite orientation)",
+      "code": "364",
+      "edge_neighbors": [
+        "353",
+        "365",
+        "36a"
+      ],
+      "vertex_neighbors": [
+        "350",
+        "352",
+        "357",
+        "358",
+        "361",
+        "366",
+        "369",
+        "36b",
+        "36c"
+      ],
+      "all_neighbors": [
+        "350",
+        "352",
+        "353",
+        "357",
+        "358",
+        "361",
+        "365",
+        "366",
+        "369",
+        "36a",
+        "36b",
+        "36c"
+      ]
+    },
+    {
+      "category": "parent_edge_opposite",
+      "description": "Interior parent east edge 3<->4 (opposite orientation)",
+      "code": "323",
+      "edge_neighbors": [
+        "322",
+        "334",
+        "327"
+      ],
+      "vertex_neighbors": [
+        "320",
+        "321",
+        "325",
+        "326",
+        "328",
+        "331",
+        "335",
+        "339",
+        "33a"
+      ],
+      "all_neighbors": [
+        "320",
+        "321",
+        "322",
+        "325",
+        "326",
+        "327",
+        "328",
+        "331",
+        "334",
+        "335",
+        "339",
+        "33a"
+      ]
+    },
+    {
+      "category": "parent_edge_opposite",
       "description": "Interior parent east edge 8<->1 (opposite orientation)",
       "code": "328",
       "edge_neighbors": [
@@ -2124,6 +2195,76 @@
         "224",
         "229",
         "22a"
+      ]
+    },
+    {
+      "category": "octant_meridian_west",
+      "description": "Octant west meridian p=3 (1<->3, same orientation)",
+      "code": "211",
+      "edge_neighbors": [
+        "133",
+        "212",
+        "215"
+      ],
+      "vertex_neighbors": [
+        "130",
+        "132",
+        "137",
+        "138",
+        "210",
+        "213",
+        "214",
+        "216",
+        "217"
+      ],
+      "all_neighbors": [
+        "130",
+        "132",
+        "133",
+        "137",
+        "138",
+        "210",
+        "212",
+        "213",
+        "214",
+        "215",
+        "216",
+        "217"
+      ]
+    },
+    {
+      "category": "octant_meridian_east",
+      "description": "Octant east meridian p=3 (3<->1, same orientation)",
+      "code": "333",
+      "edge_neighbors": [
+        "332",
+        "411",
+        "337"
+      ],
+      "vertex_neighbors": [
+        "330",
+        "331",
+        "335",
+        "336",
+        "338",
+        "410",
+        "412",
+        "414",
+        "415"
+      ],
+      "all_neighbors": [
+        "330",
+        "331",
+        "332",
+        "335",
+        "336",
+        "337",
+        "338",
+        "410",
+        "411",
+        "412",
+        "414",
+        "415"
       ]
     },
     {
@@ -2512,9 +2653,149 @@
       ]
     },
     {
+      "category": "extended_p17",
+      "description": "Extended precision p=17 neighbor check",
+      "code": "1a4c9e2b70f384d2a",
+      "edge_neighbors": [
+        "1a4c9e2b70f384d29",
+        "1a4c9e2b70f384d2b",
+        "1a4c9e2b70f384d24"
+      ],
+      "vertex_neighbors": [
+        "1a4c9e2b70f384d09",
+        "1a4c9e2b70f384d0a",
+        "1a4c9e2b70f384d0b",
+        "1a4c9e2b70f384d10",
+        "1a4c9e2b70f384d12",
+        "1a4c9e2b70f384d13",
+        "1a4c9e2b70f384d25",
+        "1a4c9e2b70f384d26",
+        "1a4c9e2b70f384d2c"
+      ],
+      "all_neighbors": [
+        "1a4c9e2b70f384d09",
+        "1a4c9e2b70f384d0a",
+        "1a4c9e2b70f384d0b",
+        "1a4c9e2b70f384d10",
+        "1a4c9e2b70f384d12",
+        "1a4c9e2b70f384d13",
+        "1a4c9e2b70f384d24",
+        "1a4c9e2b70f384d25",
+        "1a4c9e2b70f384d26",
+        "1a4c9e2b70f384d29",
+        "1a4c9e2b70f384d2b",
+        "1a4c9e2b70f384d2c"
+      ]
+    },
+    {
+      "category": "extended_p20",
+      "description": "Extended precision p=20 neighbor check",
+      "code": "1a4c9e2b70f384d2abcd",
+      "edge_neighbors": [
+        "1a4c9e2b70f384d2abcc",
+        "1a4c9e2b70f384d2abce",
+        "1a4c9e2b70f384d2ab6d"
+      ],
+      "vertex_neighbors": [
+        "1a4c9e2b70f384d2ab6b",
+        "1a4c9e2b70f384d2ab6c",
+        "1a4c9e2b70f384d2ab6e",
+        "1a4c9e2b70f384d2ab6f",
+        "1a4c9e2b70f384d2abc6",
+        "1a4c9e2b70f384d2abc7",
+        "1a4c9e2b70f384d2abc8",
+        "1a4c9e2b70f384d2abcb",
+        "1a4c9e2b70f384d2abcf"
+      ],
+      "all_neighbors": [
+        "1a4c9e2b70f384d2ab6b",
+        "1a4c9e2b70f384d2ab6c",
+        "1a4c9e2b70f384d2ab6d",
+        "1a4c9e2b70f384d2ab6e",
+        "1a4c9e2b70f384d2ab6f",
+        "1a4c9e2b70f384d2abc6",
+        "1a4c9e2b70f384d2abc7",
+        "1a4c9e2b70f384d2abc8",
+        "1a4c9e2b70f384d2abcb",
+        "1a4c9e2b70f384d2abcc",
+        "1a4c9e2b70f384d2abce",
+        "1a4c9e2b70f384d2abcf"
+      ]
+    },
+    {
       "category": "formatted_input",
       "description": "Formatted uppercase neighbor input",
       "code": "  3A-5F  ",
+      "edge_neighbors": [
+        "3a5e",
+        "3a60",
+        "3a1f"
+      ],
+      "vertex_neighbors": [
+        "3a1d",
+        "3a1e",
+        "3a20",
+        "3a39",
+        "3a58",
+        "3a5d",
+        "3a61",
+        "3a62",
+        "3a79"
+      ],
+      "all_neighbors": [
+        "3a1d",
+        "3a1e",
+        "3a1f",
+        "3a20",
+        "3a39",
+        "3a58",
+        "3a5d",
+        "3a5e",
+        "3a60",
+        "3a61",
+        "3a62",
+        "3a79"
+      ]
+    },
+    {
+      "category": "uri_input",
+      "description": "Valid hexzone: URI neighbor input",
+      "code": "hexzone:3a-5f",
+      "edge_neighbors": [
+        "3a5e",
+        "3a60",
+        "3a1f"
+      ],
+      "vertex_neighbors": [
+        "3a1d",
+        "3a1e",
+        "3a20",
+        "3a39",
+        "3a58",
+        "3a5d",
+        "3a61",
+        "3a62",
+        "3a79"
+      ],
+      "all_neighbors": [
+        "3a1d",
+        "3a1e",
+        "3a1f",
+        "3a20",
+        "3a39",
+        "3a58",
+        "3a5d",
+        "3a5e",
+        "3a60",
+        "3a61",
+        "3a62",
+        "3a79"
+      ]
+    },
+    {
+      "category": "triangle_input",
+      "description": "Valid triangle-prefixed neighbor input",
+      "code": "\u25b33a-5f",
       "edge_neighbors": [
         "3a5e",
         "3a60",

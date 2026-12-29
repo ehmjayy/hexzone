@@ -44,6 +44,9 @@ function assertPositiveInt(value, name) {
   if (typeof value !== "number") {
     throw new TypeError(`${name} must be an integer`);
   }
+  if (!Number.isFinite(value)) {
+    throw new RangeError(`${name} must be a finite integer >= 1`);
+  }
   if (!Number.isInteger(value)) {
     throw new TypeError(`${name} must be an integer`);
   }
@@ -162,9 +165,22 @@ function from_lat_lon(lat, lon, precision) {
   if (lon === 180.0) {
     lon = -180.0;
   }
-  const q = Math.min(3, Math.floor((lon + 180.0) / 90.0));
+  let q;
+  let lonMin;
+  if (lon < -90.0) {
+    q = 0;
+    lonMin = -180.0;
+  } else if (lon < 0.0) {
+    q = 1;
+    lonMin = -90.0;
+  } else if (lon < 90.0) {
+    q = 2;
+    lonMin = 0.0;
+  } else {
+    q = 3;
+    lonMin = 90.0;
+  }
   const octant = (lat < 0.0 ? 5 : 1) + q;
-  const lonMin = -180.0 + 90.0 * q;
   const t = (lon - lonMin) / 90.0;
   const s = Math.SQRT2 * Math.sin((90.0 - Math.abs(lat)) * DEG_TO_HALF_RAD);
   const u = s * t;
@@ -201,9 +217,13 @@ function from_xyz(x, y, z, precision) {
     t = Math.atan2(Math.abs(x), Math.abs(y)) / HALF_PI;
   }
   const octant = (z < 0.0 ? 5 : 1) + q;
-  const rxy = Math.hypot(x, y);
-  const norm = Math.hypot(rxy, z);
-  const s = (rxy / norm) / Math.sqrt(1.0 + Math.abs(z) / norm);
+  const m = Math.max(Math.abs(x), Math.abs(y), Math.abs(z));
+  const xp = x / m;
+  const yp = y / m;
+  const zp = z / m;
+  const rxy = Math.hypot(xp, yp);
+  const norm = Math.hypot(rxy, zp);
+  const s = (rxy / norm) / Math.sqrt(1.0 + Math.abs(zp) / norm);
   const u = s * t;
   const v = s * (1.0 - t);
   return String(octant) + encodeSubDigits(u, v, precision - 1);
@@ -363,51 +383,65 @@ function children(code) {
 }
 
 function neighborRaw(code, edge) {
-  const oct = parseInt(code[0], 10);
-  if (code.length === 1) {
-    if (edge === 0) return String(oct === 1 ? 4 : oct === 5 ? 8 : oct - 1);
-    if (edge === 1) return String(oct === 4 ? 1 : oct === 8 ? 5 : oct + 1);
-    return String(oct <= 4 ? oct + 4 : oct - 4);
+  const chars = code.split("");
+  let len = chars.length;
+
+  if (edge === 2) {
+    while (len > 1) {
+      const d = parseInt(chars[len - 1], 16);
+      const { r, c } = decodeDigitRC(d);
+      if ((c & 1) === 0) {
+        if (r < 3) {
+          chars[len - 1] = HEX[(r + 1) * (r + 1) + c + 1];
+          return chars.join("");
+        }
+        len -= 1;
+      } else {
+        chars[len - 1] = HEX[(r - 1) * (r - 1) + c - 1];
+        return chars.join("");
+      }
+    }
+    const oct = parseInt(chars[0], 10);
+    chars[0] = String(oct <= 4 ? oct + 4 : oct - 4);
+    return chars.join("");
   }
 
-  const d = parseInt(code[code.length - 1], 16);
-  const { r, c } = decodeDigitRC(d);
-  const par = code.slice(0, -1);
-
-  if (edge === 0) {
-    if (c > 0) return par + HEX[d - 1];
-    const pn = neighborRaw(par, 0);
-    let onOctW = true;
-    for (let k = 1; k < par.length; k++) {
-      if (decodeDigitRC(parseInt(par[k], 16)).c !== 0) {
-        onOctW = false;
+  // Track depth where edge leaves parent (west: c === 0, east: c === 2*r)
+  let crossedDepth = len;
+  while (crossedDepth > 1) {
+    const d = parseInt(chars[crossedDepth - 1], 16);
+    const { r, c } = decodeDigitRC(d);
+    if (edge === 0) {
+      if (c > 0) {
+        chars[crossedDepth - 1] = HEX[d - 1];
+        break;
+      }
+    } else {
+      if (c < 2 * r) {
+        chars[crossedDepth - 1] = HEX[d + 1];
         break;
       }
     }
-    const nr = onOctW ? r : 3 - r;
-    return pn + HEX[nr * nr + 2 * nr];
+    crossedDepth -= 1;
   }
 
-  if (edge === 1) {
-    if (c < 2 * r) return par + HEX[d + 1];
-    const pn = neighborRaw(par, 1);
-    let onOctE = true;
-    for (let k = 1; k < par.length; k++) {
-      const rc = decodeDigitRC(parseInt(par[k], 16));
-      if (rc.c !== 2 * rc.r) {
-        onOctE = false;
-        break;
-      }
+  const onOctEdge = crossedDepth === 1;
+  if (onOctEdge) {
+    const oct = parseInt(chars[0], 10);
+    if (edge === 0) {
+      chars[0] = String(oct === 1 ? 4 : oct === 5 ? 8 : oct - 1);
+    } else {
+      chars[0] = String(oct === 4 ? 1 : oct === 8 ? 5 : oct + 1);
     }
-    const nr = onOctE ? r : 3 - r;
-    return pn + HEX[nr * nr];
   }
 
-  if ((c & 1) === 0) {
-    if (r < 3) return par + HEX[(r + 1) * (r + 1) + c + 1];
-    return neighborRaw(par, 2) + HEX[d];
+  for (let k = crossedDepth; k < len; k++) {
+    const d = parseInt(chars[k], 16);
+    const { r } = decodeDigitRC(d);
+    const nr = onOctEdge ? r : 3 - r;
+    chars[k] = edge === 0 ? HEX[nr * nr + 2 * nr] : HEX[nr * nr];
   }
-  return par + HEX[(r - 1) * (r - 1) + c - 1];
+  return chars.join("");
 }
 
 function parityRaw(code) {
@@ -641,11 +675,36 @@ function assertAllPrecisions(precSet, label) {
   }
 }
 
+const EXPECTED_SCHEMA_VERSION = "1.0";
+const EXPECTED_SPEC_VERSION = fs.readFileSync(path.join(__dirname, "..", "version.txt"), "utf8").trim();
+
+function checkEnvelope(doc, filename) {
+  checkExact(doc.schema_version, EXPECTED_SCHEMA_VERSION, filename, "envelope", "schema_version");
+  checkExact(doc.spec_version, EXPECTED_SPEC_VERSION, filename, "envelope", "spec_version");
+}
+
+function checkOutwardWinding(verts, centroid, file, label) {
+  const e1 = [verts[1][0] - verts[0][0], verts[1][1] - verts[0][1], verts[1][2] - verts[0][2]];
+  const e2 = [verts[2][0] - verts[0][0], verts[2][1] - verts[0][1], verts[2][2] - verts[0][2]];
+  const cross = [
+    e1[1] * e2[2] - e1[2] * e2[1],
+    e1[2] * e2[0] - e1[0] * e2[2],
+    e1[0] * e2[1] - e1[1] * e2[0],
+  ];
+  const dot = cross[0] * centroid[0] + cross[1] * centroid[1] + cross[2] * centroid[2];
+  if (dot > 0) {
+    recordPass();
+  } else {
+    recordFail(file, "winding", label, "dot > 0", dot, "non-outward CCW winding");
+  }
+}
+
 // ---------------------------------------------------------------------------
 // 1. coordinates.json
 // ---------------------------------------------------------------------------
 
 const coords = loadJson("coordinates.json");
+checkEnvelope(coords, "coordinates.json");
 const latLonTol = coords.tolerances.lat_lon_deg;
 const xyzTol = coords.tolerances.xyz;
 const fromLatLonPrecs = new Set();
@@ -688,6 +747,7 @@ assertAllPrecisions(fromXyzPrecs, "from_xyz");
 // ---------------------------------------------------------------------------
 
 const geom = loadJson("geometry.json");
+checkEnvelope(geom, "geometry.json");
 const geomLatLonTol = geom.tolerances.lat_lon_deg;
 const geomXyzTol = geom.tolerances.xyz;
 
@@ -727,6 +787,7 @@ for (const tc of geom.bounds_xyz) {
       tc.assert_no_negative_zero
     );
   }
+  checkOutwardWinding(actual, to_xyz(tc.code), "geometry.json", tc.description);
 }
 
 for (const tc of geom.boundary) {
@@ -820,6 +881,7 @@ for (const tc of geom.shared_edge_pairs) {
 // ---------------------------------------------------------------------------
 
 const nbrs = loadJson("neighbors.json");
+checkEnvelope(nbrs, "neighbors.json");
 
 for (const tc of nbrs.parent) {
   checkExact(parent(tc.code), tc.expected, "neighbors.json", "parent", tc.description);
@@ -830,9 +892,20 @@ for (const tc of nbrs.children) {
 }
 
 for (const tc of nbrs.neighbors) {
+  const norm = normalize(tc.code);
   checkExact(edge_neighbors(tc.code), tc.edge_neighbors, "neighbors.json", "edge_neighbors", tc.description);
   checkExact(vertex_neighbors(tc.code), tc.vertex_neighbors, "neighbors.json", "vertex_neighbors", tc.description);
   checkExact(all_neighbors(tc.code), tc.all_neighbors, "neighbors.json", "all_neighbors", tc.description);
+  // Reciprocity checks
+  for (const nb of tc.edge_neighbors) {
+    checkExact(edge_neighbors(nb).includes(norm), true, "neighbors.json", "edge_reciprocity", `${norm} <-> ${nb}`);
+  }
+  for (const nb of tc.vertex_neighbors) {
+    checkExact(vertex_neighbors(nb).includes(norm), true, "neighbors.json", "vertex_reciprocity", `${norm} <-> ${nb}`);
+  }
+  for (const nb of tc.all_neighbors) {
+    checkExact(all_neighbors(nb).includes(norm), true, "neighbors.json", "all_reciprocity", `${norm} <-> ${nb}`);
+  }
 }
 
 // ---------------------------------------------------------------------------
@@ -840,6 +913,7 @@ for (const tc of nbrs.neighbors) {
 // ---------------------------------------------------------------------------
 
 const codec = loadJson("codec.json");
+checkEnvelope(codec, "codec.json");
 const toIntPrecs = new Set();
 const fromIntPrecs = new Set();
 
@@ -884,6 +958,7 @@ assertAllPrecisions(fromIntPrecs, "from_int");
 // ---------------------------------------------------------------------------
 
 const invalid = loadJson("invalid.json");
+checkEnvelope(invalid, "invalid.json");
 
 for (const tc of invalid.from_lat_lon) {
   const lat = decodeSpecialNumber(tc.lat);

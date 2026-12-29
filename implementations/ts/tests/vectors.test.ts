@@ -44,6 +44,17 @@ function expectedErrorCtor(kind: "value_error" | "type_error"): TypeErrorConstru
   return kind === "type_error" ? TypeError : RangeError;
 }
 
+function expectedPositiveIntErrorCtor(
+  kind: "value_error" | "type_error",
+  value: unknown,
+): TypeErrorConstructor | RangeErrorConstructor {
+  // JS has no separate int/float types: non-finite numbers and -0.0 throw RangeError.
+  if (typeof value === "number" && (!Number.isFinite(value) || Object.is(value, -0))) {
+    return RangeError;
+  }
+  return expectedErrorCtor(kind);
+}
+
 function assertNoNegativeZero(values: readonly number[], label: string): void {
   for (let i = 0; i < values.length; i++) {
     assert.equal(Object.is(values[i], -0), false, `${label}: component ${i} emitted -0`);
@@ -525,12 +536,12 @@ describe("Canonical test vectors (test-vectors/*.json)", () => {
       const prec = decodeSpecialNumber(tc.precision) as number;
       assert.throws(
         () => hexzone.fromLatLon(lat, lon, prec),
-        expectedErrorCtor(tc.error),
+        expectedPositiveIntErrorCtor(tc.error, prec),
         `fromLatLon: ${tc.description}`,
       );
       assert.throws(
         () => hexzone.encode(lat, lon, prec),
-        expectedErrorCtor(tc.error),
+        expectedPositiveIntErrorCtor(tc.error, prec),
         `encode: ${tc.description}`,
       );
     }
@@ -542,7 +553,7 @@ describe("Canonical test vectors (test-vectors/*.json)", () => {
       const prec = decodeSpecialNumber(tc.precision) as number;
       assert.throws(
         () => hexzone.fromXyz(x, y, z, prec),
-        expectedErrorCtor(tc.error),
+        expectedPositiveIntErrorCtor(tc.error, prec),
         `fromXyz: ${tc.description}`,
       );
     }
@@ -551,12 +562,12 @@ describe("Canonical test vectors (test-vectors/*.json)", () => {
       const seg = decodeSpecialNumber(tc.segments_per_edge) as number;
       assert.throws(
         () => hexzone.boundary(tc.code, seg),
-        expectedErrorCtor(tc.error),
+        expectedPositiveIntErrorCtor(tc.error, seg),
         `boundary: ${tc.description}`,
       );
       assert.throws(
         () => hexzone.boundaryXyz(tc.code, seg),
-        expectedErrorCtor(tc.error),
+        expectedPositiveIntErrorCtor(tc.error, seg),
         `boundaryXyz: ${tc.description}`,
       );
     }

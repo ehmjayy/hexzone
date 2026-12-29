@@ -1,0 +1,125 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://hexzone.dev/schemas/test-vectors/invalid.schema.json",
+  "title": "Hexzone Invalid-Input Test Vectors",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "spec_version",
+    "spec_ref",
+    "description",
+    "code_accepting_apis",
+    "from_lat_lon",
+    "from_xyz",
+    "boundary_segments",
+    "code_inputs",
+    "to_int",
+    "from_int"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": { "type": "string", "const": "1.0" },
+    "spec_version": { "type": "string", "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+" },
+    "spec_ref": { "type": "string" },
+    "description": { "type": "string" },
+    "code_accepting_apis": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "type": "string" }
+    },
+    "from_lat_lon": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["lat", "lon", "precision", "error", "description"],
+        "additionalProperties": false,
+        "properties": {
+          "lat": {},
+          "lon": {},
+          "precision": {},
+          "error": { "$ref": "#/$defs/errorClass" },
+          "description": { "type": "string" }
+        }
+      }
+    },
+    "from_xyz": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["x", "y", "z", "precision", "error", "description"],
+        "additionalProperties": false,
+        "properties": {
+          "x": {},
+          "y": {},
+          "z": {},
+          "precision": {},
+          "error": { "$ref": "#/$defs/errorClass" },
+          "description": { "type": "string" }
+        }
+      }
+    },
+    "boundary_segments": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["code", "segments_per_edge", "error", "description"],
+        "additionalProperties": false,
+        "properties": {
+          "code": { "type": "string" },
+          "segments_per_edge": {},
+          "error": { "$ref": "#/$defs/errorClass" },
+          "description": { "type": "string" }
+        }
+      }
+    },
+    "code_inputs": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["code", "error", "description"],
+        "additionalProperties": false,
+        "properties": {
+          "code": {},
+          "error": { "$ref": "#/$defs/errorClass" },
+          "description": { "type": "string" }
+        }
+      }
+    },
+    "to_int": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["code", "error", "description"],
+        "additionalProperties": false,
+        "properties": {
+          "code": { "type": "string" },
+          "error": { "$ref": "#/$defs/errorClass" },
+          "description": { "type": "string" }
+        }
+      }
+    },
+    "from_int": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["input", "error", "description"],
+        "additionalProperties": false,
+        "properties": {
+          "input": {},
+          "hex": { "type": "string" },
+          "error": { "$ref": "#/$defs/errorClass" },
+          "description": { "type": "string" }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "errorClass": { "type": "string", "enum": ["value_error", "type_error"] }
+  }
+}

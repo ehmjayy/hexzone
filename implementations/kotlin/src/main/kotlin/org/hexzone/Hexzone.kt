@@ -251,9 +251,27 @@ public object Hexzone {
         }
 
         val normLon = if (lon == 180.0) -180.0 else lon
-        val q = min(3, floor((normLon + 180.0) / 90.0).toInt())
+        val q: Int
+        val lonMin: Double
+        when {
+            normLon < -90.0 -> {
+                q = 0
+                lonMin = -180.0
+            }
+            normLon < 0.0 -> {
+                q = 1
+                lonMin = -90.0
+            }
+            normLon < 90.0 -> {
+                q = 2
+                lonMin = 0.0
+            }
+            else -> {
+                q = 3
+                lonMin = 90.0
+            }
+        }
         val octant = (if (lat < 0.0) 5 else 1) + q
-        val lonMin = -180.0 + 90.0 * q
         val t = (normLon - lonMin) / 90.0
         val s = SQRT_2 * sin((90.0 - abs(lat)) * S_SCALE_DEG)
         return encodeFromOctantUv(octant, s * t, s * (1.0 - t), precision)
@@ -308,9 +326,13 @@ public object Hexzone {
         }
 
         val octant = (if (z < 0.0) 5 else 1) + q
-        val rXy = hypot(x, y)
-        val norm = hypot(rXy, z)
-        val s = (rXy / norm) / sqrt(1.0 + (abs(z) / norm))
+        val m = maxOf(abs(x), abs(y), abs(z))
+        val xp = x / m
+        val yp = y / m
+        val zp = z / m
+        val rXy = hypot(xp, yp)
+        val norm = hypot(rXy, zp)
+        val s = (rXy / norm) / sqrt(1.0 + (abs(zp) / norm))
         return encodeFromOctantUv(octant, s * t, s * (1.0 - t), precision)
     }
 

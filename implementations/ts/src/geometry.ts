@@ -194,9 +194,22 @@ export function fromLatLon(lat: number, lon: number, precision: number): string 
   if (latF === -90.0) {
     return "5" + "0".repeat(p - 1);
   }
-  const q = Math.min(3, Math.floor((lonF + 180.0) / 90.0));
+  let q: number;
+  let lonMin: number;
+  if (lonF < -90.0) {
+    q = 0;
+    lonMin = -180.0;
+  } else if (lonF < 0.0) {
+    q = 1;
+    lonMin = -90.0;
+  } else if (lonF < 90.0) {
+    q = 2;
+    lonMin = 0.0;
+  } else {
+    q = 3;
+    lonMin = 90.0;
+  }
   const octant = (latF < 0.0 ? 5 : 1) + q;
-  const lonMin = -180.0 + 90.0 * q;
   const t = (lonF - lonMin) / 90.0;
   const s = SQRT2 * Math.sin((90.0 - Math.abs(latF)) * COLAT_FACTOR);
   const u = s * t;
@@ -251,9 +264,13 @@ export function fromXyz(x: number, y: number, z: number, precision: number): str
     t = Math.atan2(Math.abs(xf), Math.abs(yf)) / HALF_PI;
   }
   const octant = (zf < 0.0 ? 5 : 1) + q;
-  const rxy = Math.hypot(xf, yf);
-  const norm = Math.hypot(rxy, zf);
-  const s = (rxy / norm) / Math.sqrt(1.0 + Math.abs(zf) / norm);
+  const m = Math.max(Math.abs(xf), Math.abs(yf), Math.abs(zf));
+  const xp = xf / m;
+  const yp = yf / m;
+  const zp = zf / m;
+  const rxy = Math.hypot(xp, yp);
+  const norm = Math.hypot(rxy, zp);
+  const s = (rxy / norm) / Math.sqrt(1.0 + Math.abs(zp) / norm);
   const u = s * t;
   const v = s * (1.0 - t);
   return encodeOctant(octant, u, v, p);

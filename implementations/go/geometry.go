@@ -186,12 +186,26 @@ func FromLatLon(lat, lon float64, precision int) (string, error) {
 		lon = -180.0
 	}
 
-	q := min(3, int(math.Floor((lon+180.0)/90.0)))
+	var q int
+	var lonMin float64
+	switch {
+	case lon < -90.0:
+		q = 0
+		lonMin = -180.0
+	case lon < 0.0:
+		q = 1
+		lonMin = -90.0
+	case lon < 90.0:
+		q = 2
+		lonMin = 0.0
+	default:
+		q = 3
+		lonMin = 90.0
+	}
 	octant := 1 + q
 	if lat < 0.0 {
 		octant = 5 + q
 	}
-	lonMin := -180.0 + 90.0*float64(q)
 	t := (lon - lonMin) / 90.0
 	s := math.Sqrt(2.0) * math.Sin((90.0-math.Abs(lat))*piOver360)
 	u := s * t
@@ -261,9 +275,11 @@ func FromXYZ(x, y, z float64, precision int) (string, error) {
 	if z < 0.0 {
 		octant = 5 + q
 	}
-	rXY := math.Hypot(x, y)
-	norm := math.Hypot(rXY, z)
-	s := (rXY / norm) / math.Sqrt(1.0+(math.Abs(z)/norm))
+	m := max(math.Abs(x), max(math.Abs(y), math.Abs(z)))
+	xp, yp, zp := x/m, y/m, z/m
+	rXY := math.Hypot(xp, yp)
+	norm := math.Hypot(rXY, zp)
+	s := (rXY / norm) / math.Sqrt(1.0+(math.Abs(zp)/norm))
 	u := s * t
 	v := s * (1.0 - t)
 	return encodeSubdivisions(octant, u, v, precision), nil
