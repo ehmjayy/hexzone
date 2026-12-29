@@ -3,7 +3,7 @@
 Zero-dependency Go implementation of the [Hexzone specification](../../SPEC.md) (`v0.1.2`), using only the Go standard library (`float64`, `uint64`, explicit `(value, error)` returns, and iterative neighbor traversal).
 
 - **Module path:** `github.com/ehmjayy/hexzone/implementations/go`
-- **Package version:** `0.1.0` <!-- x-release-please-version -->
+- **Package version:** `0.1.1` <!-- x-release-please-version -->
 - **Spec version:** `0.1.2`
 - **Go tag format:** `implementations/go/vX.Y.Z` (submodule path prefix required by Go tooling)
 
