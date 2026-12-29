@@ -47,6 +47,31 @@
         {
           "type": "generic",
           "path": "README.md"
+        },
+        {
+          "type": "json",
+          "path": "test-vectors/codec.json",
+          "jsonpath": "$.spec_version"
+        },
+        {
+          "type": "json",
+          "path": "test-vectors/coordinates.json",
+          "jsonpath": "$.spec_version"
+        },
+        {
+          "type": "json",
+          "path": "test-vectors/geometry.json",
+          "jsonpath": "$.spec_version"
+        },
+        {
+          "type": "json",
+          "path": "test-vectors/invalid.json",
+          "jsonpath": "$.spec_version"
+        },
+        {
+          "type": "json",
+          "path": "test-vectors/neighbors.json",
+          "jsonpath": "$.spec_version"
         }
       ]
     },
