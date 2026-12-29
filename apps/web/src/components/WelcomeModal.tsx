@@ -12,9 +12,8 @@ interface WelcomeModalProps {
   onSelectExample: (code: string) => void;
 }
 
-// Captain James T. Kirk statue area in Railroad Park, Riverside, Iowa
-const EXAMPLE_CODE = "1832cadbaf0a";
-const EXAMPLE_FORMATTED = "\u25b31832c-adbaf-0a";
+const EXAMPLE_CODE = "18eae677";
+const EXAMPLE_FORMATTED = "\u25b318eae-677";
 
 const FOCUSABLE_SELECTOR = [
   "a[href]",
