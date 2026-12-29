@@ -19,6 +19,7 @@ java {
 }
 
 kotlin {
+    explicitApi()
     jvmToolchain(21)
     compilerOptions {
         jvmTarget.set(JvmTarget.JVM_17)

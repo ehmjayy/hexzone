@@ -203,6 +203,26 @@ class TestProperties(unittest.TestCase):
             self.assertEqual(len(code_xyz), p)
             self.assertTrue(hexzone.is_valid(code_xyz))
 
+    def test_boundary_and_extreme_xyz_stress(self) -> None:
+        boundary_lons = (-180.0, -90.0, 0.0, 90.0, 180.0)
+        deltas = (-1e-15, -1e-12, 0.0, 1e-12, 1e-15)
+        for lon in boundary_lons:
+            for delta in deltas:
+                clamped_lon = max(-180.0, min(180.0, lon + delta))
+                for lat in (-90.0, -45.0, 0.0, 45.0, 90.0):
+                    code = hexzone.from_lat_lon(lat, clamped_lon, 16)
+                    self.assertEqual(len(code), 16)
+                    self.assertTrue(hexzone.is_valid(code))
+
+        # Extreme finite xyz scales (near subnormal minimum up to half of float64 max)
+        scales = (1e-320, 1e-300, 1e-150, 1.0, 1e150, 1e300, 1e307)
+        for s in scales:
+            code = hexzone.from_xyz(s, -s, s, 12)
+            self.assertEqual(len(code), 12)
+            self.assertTrue(hexzone.is_valid(code))
+            self.assertEqual(hexzone.from_xyz(0.0, 0.0, s, 8), "10000000")
+            self.assertEqual(hexzone.from_xyz(0.0, 0.0, -s, 8), "50000000")
+
 
 if __name__ == "__main__":
     unittest.main()

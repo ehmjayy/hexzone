@@ -98,6 +98,7 @@ class TestCanonicalVectors(unittest.TestCase):
     def test_coordinates_vectors(self) -> None:
         data = _load_json("coordinates.json")
         self.assertEqual(data["schema_version"], "1.0")
+        self.assertEqual(data["spec_version"], hexzone.SPEC_VERSION)
         tol_ll = data["tolerances"]["lat_lon_deg"]
         tol_xyz = data["tolerances"]["xyz"]
         self.assertEqual(tol_ll, 1e-12)
@@ -143,6 +144,7 @@ class TestCanonicalVectors(unittest.TestCase):
     def test_geometry_vectors(self) -> None:
         data = _load_json("geometry.json")
         self.assertEqual(data["schema_version"], "1.0")
+        self.assertEqual(data["spec_version"], hexzone.SPEC_VERSION)
         tol_ll = data["tolerances"]["lat_lon_deg"]
         tol_xyz = data["tolerances"]["xyz"]
 
@@ -208,6 +210,7 @@ class TestCanonicalVectors(unittest.TestCase):
     def test_neighbors_vectors(self) -> None:
         data = _load_json("neighbors.json")
         self.assertEqual(data["schema_version"], "1.0")
+        self.assertEqual(data["spec_version"], hexzone.SPEC_VERSION)
 
         for case in data["parent"]:
             with self.subTest(fn="parent", code=case["code"]):
@@ -229,6 +232,7 @@ class TestCanonicalVectors(unittest.TestCase):
     def test_codec_vectors(self) -> None:
         data = _load_json("codec.json")
         self.assertEqual(data["schema_version"], "1.0")
+        self.assertEqual(data["spec_version"], hexzone.SPEC_VERSION)
 
         for case in data["normalize"]:
             with self.subTest(fn="normalize", raw=case["input"]):
@@ -267,6 +271,7 @@ class TestCanonicalVectors(unittest.TestCase):
     def test_invalid_vectors(self) -> None:
         data = _load_json("invalid.json")
         self.assertEqual(data["schema_version"], "1.0")
+        self.assertEqual(data["spec_version"], hexzone.SPEC_VERSION)
 
         for case in data["from_lat_lon"]:
             lat = _decode_float_input(case["lat"])
@@ -276,6 +281,8 @@ class TestCanonicalVectors(unittest.TestCase):
             with self.subTest(fn="from_lat_lon", desc=case["description"]):
                 with self.assertRaises(exc):
                     hexzone.from_lat_lon(lat, lon, p)
+                with self.assertRaises(exc):
+                    hexzone.encode(lat, lon, p)
 
         for case in data["from_xyz"]:
             x = _decode_float_input(case["x"])

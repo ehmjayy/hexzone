@@ -25,7 +25,7 @@ export function assertFiniteNumber(value: unknown, name: string): number {
 }
 
 /**
- * Assert that `value` is a positive integer `number` (`>= 1`).
+ * Assert that `value` is a positive safe integer `number` (`1..Number.MAX_SAFE_INTEGER`).
  */
 export function assertPositiveInt(value: unknown, name: string): number {
   if (typeof value !== "number") {
@@ -36,6 +36,9 @@ export function assertPositiveInt(value: unknown, name: string): number {
   }
   if (!Number.isInteger(value)) {
     throw new TypeError(`${name} must be an integer, got ${value}`);
+  }
+  if (!Number.isSafeInteger(value)) {
+    throw new RangeError(`${name} must be a safe integer, got ${value}`);
   }
   if (value < 1) {
     throw new RangeError(`${name} must be >= 1, got ${value}`);

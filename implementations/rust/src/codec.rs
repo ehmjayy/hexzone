@@ -89,6 +89,7 @@ pub(crate) fn normalize_bytes(code: &str) -> Result<Vec<u8>, HexzoneError> {
 /// Accepts optional leading ASCII spaces, a single `hexzone:` URI prefix (case-insensitive)
 /// or one Unicode triangle symbol from the specification's closed set, and ASCII space or
 /// hyphen separators. All other characters are rejected.
+#[must_use = "this returns a Result containing the normalized code"]
 pub fn normalize(code: &str) -> Result<String, HexzoneError> {
     let bytes = normalize_bytes(code)?;
     // Every byte pushed by normalize_bytes is guaranteed to be ASCII
@@ -96,11 +97,13 @@ pub fn normalize(code: &str) -> Result<String, HexzoneError> {
 }
 
 /// Returns `true` if `code` passes [`normalize`], and `false` otherwise.
+#[must_use]
 pub fn is_valid(code: &str) -> bool {
     normalize_bytes(code).is_ok()
 }
 
 /// Formats a Hexzone code for human display using `△` and `5-5-2` grouping, then `-4` chunks.
+#[must_use = "this returns a Result containing the formatted code"]
 pub fn format(code: &str) -> Result<String, HexzoneError> {
     let bytes = normalize_bytes(code)?;
     let len = bytes.len();
@@ -134,6 +137,7 @@ pub fn format(code: &str) -> Result<String, HexzoneError> {
 }
 
 /// Returns the canonical `hexzone:<canonical>` URI representation of `code`.
+#[must_use = "this returns a Result containing the URI string"]
 pub fn to_uri(code: &str) -> Result<String, HexzoneError> {
     let bytes = normalize_bytes(code)?;
     let mut out = String::with_capacity(URI_SCHEME.len() + bytes.len());
@@ -145,6 +149,7 @@ pub fn to_uri(code: &str) -> Result<String, HexzoneError> {
 }
 
 /// Packs a normalized precision `1..=16` Hexzone code into a compact `u64` identifier.
+#[must_use = "this returns a Result containing the packed integer"]
 pub fn to_int(code: &str) -> Result<u64, HexzoneError> {
     let bytes = normalize_bytes(code)?;
     if bytes.len() > 16 {
@@ -160,6 +165,7 @@ pub fn to_int(code: &str) -> Result<u64, HexzoneError> {
 /// Unpacks a compact `u64` identifier into its canonical lowercase Hexzone code.
 ///
 /// Rejects `0` and any integer whose most significant nonzero hex nibble is outside `1..=8`.
+#[must_use = "this returns a Result containing the unpacked code"]
 pub fn from_int(value: u64) -> Result<String, HexzoneError> {
     if value == 0 {
         return Err(HexzoneError::InvalidInteger(value));

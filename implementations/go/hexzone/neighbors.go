@@ -36,26 +36,30 @@ func neighborNormalized(code string, edge int) string {
 	out := []byte(code)
 
 	// Precompute the longest prefix of subdivision digits lying strictly on the
-	// octant west edge (c == 0) or octant east edge (c == 2*r).
+	// octant west edge (c == 0) or octant east edge (c == 2*r), only when needed.
 	octWPrefix := 0
-	for octWPrefix+1 < n {
-		d := hexVal(code[octWPrefix+1])
-		r := digitRow(d)
-		c := d - r*r
-		if c != 0 {
-			break
+	if edge == 0 {
+		for octWPrefix+1 < n {
+			d := hexVal(code[octWPrefix+1])
+			r := digitRow(d)
+			c := d - r*r
+			if c != 0 {
+				break
+			}
+			octWPrefix++
 		}
-		octWPrefix++
 	}
 	octEPrefix := 0
-	for octEPrefix+1 < n {
-		d := hexVal(code[octEPrefix+1])
-		r := digitRow(d)
-		c := d - r*r
-		if c != 2*r {
-			break
+	if edge == 1 {
+		for octEPrefix+1 < n {
+			d := hexVal(code[octEPrefix+1])
+			r := digitRow(d)
+			c := d - r*r
+			if c != 2*r {
+				break
+			}
+			octEPrefix++
 		}
-		octEPrefix++
 	}
 
 	for idx := n - 1; idx >= 1; idx-- {

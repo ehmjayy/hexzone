@@ -20,5 +20,8 @@ Thumbs.db
 .vscode/
 .idea/
 
+# Node
+node_modules/
+
 # Cloudflare Wrangler
 .wrangler/

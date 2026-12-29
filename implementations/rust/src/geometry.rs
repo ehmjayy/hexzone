@@ -139,8 +139,9 @@ fn boundary_uv(
     }
     let (octant, [v0, v1, v2]) = bounds_uv(bytes);
     let n = segments_per_edge;
+    let capacity = n.checked_mul(3).ok_or(HexzoneError::InvalidSegments(n))?;
     let nf = n as f64;
-    let mut out = Vec::with_capacity(3 * n);
+    let mut out = Vec::with_capacity(capacity);
 
     for (a, b) in [(v0, v1), (v1, v2), (v2, v0)] {
         out.push(a);
@@ -155,6 +156,7 @@ fn boundary_uv(
 }
 
 /// Encodes spherical `(lat, lon)` coordinates in degrees into a canonical Hexzone code.
+#[must_use = "this returns a Result containing the encoded Hexzone code"]
 pub fn from_lat_lon(lat: f64, lon: f64, precision: usize) -> Result<String, HexzoneError> {
     if precision < 1 {
         return Err(HexzoneError::InvalidPrecision(precision));
@@ -187,6 +189,7 @@ pub fn from_lat_lon(lat: f64, lon: f64, precision: usize) -> Result<String, Hexz
 }
 
 /// Alias for [`from_lat_lon`].
+#[must_use = "this returns a Result containing the encoded Hexzone code"]
 pub fn encode(lat: f64, lon: f64, precision: usize) -> Result<String, HexzoneError> {
     from_lat_lon(lat, lon, precision)
 }
@@ -194,6 +197,7 @@ pub fn encode(lat: f64, lon: f64, precision: usize) -> Result<String, HexzoneErr
 /// Decodes a Hexzone code to its deterministic centroid `(lat, lon)` in degrees.
 ///
 /// Returned latitudes lie in `[-90, 90]` and longitudes lie in `[-180, 180)`.
+#[must_use = "this returns a Result containing the decoded (lat, lon) centroid"]
 pub fn to_lat_lon(code: &str) -> Result<(f64, f64), HexzoneError> {
     let bytes = normalize_bytes(code)?;
     let octant = bytes[0] - b'0';
@@ -202,11 +206,13 @@ pub fn to_lat_lon(code: &str) -> Result<(f64, f64), HexzoneError> {
 }
 
 /// Alias for [`to_lat_lon`].
+#[must_use = "this returns a Result containing the decoded (lat, lon) centroid"]
 pub fn decode(code: &str) -> Result<(f64, f64), HexzoneError> {
     to_lat_lon(code)
 }
 
 /// Encodes a nonzero finite 3D Cartesian vector `(x, y, z)` into a canonical Hexzone code.
+#[must_use = "this returns a Result containing the encoded Hexzone code"]
 pub fn from_xyz(x: f64, y: f64, z: f64, precision: usize) -> Result<String, HexzoneError> {
     if precision < 1 {
         return Err(HexzoneError::InvalidPrecision(precision));
@@ -241,6 +247,7 @@ pub fn from_xyz(x: f64, y: f64, z: f64, precision: usize) -> Result<String, Hexz
 }
 
 /// Decodes a Hexzone code to its deterministic centroid unit-sphere vector `(x, y, z)`.
+#[must_use = "this returns a Result containing the decoded (x, y, z) centroid"]
 pub fn to_xyz(code: &str) -> Result<(f64, f64, f64), HexzoneError> {
     let bytes = normalize_bytes(code)?;
     let octant = bytes[0] - b'0';
@@ -252,6 +259,7 @@ pub fn to_xyz(code: &str) -> Result<(f64, f64, f64), HexzoneError> {
 /// counter-clockwise viewed from outside, starting at the local apex.
 ///
 /// Longitudes lie in the closed interval `[-180, 180]`.
+#[must_use = "this returns a Result containing the zone corner coordinates"]
 pub fn bounds(code: &str) -> Result<[(f64, f64); 3], HexzoneError> {
     let bytes = normalize_bytes(code)?;
     let (octant, [v0, v1, v2]) = bounds_uv(&bytes);
@@ -264,6 +272,7 @@ pub fn bounds(code: &str) -> Result<[(f64, f64); 3], HexzoneError> {
 
 /// Returns the 3 corner vertices of a zone as unit-sphere `(x, y, z)` vectors,
 /// unclosed, counter-clockwise viewed from outside, starting at the local apex.
+#[must_use = "this returns a Result containing the zone corner vectors"]
 pub fn bounds_xyz(code: &str) -> Result<[(f64, f64, f64); 3], HexzoneError> {
     let bytes = normalize_bytes(code)?;
     let (octant, [v0, v1, v2]) = bounds_uv(&bytes);
@@ -276,6 +285,7 @@ pub fn bounds_xyz(code: &str) -> Result<[(f64, f64, f64); 3], HexzoneError> {
 
 /// Returns `3 * segments_per_edge` unclosed `(lat, lon)` boundary vertices sampled
 /// linearly in octant `(u, v)` space, counter-clockwise starting at the local apex.
+#[must_use = "this returns a Result containing the sampled boundary coordinates"]
 pub fn boundary(code: &str, segments_per_edge: usize) -> Result<Vec<(f64, f64)>, HexzoneError> {
     let bytes = normalize_bytes(code)?;
     let (octant, points) = boundary_uv(&bytes, segments_per_edge)?;
@@ -287,6 +297,7 @@ pub fn boundary(code: &str, segments_per_edge: usize) -> Result<Vec<(f64, f64)>,
 
 /// Returns `3 * segments_per_edge` unclosed unit-sphere `(x, y, z)` boundary vertices
 /// sampled linearly in octant `(u, v)` space, counter-clockwise starting at the local apex.
+#[must_use = "this returns a Result containing the sampled boundary vectors"]
 pub fn boundary_xyz(
     code: &str,
     segments_per_edge: usize,

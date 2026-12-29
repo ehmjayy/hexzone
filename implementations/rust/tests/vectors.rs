@@ -6,8 +6,18 @@ use std::path::PathBuf;
 
 use support::Json;
 
-const LAT_LON_TOL: f64 = 1e-12;
-const XYZ_TOL: f64 = 1e-14;
+fn assert_vector_header(data: &Json, name: &str) {
+    assert_eq!(
+        data.get("schema_version").as_str(),
+        "1.0",
+        "{name}: unexpected schema_version"
+    );
+    assert_eq!(
+        data.get("spec_version").as_str(),
+        hexzone::SPEC_VERSION,
+        "{name}: spec_version does not match hexzone::SPEC_VERSION"
+    );
+}
 
 fn load_vector(name: &str) -> Json {
     let mut path = PathBuf::from(env!("CARGO_MANIFEST_DIR"));
@@ -17,7 +27,10 @@ fn load_vector(name: &str) -> Json {
     path.push(name);
     let content = fs::read_to_string(&path)
         .unwrap_or_else(|e| panic!("failed to read {}: {e}", path.display()));
-    Json::parse(&content).unwrap_or_else(|e| panic!("failed to parse {}: {e}", path.display()))
+    let data =
+        Json::parse(&content).unwrap_or_else(|e| panic!("failed to parse {}: {e}", path.display()));
+    assert_vector_header(&data, name);
+    data
 }
 
 fn assert_non_negative_zero(val: f64, label: &str) {
@@ -29,6 +42,7 @@ fn assert_non_negative_zero(val: f64, label: &str) {
 fn assert_lat_lon_close(
     got: (f64, f64),
     expected: (f64, f64),
+    tol: f64,
     no_neg_zero: bool,
     max_lat: &mut f64,
     max_lon: &mut f64,
@@ -39,14 +53,14 @@ fn assert_lat_lon_close(
     *max_lat = max_lat.max(dlat);
     *max_lon = max_lon.max(dlon);
     assert!(
-        dlat <= LAT_LON_TOL,
-        "{label}: lat delta {dlat:e} exceeds {LAT_LON_TOL:e} (got {}, expected {})",
+        dlat <= tol,
+        "{label}: lat delta {dlat:e} exceeds {tol:e} (got {}, expected {})",
         got.0,
         expected.0
     );
     assert!(
-        dlon <= LAT_LON_TOL,
-        "{label}: lon delta {dlon:e} exceeds {LAT_LON_TOL:e} (got {}, expected {})",
+        dlon <= tol,
+        "{label}: lon delta {dlon:e} exceeds {tol:e} (got {}, expected {})",
         got.1,
         expected.1
     );
@@ -59,6 +73,7 @@ fn assert_lat_lon_close(
 fn assert_xyz_close(
     got: (f64, f64, f64),
     expected: (f64, f64, f64),
+    tol: f64,
     no_neg_zero: bool,
     max_xyz: &mut f64,
     label: &str,
@@ -69,8 +84,8 @@ fn assert_xyz_close(
     let d = dx.max(dy).max(dz);
     *max_xyz = max_xyz.max(d);
     assert!(
-        d <= XYZ_TOL,
-        "{label}: xyz delta {d:e} exceeds {XYZ_TOL:e} (got {got:?}, expected {expected:?})"
+        d <= tol,
+        "{label}: xyz delta {d:e} exceeds {tol:e} (got {got:?}, expected {expected:?})"
     );
     if no_neg_zero {
         assert_non_negative_zero(got.0, &format!("{label}.x"));
@@ -99,6 +114,9 @@ fn no_neg_zero_flag(node: &Json) -> bool {
 #[test]
 fn canonical_coordinates() {
     let data = load_vector("coordinates.json");
+    let tolerances = data.get("tolerances");
+    let lat_lon_tol = tolerances.get("lat_lon_deg").as_f64();
+    let xyz_tol = tolerances.get("xyz").as_f64();
     let mut precisions_ll = BTreeSet::new();
     let mut precisions_xyz = BTreeSet::new();
 
@@ -149,6 +167,7 @@ fn canonical_coordinates() {
         assert_lat_lon_close(
             got,
             expected,
+            lat_lon_tol,
             no_neg_zero_flag(case),
             &mut max_lat,
             &mut max_lon,
@@ -168,7 +187,14 @@ fn canonical_coordinates() {
         let desc = case.get("description").as_str();
         let got =
             hexzone::to_xyz(code).unwrap_or_else(|e| panic!("to_xyz failed on '{desc}': {e}"));
-        assert_xyz_close(got, expected, no_neg_zero_flag(case), &mut max_xyz, desc);
+        assert_xyz_close(
+            got,
+            expected,
+            xyz_tol,
+            no_neg_zero_flag(case),
+            &mut max_xyz,
+            desc,
+        );
     }
 
     eprintln!("coordinates.json max deltas: lat={max_lat:.3e} lon={max_lon:.3e} xyz={max_xyz:.3e}");
@@ -177,6 +203,9 @@ fn canonical_coordinates() {
 #[test]
 fn canonical_geometry() {
     let data = load_vector("geometry.json");
+    let tolerances = data.get("tolerances");
+    let lat_lon_tol = tolerances.get("lat_lon_deg").as_f64();
+    let xyz_tol = tolerances.get("xyz").as_f64();
     let mut max_lat = 0.0f64;
     let mut max_lon = 0.0f64;
     let mut max_xyz = 0.0f64;
@@ -191,6 +220,7 @@ fn canonical_geometry() {
             assert_lat_lon_close(
                 got[idx],
                 pair_from_json(exp),
+                lat_lon_tol,
                 no_neg_zero_flag(case),
                 &mut max_lat,
                 &mut max_lon,
@@ -209,6 +239,7 @@ fn canonical_geometry() {
             assert_xyz_close(
                 got[idx],
                 triple_from_json(exp),
+                xyz_tol,
                 no_neg_zero_flag(case),
                 &mut max_xyz,
                 &format!("{desc}[{idx}]"),
@@ -232,6 +263,7 @@ fn canonical_geometry() {
             assert_lat_lon_close(
                 got[idx],
                 pair_from_json(exp),
+                lat_lon_tol,
                 no_neg_zero_flag(case),
                 &mut max_lat,
                 &mut max_lon,
@@ -256,6 +288,7 @@ fn canonical_geometry() {
             assert_xyz_close(
                 got[idx],
                 triple_from_json(exp),
+                xyz_tol,
                 no_neg_zero_flag(case),
                 &mut max_xyz,
                 &format!("{desc}[{idx}]"),
@@ -271,20 +304,29 @@ fn canonical_geometry() {
         let ring_a = hexzone::boundary_xyz(a, n).unwrap();
         let ring_b = hexzone::boundary_xyz(b, n).unwrap();
 
-        let shared_count = ring_a
-            .iter()
-            .filter(|va| {
-                ring_b.iter().any(|vb| {
-                    (va.0 - vb.0).abs() <= XYZ_TOL
-                        && (va.1 - vb.1).abs() <= XYZ_TOL
-                        && (va.2 - vb.2).abs() <= XYZ_TOL
-                })
-            })
-            .count();
+        let mut matches = 0usize;
+        for ea in 0..3 {
+            for eb in 0..3 {
+                let mut ok = true;
+                for k in 0..=n {
+                    let pa = ring_a[(ea * n + k) % (3 * n)];
+                    let pb = ring_b[(eb * n + (n - k)) % (3 * n)];
+                    if (pa.0 - pb.0).abs() > xyz_tol
+                        || (pa.1 - pb.1).abs() > xyz_tol
+                        || (pa.2 - pb.2).abs() > xyz_tol
+                    {
+                        ok = false;
+                        break;
+                    }
+                }
+                if ok {
+                    matches += 1;
+                }
+            }
+        }
         assert_eq!(
-            shared_count,
-            n + 1,
-            "shared edge symmetry mismatch on '{desc}' ({a} vs {b})"
+            matches, 1,
+            "shared edge opposite-direction symmetry mismatch on '{desc}' ({a} vs {b})"
         );
     }
 
@@ -464,6 +506,10 @@ fn canonical_invalid() {
         assert!(
             hexzone::from_lat_lon(lat, lon, p).is_err(),
             "from_lat_lon should reject '{desc}'"
+        );
+        assert!(
+            hexzone::encode(lat, lon, p).is_err(),
+            "encode should reject '{desc}'"
         );
     }
 

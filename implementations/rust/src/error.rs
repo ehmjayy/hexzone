@@ -1,7 +1,8 @@
 use core::fmt;
 
 /// Error returned when a Hexzone input fails validation.
-#[derive(Debug, Clone, PartialEq, Eq)]
+#[non_exhaustive]
+#[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub enum HexzoneError {
     /// Input code failed normalization or syntax validation.
     InvalidCode(&'static str),

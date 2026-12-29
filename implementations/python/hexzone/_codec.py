@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import math
+import numbers
 import re
 
 _DISPLAY_SYMBOL = "\u25b3"
@@ -15,17 +16,18 @@ _MAX_UINT64 = (1 << 64) - 1
 
 
 def _require_positive_int(value: object, name: str) -> int:
-    """Validate that *value* is an exact ``int`` >= 1 (rejects ``bool`` and subclasses)."""
-    if type(value) is not int:
+    """Validate that *value* is an integral number >= 1 (accepts subclasses/``numbers.Integral``, rejects ``bool``)."""
+    if isinstance(value, bool) or not isinstance(value, numbers.Integral):
         raise TypeError(f"{name} must be an int, got {type(value).__name__}")
-    if value < 1:
-        raise ValueError(f"{name} must be >= 1, got {value}")
-    return value
+    result = int(value)
+    if result < 1:
+        raise ValueError(f"{name} must be >= 1, got {result}")
+    return result
 
 
 def _require_finite_real(value: object, name: str) -> float:
-    """Validate that *value* is a finite ``int`` or ``float`` (rejects ``bool`` and subclasses)."""
-    if type(value) not in (int, float):
+    """Validate that *value* is a finite real number (accepts subclasses/``numbers.Real``, rejects ``bool``)."""
+    if isinstance(value, bool) or not isinstance(value, numbers.Real):
         raise TypeError(f"{name} must be a real number (int or float), got {type(value).__name__}")
     try:
         result = float(value)
@@ -94,13 +96,14 @@ def to_int(code: str) -> int:
 
 def from_int(n: int) -> str:
     """Decode a packed ``uint64`` Hexzone integer (precision 1..16) to canonical form."""
-    if type(n) is not int:
+    if isinstance(n, bool) or not isinstance(n, numbers.Integral):
         raise TypeError(f"n must be an int, got {type(n).__name__}")
-    if n <= 0 or n > _MAX_UINT64:
-        raise ValueError(f"n must be in range 1..{_MAX_UINT64}, got {n}")
-    code = f"{n:x}"
+    value = int(n)
+    if value <= 0 or value > _MAX_UINT64:
+        raise ValueError(f"n must be in range 1..{_MAX_UINT64}, got {value}")
+    code = f"{value:x}"
     if code[0] not in _OCTANT_CHARS:
         raise ValueError(
-            f"invalid leading octant nibble {code[0]!r} in {n:#x}; expected 1..8"
+            f"invalid leading octant nibble {code[0]!r} in {value:#x}; expected 1..8"
         )
     return code
