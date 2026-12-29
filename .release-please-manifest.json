@@ -1,5 +1,5 @@
 {
-  ".": "1.0.0-rc.1",
+  ".": "1.0.0",
   "implementations/ts": "1.0.0-rc.1",
   "implementations/python": "1.0.0-rc.1",
   "implementations/rust": "1.0.0-rc.1",
