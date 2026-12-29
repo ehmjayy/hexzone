@@ -21,6 +21,12 @@ const PUBLISHED_VECTOR_FILES = [
   "generate.py",
 ];
 
+function replaceSpecVersion(text: string): string {
+  return text
+    .replaceAll("%HEXZONE_SPEC_VERSION_TAG%", SPEC_VERSION_TAG)
+    .replaceAll("%HEXZONE_SPEC_VERSION%", SPEC_VERSION);
+}
+
 function escapeHtml(text: string): string {
   return text
     .replace(/&/g, "&amp;")
@@ -38,9 +44,7 @@ function hexzoneSiteAssets(): Plugin {
       outDir = path.resolve(config.root, config.build.outDir);
     },
     transformIndexHtml(html) {
-      return html
-        .replaceAll("%HEXZONE_SPEC_VERSION_TAG%", SPEC_VERSION_TAG)
-        .replaceAll("%HEXZONE_SPEC_VERSION%", SPEC_VERSION);
+      return replaceSpecVersion(html);
     },
     configureServer(server) {
       server.middlewares.use((req, res, next) => {
@@ -90,12 +94,8 @@ function hexzoneSiteAssets(): Plugin {
         const rel = meta.path.replace(/^\/+/, "");
         const targetDir = path.join(outDir, rel);
         fs.mkdirSync(targetDir, { recursive: true });
-        const routeTitle = meta.title
-          .replaceAll("v%HEXZONE_SPEC_VERSION%", SPEC_VERSION_TAG)
-          .replaceAll("%HEXZONE_SPEC_VERSION%", SPEC_VERSION);
-        const routeDescription = meta.description
-          .replaceAll("v%HEXZONE_SPEC_VERSION%", SPEC_VERSION_TAG)
-          .replaceAll("%HEXZONE_SPEC_VERSION%", SPEC_VERSION);
+        const routeTitle = replaceSpecVersion(meta.title);
+        const routeDescription = replaceSpecVersion(meta.description);
         const routeHtml = baseHtml
           .replace(
             /<title>[\s\S]*?<\/title>/,

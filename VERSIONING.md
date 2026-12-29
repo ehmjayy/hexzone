@@ -37,6 +37,7 @@ Keep these three concepts separate:
 
 - **`spec-v1.0.0` milestone:** Reserved until core math and vectors are proven across multiple independent language implementations with no normative changes required, following a `spec-v1.0.0-rc.1` soak period.
 - **Non-normative docs:** Use `docs:` commits for explanatory updates in [docs/CONCEPTS.md](docs/CONCEPTS.md) and [docs/COMPARISONS.md](docs/COMPARISONS.md). Those paths are excluded from the `spec` component so diagram/copy edits do not trigger spec releases.
+- **Spec-version parity policy:** CI enforces exact version matching across `SPEC.md`, `version.txt`, `apps/web`, `test-vectors/*.json` (`spec_version`), and every SDK's `SPEC_VERSION` (`SpecVersion` in Go). Use `docs:` commits for purely editorial clarifications or typo fixes in `SPEC.md` so they do not trigger unnecessary `spec` patch bumps. Keep exact matching during `0.x` and prerelease series (such as `1.0.0-rc.*`) because normative fixes can still land between release candidates, and revisit `major.minor` matching for post-`1.0.0` stable releases only if patch-bump churn across all 5 SDKs becomes frequent.
 
 ## 4. Release Channels
 
