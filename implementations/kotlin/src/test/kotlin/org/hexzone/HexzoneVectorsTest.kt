@@ -584,7 +584,7 @@ class HexzoneVectorsTest {
     @Test
     fun specVersionMatchesImplementedSpec() {
         // Spec and SDKs release independently (see VERSIONING.md), so assert the implemented spec version directly.
-        assertEquals("0.1.3", Hexzone.SPEC_VERSION)
+        assertEquals("1.0.0-rc.1", Hexzone.SPEC_VERSION)
     }
 
     @Test

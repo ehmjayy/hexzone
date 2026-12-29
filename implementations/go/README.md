@@ -1,11 +1,11 @@
 # Hexzone Go SDK
 
-Zero-dependency Go implementation of the [Hexzone specification](https://github.com/ehmjayy/hexzone/blob/main/SPEC.md) (`v0.1.3`), using only the Go standard library (`float64`, `uint64`, explicit `(value, error)` returns, and iterative neighbor traversal).
+Zero-dependency Go implementation of the [Hexzone specification](https://github.com/ehmjayy/hexzone/blob/main/SPEC.md) (`v1.0.0-rc.1`), using only the Go standard library (`float64`, `uint64`, explicit `(value, error)` returns, and iterative neighbor traversal).
 
 - **Module path:** `github.com/ehmjayy/hexzone/implementations/go`
 - **Import path:** `github.com/ehmjayy/hexzone/implementations/go/hexzone`
-- **Package version:** `0.1.1` <!-- x-release-please-version -->
-- **Spec version:** `0.1.3`
+- **Package version:** `1.0.0-rc.1` <!-- x-release-please-version -->
+- **Spec version:** `1.0.0-rc.1`
 - **Go tag format:** `implementations/go/vX.Y.Z` (submodule path prefix required by Go tooling)
 
 ## Installation
@@ -47,7 +47,7 @@ func main() {
 
 ### Constants and Types
 
-- `SpecVersion` (`"0.1.3"`), `Version` (`"0.1.1"`)
+- `SpecVersion` (`"1.0.0-rc.1"`), `Version` (`"1.0.0-rc.1"`)
 - `LatLon{Lat, Lon float64}`
 - `XYZ{X, Y, Z float64}`
 - Sentinel errors: `ErrInvalidCode`, `ErrInvalidCoordinate`, `ErrInvalidPrecision`, `ErrInvalidSegments`, `ErrInvalidInteger`, `ErrPrecisionTooLarge`

@@ -1,14 +1,14 @@
 // Package hexzone implements the Hexzone hierarchical spherical zoning system
-// according to SPEC.md (v0.1.3) using only the Go standard library.
+// according to SPEC.md (v1.0.0-rc.1) using only the Go standard library.
 package hexzone
 
 import "errors"
 
 // SpecVersion is the Hexzone specification version this package implements.
-const SpecVersion = "0.1.3"
+const SpecVersion = "1.0.0-rc.1"
 
 // Version is the semantic version of this Go SDK package.
-const Version = "0.1.1" // x-release-please-version
+const Version = "1.0.0-rc.1" // x-release-please-version
 
 // LatLon represents a spherical latitude and longitude pair in degrees.
 type LatLon struct {

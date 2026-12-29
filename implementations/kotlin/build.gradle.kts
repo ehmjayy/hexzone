@@ -8,7 +8,7 @@ plugins {
 }
 
 group = "org.hexzone"
-version = "0.1.3" // x-release-please-version
+version = "1.0.0-rc.1" // x-release-please-version
 
 repositories {
     mavenCentral()

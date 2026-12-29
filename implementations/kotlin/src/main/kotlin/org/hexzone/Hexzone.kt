@@ -29,12 +29,12 @@ public data class EdgeNeighbors(
 /**
  * Hexzone hierarchical base-16 spherical zoning implementation for Kotlin and Java.
  *
- * Implements SPEC.md v0.1.3 Core plus optional formatting, URI, and compact uint64 profiles.
+ * Implements SPEC.md v1.0.0-rc.1 Core plus optional formatting, URI, and compact uint64 profiles.
  * Zero third-party runtime dependencies.
  */
 public object Hexzone {
     /** Specification version implemented by this library. */
-    public const val SPEC_VERSION: String = "0.1.3"
+    public const val SPEC_VERSION: String = "1.0.0-rc.1"
 
     private const val URI_PREFIX: String = "hexzone:"
     private const val DISPLAY_TRIANGLE: Char = '\u25B3'
