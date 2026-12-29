@@ -540,10 +540,9 @@ class HexzoneVectorsTest {
     }
 
     @Test
-    fun specVersionMatchesVersionFile() {
-        val versionFile = vectorsDir.parent.resolve("version.txt")
-        val expected = Files.readString(versionFile).trim()
-        assertEquals(expected, Hexzone.SPEC_VERSION)
+    fun specVersionMatchesImplementedSpec() {
+        // Spec and SDKs release independently (see VERSIONING.md), so assert the implemented spec version directly.
+        assertEquals("0.1.2", Hexzone.SPEC_VERSION)
     }
 
     @Test
