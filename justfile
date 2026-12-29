@@ -64,7 +64,8 @@ artifacts-checksum label outdir='artifacts':
 # Package spec docs and canonical test vectors
 artifacts-spec label outdir='artifacts':
     mkdir -p "{{outdir}}"
-    cp SPEC.md REQUIREMENTS.md LICENSE VERSIONING.md "{{outdir}}/"
+    sed 's/ <!-- x-release-please-version -->//g' SPEC.md > "{{outdir}}/SPEC.md"
+    cp REQUIREMENTS.md LICENSE VERSIONING.md "{{outdir}}/"
     tar -czf "{{outdir}}/hexzone-{{label}}-vectors.tar.gz" test-vectors/
 
 # Build all rolling unstable artifacts and generate checksums
