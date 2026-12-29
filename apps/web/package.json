@@ -18,7 +18,7 @@
   "dependencies": {
     "hexzone": "file:../../implementations/ts",
     "i18next": "^27.2.17",
-    "maplibre-gl": "^5.1.0",
+    "maplibre-gl": "^6.23.1",
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
     "react-i18next": "^18.0.5"
