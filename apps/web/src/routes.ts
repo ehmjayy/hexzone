@@ -2,6 +2,8 @@
  * Pure, framework-free routing and cross-document link resolution for the Hexzone website.
  */
 
+import { SPEC_VERSION_TAG } from "./version.ts";
+
 export type DocId = "concepts" | "spec" | "comparisons" | "requirements";
 export type ResourceSectionId =
   | "overview"
@@ -49,12 +51,12 @@ export const DOC_ROUTES: ReadonlyArray<{
   {
     id: "spec",
     path: "/docs/spec",
-    title: "Hexzone Specification (v0.1.2)",
+    title: `Hexzone Specification (${SPEC_VERSION_TAG})`,
     shortTitle: "Specification",
-    badge: "v0.1.2",
+    badge: SPEC_VERSION_TAG,
     repoPath: "SPEC.md",
     description:
-      "Normative v0.1.2 mathematical specification covering octant geometry, Collignon equal-area projection, encoding format, conversions, bounds, and neighbors.",
+      `Normative ${SPEC_VERSION_TAG} mathematical specification covering octant geometry, Collignon equal-area projection, encoding format, conversions, bounds, and neighbors.`,
   },
   {
     id: "comparisons",
@@ -105,7 +107,7 @@ export const RESOURCE_ROUTES: ReadonlyArray<{
     badge: "Browser & Node",
     repoPath: "implementations/ts/README.md",
     description:
-      "Zero-dependency, browser-safe TypeScript implementation of the Hexzone v0.1.2 specification.",
+      `Zero-dependency, browser-safe TypeScript implementation of the Hexzone ${SPEC_VERSION_TAG} specification.`,
   },
   {
     id: "python",
@@ -155,7 +157,7 @@ export const RESOURCE_ROUTES: ReadonlyArray<{
     badge: "Schema 1.0",
     repoPath: "test-vectors/README.md",
     description:
-      "Language-agnostic JSON test vectors and independent Node.js cross-language verifier (4,015 checks).",
+      "Language-agnostic JSON test vectors and independent Node.js cross-language verifier (7,354 checks).",
   },
 ];
 
@@ -164,7 +166,7 @@ export const STATIC_ROUTE_META: ReadonlyArray<RouteMeta> = [
     path: "/",
     title: "Hexzone: Interactive Spherical Grid Explorer & Specification",
     description:
-      "Interactive 3D globe and 2D map explorer, formal v0.1.2 specification, SDKs, and canonical test vectors for the Hexzone base-16 spherical coordinate system.",
+      `Interactive 3D globe and 2D map explorer, formal ${SPEC_VERSION_TAG} specification, SDKs, and canonical test vectors for the Hexzone base-16 spherical coordinate system.`,
   },
   ...DOC_ROUTES.map((doc) => ({
     path: doc.path,
@@ -275,6 +277,7 @@ const REPO_DOC_TO_SITE_PATH: Record<string, string> = {
   "REQUIREMENTS.md": "/docs/requirements",
   "docs/CONCEPTS.md": "/docs",
   "docs/COMPARISONS.md": "/docs/comparisons",
+  "docs/comparisons.md": "/docs/comparisons",
   "implementations/ts/README.md": "/resources/ts",
   "implementations/python/README.md": "/resources/python",
   "implementations/rust/README.md": "/resources/rust",

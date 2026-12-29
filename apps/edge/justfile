@@ -10,6 +10,10 @@ edge_health_url := env_var_or_default("EDGE_HEALTH_URL", "https://tiles.hexzone.
 default:
     @just --list
 
+# Typecheck Edge Worker TypeScript files
+typecheck:
+    {{npx}} tsc -p tsconfig.json
+
 # Run Edge Worker tests
 test:
     node --test tests/*.test.ts

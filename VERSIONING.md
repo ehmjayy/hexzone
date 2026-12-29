@@ -11,8 +11,9 @@ Hexzone versions the **specification** and each **implementation** independently
 | Python SDK (`hexzone`) | `implementations/python` | `python-vX.Y.Z` | `pyproject.toml` | `hexzone-<ver>.whl` + `hexzone-<ver>.tar.gz` |
 | Rust SDK (`hexzone`) | `implementations/rust` | `rust-vX.Y.Z` | `Cargo.toml` | `hexzone-<ver>.crate` |
 | Go SDK (`hexzone`) | `implementations/go` | `implementations/go/vX.Y.Z` | `.release-please-manifest.json` + `hexzone/hexzone.go` | Git submodule tag + `hexzone-go-<ver>.tar.gz` |
-| Kotlin SDK (`hexzone-kotlin`) | `implementations/kotlin` | `kotlin-vX.Y.Z` | `version.txt` + `build.gradle.kts` | `hexzone-kotlin-<ver>.jar` + `-sources.jar` (GitHub Releases initially, Maven Central later) |
+| Kotlin SDK (`hexzone-kotlin`) | `implementations/kotlin` | `kotlin-vX.Y.Z` | `version.txt` + `build.gradle.kts` | `hexzone-kotlin-<ver>.jar` + `-sources.jar` (Maven Central via Sonatype Central Portal) |
 | Docs & Explorer Website | `apps/web` | `web-vX.Y.Z` | `apps/web/package.json` | Beta (`beta.hexzone.org` on `main`) & Prod (`hexzone.org` via GitHub Pages on `release-please` merges) |
+| Edge Tile Proxy | `apps/edge` | Unversioned | N/A | Cloudflare Worker (`tiles.hexzone.org`) deployed on `main` changes |
 
 *Note:* Go module resolution requires subdirectory modules to use `<path>/vX.Y.Z` tags, so `implementations/go` sets `"tag-separator": "/"` in `release-please-config.json` while the other components keep `<component>-vX.Y.Z`.
 

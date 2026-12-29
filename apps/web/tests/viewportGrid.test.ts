@@ -147,7 +147,7 @@ describe("computeViewportGrid", () => {
   });
 
   it("computes polar zone intersection using octant longitude span rather than apex lon 0", () => {
-    // Zone "10" covers [-180, -90] in the northern hemisphere; its apex tuple reports [90, 0].
+    // Zone "10" covers [-180, -90] in the northern hemisphere. Its apex tuple reports [90, 0].
     assert.equal(
       zoneIntersectsViewport("10", { west: -175, south: 60, east: -100, north: 85 }),
       true,

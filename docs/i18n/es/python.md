@@ -1,6 +1,6 @@
 # Hexzone: Implementación de referencia en Python
 
-Implementación de referencia sin dependencias (solo biblioteca estándar de Python) de la [especificación Hexzone v1](../../SPEC.md).
+Implementación de referencia sin dependencias (solo biblioteca estándar de Python) de la [especificación Hexzone](../../../SPEC.md).
 
 Requiere Python 3.10+.
 
@@ -50,8 +50,14 @@ assert hexzone.from_int(zone_id) == code
 
 ## Ejecutar las pruebas
 
-Desde `implementations/python/`:
+Desde la raíz del repositorio (o usando `just test` dentro de `implementations/python/`):
 
-```powershell
-& "C:\Users\txagg\AppData\Roaming\uv\python\cpython-3.14.7-windows-x86_64-none\python.exe" -m unittest discover -s tests -v
+```sh
+just python::test
+```
+
+Si `python` no está en `PATH`, define la variable `PYTHON`:
+
+```sh
+PYTHON=/path/to/python just python::test
 ```

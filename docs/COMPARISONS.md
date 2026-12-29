@@ -1,8 +1,8 @@
 # Prior Art & System Comparisons
 
-Internal design notes comparing Hexzone against related hierarchical spatial indexing systems, clarifying lineage from HTM and QTM, and estimating zone granularity by code length.
+Reference comparison of Hexzone against related hierarchical spatial indexing systems, clarifying lineage from HTM and QTM, and estimating zone granularity by code length.
 
-> **Note:** Summaries of prior systems are reference background and should be verified against primary papers/specifications before making formal claims in public documentation or `SPEC.md`.
+> **Note:** Summaries of prior systems are provided for orientation. Consult each system's primary specification or paper for authoritative details.
 
 ## 1. Lineage: HTM and QTM
 

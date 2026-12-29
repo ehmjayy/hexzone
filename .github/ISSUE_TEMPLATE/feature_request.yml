@@ -1,0 +1,31 @@
+name: Feature or spec proposal
+description: Suggest a new feature, SDK, documentation improvement, or specification clarification.
+title: "feat: "
+labels: ["enhancement"]
+body:
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - Specification (SPEC.md)
+        - Test Vectors (test-vectors/)
+        - Existing SDK
+        - New Language SDK
+        - Web Explorer (apps/web)
+        - Edge Worker (apps/edge)
+        - Documentation / i18n
+    validations:
+      required: true
+  - type: textarea
+    id: summary
+    attributes:
+      label: Summary
+      description: Describe the proposed change and the problem it solves.
+    validations:
+      required: true
+  - type: textarea
+    id: compatibility
+    attributes:
+      label: Compatibility impact
+      description: Does this affect canonical codes, test vectors, or existing SDK APIs?

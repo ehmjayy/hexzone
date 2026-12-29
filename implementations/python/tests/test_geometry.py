@@ -172,8 +172,8 @@ class TestExactBoundaries(unittest.TestCase):
                         self.assertEqual(math.copysign(1.0, y), 1.0)
 
     def test_closed_antimeridian_in_bounds_and_boundary(self) -> None:
-        # Octants 4 and 8 span [90, 180] closed (do NOT wrap +180.0 to -180.0);
-        # the polar apex itself returns (±90.0, 0.0).
+        # Octants 4 and 8 span [90, 180] closed (do NOT wrap +180.0 to -180.0).
+        # The polar apex itself returns (±90.0, 0.0).
         for octant in ("4", "8"):
             corners = hexzone.bounds(octant)
             self.assertIsInstance(corners, tuple)

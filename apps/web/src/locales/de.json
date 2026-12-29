@@ -163,10 +163,10 @@
         "description": "Anschauliche Einführung in die 8 sphärischen Oktanten von Hexzone, die 4×4-Dreiecksunterteilung, die vertikale Spiegelung, den progressiven Zoom und die 5-5-2-Gruppierung."
       },
       "spec": {
-        "title": "Hexzone-Spezifikation (v0.1.2)",
+        "title": "Hexzone-Spezifikation ({{specVersion}})",
         "shortTitle": "Spezifikation",
-        "badge": "v0.1.2",
-        "description": "Normative mathematische Spezifikation v0.1.2 zu Oktantengeometrie, flächentreuer Collignon-Projektion, Kodierungsformat, Umrechnungen, Grenzen und Nachbarn."
+        "badge": "{{specVersion}}",
+        "description": "Normative mathematische Spezifikation {{specVersion}} zu Oktantengeometrie, flächentreuer Collignon-Projektion, Kodierungsformat, Umrechnungen, Grenzen und Nachbarn."
       },
       "comparisons": {
         "title": "Vorarbeiten und Vergleiche",
@@ -186,7 +186,7 @@
     "navAria": "Ressourcennavigation",
     "kicker": "Ressourcen",
     "ctaTitle": "Normative Spezifikation",
-    "ctaBody": "Lesen Sie die mathematischen Formeln zu v0.1.2, die Collignon-Projektion und die Nachbarschaftsregeln.",
+    "ctaBody": "Lesen Sie die mathematischen Formeln zu {{specVersion}}, die Collignon-Projektion und die Nachbarschaftsregeln.",
     "ctaButton": "SPEC.md lesen",
     "heroPath": "Implementierungen, Tools und Testvektoren",
     "heroTitle": "Hexzone-Ressourcen und Implementierungen",
@@ -203,7 +203,7 @@
         "title": "TypeScript-SDK",
         "shortTitle": "TypeScript-SDK",
         "badge": "Browser & Node",
-        "description": "Abhängigkeitsfreie, browsersichere TypeScript-Implementierung der Hexzone-Spezifikation v0.1.2."
+        "description": "Abhängigkeitsfreie, browsersichere TypeScript-Implementierung der Hexzone-Spezifikation {{specVersion}}."
       },
       "python": {
         "title": "Python-Referenz",
@@ -233,7 +233,7 @@
         "title": "Kanonische Testvektoren",
         "shortTitle": "Testvektoren",
         "badge": "Schema 1.0",
-        "description": "Sprachunabhängige JSON-Testvektoren und unabhängiger sprachübergreifender Node.js-Prüfer (3.672 Prüfungen)."
+        "description": "Sprachunabhängige JSON-Testvektoren und unabhängiger sprachübergreifender Node.js-Prüfer (7.354 Prüfungen)."
       }
     },
     "cards": {
@@ -242,7 +242,7 @@
       "tsDesc": "Browsersichere TypeScript-Implementierung mit <code>BigInt</code>-Packung nach FR-12, iterativer Nachbarsuche und löschbarer Typ-Syntax.",
       "pythonTitle": "Python-Referenz",
       "pythonBadge": "39/39 Tests",
-      "pythonDesc": "Abhängigkeitsfreie Python-3.10+-Referenzimplementierung mit Standardbibliothek zur Validierung der gesamten Spezifikation v0.1.2.",
+      "pythonDesc": "Abhängigkeitsfreie Python-3.10+-Referenzimplementierung mit Standardbibliothek zur Validierung der gesamten Spezifikation {{specVersion}}.",
       "rustTitle": "Rust-SDK",
       "rustBadge": "Null Abh.",
       "rustDesc": "Reines Rust mit <code>#![forbid(unsafe_code)]</code>, nativer <code>u64</code>-Packung, iterativer Suche und typisierten Fehlern.",
@@ -253,10 +253,10 @@
       "kotlinBadge": "JVM 17+",
       "kotlinDesc": "Abhängigkeitsfreies Kotlin-SDK mit <code>ULong</code>-Packung und Java-Interop für vorzeichenlose <code>long</code>-Werte.",
       "vectorsTitle": "Kanonische Testvektoren",
-      "vectorsBadge": "3.672 Prüfungen",
+      "vectorsBadge": "7.354 Prüfungen",
       "vectorsDesc": "Sprachunabhängige JSON-Vektoren nach Schema 1.0 sowie unabhängiger sprachübergreifender Node.js-Prüfer (<code>verify.mjs</code>).",
       "specTitle": "Formale Spezifikation",
-      "specBadge": "SPEC v0.1.2",
+      "specBadge": "SPEC {{specVersion}}",
       "specDesc": "Geschlossene Vorwärts-/Rückwärtsgleichungen, Regelung für Grenzpunkte, CCW-Umlaufsinn und Gleitkommatoleranzen."
     },
     "converter": {
@@ -330,14 +330,14 @@
         "neighbors.json": "parent, children, edge_neighbors, vertex_neighbors und all_neighbors über Oktanten und Ecken hinweg.",
         "codec.json": "normalize, is_valid, format (5-5-2 + -4) und FR-12-uint64 to_int / from_int.",
         "invalid.json": "Koordinaten außerhalb des Bereichs, fehlerhafte Codes, Nicht-Strings und ungültige uint64-Grenzen.",
-        "verify.mjs": "Abhängigkeitsfreier unabhängiger Spezifikationsprüfer mit 3.672/3.672 bestandenen kanonischen Prüfungen.",
+        "verify.mjs": "Abhängigkeitsfreier unabhängiger Spezifikationsprüfer mit 7.354/7.354 bestandenen kanonischen Prüfungen.",
         "generate.py": "Deterministischer Generator in der Python-Standardbibliothek für alle fünf kanonischen JSON-Testvektordateien."
       }
     }
   },
   "meta": {
     "explorerTitle": "Hexzone: Interaktiver Explorer für das sphärische Raster und Spezifikation",
-    "explorerDescription": "Interaktiver 3D-Globus und 2D-Karten-Explorer, formale Spezifikation v0.1.2, SDKs und kanonische Testvektoren für das sphärische Hexzone-Koordinatensystem zur Basis 16.",
+    "explorerDescription": "Interaktiver 3D-Globus und 2D-Karten-Explorer, formale Spezifikation {{specVersion}}, SDKs und kanonische Testvektoren für das sphärische Hexzone-Koordinatensystem zur Basis 16.",
     "docsSuffix": "Hexzone-Doku",
     "resourcesSuffix": "Hexzone-Ressourcen"
   }

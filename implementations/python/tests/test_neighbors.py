@@ -135,7 +135,7 @@ class TestNeighbors(unittest.TestCase):
             self.assertTrue(set(e).isdisjoint(v))
             self.assertEqual(a, tuple(sorted(e + v)))
 
-        # p >= 2: 24 corner-touching zones have 7 vertex / 10 total; all others 9 / 12
+        # p >= 2: 24 corner-touching zones have 7 vertex / 10 total, all others 9 / 12
         for p in (2, 3, 5, 12):
             corners = {o + d * (p - 1) for o in "12345678" for d in "09f"}
             self.assertEqual(len(corners), 24)

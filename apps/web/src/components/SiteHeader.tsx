@@ -12,6 +12,7 @@ import {
   type AppRoute,
 } from "../routes.ts";
 import type { ThemeMode } from "../theme.ts";
+import { SPEC_VERSION_TAG } from "../version.ts";
 
 const IS_BETA =
   import.meta.env.VITE_BETA === "true" || import.meta.env.VITE_BETA === "1";
@@ -194,7 +195,7 @@ export function SiteHeader({
           >
             <BrandMark className="site-brand-mark" />
             <span className="site-brand-title">Hexzone</span>
-            <span className="site-version-pill mono">v0.1.2</span>
+            <span className="site-version-pill mono">{SPEC_VERSION_TAG}</span>
             {IS_BETA && <span className="site-beta-pill mono">BETA</span>}
           </a>
 

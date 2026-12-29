@@ -7,6 +7,7 @@ import {
   applyLocaleToDocument,
   type LocaleCode,
 } from "./locale.ts";
+import { SPEC_VERSION_TAG } from "./version.ts";
 
 type LocaleBundle = { default: Record<string, unknown> };
 
@@ -47,6 +48,9 @@ export function initI18n(initialLocale: LocaleCode): Promise<void> {
       supportedLngs: [...SUPPORTED_LOCALES],
       interpolation: {
         escapeValue: false,
+        defaultVariables: {
+          specVersion: SPEC_VERSION_TAG,
+        },
       },
       returnNull: false,
     });
