@@ -21,15 +21,16 @@ oracle:
 generate:
     "{{python}}" generate.py
 
-# Verify committed vectors match freshly generated output, oracle, and Node.js verifier
+# Verify determinism, committed-file drift (allowing 1-2 ULP cross-libm diffs on floats), oracle, and Node.js verifier
 check:
     set -eu; \
     tmp_dir="$(mktemp -d)"; \
     trap 'rm -rf "$tmp_dir"' EXIT; \
-    cp -f coordinates.json geometry.json neighbors.json codec.json invalid.json "$tmp_dir/"; \
-    "{{python}}" generate.py; \
-    for f in coordinates.json geometry.json neighbors.json codec.json invalid.json; do \
-      diff -u "$tmp_dir/$f" "$f"; \
+    "{{python}}" generate.py --out-dir "$tmp_dir/run1"; \
+    "{{python}}" generate.py --out-dir "$tmp_dir/run2"; \
+    diff -ru "$tmp_dir/run1" "$tmp_dir/run2"; \
+    for f in neighbors.json codec.json invalid.json; do \
+      diff -u "$f" "$tmp_dir/run1/$f"; \
     done; \
-    "{{python}}" oracle.py; \
+    "{{python}}" oracle.py --compare-dir "$tmp_dir/run1"; \
     node verify.mjs

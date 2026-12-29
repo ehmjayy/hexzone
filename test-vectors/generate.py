@@ -1261,13 +1261,20 @@ def _build_invalid() -> dict[str, Any]:
     return doc
 
 
-def _write_json(filename: str, payload: dict[str, Any]) -> None:
-    path = OUT_DIR / filename
+def _write_json(filename: str, payload: dict[str, Any], out_dir: Path = OUT_DIR) -> None:
+    path = out_dir / filename
     text = json.dumps(payload, indent=2, ensure_ascii=True) + "\n"
     path.write_text(text, encoding="utf-8", newline="\n")
 
 
 def main() -> None:
+    out_dir = OUT_DIR
+    args = sys.argv[1:]
+    if len(args) == 2 and args[0] == "--out-dir":
+        out_dir = Path(args[1])
+        out_dir.mkdir(parents=True, exist_ok=True)
+    elif args:
+        raise SystemExit("Usage: generate.py [--out-dir <path>]")
     files = {
         "coordinates.json": _build_coordinates(),
         "geometry.json": _build_geometry(),
@@ -1276,7 +1283,7 @@ def main() -> None:
         "invalid.json": _build_invalid(),
     }
     for name, payload in files.items():
-        _write_json(name, payload)
+        _write_json(name, payload, out_dir)
         print(f"wrote {name}")
 
 

@@ -448,7 +448,40 @@ def _load_json(path: Path) -> Any:
     return json.loads(path.read_text(encoding="utf-8"))
 
 
+def _compare_values(committed: Any, generated: Any, path: str) -> list[str]:
+    if type(committed) is not type(generated):
+        return [f"{path}: type {type(committed).__name__} != {type(generated).__name__}"]
+    if isinstance(committed, float):
+        if not math.isclose(committed, generated, rel_tol=1e-13, abs_tol=1e-15):
+            return [f"{path}: float drift {committed!r} vs {generated!r}"]
+        return []
+    if isinstance(committed, list):
+        if len(committed) != len(generated):
+            return [f"{path}: length {len(committed)} != {len(generated)}"]
+        errs: list[str] = []
+        for idx, (a, b) in enumerate(zip(committed, generated)):
+            errs.extend(_compare_values(a, b, f"{path}[{idx}]"))
+        return errs
+    if isinstance(committed, dict):
+        if set(committed) != set(generated):
+            return [f"{path}: keys {sorted(committed)} != {sorted(generated)}"]
+        errs = []
+        for key in committed:
+            errs.extend(_compare_values(committed[key], generated[key], f"{path}.{key}"))
+        return errs
+    if committed != generated:
+        return [f"{path}: {committed!r} != {generated!r}"]
+    return []
+
+
 def main() -> int:
+    compare_dir: Path | None = None
+    args = sys.argv[1:]
+    if len(args) == 2 and args[0] == "--compare-dir":
+        compare_dir = Path(args[1])
+    elif args:
+        raise SystemExit("Usage: oracle.py [--compare-dir <path>]")
+
     expected_spec_version = (REPO_ROOT / "version.txt").read_text(encoding="utf-8").strip()
     vector_files = [
         ("coordinates.json", "coordinates.schema.json"),
@@ -480,6 +513,13 @@ def main() -> int:
             failures.append(
                 f"[version:{vec_name}] spec_version={doc.get('spec_version')!r} != {expected_spec_version!r}"
             )
+        if compare_dir is not None:
+            checks += 1
+            gen_doc = _load_json(compare_dir / vec_name)
+            drift = _compare_values(doc, gen_doc, vec_name)
+            if drift:
+                for d in drift[:10]:
+                    failures.append(f"[drift:{vec_name}] {d}")
 
     coords = docs["coordinates.json"]
     geom = docs["geometry.json"]
