@@ -1,6 +1,6 @@
 [package]
 name = "hexzone"
-version = "0.1.0"
+version = "0.1.1"
 edition = "2021"
 rust-version = "1.81"
 description = "Hierarchical base-16 spherical zoning system (Hexzone)"
