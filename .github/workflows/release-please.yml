@@ -9,8 +9,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: write
-  pull-requests: write
+  contents: read
 
 concurrency:
   group: release-please-${{ github.ref }}
@@ -20,11 +19,14 @@ jobs:
   release-please:
     name: Run release-please
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
     outputs:
       releases_created: ${{ steps.release.outputs.releases_created }}
       paths_released: ${{ steps.release.outputs.paths_released }}
     steps:
-      - uses: googleapis/release-please-action@v4
+      - uses: googleapis/release-please-action@5c625bfb5d1ff62eadeeb3772007f7f66fdcf071 # v4
         id: release
         with:
           token: ${{ secrets.RELEASE_PLEASE_TOKEN || secrets.GITHUB_TOKEN }}
@@ -32,107 +34,29 @@ jobs:
           manifest-file: .release-please-manifest.json
 
       # When separate-pull-requests is true, release-please can skip updating
-      # an open PR whose title/body did not change ("remained the same"),
-      # leaving adjacent-line conflicts in .release-please-manifest.json.
-      - uses: actions/checkout@v4
+      # an open PR whose title/body did not change, leaving adjacent-line
+      # conflicts in .release-please-manifest.json.
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           token: ${{ secrets.RELEASE_PLEASE_TOKEN || secrets.GITHUB_TOKEN }}
           fetch-depth: 0
 
+      - uses: extractions/setup-just@dd310ad5a97d8e7b41793f8ef055398d51ad4de6 # v2
+
       - name: Rebase release PRs conflicting only on manifest
         env:
           GH_TOKEN: ${{ secrets.RELEASE_PLEASE_TOKEN || secrets.GITHUB_TOKEN }}
-          BASE_BRANCH: ${{ github.ref_name }}
-        run: |
-          set -euo pipefail
-          prs="$(gh pr list --state open --base "$BASE_BRANCH" --json headRefName --jq '.[] | select(.headRefName | startswith("release-please--")) | .headRefName')"
-          if [ -z "$prs" ]; then
-            echo "No open release-please PRs targeting $BASE_BRANCH."
-            exit 0
-          fi
-
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git fetch origin "$BASE_BRANCH"
-
-          while IFS= read -r branch; do
-            [ -z "$branch" ] && continue
-            echo "Checking $branch"
-            git fetch origin "$branch"
-
-            if git merge-base --is-ancestor "origin/$BASE_BRANCH" "origin/$branch"; then
-              echo "  Already up to date with $BASE_BRANCH."
-              continue
-            fi
-
-            git checkout -B "$branch" "origin/$branch"
-            if git rebase "origin/$BASE_BRANCH"; then
-              echo "  Rebased cleanly (no conflict to resolve), skipping push."
-              git checkout -f "origin/$BASE_BRANCH" --detach
-              continue
-            fi
-
-            # Only auto-resolve when the sole conflict is .release-please-manifest.json.
-            conflicted="$(git diff --name-only --diff-filter=U)"
-            if [ "$conflicted" != ".release-please-manifest.json" ]; then
-              echo "::warning::Skipping $branch: conflicts outside .release-please-manifest.json ($conflicted)"
-              git rebase --abort
-              git checkout -f "origin/$BASE_BRANCH" --detach
-              continue
-            fi
-
-            if ! node -e '
-              const { execFileSync } = require("node:child_process");
-              const fs = require("node:fs");
-              const readStage = (stage) => JSON.parse(execFileSync("git", ["show", `:${stage}:.release-please-manifest.json`], { encoding: "utf8" }));
-              const base = readStage(1);
-              const ours = readStage(2);
-              const theirs = readStage(3);
-              const merged = { ...ours };
-              const keys = new Set([...Object.keys(base), ...Object.keys(theirs)]);
-              for (const key of keys) {
-                const inBase = Object.hasOwn(base, key);
-                const inTheirs = Object.hasOwn(theirs, key);
-                const theirsChanged = inBase !== inTheirs || base[key] !== theirs[key];
-                if (!theirsChanged) continue;
-                const inOurs = Object.hasOwn(ours, key);
-                const oursChanged = inBase !== inOurs || base[key] !== ours[key];
-                if (oursChanged && ours[key] !== theirs[key]) {
-                  console.error(`Conflicting version bump for key "${key}": main=${ours[key]}, pr=${theirs[key]}`);
-                  process.exit(1);
-                }
-                if (inTheirs) {
-                  merged[key] = theirs[key];
-                } else {
-                  delete merged[key];
-                }
-              }
-              fs.writeFileSync(".release-please-manifest.json", JSON.stringify(merged, null, 2) + "\n");
-            '; then
-              echo "::warning::Skipping $branch: overlapping version bump in .release-please-manifest.json"
-              git rebase --abort
-              git checkout -f "origin/$BASE_BRANCH" --detach
-              continue
-            fi
-
-            git add .release-please-manifest.json
-            if ! GIT_EDITOR=true git rebase --continue; then
-              echo "::warning::Skipping $branch: rebase failed on a subsequent commit"
-              git rebase --abort
-              git checkout -f "origin/$BASE_BRANCH" --detach
-              continue
-            fi
-
-            git push --force-with-lease origin "HEAD:refs/heads/$branch"
-            echo "  Refreshed $branch onto $BASE_BRANCH."
-            git checkout -f "origin/$BASE_BRANCH" --detach
-          done <<< "$prs"
+        run: just release-rebase-prs "${{ github.ref_name }}"
 
   attach-artifacts:
     name: Build & attach artifacts (${{ matrix.package }})
     needs: release-please
     if: ${{ needs.release-please.outputs.releases_created == 'true' && needs.release-please.outputs.paths_released != '["apps/web"]' }}
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      id-token: write
+      attestations: write
     strategy:
       fail-fast: false
       matrix:
@@ -150,13 +74,13 @@ jobs:
             echo "upload=true" >> "$GITHUB_OUTPUT"
           fi
 
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         if: steps.kind.outputs.upload == 'true'
         with:
           fetch-depth: 0
           fetch-tags: true
 
-      - uses: extractions/setup-just@v2
+      - uses: extractions/setup-just@dd310ad5a97d8e7b41793f8ef055398d51ad4de6 # v2
         if: steps.kind.outputs.upload == 'true'
 
       - name: Resolve release tag for component
@@ -187,6 +111,10 @@ jobs:
               PREFIX="implementations/go/v"
               SLUG="go"
               ;;
+            "implementations/kotlin")
+              PREFIX="kotlin-v"
+              SLUG="kotlin"
+              ;;
             *)
               echo "Unknown package path: $PKG" >&2
               exit 1
@@ -208,23 +136,21 @@ jobs:
           just artifacts-spec "$TAG"
           just artifacts-checksum "$TAG"
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         if: steps.kind.outputs.upload == 'true' && matrix.package == 'implementations/ts'
         with:
           node-version: "22"
-          cache: npm
-          cache-dependency-path: apps/web/package-lock.json
 
       - name: Build TypeScript SDK artifact
         if: steps.kind.outputs.upload == 'true' && matrix.package == 'implementations/ts'
         env:
           TAG: ${{ steps.meta.outputs.tag }}
         run: |
-          just web::install
+          just ts::install
           just ts::artifacts "${{ github.workspace }}/artifacts"
           just artifacts-checksum "$TAG"
 
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
         if: steps.kind.outputs.upload == 'true' && matrix.package == 'implementations/python'
         with:
           python-version: "3.13"
@@ -237,7 +163,7 @@ jobs:
           just python::artifacts "${{ github.workspace }}/artifacts"
           just artifacts-checksum "$TAG"
 
-      - uses: dtolnay/rust-toolchain@stable
+      - uses: dtolnay/rust-toolchain@e3de266d830a87de7ef0d2a8fd0427848d6e58f1 # stable
         if: steps.kind.outputs.upload == 'true' && matrix.package == 'implementations/rust'
 
       - name: Build Rust SDK artifact
@@ -248,7 +174,7 @@ jobs:
           just rust::artifacts "${{ github.workspace }}/artifacts"
           just artifacts-checksum "$TAG"
 
-      - uses: actions/setup-go@v5
+      - uses: actions/setup-go@40f1582b2485089dde7abd97c1529aa768e1baff # v5
         if: steps.kind.outputs.upload == 'true' && matrix.package == 'implementations/go'
         with:
           go-version-file: implementations/go/go.mod
@@ -263,6 +189,29 @@ jobs:
           VER="${TAG#implementations/go/}"
           just go::artifacts "$VER" "${{ github.workspace }}/artifacts"
           just artifacts-checksum "go-$VER"
+
+      - uses: actions/setup-java@cf277c60eb25467037889841efdb72551f06f6c3 # v4
+        if: steps.kind.outputs.upload == 'true' && matrix.package == 'implementations/kotlin'
+        with:
+          distribution: temurin
+          java-version: "21"
+
+      - uses: gradle/actions/setup-gradle@ed408507eac070d1f99cc633dbcf757c94c7933a # v4
+        if: steps.kind.outputs.upload == 'true' && matrix.package == 'implementations/kotlin'
+
+      - name: Build Kotlin SDK artifacts
+        if: steps.kind.outputs.upload == 'true' && matrix.package == 'implementations/kotlin'
+        env:
+          TAG: ${{ steps.meta.outputs.tag }}
+        run: |
+          just kotlin::artifacts "${{ github.workspace }}/artifacts"
+          just artifacts-checksum "$TAG"
+
+      - name: Attest build provenance
+        if: steps.kind.outputs.upload == 'true'
+        uses: actions/attest-build-provenance@e8998f949152b193b063cb0ec769d9d929409be # v2
+        with:
+          subject-path: "artifacts/*"
 
       - name: Upload artifacts to GitHub Release
         if: steps.kind.outputs.upload == 'true'

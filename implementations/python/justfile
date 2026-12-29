@@ -13,18 +13,23 @@ default:
 test:
     "{{python}}" -m unittest discover -s tests -v
 
-# Install or upgrade the Python build frontend
+# Install or upgrade the Python build and validation tooling
 build-setup:
-    "{{python}}" -m pip install --upgrade pip build
+    "{{python}}" -m pip install --upgrade pip build twine
 
 # Build Python wheel and sdist into outdir
 build outdir='dist':
     "{{python}}" -m build --outdir "{{outdir}}"
 
+# Validate built wheel and sdist metadata with twine
+check-dist outdir='dist':
+    "{{python}}" -m twine check "{{outdir}}"/*
+
 # Test, install build tooling, and build release artifacts into outdir
 artifacts outdir='dist': test build-setup
     mkdir -p "{{outdir}}"
     "{{python}}" -m build --outdir "{{outdir}}"
+    "{{python}}" -m twine check "{{outdir}}"/*.whl "{{outdir}}"/*.tar.gz
 
 # Remove Python build and packaging outputs
 clean:

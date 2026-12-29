@@ -1,6 +1,6 @@
 # Hexzone Go SDK
 
-Zero-dependency Go implementation of the [Hexzone specification](../../SPEC.md) (`v0.1.3`), using only the Go standard library (`float64`, `uint64`, explicit `(value, error)` returns, and iterative neighbor traversal).
+Zero-dependency Go implementation of the [Hexzone specification](https://github.com/ehmjayy/hexzone/blob/main/SPEC.md) (`v0.1.3`), using only the Go standard library (`float64`, `uint64`, explicit `(value, error)` returns, and iterative neighbor traversal).
 
 - **Module path:** `github.com/ehmjayy/hexzone/implementations/go`
 - **Import path:** `github.com/ehmjayy/hexzone/implementations/go/hexzone`
@@ -78,7 +78,7 @@ func main() {
 
 ## Testing
 
-Use the module [`justfile`](justfile) standalone from `implementations/go/`, or via the root [`justfile`](../../justfile):
+Use the module [`justfile`](https://github.com/ehmjayy/hexzone/blob/main/implementations/go/justfile) standalone from `implementations/go/`, or via the root [`justfile`](https://github.com/ehmjayy/hexzone/blob/main/justfile):
 
 ```sh
 # Standalone (from implementations/go/)

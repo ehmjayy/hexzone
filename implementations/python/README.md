@@ -1,6 +1,6 @@
 # Hexzone: Python Reference Implementation
 
-Zero-dependency (Python standard library only) reference implementation of the [Hexzone v1 specification](../../SPEC.md).
+Zero-dependency (Python standard library only) reference implementation of the [Hexzone specification](https://github.com/ehmjayy/hexzone/blob/main/SPEC.md).
 
 Requires Python 3.10+.
 
@@ -50,7 +50,7 @@ assert hexzone.from_int(zone_id) == code
 
 ## Running Tests
 
-From `implementations/python/` using [`justfile`](justfile) (or from the repository root with `just python::test`):
+From `implementations/python/` using [`justfile`](https://github.com/ehmjayy/hexzone/blob/main/implementations/python/justfile) (or from the repository root with `just python::test`):
 
 ```sh
 just test
@@ -58,7 +58,6 @@ just test
 
 If `python` is not on your `PATH`, set `PYTHON`:
 
-```powershell
-$env:PYTHON = "C:\Users\txagg\AppData\Roaming\uv\python\cpython-3.14.7-windows-x86_64-none\python.exe"
-just test
+```sh
+PYTHON=/path/to/python just test
 ```

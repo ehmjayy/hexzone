@@ -13,13 +13,24 @@ default:
 install:
     {{npm}} install
 
-# Build and typecheck the TypeScript SDK (src/ -> dist/)
+# Build and typecheck the TypeScript SDK (src/ -> dist/) and tests
 build:
     set -eu; \
     if [ -x ./node_modules/.bin/tsc ]; then \
       ./node_modules/.bin/tsc -p tsconfig.build.json; \
+      ./node_modules/.bin/tsc -p tsconfig.json; \
     else \
       ../../apps/web/node_modules/.bin/tsc -p tsconfig.build.json; \
+      ../../apps/web/node_modules/.bin/tsc -p tsconfig.json; \
+    fi
+
+# Typecheck TypeScript SDK source and tests without emitting files
+typecheck:
+    set -eu; \
+    if [ -x ./node_modules/.bin/tsc ]; then \
+      ./node_modules/.bin/tsc -p tsconfig.json; \
+    else \
+      ../../apps/web/node_modules/.bin/tsc -p tsconfig.json; \
     fi
 
 # Run TypeScript SDK tests
@@ -28,22 +39,17 @@ test:
 
 # Dry-run npm package archive for the TypeScript SDK
 pack-dry:
-    set -eu; \
-    cp ../../LICENSE ./LICENSE; \
-    trap 'rm -f ./LICENSE' EXIT; \
     {{npm}} pack --dry-run
 
 # Pack the TypeScript SDK tarball into outdir
 pack outdir='dist':
     set -eu; \
     mkdir -p "{{outdir}}"; \
-    cp ../../LICENSE ./LICENSE; \
-    trap 'rm -f ./LICENSE' EXIT; \
     {{npm}} pack --pack-destination "{{outdir}}"
 
 # Build, test, and pack TypeScript SDK release artifact into outdir
 artifacts outdir='dist': build test (pack outdir)
 
-# Remove TypeScript SDK build outputs and temporary license copy
+# Remove TypeScript SDK build outputs
 clean:
-    rm -rf dist LICENSE
+    rm -rf dist

@@ -1,14 +1,14 @@
 # Hexzone for Kotlin (JVM)
 
-Zero-dependency Kotlin (JVM) implementation of the [Hexzone v0.1.2 specification](../../SPEC.md) with Java interoperability helpers.
+Zero-dependency Kotlin (JVM) implementation of the [Hexzone specification](https://github.com/ehmjayy/hexzone/blob/main/SPEC.md) with Java interoperability helpers.
 
-- **Package / Maven coordinates (planned):** `org.hexzone:hexzone-kotlin`
-- **Spec version (`Hexzone.SPEC_VERSION`):** `0.1.2`
+- **Package / Maven coordinates:** `org.hexzone:hexzone-kotlin`
+- **Spec version (`Hexzone.SPEC_VERSION`):** `0.1.3`
 - **Runtime requirements:** JVM 17+ (built with JDK 21 toolchain, Kotlin stdlib only)
 
 ## Quick Start
 
-Use [`implementations/kotlin/justfile`](justfile) standalone or via the root [`justfile`](../../justfile) module:
+Use [`implementations/kotlin/justfile`](https://github.com/ehmjayy/hexzone/blob/main/implementations/kotlin/justfile) standalone or via the root [`justfile`](https://github.com/ehmjayy/hexzone/blob/main/justfile) module:
 
 ```sh
 # From repo root
