@@ -22,7 +22,7 @@ fn dot(a: (f64, f64, f64), b: (f64, f64, f64)) -> f64 {
 
 #[test]
 fn spec_version_is_populated() {
-    assert_eq!(SPEC_VERSION, "0.1.3");
+    assert_eq!(SPEC_VERSION, "1.0.0-rc.1");
 }
 
 #[test]

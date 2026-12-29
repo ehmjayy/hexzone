@@ -22,4 +22,4 @@ pub use geometry::{
 pub use neighbors::{all_neighbors, children, edge_neighbors, parent, vertex_neighbors};
 
 /// Normative Hexzone specification version implemented by this crate.
-pub const SPEC_VERSION: &str = "0.1.3";
+pub const SPEC_VERSION: &str = "1.0.0-rc.1";

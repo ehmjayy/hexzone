@@ -12,7 +12,7 @@ A layered base-16 (hexadecimal) coordinate system built on a spherical octahedro
 hexzone/
 ├── README.md               # Project overview, quick start, and verification
 ├── REQUIREMENTS.md         # Functional/non-functional requirements and decisions log
-├── SPEC.md                 # Formal v0.1.3 specification (geometry, encoding, conversions) <!-- x-release-please-version -->
+├── SPEC.md                 # Formal v1.0.0-rc.1 specification (geometry, encoding, conversions) <!-- x-release-please-version -->
 ├── VERSIONING.md           # Independent versioning, SemVer rules, and release channels
 ├── LICENSE                 # Apache License 2.0
 ├── docs/
@@ -32,15 +32,15 @@ hexzone/
 
 ## Status
 
-**Spec `v0.1.3` <!-- x-release-please-version -->, 5 zero-dependency SDKs (Python, TypeScript, Rust, Go, Kotlin), and interactive explorer complete.** *(Reserving `spec-v1.0.0` until the release-candidate soak period completes. See [VERSIONING.md](VERSIONING.md).)*
+**Spec `v1.0.0-rc.1` <!-- x-release-please-version -->, 5 zero-dependency SDKs (Python, TypeScript, Rust, Go, Kotlin), and interactive explorer complete.** *(Reserving `spec-v1.0.0` until the release-candidate soak period completes. See [VERSIONING.md](VERSIONING.md).)*
 
 | Implementation | Package Version | Spec Version | Status |
 | --- | --- | --- | --- |
-| [Python (`hexzone`)](implementations/python/README.md) | `0.1.0` | `0.1.0` | Reference (39/39 `unittest` tests) |
-| [TypeScript (`hexzone`)](implementations/ts/README.md) | `0.1.0` | `0.1.0` | Active (browser-safe, Node & bundler ready) |
-| [Rust (`hexzone`)](implementations/rust/README.md) | `0.1.0` | `0.1.2` | Active (zero-dependency, iterative `neighbor()`, `u64` packing) |
-| [Go (`hexzone`)](implementations/go/README.md) | `0.1.0` | `0.1.2` | Active (stdlib only, iterative neighbor traversal) |
-| [Kotlin (`hexzone-kotlin`)](implementations/kotlin/README.md) | `0.1.2` | `0.1.2` | Active (JVM 17+, Gradle, Java interop) |
+| [Python (`hexzone`)](implementations/python/README.md) | `1.0.0rc1` | `1.0.0-rc.1` | Reference (PEP 440 RC) |
+| [TypeScript (`hexzone`)](implementations/ts/README.md) | `1.0.0-rc.1` | `1.0.0-rc.1` | Active (browser-safe, Node & bundler ready) |
+| [Rust (`hexzone`)](implementations/rust/README.md) | `1.0.0-rc.1` | `1.0.0-rc.1` | Active (zero-dependency, iterative `neighbor()`, `u64` packing) |
+| [Go (`hexzone`)](implementations/go/README.md) | `1.0.0-rc.1` | `1.0.0-rc.1` | Active (stdlib only, iterative neighbor traversal) |
+| [Kotlin (`hexzone-kotlin`)](implementations/kotlin/README.md) | `1.0.0-rc.1` | `1.0.0-rc.1` | Active (JVM 17+, Gradle, Java interop) |
 
 - All 11 v1 design decisions are resolved in [REQUIREMENTS.md](REQUIREMENTS.md) and codified in [SPEC.md](SPEC.md).
 - Canonical language-agnostic test vectors live in [test-vectors/](test-vectors/README.md).

@@ -3,7 +3,7 @@
 Zero-dependency Kotlin (JVM) implementation of the [Hexzone specification](https://github.com/ehmjayy/hexzone/blob/main/SPEC.md) with Java interoperability helpers.
 
 - **Package / Maven coordinates:** `org.hexzone:hexzone-kotlin`
-- **Spec version (`Hexzone.SPEC_VERSION`):** `0.1.3`
+- **Spec version (`Hexzone.SPEC_VERSION`):** `1.0.0-rc.1`
 - **Runtime requirements:** JVM 17+ (built with JDK 21 toolchain, Kotlin stdlib only)
 
 ## Quick Start

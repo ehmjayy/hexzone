@@ -20,6 +20,8 @@
     ".": {
       "release-type": "simple",
       "component": "spec",
+      "versioning": "prerelease",
+      "prerelease-type": "rc",
       "changelog-path": "SPEC_CHANGELOG.md",
       "exclude-paths": [
         "implementations",
@@ -51,6 +53,8 @@
     "implementations/ts": {
       "release-type": "node",
       "component": "ts",
+      "versioning": "prerelease",
+      "prerelease-type": "rc",
       "package-name": "hexzone",
       "extra-files": [
         {
@@ -62,6 +66,8 @@
     "implementations/python": {
       "release-type": "python",
       "component": "python",
+      "versioning": "prerelease",
+      "prerelease-type": "rc",
       "package-name": "hexzone",
       "extra-files": [
         {
@@ -73,11 +79,15 @@
     "implementations/rust": {
       "release-type": "rust",
       "component": "rust",
+      "versioning": "prerelease",
+      "prerelease-type": "rc",
       "package-name": "hexzone"
     },
     "implementations/go": {
       "release-type": "go",
       "component": "implementations/go",
+      "versioning": "prerelease",
+      "prerelease-type": "rc",
       "tag-separator": "/",
       "extra-files": [
         {
@@ -93,6 +103,8 @@
     "implementations/kotlin": {
       "release-type": "simple",
       "component": "kotlin",
+      "versioning": "prerelease",
+      "prerelease-type": "rc",
       "package-name": "hexzone-kotlin",
       "extra-files": [
         {
@@ -104,6 +116,8 @@
     "apps/web": {
       "release-type": "node",
       "component": "web",
+      "versioning": "prerelease",
+      "prerelease-type": "rc",
       "package-name": "hexzone-web"
     }
   }

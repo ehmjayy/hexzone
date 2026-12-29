@@ -1,13 +1,13 @@
-# Hexzone Specification (v0.1.3) <!-- x-release-please-version -->
+# Hexzone Specification (v1.0.0-rc.1) <!-- x-release-please-version -->
 
 | Field | Value |
 | --- | --- |
-| **Version** | v0.1.3 <!-- x-release-please-version --> |
+| **Version** | v1.0.0-rc.1 <!-- x-release-please-version --> |
 | **Date** | 2026-12-29 |
 | **Status** | Pre-1.0 freeze candidate (normative core hardened for `v1.0.0`) |
 | **License** | Apache License 2.0 (copyright and patent grant per `LICENSE`) |
 
-> **Status (non-normative):** v0.1.3 <!-- x-release-please-version -->: all 11 v1 design decisions from [REQUIREMENTS.md](REQUIREMENTS.md) are resolved and reflected here. Implemented across 5 independent SDKs ([Python](implementations/python/README.md), [TypeScript](implementations/ts/README.md), [Rust](implementations/rust/README.md), [Go](implementations/go/README.md), and [Kotlin](implementations/kotlin/README.md)) with canonical test vectors in [test-vectors/](test-vectors/README.md). See [VERSIONING.md](VERSIONING.md) for SemVer and release-channel rules (`v1.0.0` is reserved until stability is proven across all 5 implementations after a release-candidate soak period).
+> **Status (non-normative):** v1.0.0-rc.1 <!-- x-release-please-version -->: all 11 v1 design decisions from [REQUIREMENTS.md](REQUIREMENTS.md) are resolved and reflected here. Implemented across 5 independent SDKs ([Python](implementations/python/README.md), [TypeScript](implementations/ts/README.md), [Rust](implementations/rust/README.md), [Go](implementations/go/README.md), and [Kotlin](implementations/kotlin/README.md)) with canonical test vectors in [test-vectors/](test-vectors/README.md). See [VERSIONING.md](VERSIONING.md) for SemVer and release-channel rules (`v1.0.0` is reserved until stability is proven across all 5 implementations after a release-candidate soak period).
 
 *Copyright and Patent Notice:* This specification and the accompanying Hexzone reference artifacts are licensed under the Apache License, Version 2.0 (`LICENSE`). Use, reproduction, and distribution are subject to the copyright, patent grant, and warranty terms of that license.
 

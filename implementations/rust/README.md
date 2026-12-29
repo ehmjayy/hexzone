@@ -1,6 +1,6 @@
 # Hexzone Rust SDK
 
-Zero-dependency Rust implementation of the [Hexzone specification](https://github.com/ehmjayy/hexzone/blob/main/SPEC.md) (`v0.1.3`).
+Zero-dependency Rust implementation of the [Hexzone specification](https://github.com/ehmjayy/hexzone/blob/main/SPEC.md) (`v1.0.0-rc.1`).
 
 - Pure Rust using only the Rust standard library (`std`-only), with `#![forbid(unsafe_code)]` and zero runtime or dev dependencies.
 - Native IEEE 754 `f64` math with non-negative zero normalization on outputs.
@@ -60,7 +60,7 @@ All code-accepting functions normalize and validate input per `SPEC.md` §3 (opt
 
 | Function | Description |
 | --- | --- |
-| `SPEC_VERSION` | Constant string matching the implemented spec version (`"0.1.2"`) |
+| `SPEC_VERSION` | Constant string matching the implemented spec version (`"1.0.0-rc.1"`) |
 | `from_lat_lon(lat, lon, precision)` / `encode` | Encodes spherical degrees to a canonical code (`precision >= 1`) |
 | `to_lat_lon(code)` / `decode` | Decodes centroid to `(lat, lon)` with `lon` in `[-180, 180)` |
 | `from_xyz(x, y, z, precision)` | Encodes a nonzero finite 3D vector to a canonical code |
