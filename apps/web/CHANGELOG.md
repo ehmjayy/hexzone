@@ -1,5 +1,19 @@
 # Changelog
 
+## [0.1.3](https://github.com/ehmjayy/hexzone/compare/web-v0.1.2...web-v0.1.3) (2026-12-29)
+
+
+### Features
+
+* **web:** add Rust, Go, and Kotlin resource pages and refresh v0.1.2 metadata ([#24](https://github.com/ehmjayy/hexzone/issues/24)) ([a65a74d](https://github.com/ehmjayy/hexzone/commit/a65a74d7da7b840e5d417bc387092a846702857e))
+* **web:** use Kirk statue in Riverside as welcome example code ([179cbda](https://github.com/ehmjayy/hexzone/commit/179cbda2f3e257e9c1386d5951f7b484465a6649))
+
+
+### Bug Fixes
+
+* **web:** keep full About label and version pill visible in header ([600992e](https://github.com/ehmjayy/hexzone/commit/600992ea1c9735ef7fbb37ec3e4795fc18cbff9c))
+* **web:** keep header single-line with responsive menu and compact locale picker ([eca4334](https://github.com/ehmjayy/hexzone/commit/eca43345550e7352d591fe81ccef975ada686bb7))
+
 ## [0.1.2](https://github.com/ehmjayy/hexzone/compare/web-v0.1.1...web-v0.1.2) (2026-12-28)
 
 
