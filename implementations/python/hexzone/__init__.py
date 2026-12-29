@@ -24,7 +24,7 @@ from ._neighbors import (
 )
 
 __version__ = "0.1.2"  # x-release-please-version
-SPEC_VERSION = "0.1.0"
+SPEC_VERSION = "0.1.3"
 
 __all__ = [
     "SPEC_VERSION",

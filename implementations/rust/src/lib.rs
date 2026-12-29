@@ -1,8 +1,9 @@
 //! Hexzone: a hierarchical, base-16 spherical zoning system.
 //!
 //! This crate implements the Hexzone specification ([`SPEC_VERSION`]) directly
-//! with zero runtime dependencies, native IEEE 754 `f64` math, and exact `u64`
-//! compact integer packing for precisions `1..=16`.
+//! using only the Rust standard library (`std`-only, zero runtime dependencies),
+//! native IEEE 754 `f64` math, and exact `u64` compact integer packing for
+//! precisions `1..=16`.
 
 #![forbid(unsafe_code)]
 #![deny(missing_docs)]
@@ -21,4 +22,4 @@ pub use geometry::{
 pub use neighbors::{all_neighbors, children, edge_neighbors, parent, vertex_neighbors};
 
 /// Normative Hexzone specification version implemented by this crate.
-pub const SPEC_VERSION: &str = "0.1.2";
+pub const SPEC_VERSION: &str = "0.1.3";

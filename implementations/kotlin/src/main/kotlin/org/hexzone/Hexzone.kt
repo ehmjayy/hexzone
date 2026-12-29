@@ -29,12 +29,12 @@ public data class EdgeNeighbors(
 /**
  * Hexzone hierarchical base-16 spherical zoning implementation for Kotlin and Java.
  *
- * Implements SPEC.md v0.1.2 Core plus optional formatting, URI, and compact uint64 profiles.
+ * Implements SPEC.md v0.1.3 Core plus optional formatting, URI, and compact uint64 profiles.
  * Zero third-party runtime dependencies.
  */
 public object Hexzone {
     /** Specification version implemented by this library. */
-    public const val SPEC_VERSION: String = "0.1.2"
+    public const val SPEC_VERSION: String = "0.1.3"
 
     private const val URI_PREFIX: String = "hexzone:"
     private const val DISPLAY_TRIANGLE: Char = '\u25B3'
@@ -186,6 +186,7 @@ public object Hexzone {
      *
      * For Java callers without [ULong] support, use [toIntUnsigned].
      */
+    @JvmSynthetic
     public fun toInt(code: String): ULong {
         val canonical = normalize(code)
         if (canonical.length > MAX_INT_PRECISION) {
@@ -202,6 +203,7 @@ public object Hexzone {
      * Rejects `0UL` and any integer whose most significant nonzero hex nibble is `9..f`.
      * For Java callers without [ULong] support, use [fromIntUnsigned].
      */
+    @JvmSynthetic
     public fun fromInt(value: ULong): String {
         if (value == 0UL) {
             throw IllegalArgumentException("Hexzone integer ID must be greater than 0")
@@ -378,8 +380,8 @@ public object Hexzone {
     @JvmStatic
     @JvmOverloads
     public fun boundary(code: String, segmentsPerEdge: Int = 1): List<LatLon> {
-        validateSegmentsPerEdge(segmentsPerEdge)
         val canonical = normalize(code)
+        validateSegmentsPerEdge(segmentsPerEdge)
         val octant = canonical[0] - '0'
         return sampleBoundary(canonical, segmentsPerEdge) { u, v -> inverseLatLon(octant, u, v) }
     }
@@ -391,8 +393,8 @@ public object Hexzone {
     @JvmStatic
     @JvmOverloads
     public fun boundaryXyz(code: String, segmentsPerEdge: Int = 1): List<Vec3> {
-        validateSegmentsPerEdge(segmentsPerEdge)
         val canonical = normalize(code)
+        validateSegmentsPerEdge(segmentsPerEdge)
         val octant = canonical[0] - '0'
         return sampleBoundary(canonical, segmentsPerEdge) { u, v -> inverseXyz(octant, u, v) }
     }
@@ -716,8 +718,10 @@ public object Hexzone {
     }
 
     private fun validateSegmentsPerEdge(segmentsPerEdge: Int) {
-        if (segmentsPerEdge < 1) {
-            throw IllegalArgumentException("segmentsPerEdge must be >= 1, got $segmentsPerEdge")
+        if (segmentsPerEdge < 1 || segmentsPerEdge > Int.MAX_VALUE / 3) {
+            throw IllegalArgumentException(
+                "segmentsPerEdge must be in [1, ${Int.MAX_VALUE / 3}], got $segmentsPerEdge",
+            )
         }
     }
 

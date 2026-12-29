@@ -1,11 +1,11 @@
 // Package hexzone implements the Hexzone hierarchical spherical zoning system
-// according to SPEC.md (v0.1.2) using only the Go standard library.
+// according to SPEC.md (v0.1.3) using only the Go standard library.
 package hexzone
 
 import "errors"
 
 // SpecVersion is the Hexzone specification version this package implements.
-const SpecVersion = "0.1.2"
+const SpecVersion = "0.1.3"
 
 // Version is the semantic version of this Go SDK package.
 const Version = "0.1.1" // x-release-please-version

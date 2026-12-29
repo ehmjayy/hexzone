@@ -25,8 +25,16 @@ class HexzoneVectorsTest {
             ?: error("Could not locate test-vectors directory from ${Path.of("").toAbsolutePath()}")
     }
 
-    private fun loadJson(name: String): JSONObject =
-        JSONObject(Files.readString(vectorsDir.resolve(name)))
+    private fun loadJson(name: String): JSONObject {
+        val data = JSONObject(Files.readString(vectorsDir.resolve(name)))
+        assertEquals("1.0", data.getString("schema_version"), "$name: unexpected schema_version")
+        assertEquals(
+            Hexzone.SPEC_VERSION,
+            data.getString("spec_version"),
+            "$name: spec_version does not match Hexzone.SPEC_VERSION",
+        )
+        return data
+    }
 
     private fun readDouble(value: Any?): Double = when (value) {
         is JSONObject -> when (val special = value.getString("special")) {
@@ -257,18 +265,30 @@ class HexzoneVectorsTest {
             val n = tc.getInt("segments_per_edge")
             val ringA = Hexzone.boundaryXyz(tc.getString("a"), n)
             val ringB = Hexzone.boundaryXyz(tc.getString("b"), n)
-            val matched = (0 until ringA.size).count { idxA ->
-                val pA = ringA[idxA]
-                ringB.any { pB ->
-                    abs(pA.x - pB.x) <= xyzTol &&
-                        abs(pA.y - pB.y) <= xyzTol &&
-                        abs(pA.z - pB.z) <= xyzTol
+            var matches = 0
+            for (ea in 0 until 3) {
+                for (eb in 0 until 3) {
+                    var ok = true
+                    for (k in 0..n) {
+                        val pa = ringA[(ea * n + k) % (3 * n)]
+                        val pb = ringB[(eb * n + (n - k)) % (3 * n)]
+                        if (abs(pa.x - pb.x) > xyzTol ||
+                            abs(pa.y - pb.y) > xyzTol ||
+                            abs(pa.z - pb.z) > xyzTol
+                        ) {
+                            ok = false
+                            break
+                        }
+                    }
+                    if (ok) {
+                        matches++
+                    }
                 }
             }
             assertEquals(
-                n + 1,
-                matched,
-                "shared_edge_pairs[$i] ${tc.getString("description")} expected ${n + 1} shared vertices",
+                1,
+                matches,
+                "shared_edge_pairs[$i] ${tc.getString("description")} expected 1 contiguous opposite-direction shared edge",
             )
         }
     }
@@ -425,6 +445,11 @@ class HexzoneVectorsTest {
                 { Hexzone.fromLatLon(lat, lon, precision) },
                 "invalid.from_lat_lon[$i] ${tc.getString("description")}",
             )
+            assertThrows(
+                IllegalArgumentException::class.java,
+                { Hexzone.encode(lat, lon, precision) },
+                "invalid.encode[$i] ${tc.getString("description")}",
+            )
         }
 
         val fromXyz = data.getJSONArray("from_xyz")
@@ -477,22 +502,35 @@ class HexzoneVectorsTest {
             val code = raw as String
             val desc = "invalid.code_inputs[$i] ${tc.getString("description")}"
             assertFalse(Hexzone.isValid(code), "$desc isValid")
-            assertThrows(IllegalArgumentException::class.java, { Hexzone.toLatLon(code) }, "$desc toLatLon")
-            assertThrows(IllegalArgumentException::class.java, { Hexzone.decode(code) }, "$desc decode")
-            assertThrows(IllegalArgumentException::class.java, { Hexzone.toXyz(code) }, "$desc toXyz")
-            assertThrows(IllegalArgumentException::class.java, { Hexzone.bounds(code) }, "$desc bounds")
-            assertThrows(IllegalArgumentException::class.java, { Hexzone.boundsXyz(code) }, "$desc boundsXyz")
-            assertThrows(IllegalArgumentException::class.java, { Hexzone.boundary(code) }, "$desc boundary")
-            assertThrows(IllegalArgumentException::class.java, { Hexzone.boundaryXyz(code) }, "$desc boundaryXyz")
-            assertThrows(IllegalArgumentException::class.java, { Hexzone.parent(code) }, "$desc parent")
-            assertThrows(IllegalArgumentException::class.java, { Hexzone.children(code) }, "$desc children")
-            assertThrows(IllegalArgumentException::class.java, { Hexzone.edgeNeighbors(code) }, "$desc edgeNeighbors")
-            assertThrows(IllegalArgumentException::class.java, { Hexzone.vertexNeighbors(code) }, "$desc vertexNeighbors")
-            assertThrows(IllegalArgumentException::class.java, { Hexzone.allNeighbors(code) }, "$desc allNeighbors")
-            assertThrows(IllegalArgumentException::class.java, { Hexzone.format(code) }, "$desc format")
-            assertThrows(IllegalArgumentException::class.java, { Hexzone.toUri(code) }, "$desc toUri")
-            assertThrows(IllegalArgumentException::class.java, { Hexzone.normalize(code) }, "$desc normalize")
-            assertThrows(IllegalArgumentException::class.java, { Hexzone.toInt(code) }, "$desc toInt")
+            val apis = data.getJSONArray("code_accepting_apis")
+            for (j in 0 until apis.length()) {
+                val api = apis.getString(j)
+                assertThrows(
+                    IllegalArgumentException::class.java,
+                    {
+                        when (api) {
+                            "to_lat_lon" -> Hexzone.toLatLon(code)
+                            "decode" -> Hexzone.decode(code)
+                            "to_xyz" -> Hexzone.toXyz(code)
+                            "bounds" -> Hexzone.bounds(code)
+                            "bounds_xyz" -> Hexzone.boundsXyz(code)
+                            "boundary" -> Hexzone.boundary(code)
+                            "boundary_xyz" -> Hexzone.boundaryXyz(code)
+                            "parent" -> Hexzone.parent(code)
+                            "children" -> Hexzone.children(code)
+                            "edge_neighbors" -> Hexzone.edgeNeighbors(code)
+                            "vertex_neighbors" -> Hexzone.vertexNeighbors(code)
+                            "all_neighbors" -> Hexzone.allNeighbors(code)
+                            "format" -> Hexzone.format(code)
+                            "to_uri" -> Hexzone.toUri(code)
+                            "normalize" -> Hexzone.normalize(code)
+                            "to_int" -> Hexzone.toInt(code)
+                            else -> error("Unhandled API '$api' in invalid.json")
+                        }
+                    },
+                    "$desc $api",
+                )
+            }
         }
 
         val toIntCases = data.getJSONArray("to_int")
@@ -521,8 +559,15 @@ class HexzoneVectorsTest {
             }
             val value = BigInteger(input.getString("bigint"))
             if (value < BigInteger.ZERO || value > maxULong) {
-                // Out of uint64 range: verify Kotlin rejects conversion at the BigInteger boundary
-                assertTrue(value < BigInteger.ZERO || value > maxULong)
+                // Out of uint64 range: verify string conversion to ULong is rejected
+                assertThrows(
+                    NumberFormatException::class.java,
+                    {
+                        value.toString().toULong()
+                        Unit
+                    },
+                    "invalid.from_int[$i] ${tc.getString("description")}",
+                )
                 continue
             }
             val uLongValue = value.toString().toULong()
@@ -542,7 +587,7 @@ class HexzoneVectorsTest {
     @Test
     fun specVersionMatchesImplementedSpec() {
         // Spec and SDKs release independently (see VERSIONING.md), so assert the implemented spec version directly.
-        assertEquals("0.1.2", Hexzone.SPEC_VERSION)
+        assertEquals("0.1.3", Hexzone.SPEC_VERSION)
     }
 
     @Test

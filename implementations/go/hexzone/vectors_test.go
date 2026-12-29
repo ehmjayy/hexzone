@@ -9,7 +9,7 @@ import (
 	"testing"
 )
 
-const vectorsDir = "../../test-vectors"
+const vectorsDir = "../../../test-vectors"
 
 func loadVectorFile(t *testing.T, name string, dst any) {
 	t.Helper()
@@ -17,6 +17,19 @@ func loadVectorFile(t *testing.T, name string, dst any) {
 	raw, err := os.ReadFile(path)
 	if err != nil {
 		t.Fatalf("read %s: %v", path, err)
+	}
+	var header struct {
+		SchemaVersion string `json:"schema_version"`
+		SpecVersion   string `json:"spec_version"`
+	}
+	if err := json.Unmarshal(raw, &header); err != nil {
+		t.Fatalf("unmarshal header %s: %v", path, err)
+	}
+	if header.SchemaVersion != "1.0" {
+		t.Fatalf("%s: unexpected schema_version %q, want %q", name, header.SchemaVersion, "1.0")
+	}
+	if header.SpecVersion != SpecVersion {
+		t.Fatalf("%s: spec_version %q does not match SpecVersion %q", name, header.SpecVersion, SpecVersion)
 	}
 	if err := json.Unmarshal(raw, dst); err != nil {
 		t.Fatalf("unmarshal %s: %v", path, err)

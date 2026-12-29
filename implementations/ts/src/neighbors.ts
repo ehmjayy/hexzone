@@ -10,6 +10,14 @@ import { HEX, RC, parityRaw } from "./geometry.ts";
 /** Fixed 3-tuple of edge-adjacent neighbors in local `(u, v)` order: `[west, east, base]`. */
 export type EdgeNeighbors = [west: string, east: string, base: string];
 
+/** Fixed 16-tuple of child zone codes in ascending `0..f` order. */
+export type Children = [
+  string, string, string, string,
+  string, string, string, string,
+  string, string, string, string,
+  string, string, string, string,
+];
+
 type Edge = 0 | 1 | 2;
 
 const OPPOSITE_EDGE: readonly [Edge, Edge, Edge] = [1, 0, 2];
@@ -132,13 +140,13 @@ export function parent(code: string): string | null {
 /**
  * Return the 16 child codes in ascending `0..f` order.
  */
-export function children(code: string): string[] {
+export function children(code: string): Children {
   const c = normalize(code);
   const out = new Array<string>(16);
   for (let d = 0; d < 16; d++) {
     out[d] = c + HEX[d];
   }
-  return out;
+  return out as Children;
 }
 
 /**

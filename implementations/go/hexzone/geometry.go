@@ -356,8 +356,8 @@ func Boundary(code string, segmentsPerEdge int) ([]LatLon, error) {
 	if err != nil {
 		return nil, err
 	}
-	if segmentsPerEdge < 1 {
-		return nil, fmt.Errorf("%w: must be >= 1, got %d", ErrInvalidSegments, segmentsPerEdge)
+	if segmentsPerEdge < 1 || segmentsPerEdge > math.MaxInt/3 {
+		return nil, fmt.Errorf("%w: must be in [1, %d], got %d", ErrInvalidSegments, math.MaxInt/3, segmentsPerEdge)
 	}
 	octant := int(c[0] - '0')
 	uvs := sampleBoundaryUVs(c, segmentsPerEdge)
@@ -375,8 +375,8 @@ func BoundaryXYZ(code string, segmentsPerEdge int) ([]XYZ, error) {
 	if err != nil {
 		return nil, err
 	}
-	if segmentsPerEdge < 1 {
-		return nil, fmt.Errorf("%w: must be >= 1, got %d", ErrInvalidSegments, segmentsPerEdge)
+	if segmentsPerEdge < 1 || segmentsPerEdge > math.MaxInt/3 {
+		return nil, fmt.Errorf("%w: must be in [1, %d], got %d", ErrInvalidSegments, math.MaxInt/3, segmentsPerEdge)
 	}
 	octant := int(c[0] - '0')
 	uvs := sampleBoundaryUVs(c, segmentsPerEdge)

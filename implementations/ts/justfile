@@ -9,9 +9,18 @@ npm := if os() == "windows" { "npm.cmd" } else { "npm" }
 default:
     @just --list
 
+# Install TypeScript SDK devDependencies
+install:
+    {{npm}} install
+
 # Build and typecheck the TypeScript SDK (src/ -> dist/)
 build:
-    ../../apps/web/node_modules/.bin/tsc -p tsconfig.build.json
+    set -eu; \
+    if [ -x ./node_modules/.bin/tsc ]; then \
+      ./node_modules/.bin/tsc -p tsconfig.build.json; \
+    else \
+      ../../apps/web/node_modules/.bin/tsc -p tsconfig.build.json; \
+    fi
 
 # Run TypeScript SDK tests
 test:

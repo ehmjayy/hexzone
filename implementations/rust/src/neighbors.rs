@@ -152,6 +152,7 @@ fn collect_all_neighbors(code: &[u8]) -> BTreeSet<Vec<u8>> {
 }
 
 /// Returns the parent zone code, or `None` for precision-1 octants.
+#[must_use = "this returns a Result containing the optional parent code"]
 pub fn parent(code: &str) -> Result<Option<String>, HexzoneError> {
     let bytes = normalize_bytes(code)?;
     if bytes.len() == 1 {
@@ -163,6 +164,7 @@ pub fn parent(code: &str) -> Result<Option<String>, HexzoneError> {
 }
 
 /// Returns the 16 child zone codes in ascending `0..=f` order.
+#[must_use = "this returns a Result containing the 16 child codes"]
 pub fn children(code: &str) -> Result<[String; 16], HexzoneError> {
     let bytes = normalize_bytes(code)?;
     Ok(core::array::from_fn(|d| {
@@ -176,6 +178,7 @@ pub fn children(code: &str) -> Result<[String; 16], HexzoneError> {
 }
 
 /// Returns the 3 edge-adjacent neighbor codes in local `[west, east, base]` order.
+#[must_use = "this returns a Result containing the edge neighbors"]
 pub fn edge_neighbors(code: &str) -> Result<[String; 3], HexzoneError> {
     let bytes = normalize_bytes(code)?;
     Ok([
@@ -186,6 +189,7 @@ pub fn edge_neighbors(code: &str) -> Result<[String; 3], HexzoneError> {
 }
 
 /// Returns vertex-only neighbor codes (excluding edge neighbors), lexicographically sorted.
+#[must_use = "this returns a Result containing the vertex neighbors"]
 pub fn vertex_neighbors(code: &str) -> Result<Vec<String>, HexzoneError> {
     let bytes = normalize_bytes(code)?;
     let edges = [
@@ -201,6 +205,7 @@ pub fn vertex_neighbors(code: &str) -> Result<Vec<String>, HexzoneError> {
 }
 
 /// Returns the union of edge and vertex neighbor codes, lexicographically sorted.
+#[must_use = "this returns a Result containing all neighbors"]
 pub fn all_neighbors(code: &str) -> Result<Vec<String>, HexzoneError> {
     let bytes = normalize_bytes(code)?;
     Ok(collect_all_neighbors(&bytes)

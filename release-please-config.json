@@ -76,7 +76,7 @@
       "extra-files": [
         {
           "type": "generic",
-          "path": "hexzone.go"
+          "path": "hexzone/hexzone.go"
         },
         {
           "type": "generic",

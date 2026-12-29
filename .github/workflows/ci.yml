@@ -71,10 +71,8 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: "22"
-          cache: npm
-          cache-dependency-path: apps/web/package-lock.json
-      - name: Install TypeScript compiler (from apps/web devDeps)
-        run: just web::install
+      - name: Install TypeScript compiler (standalone SDK devDeps)
+        run: just ts::install
       - name: Build & typecheck TypeScript SDK (src/ -> dist/)
         run: just ts::build
       - name: Run TypeScript SDK tests

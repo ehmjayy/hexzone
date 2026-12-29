@@ -11,7 +11,10 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const VECTORS_DIR = path.resolve(__dirname, "../../../test-vectors");
 
 function loadJson<T>(filename: string): T {
-  return JSON.parse(fs.readFileSync(path.join(VECTORS_DIR, filename), "utf8")) as T;
+  const data = JSON.parse(fs.readFileSync(path.join(VECTORS_DIR, filename), "utf8")) as Record<string, unknown>;
+  assert.equal(data.schema_version, "1.0", `${filename}: unexpected schema_version`);
+  assert.equal(data.spec_version, hexzone.SPEC_VERSION, `${filename}: spec_version mismatch`);
+  return data as T;
 }
 
 function decodeSpecialNumber(val: unknown): unknown {

@@ -10,7 +10,7 @@ Hexzone versions the **specification** and each **implementation** independently
 | TypeScript SDK (`hexzone`) | `implementations/ts` | `ts-vX.Y.Z` | `package.json` | Compiled `hexzone-<ver>.tgz` (ESM `.js` + `.d.ts`) |
 | Python SDK (`hexzone`) | `implementations/python` | `python-vX.Y.Z` | `pyproject.toml` | `hexzone-<ver>.whl` + `hexzone-<ver>.tar.gz` |
 | Rust SDK (`hexzone`) | `implementations/rust` | `rust-vX.Y.Z` | `Cargo.toml` | `hexzone-<ver>.crate` |
-| Go SDK (`hexzone`) | `implementations/go` | `implementations/go/vX.Y.Z` | `.release-please-manifest.json` + `hexzone.go` | Git submodule tag + `hexzone-go-<ver>.tar.gz` |
+| Go SDK (`hexzone`) | `implementations/go` | `implementations/go/vX.Y.Z` | `.release-please-manifest.json` + `hexzone/hexzone.go` | Git submodule tag + `hexzone-go-<ver>.tar.gz` |
 | Kotlin SDK (`hexzone-kotlin`) | `implementations/kotlin` | `kotlin-vX.Y.Z` | `version.txt` + `build.gradle.kts` | `hexzone-kotlin-<ver>.jar` + `-sources.jar` (GitHub Releases initially, Maven Central later) |
 | Docs & Explorer Website | `apps/web` | `web-vX.Y.Z` | `apps/web/package.json` | Beta (`beta.hexzone.org` on `main`) & Prod (`hexzone.org` via GitHub Pages on `release-please` merges) |
 

@@ -191,10 +191,11 @@ class TestCompactInt(unittest.TestCase):
             hexzone.to_int("8" + "f" * 20)
 
     def test_from_int_rejects_invalid_values(self) -> None:
-        for bad_type in [True, False, 1.0, "1", None, _IntSub(1)]:
+        for bad_type in [True, False, 1.0, "1", None]:
             with self.subTest(bad_type=bad_type):
                 with self.assertRaises(TypeError):
                     hexzone.from_int(bad_type)  # type: ignore[arg-type]
+        self.assertEqual(hexzone.from_int(_IntSub(1)), "1")
 
         bad_vals = [
             0,
@@ -225,15 +226,28 @@ class TestCompactInt(unittest.TestCase):
                 with self.assertRaises(ValueError):
                     hexzone.from_int(nibble << shift)
 
-    def test_int_subclass_and_float_subclass_rejected_in_numeric_apis(self) -> None:
-        with self.assertRaises(TypeError):
-            hexzone.from_lat_lon(0.0, 0.0, _IntSub(4))
-        with self.assertRaises(TypeError):
-            hexzone.from_lat_lon(_FloatSub(0.0), 0.0, 4)
-        with self.assertRaises(TypeError):
-            hexzone.boundary("1", _IntSub(2))
-        with self.assertRaises(TypeError):
-            hexzone.boundary_xyz("1", _IntSub(2))
+    def test_int_and_float_subclasses_accepted_and_bool_rejected(self) -> None:
+        self.assertEqual(
+            hexzone.from_lat_lon(_FloatSub(0.0), _FloatSub(0.0), _IntSub(4)),
+            hexzone.from_lat_lon(0.0, 0.0, 4),
+        )
+        self.assertEqual(hexzone.boundary("1", _IntSub(2)), hexzone.boundary("1", 2))
+        self.assertEqual(hexzone.boundary_xyz("1", _IntSub(2)), hexzone.boundary_xyz("1", 2))
+        self.assertEqual(hexzone.from_int(_IntSub(0x1A)), "1a")
+
+        for b in (True, False):
+            with self.assertRaises(TypeError):
+                hexzone.from_lat_lon(b, 0.0, 4)
+            with self.assertRaises(TypeError):
+                hexzone.from_lat_lon(0.0, b, 4)
+            with self.assertRaises(TypeError):
+                hexzone.from_lat_lon(0.0, 0.0, b)
+            with self.assertRaises(TypeError):
+                hexzone.boundary("1", b)
+            with self.assertRaises(TypeError):
+                hexzone.boundary_xyz("1", b)
+            with self.assertRaises(TypeError):
+                hexzone.from_int(b)
 
 
 if __name__ == "__main__":

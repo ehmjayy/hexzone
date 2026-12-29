@@ -390,4 +390,32 @@ describe("Property, unit, high-precision, and browser-safety tests", () => {
       assert.doesNotMatch(content, /\bBuffer\b/, `${file} references Buffer`);
     }
   });
+
+  it("handles boundary longitudes, poles, extreme finite xyz vectors, and unsafe integers", () => {
+    const boundaryLons = [-180.0, -90.0, 0.0, 90.0, 180.0];
+    const deltas = [-1e-15, -1e-12, 0.0, 1e-12, 1e-15];
+    for (const lon of boundaryLons) {
+      for (const delta of deltas) {
+        const clamped = Math.max(-180.0, Math.min(180.0, lon + delta));
+        for (const lat of [-90.0, -45.0, 0.0, 45.0, 90.0]) {
+          const code = hexzone.fromLatLon(lat, clamped, 16);
+          assert.equal(code.length, 16);
+          assert.equal(hexzone.isValid(code), true);
+        }
+      }
+    }
+
+    const scales = [Number.MIN_VALUE, 1e-300, 1e-150, 1.0, 1e150, 1e300, Number.MAX_VALUE / 2];
+    for (const s of scales) {
+      const code = hexzone.fromXyz(s, -s, s, 12);
+      assert.equal(code.length, 12);
+      assert.equal(hexzone.isValid(code), true);
+      assert.equal(hexzone.fromXyz(0, 0, s, 8), "10000000");
+      assert.equal(hexzone.fromXyz(0, 0, -s, 8), "50000000");
+    }
+
+    // assertPositiveInt must reject unsafe integers (> Number.MAX_SAFE_INTEGER)
+    assert.throws(() => hexzone.fromLatLon(0, 0, Number.MAX_SAFE_INTEGER + 1), RangeError);
+    assert.throws(() => hexzone.boundary("1", Number.MAX_SAFE_INTEGER + 1), RangeError);
+  });
 });

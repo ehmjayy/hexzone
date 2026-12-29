@@ -1,8 +1,8 @@
 # Hexzone Rust SDK
 
-Zero-dependency Rust implementation of the [Hexzone specification](../../SPEC.md) (`v0.1.2`).
+Zero-dependency Rust implementation of the [Hexzone specification](../../SPEC.md) (`v0.1.3`).
 
-- Pure Rust with `#![forbid(unsafe_code)]` and zero runtime or dev dependencies.
+- Pure Rust using only the Rust standard library (`std`-only), with `#![forbid(unsafe_code)]` and zero runtime or dev dependencies.
 - Native IEEE 754 `f64` math with non-negative zero normalization on outputs.
 - Exact `u64` compact integer packing (`to_int` / `from_int`) for precisions `1..=16`.
 - Iterative `neighbor()` traversal so arbitrary-length codes do not overflow the stack.
