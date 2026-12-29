@@ -1,6 +1,6 @@
 # Hexzone: التطبيق المرجعي في Python
 
-تطبيق مرجعي بدون تبعيات (مكتبة Python القياسية فقط) لـ [مواصفات Hexzone v1](../../SPEC.md).
+تطبيق مرجعي بدون تبعيات (مكتبة Python القياسية فقط) لـ [مواصفات Hexzone](../../../SPEC.md).
 
 يتطلب Python 3.10+.
 
@@ -50,8 +50,14 @@ assert hexzone.from_int(zone_id) == code
 
 ## تشغيل الاختبارات
 
-من داخل `implementations/python/`:
+من جذر المستودع (أو باستخدام `just test` داخل `implementations/python/`):
 
-```powershell
-& "C:\Users\txagg\AppData\Roaming\uv\python\cpython-3.14.7-windows-x86_64-none\python.exe" -m unittest discover -s tests -v
+```sh
+just python::test
+```
+
+إذا لم يكن `python` على المسار `PATH`، مرّر المتغير `PYTHON`:
+
+```sh
+PYTHON=/path/to/python just python::test
 ```

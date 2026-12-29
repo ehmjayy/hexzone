@@ -98,7 +98,7 @@ export function DocsPage({ docId, hashAnchor, baseUrl, locale, onNavigate }: Doc
       }
     });
     return () => window.cancelAnimationFrame(timer);
-  }, [docId, hashAnchor]);
+  }, [docId, hashAnchor, parsed]);
 
   const handleNavClick = (ev: MouseEvent<HTMLAnchorElement>, path: string) => {
     if (ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.altKey || ev.button !== 0) {

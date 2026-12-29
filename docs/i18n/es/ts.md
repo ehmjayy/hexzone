@@ -1,10 +1,10 @@
 # Hexzone: SDK de TypeScript
 
-Implementación en TypeScript sin dependencias y segura para el navegador de la [especificación Hexzone v0.1.0](../../SPEC.md).
+Implementación en TypeScript sin dependencias y segura para el navegador de la [especificación Hexzone](../../../SPEC.md).
 
 Usa sintaxis borrable de TypeScript (`erasableSyntaxOnly: true`, importaciones relativas explícitas `.ts`) con **cero dependencias en tiempo de ejecución** y **cero importaciones de Node.js dentro de `src/`**, por lo que funciona sin problemas en navegadores, Vite, Node.js (v22.18+ con borrado nativo de tipos, verificado en `v26.15.1`), Deno y Bun.
 
-> **Estado:** `private: true`, versión del paquete `0.1.1` <!-- x-release-please-version -->, conforme a la especificación Hexzone `v0.1.0` (distribuido mediante GitHub Releases mientras se configura npm). Licencia Apache-2.0.
+> **Estado:** Consulta [`implementations/ts/package.json`](../../../implementations/ts/package.json) para la versión actual del paquete y `SPEC_VERSION` para la especificación compatible. Licencia Apache-2.0.
 
 ## Uso
 

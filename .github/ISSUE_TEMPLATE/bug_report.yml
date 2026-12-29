@@ -1,0 +1,46 @@
+name: Bug report
+description: Report a bug in the specification, an SDK, test vectors, web app, or edge proxy.
+title: "fix: "
+labels: ["bug"]
+body:
+  - type: dropdown
+    id: component
+    attributes:
+      label: Component
+      options:
+        - Specification (SPEC.md)
+        - Test Vectors (test-vectors/)
+        - Python SDK
+        - TypeScript SDK
+        - Rust SDK
+        - Go SDK
+        - Kotlin SDK
+        - Web Explorer (apps/web)
+        - Edge Worker (apps/edge)
+        - Documentation / i18n
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version or commit SHA
+      placeholder: "e.g., spec-v0.1.3 or commit abc1234"
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened?
+      description: Describe the bug clearly, including any relevant Hexzone code or coordinates.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+      description: What did you expect according to SPEC.md?
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Reproduction steps
+      placeholder: "1. Run ...\n2. Pass input ...\n3. Observe ..."

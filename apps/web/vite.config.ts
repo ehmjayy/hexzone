@@ -8,6 +8,8 @@ import { STATIC_ROUTE_META } from "./src/routes.ts";
 const DEMO_DIR = path.dirname(fileURLToPath(import.meta.url));
 const REPO_ROOT = path.resolve(DEMO_DIR, "../..");
 const TEST_VECTORS_DIR = path.join(REPO_ROOT, "test-vectors");
+const SPEC_VERSION = fs.readFileSync(path.join(REPO_ROOT, "version.txt"), "utf-8").trim();
+const SPEC_VERSION_TAG = `v${SPEC_VERSION}`;
 
 const PUBLISHED_VECTOR_FILES = [
   "codec.json",
@@ -34,6 +36,11 @@ function hexzoneSiteAssets(): Plugin {
     name: "hexzone-site-assets",
     configResolved(config) {
       outDir = path.resolve(config.root, config.build.outDir);
+    },
+    transformIndexHtml(html) {
+      return html
+        .replaceAll("%HEXZONE_SPEC_VERSION_TAG%", SPEC_VERSION_TAG)
+        .replaceAll("%HEXZONE_SPEC_VERSION%", SPEC_VERSION);
     },
     configureServer(server) {
       server.middlewares.use((req, res, next) => {
@@ -83,14 +90,20 @@ function hexzoneSiteAssets(): Plugin {
         const rel = meta.path.replace(/^\/+/, "");
         const targetDir = path.join(outDir, rel);
         fs.mkdirSync(targetDir, { recursive: true });
+        const routeTitle = meta.title
+          .replaceAll("v%HEXZONE_SPEC_VERSION%", SPEC_VERSION_TAG)
+          .replaceAll("%HEXZONE_SPEC_VERSION%", SPEC_VERSION);
+        const routeDescription = meta.description
+          .replaceAll("v%HEXZONE_SPEC_VERSION%", SPEC_VERSION_TAG)
+          .replaceAll("%HEXZONE_SPEC_VERSION%", SPEC_VERSION);
         const routeHtml = baseHtml
           .replace(
             /<title>[\s\S]*?<\/title>/,
-            `<title>${escapeHtml(meta.title)}</title>`,
+            `<title>${escapeHtml(routeTitle)}</title>`,
           )
           .replace(
             /<meta\s+name="description"\s+content="[^"]*"\s*\/?>/,
-            `<meta name="description" content="${escapeHtml(meta.description)}" />`,
+            `<meta name="description" content="${escapeHtml(routeDescription)}" />`,
           );
         fs.writeFileSync(path.join(targetDir, "index.html"), routeHtml, "utf-8");
       }
@@ -100,6 +113,9 @@ function hexzoneSiteAssets(): Plugin {
 
 export default defineConfig({
   base: process.env.VITE_BASE_PATH || "/",
+  define: {
+    __HEXZONE_SPEC_VERSION__: JSON.stringify(SPEC_VERSION),
+  },
   plugins: [react(), hexzoneSiteAssets()],
   server: {
     host: true,

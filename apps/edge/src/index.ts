@@ -6,10 +6,15 @@
  * caches tiles at Cloudflare's edge.
  */
 
+export interface RateLimiterLike {
+  limit(options: { key: string }): Promise<{ success: boolean }>;
+}
+
 export interface EdgeEnv {
   ARCGIS_API_KEY?: string;
   ALLOWED_ORIGINS?: string;
   ARCGIS_REFERER?: string;
+  TILE_RATE_LIMITER?: RateLimiterLike;
 }
 
 export interface WorkerExecutionContext {
@@ -27,6 +32,8 @@ interface WorkerDeps {
 }
 
 const MAX_ZOOM = 19;
+const UPSTREAM_TIMEOUT_MS = 10_000;
+const RATE_LIMIT_RETRY_AFTER_SECONDS = "60";
 const DEFAULT_ALLOWED_ORIGINS =
   "https://hexzone.org,https://www.hexzone.org,https://beta.hexzone.org";
 const DEFAULT_ARCGIS_REFERER = "https://hexzone.org/";
@@ -184,6 +191,19 @@ export function createEdgeHandler(deps: WorkerDeps = {}) {
       }
     }
 
+    if (env.TILE_RATE_LIMITER) {
+      const rateLimitKey = request.headers.get("CF-Connecting-IP")?.trim() || requestOrigin;
+      const { success } = await env.TILE_RATE_LIMITER.limit({ key: rateLimitKey });
+      if (!success) {
+        const headers = new Headers({
+          "Cache-Control": "no-store",
+          "Retry-After": RATE_LIMIT_RETRY_AFTER_SECONDS,
+        });
+        applyCorsHeaders(headers, requestOrigin);
+        return jsonResponse({ error: "Rate limit exceeded" }, 429, headers);
+      }
+    }
+
     const upstreamUrl = `https://ibasemaps-api.arcgis.com/arcgis/rest/services/World_Imagery/MapServer/tile/${z}/${y}/${x}?token=${encodeURIComponent(apiKey)}`;
     const referer = env.ARCGIS_REFERER?.trim() || DEFAULT_ARCGIS_REFERER;
 
@@ -192,16 +212,17 @@ export function createEdgeHandler(deps: WorkerDeps = {}) {
       upstream = await fetchImpl(upstreamUrl, {
         method: "GET",
         headers: { Referer: referer },
+        signal: AbortSignal.timeout(UPSTREAM_TIMEOUT_MS),
       });
     } catch {
-      const headers = new Headers();
+      const headers = new Headers({ "Cache-Control": "no-store" });
       applyCorsHeaders(headers, requestOrigin);
       return jsonResponse({ error: "Upstream tile request failed" }, 502, headers);
     }
 
     if (!upstream.ok) {
       const status = upstream.status === 404 ? 404 : 502;
-      const headers = new Headers();
+      const headers = new Headers({ "Cache-Control": "no-store" });
       applyCorsHeaders(headers, requestOrigin);
       return jsonResponse(
         { error: status === 404 ? "Tile not found" : "Upstream tile request failed" },
@@ -210,8 +231,15 @@ export function createEdgeHandler(deps: WorkerDeps = {}) {
       );
     }
 
+    const contentType = upstream.headers.get("Content-Type")?.trim() ?? "";
+    if (!contentType.toLowerCase().startsWith("image/")) {
+      const headers = new Headers({ "Cache-Control": "no-store" });
+      applyCorsHeaders(headers, requestOrigin);
+      return jsonResponse({ error: "Upstream returned non-image response" }, 502, headers);
+    }
+
     const cacheHeaders = new Headers({
-      "Content-Type": upstream.headers.get("Content-Type") ?? "image/jpeg",
+      "Content-Type": contentType,
       "Cache-Control": TILE_CACHE_CONTROL,
       "X-Content-Type-Options": "nosniff",
     });

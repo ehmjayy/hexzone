@@ -1,9 +1,9 @@
 # Vectores de prueba canónicos de Hexzone v1
 
-Vectores de prueba compartidos e independientes del lenguaje que validan la conformidad con [SPEC.md](../SPEC.md) §5 y [REQUIREMENTS.md](../REQUIREMENTS.md) **V-2**.
+Vectores de prueba compartidos e independientes del lenguaje que validan la conformidad con [SPEC.md](../../../SPEC.md) §5 y [REQUIREMENTS.md](../../../REQUIREMENTS.md) **V-2**.
 
 - **Versión del esquema:** `1.0`
-- **Generador:** [generate.py](generate.py) (solo biblioteca estándar de Python, semillas fijas deterministas)
+- **Generador:** [generate.py](../../../test-vectors/generate.py) (solo biblioteca estándar de Python, semillas fijas deterministas)
 
 ## Estructura de archivos
 
@@ -40,12 +40,12 @@ JSON no puede codificar `NaN`, `+Infinity` ni `-Infinity`, y algunos serializado
 | `{"special": "-0.0"}` | IEEE 754 `-0.0` |
 
 ### 3. Aserciones de cero no negativo en salidas
-Según [SPEC.md](../SPEC.md) §2.2, las fórmulas inversas suman `+ 0.0` a cada componente de salida para que `-0.0` nunca se emita (por ejemplo, en el ecuador `lat == +0.0`, `z == +0.0`, o en el ápice polar `lon == +0.0`). Los casos marcados con `"assert_no_negative_zero": true` exigen comprobar el signo positivo en cada componente igual a cero (Python: `math.copysign(1.0, v) > 0`, JavaScript: `!Object.is(v, -0)`).
+Según [SPEC.md](../../../SPEC.md) §2.2, las fórmulas inversas suman `+ 0.0` a cada componente de salida para que `-0.0` nunca se emita (por ejemplo, en el ecuador `lat == +0.0`, `z == +0.0`, o en el ápice polar `lon == +0.0`). Los casos marcados con `"assert_no_negative_zero": true` exigen comprobar el signo positivo en cada componente igual a cero (Python: `math.copysign(1.0, v) > 0`, JavaScript: `!Object.is(v, -0)`).
 
 ### 4. Categorías de error en `invalid.json`
 Cada caso inválido incluye `"error": "value_error"` o `"error": "type_error"`. Las pruebas en Python verifican la clase exacta de excepción (`ValueError` frente a `TypeError`). Otros lenguajes deben comprobar que la llamada lance o devuelva un error rechazando la entrada de forma limpia.
 
-## Tolerancias ([SPEC.md](../SPEC.md) §5)
+## Tolerancias ([SPEC.md](../../../SPEC.md) §5)
 
 | Tipo de salida | Requisito |
 | --- | --- |
@@ -56,28 +56,28 @@ Cada caso inválido incluye `"error": "value_error"` o `"error": "type_error"`. 
 
 ## Verificación independiente (Node.js)
 
-[verify.mjs](verify.mjs) es un verificador ES module sin dependencias implementado directamente a partir de [SPEC.md](../SPEC.md) (sin portar la implementación de referencia en Python) para cumplir **NFR-1** y comprobar cada vector canónico en un segundo entorno/`libm`:
+[verify.mjs](../../../test-vectors/verify.mjs) es un verificador ES module sin dependencias implementado directamente a partir de [SPEC.md](../../../SPEC.md) (sin portar la implementación de referencia en Python) para cumplir **NFR-1** y comprobar cada vector canónico en un segundo entorno/`libm`:
 
 ```sh
-node test-vectors/verify.mjs
+just vectors::verify
 ```
 
 Valida los cinco archivos JSON (`coordinates.json`, `geometry.json`, `neighbors.json`, `codec.json`, `invalid.json`), comprueba cobertura `p = 1..16` en `from_lat_lon`, `from_xyz`, `to_int` y `from_int`, informa los deltas máximos observados de `(lat, lon)` y `(x, y, z)` y termina con código `0` si y solo si pasan todas las comprobaciones.
 
 ## Regeneración
 
-Desde la raíz del repositorio (con un intérprete Python 3.10+):
+Desde la raíz del repositorio (o `just generate` dentro de `test-vectors/`):
 
 ```sh
-python test-vectors/generate.py
+just vectors::generate
 ```
 
-En Windows con el intérprete gestionado por uv usado en este repositorio:
+Si `python` no está en `PATH`, define la variable `PYTHON`:
 
-```powershell
-& "C:\Users\txagg\AppData\Roaming\uv\python\cpython-3.14.7-windows-x86_64-none\python.exe" test-vectors/generate.py
+```sh
+PYTHON=/path/to/python just vectors::generate
 ```
 
 `generate.py` usa semillas fijas de `random.Random`, finales de línea LF y Unicode escapado en ASCII, por lo que volver a ejecutarlo genera una salida idéntica byte a byte.
 
-> **Estado de verificación cruzada:** Los 5 archivos de vectores canónicos han sido verificados de forma independiente contra [verify.mjs](verify.mjs) (Node.js `v26.15.1`), superando **3672/3672** comprobaciones con deltas máximos muy por debajo de las tolerancias de [SPEC.md](../SPEC.md) §5 (`7.105e-15` grados en latitud, `0.000e+0` grados en longitud, `1.110e-16` cartesiano `xyz`).
+> **Estado de verificación cruzada:** Los 5 archivos de vectores canónicos han sido verificados de forma independiente contra [verify.mjs](../../../test-vectors/verify.mjs) (Node.js `v26.15.1`), superando **7354/7354** comprobaciones con deltas máximos muy por debajo de las tolerancias de [SPEC.md](../../../SPEC.md) §5 (`7.105e-15` grados en latitud, `0.000e+0` grados en longitud, `1.110e-16` cartesiano `xyz`).

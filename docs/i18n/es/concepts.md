@@ -1,6 +1,6 @@
 # Ejemplos conceptuales de Hexzone
 
-> **Ilustrativo / No normativo:** Los códigos de ejemplo de este documento son **marcadores de posición** para construir intuición. La especificación normativa v0.1.0 vive en [SPEC.md](../SPEC.md) (consulta [SPEC.md](../SPEC.md) y [test-vectors/](../test-vectors/README.md) en lugar de estos códigos ficticios para vectores exactos).
+> **Ilustrativo / No normativo:** Los códigos de ejemplo de este documento son **marcadores de posición** para construir intuición. La especificación normativa v0.1.0 vive en [SPEC.md](../../../SPEC.md) (consulta [SPEC.md](../../../SPEC.md) y [test-vectors/](../../../test-vectors/README.md) en lugar de estos códigos ficticios para vectores exactos).
 
 ## 1. Precisión 1: Los 8 octantes
 
@@ -45,7 +45,7 @@ Cada octante se proyecta sobre un triángulo plano mediante una **proyección de
  /______\/______\/______\/______\
 ```
 
-*(Los dígitos avanzan fila por fila desde el ápice, de oeste a este: `digit = r² + c`. Las columnas pares son verticales y las impares invertidas. Consulta [SPEC.md §2.3](../SPEC.md#23-sub-triangle-ordering).)*
+*(Los dígitos avanzan fila por fila desde el ápice, de oeste a este: `digit = r² + c`. Las columnas pares son verticales y las impares invertidas. Consulta [SPEC.md §2.3](../../../SPEC.md#23-sub-triangle-ordering).)*
 
 ### Zonas invertidas: espejo vertical
 
@@ -96,7 +96,7 @@ Round 1 (4 children)                   Round 2 (each splits into 4 again)
 
 ## 3. Zoom progresivo (código ficticio)
 
-Añadir un carácter hexadecimal reduce la zona en **16× en área** (aproximadamente **4× en longitud de arista**). La precisión (`precision >= 1`) equivale a la longitud del código canónico: **`1–16` están garantizadas** en la especificación sin límite superior estricto en el formato, y **`12` es el máximo cotidiano recomendado en la Tierra**. Usando un código **ficticio** `1a4c9e2b70f3` (más los dígitos de precisión extendida `84d2`) y las estimaciones de escala de igual área en la Tierra de [COMPARISONS.md](COMPARISONS.md#4-estimated-granularity-by-character-count) (en cualquier otro globo de radio $R$, el área escala con $R^2$ y la arista con $R$):
+Añadir un carácter hexadecimal reduce la zona en **16× en área** (aproximadamente **4× en longitud de arista**). La precisión (`precision >= 1`) equivale a la longitud del código canónico: **`1–16` están garantizadas** en la especificación sin límite superior estricto en el formato, y **`12` es el máximo cotidiano recomendado en la Tierra**. Usando un código **ficticio** `1a4c9e2b70f3` (más los dígitos de precisión extendida `84d2`) y las estimaciones de escala de igual área en la Tierra de [COMPARISONS.md](comparisons.md#4-granularidad-estimada-por-número-de-caracteres) (en cualquier otro globo de radio $R$, el área escala con $R^2$ y la arista con $R$):
 
 | Código ficticio | Precisión | Área aprox. | Arista aprox. | Concepto |
 | --- | ---: | ---: | ---: | --- |
@@ -148,4 +148,4 @@ El código canónico almacenado es una cadena en minúsculas sin formato que cum
 - **Estilo uniforme alternativo (`4-4-4`):** `△1a4c-9e2b-70f3` ofrece un ritmo visual parejo y alineación de 16 bits, aunque sus cortes intermedios (región / varias manzanas) resultan menos prácticos para compartir a diario.
 - **Prefijo visual (`△`):** `format()` emite el símbolo Unicode de triángulo canónico `△` (`U+25B3`) directamente delante de la agrupación `5-5-2` sin espacio (por ejemplo, `△1a4c9-e2b70-f3`). Los decodificadores también aceptan otros glifos Unicode de triángulo comunes (como `Δ`, `∆`, `▲`, `▽`, `▼`, `◁`, `▷`) y espacios opcionales en la entrada, mientras rechazan aproximaciones ASCII que no son triángulos como `^`, `<`, `>` o `|>`.
 - **Prefijo URI (`hexzone:`):** Para compartir, crear enlaces profundos y evitar ambigüedad en texto libre, antepón el esquema URI `hexzone:` (por ejemplo, `hexzone:1a4c9e2b70f3` canónico, o `hexzone:1a4c9-e2b70-f3` aceptado al leer). No se usa autoridad `//`, de forma similar a las URI `geo:` (RFC 5870).
-- **Decodificación:** Los decodificadores eliminan opcionalmente un único prefijo ASCII `hexzone:` (sin distinguir mayúsculas) o un único símbolo Unicode de triángulo del conjunto de [SPEC.md §3](../SPEC.md#3-encoding-format) (precedido opcionalmente por espacios ASCII), eliminan guiones ASCII (`-`) y espacios ASCII (`' '`) en cualquier parte del resto, validan estrictamente contra ASCII `^[1-8][0-9a-fA-F]*$` y pasan a minúsculas (rechazando `0x`, `_`, `hexzone://`, `^`, `|>` y otros caracteres). Los codificadores emiten la cadena canónica sin formato por defecto, con utilidades opcionales para `△5-5-2` y URI `hexzone:<canonical>`.
+- **Decodificación:** Los decodificadores eliminan opcionalmente un único prefijo ASCII `hexzone:` (sin distinguir mayúsculas) o un único símbolo Unicode de triángulo del conjunto de [SPEC.md §3](../../../SPEC.md#3-encoding-format) (precedido opcionalmente por espacios ASCII), eliminan guiones ASCII (`-`) y espacios ASCII (`' '`) en cualquier parte del resto, validan estrictamente contra ASCII `^[1-8][0-9a-fA-F]*$` y pasan a minúsculas (rechazando `0x`, `_`, `hexzone://`, `^`, `|>` y otros caracteres). Los codificadores emiten la cadena canónica sin formato por defecto, con utilidades opcionales para `△5-5-2` y URI `hexzone:<canonical>`.

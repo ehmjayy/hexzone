@@ -32,7 +32,7 @@ hexzone/
 
 ## Status
 
-**Spec `v0.1.3` <!-- x-release-please-version -->, Python reference, TypeScript SDK, and interactive explorer complete.** *(Reserving `spec-v1.0.0` until stability is proven across additional independent implementations. See [VERSIONING.md](VERSIONING.md).)*
+**Spec `v0.1.3` <!-- x-release-please-version -->, 5 zero-dependency SDKs (Python, TypeScript, Rust, Go, Kotlin), and interactive explorer complete.** *(Reserving `spec-v1.0.0` until the release-candidate soak period completes. See [VERSIONING.md](VERSIONING.md).)*
 
 | Implementation | Package Version | Spec Version | Status |
 | --- | --- | --- | --- |
@@ -44,7 +44,7 @@ hexzone/
 
 - All 11 v1 design decisions are resolved in [REQUIREMENTS.md](REQUIREMENTS.md) and codified in [SPEC.md](SPEC.md).
 - Canonical language-agnostic test vectors live in [test-vectors/](test-vectors/README.md).
-- Independent cross-language verification (`node test-vectors/verify.mjs`, Node.js `v26.15.1`) passes **3672/3672** checks (0 failed, max deltas `7.105e-15°` lat, `0.000e+0°` lon, `1.110e-16` `xyz`).
+- Independent cross-language verification (`just vectors::verify`, Node.js `v26.15.1`) passes **7354/7354** checks (0 failed, max deltas `7.105e-15°` lat, `0.000e+0°` lon, `1.110e-16` `xyz`).
 - Licensed under the [Apache License 2.0](LICENSE).
 
 ## Quick Start (Python 3.10+)
@@ -90,7 +90,7 @@ just rust::check           # Format, Clippy, test, doc, and package checks for t
 just ts::build ts::test    # Build and test the TypeScript SDK
 just go::vet go::test      # Vet and test the Go SDK
 just kotlin::check         # Build and test the Kotlin (JVM) SDK
-just vectors::verify       # Cross-language verification (3672/3672 checks on Node.js)
+just vectors::verify       # Cross-language verification (7354/7354 checks on Node.js)
 just web::dev              # Start the interactive explorer dev server
 just web::build            # Build the static explorer and docs site
 just edge::test            # Run Edge Worker tests

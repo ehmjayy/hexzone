@@ -1,10 +1,10 @@
 # Hexzone: حزمة TypeScript
 
-تطبيق TypeScript بدون تبعيات وآمن للمتصفح لـ [مواصفات Hexzone v0.1.0](../../SPEC.md).
+تطبيق TypeScript بدون تبعيات وآمن للمتصفح لـ [مواصفات Hexzone](../../../SPEC.md).
 
 يستخدم بنية TypeScript قابلة للمحو (`erasableSyntaxOnly: true`، استيرادات نسبية صريحة `.ts`) مع **صفر تبعيات في وقت التشغيل** و**صفر استيرادات Node.js داخل `src/`**، لذا يعمل بسلاسة في المتصفحات وVite وNode.js (v22.18+ مع الإزالة الأصلية للأنواع، تم التحقق على `v26.15.1`) وDeno وBun.
 
-> **الحالة:** `private: true`، إصدار الحزمة `0.1.1` <!-- x-release-please-version -->، متوافقة مع مواصفات Hexzone `v0.1.0` (موزعة عبر GitHub Releases أثناء تجهيز npm). مرخصة بموجب Apache-2.0.
+> **الحالة:** راجع [`implementations/ts/package.json`](../../../implementations/ts/package.json) لإصدار الحزمة الحالي و`SPEC_VERSION` للمواصفات المتوافقة. مرخصة بموجب Apache-2.0.
 
 ## الاستخدام
 

@@ -163,10 +163,10 @@
         "description": "Explicação intuitiva dos 8 octantes esféricos do Hexzone, da subdivisão triangular 4×4, do espelho vertical, do zoom progressivo e do agrupamento 5-5-2."
       },
       "spec": {
-        "title": "Especificação do Hexzone (v0.1.2)",
+        "title": "Especificação do Hexzone ({{specVersion}})",
         "shortTitle": "Especificação",
-        "badge": "v0.1.2",
-        "description": "Especificação matemática normativa v0.1.2 cobrindo geometria de octantes, projeção equivalente de Collignon, formato de codificação, conversões, limites e vizinhos."
+        "badge": "{{specVersion}}",
+        "description": "Especificação matemática normativa {{specVersion}} cobrindo geometria de octantes, projeção equivalente de Collignon, formato de codificação, conversões, limites e vizinhos."
       },
       "comparisons": {
         "title": "Referências e Comparações",
@@ -186,7 +186,7 @@
     "navAria": "Navegação de recursos",
     "kicker": "Recursos",
     "ctaTitle": "Espec. Normativa",
-    "ctaBody": "Leia as fórmulas matemáticas da v0.1.2, a projeção de Collignon e as regras de vizinhança.",
+    "ctaBody": "Leia as fórmulas matemáticas da {{specVersion}}, a projeção de Collignon e as regras de vizinhança.",
     "ctaButton": "Ler SPEC.md",
     "heroPath": "Implementações, Ferramentas e Vetores de Teste",
     "heroTitle": "Recursos e Implementações do Hexzone",
@@ -203,7 +203,7 @@
         "title": "SDK TypeScript",
         "shortTitle": "SDK TypeScript",
         "badge": "Navegador e Node",
-        "description": "Implementação TypeScript sem dependências e segura para navegador da especificação Hexzone v0.1.2."
+        "description": "Implementação TypeScript sem dependências e segura para navegador da especificação Hexzone {{specVersion}}."
       },
       "python": {
         "title": "Referência Python",
@@ -233,7 +233,7 @@
         "title": "Vetores de Teste Canônicos",
         "shortTitle": "Vetores de Teste",
         "badge": "Schema 1.0",
-        "description": "Vetores de teste JSON independentes de linguagem e verificador Node.js independente entre linguagens (3.672 verificações)."
+        "description": "Vetores de teste JSON independentes de linguagem e verificador Node.js independente entre linguagens (7.354 verificações)."
       }
     },
     "cards": {
@@ -242,7 +242,7 @@
       "tsDesc": "Implementação TypeScript segura para navegador com empacotamento FR-12 em <code>BigInt</code>, busca iterativa de vizinhos e sintaxe removível.",
       "pythonTitle": "Referência Python",
       "pythonBadge": "39/39 testes",
-      "pythonDesc": "Implementação de referência em Python 3.10+ sem dependências externas validando toda a especificação v0.1.2.",
+      "pythonDesc": "Implementação de referência em Python 3.10+ sem dependências externas validando toda a especificação {{specVersion}}.",
       "rustTitle": "SDK Rust",
       "rustBadge": "Zero dep.",
       "rustDesc": "Rust puro com <code>#![forbid(unsafe_code)]</code>, empacotamento <code>u64</code> nativo, busca iterativa e erros tipados.",
@@ -253,10 +253,10 @@
       "kotlinBadge": "JVM 17+",
       "kotlinDesc": "SDK Kotlin sem dependências com <code>ULong</code> e interoperabilidade Java para <code>long</code> sem sinal.",
       "vectorsTitle": "Vetores de Teste Canônicos",
-      "vectorsBadge": "3.672 verificações",
+      "vectorsBadge": "7.354 verificações",
       "vectorsDesc": "Vetores JSON Schema 1.0 independentes de linguagem mais verificador independente em Node.js (<code>verify.mjs</code>).",
       "specTitle": "Especificação Formal",
-      "specBadge": "SPEC v0.1.2",
+      "specBadge": "SPEC {{specVersion}}",
       "specDesc": "Equações diretas e inversas em forma fechada, desempate em fronteiras, orientação CCW e tolerâncias de ponto flutuante."
     },
     "converter": {
@@ -330,14 +330,14 @@
         "neighbors.json": "parent, children, edge_neighbors, vertex_neighbors e all_neighbors entre octantes e cantos.",
         "codec.json": "normalize, is_valid, format (5-5-2 + -4) e conversão FR-12 uint64 to_int / from_int.",
         "invalid.json": "Coordenadas fora do intervalo, códigos malformados, não-strings e limites uint64 inválidos.",
-        "verify.mjs": "Verificador independente da especificação sem dependências aprovado em 3.672/3.672 verificações canônicas.",
+        "verify.mjs": "Verificador independente da especificação sem dependências aprovado em 7.354/7.354 verificações canônicas.",
         "generate.py": "Gerador determinístico em biblioteca padrão Python para todos os cinco arquivos JSON de vetores canônicos."
       }
     }
   },
   "meta": {
     "explorerTitle": "Hexzone: Explorador Interativo de Grade Esférica e Especificação",
-    "explorerDescription": "Explorador interativo em globo 3D e mapa 2D, especificação formal v0.1.2, SDKs e vetores de teste canônicos para o sistema de coordenadas esféricas em base 16 Hexzone.",
+    "explorerDescription": "Explorador interativo em globo 3D e mapa 2D, especificação formal {{specVersion}}, SDKs e vetores de teste canônicos para o sistema de coordenadas esféricas em base 16 Hexzone.",
     "docsSuffix": "Docs do Hexzone",
     "resourcesSuffix": "Recursos do Hexzone"
   }

@@ -1,6 +1,6 @@
 # Konzeptionelle Beispiele zu Hexzone
 
-> **Anschaulich / Nicht normativ:** Die Beispielcodes in diesem Dokument sind **Platzhalter** zur Veranschaulichung. Die normative Spezifikation v0.1.0 befindet sich in [SPEC.md](../SPEC.md). Für exakte Vektoren prüfen Sie bitte [SPEC.md](../SPEC.md) und [test-vectors/](../test-vectors/README.md) statt dieser fiktiven Codes.
+> **Anschaulich / Nicht normativ:** Die Beispielcodes in diesem Dokument sind **Platzhalter** zur Veranschaulichung. Die normative Spezifikation v0.1.0 befindet sich in [SPEC.md](../../../SPEC.md). Für exakte Vektoren prüfen Sie bitte [SPEC.md](../../../SPEC.md) und [test-vectors/](../../../test-vectors/README.md) statt dieser fiktiven Codes.
 
 ## 1. Präzision 1: Die 8 Oktanten
 
@@ -45,7 +45,7 @@ Jeder Oktant wird über eine **geschlossene, flächentreue Oktantenprojektion** 
  /______\/______\/______\/______\
 ```
 
-*(Die Ziffern laufen zeilenweise von der Spitze aus von West nach Ost: `digit = r² + c`. Gerade Spalten sind aufrecht und ungerade Spalten sind umgekehrt. Siehe [SPEC.md §2.3](../SPEC.md#23-sub-triangle-ordering).)*
+*(Die Ziffern laufen zeilenweise von der Spitze aus von West nach Ost: `digit = r² + c`. Gerade Spalten sind aufrecht und ungerade Spalten sind umgekehrt. Siehe [SPEC.md §2.3](../../../SPEC.md#23-sub-triangle-ordering).)*
 
 ### Umgekehrte Zonen: vertikale Spiegelung
 
@@ -96,7 +96,7 @@ Round 1 (4 children)                   Round 2 (each splits into 4 again)
 
 ## 3. Progressiver Zoom (Beispielcode)
 
-Jedes angehängte Hexadezimalzeichen verkleinert die Zonenfläche um den Faktor **16** (die Kantenlänge um rund den Faktor **4**). Die Präzision (`precision >= 1`) entspricht der kanonischen Codelänge: **`1–16` sind garantiert** in der Spezifikation ohne harte Obergrenze des Formats, und **`12` ist das empfohlene Alltagsmaximum auf der Erde**. Mit dem **fiktiven** Code `1a4c9e2b70f3` (plus den erweiterten Präzisionsziffern `84d2`) und den flächentreuen Erdmaßstabs-Schätzungen aus [COMPARISONS.md](COMPARISONS.md#4-estimated-granularity-by-character-count) (auf jedem anderen Globus mit Radius $R$ skaliert die Fläche mit $R^2$ und die Kantenlänge mit $R$):
+Jedes angehängte Hexadezimalzeichen verkleinert die Zonenfläche um den Faktor **16** (die Kantenlänge um rund den Faktor **4**). Die Präzision (`precision >= 1`) entspricht der kanonischen Codelänge: **`1–16` sind garantiert** in der Spezifikation ohne harte Obergrenze des Formats, und **`12` ist das empfohlene Alltagsmaximum auf der Erde**. Mit dem **fiktiven** Code `1a4c9e2b70f3` (plus den erweiterten Präzisionsziffern `84d2`) und den flächentreuen Erdmaßstabs-Schätzungen aus [COMPARISONS.md](comparisons.md#4-geschätzte-granularität-nach-zeichenanzahl) (auf jedem anderen Globus mit Radius $R$ skaliert die Fläche mit $R^2$ und die Kantenlänge mit $R$):
 
 | Beispielcode | Präzision | Ungef. Fläche | Ungef. Kante | Maßstab |
 | --- | ---: | ---: | ---: | --- |
@@ -148,4 +148,4 @@ Der kanonisch gespeicherte Code ist eine unformatierte Kleinbuchstaben-Zeichenfo
 - **Alternative gleichmäßige Gruppierung (`4-4-4`):** `△1a4c-9e2b-70f3` bietet einen gleichmäßigen visuellen Rhythmus und 16-Bit-Ausrichtung, allerdings sind die Zwischengrenzen (Region / mehrere Häuserblocks) für den Alltag weniger praktisch.
 - **Anzeigepräfix (`△`):** `format()` gibt das kanonische Unicode-Dreieckssymbol `△` (`U+25B3`) direkt ohne Leerzeichen vor der `5-5-2`-Gruppierung aus (z. B. `△1a4c9-e2b70-f3`). Dekodierer akzeptieren bei der Eingabe auch andere gebräuchliche Unicode-Dreiecke (wie `Δ`, `∆`, `▲`, `▽`, `▼`, `◁`, `▷`) sowie optionale Leerzeichen, weisen aber ASCII-Ersatzzeichen wie `^`, `<`, `>` oder `|>` zurück.
 - **URI-Präfix (`hexzone:`):** Für Links, Deep-Links und eindeutiges Erkennen im Fließtext wird das URI-Schema `hexzone:` vorangestellt (z. B. kanonisch `hexzone:1a4c9e2b70f3` oder bei der Eingabe auch `hexzone:1a4c9-e2b70-f3`). Wie bei `geo:`-URIs (RFC 5870) wird keine `//`-Authority verwendet.
-- **Dekodierung:** Dekodierer entfernen optional ein einzelnes führendes ASCII-Präfix `hexzone:` (ohne Beachtung der Groß-/Kleinschreibung) oder ein einzelnes führendes Unicode-Dreieckssymbol aus [SPEC.md §3](../SPEC.md#3-encoding-format) (optional mit vorangestellten ASCII-Leerzeichen), entfernen ASCII-Bindestriche (`-`) und ASCII-Leerzeichen (`' '`) an beliebiger Stelle im Rest, prüfen strikt gegen ASCII `^[1-8][0-9a-fA-F]*$` und wandeln in Kleinbuchstaben um (`0x`, `_`, `hexzone://`, `^`, `|>` und andere Zeichen werden abgewiesen). Kodierer geben standardmäßig den unformatierten kanonischen String aus und bieten optionale Hilfsfunktionen für die `△5-5-2`-Anzeige und `hexzone:<canonical>`-URIs.
+- **Dekodierung:** Dekodierer entfernen optional ein einzelnes führendes ASCII-Präfix `hexzone:` (ohne Beachtung der Groß-/Kleinschreibung) oder ein einzelnes führendes Unicode-Dreieckssymbol aus [SPEC.md §3](../../../SPEC.md#3-encoding-format) (optional mit vorangestellten ASCII-Leerzeichen), entfernen ASCII-Bindestriche (`-`) und ASCII-Leerzeichen (`' '`) an beliebiger Stelle im Rest, prüfen strikt gegen ASCII `^[1-8][0-9a-fA-F]*$` und wandeln in Kleinbuchstaben um (`0x`, `_`, `hexzone://`, `^`, `|>` und andere Zeichen werden abgewiesen). Kodierer geben standardmäßig den unformatierten kanonischen String aus und bieten optionale Hilfsfunktionen für die `△5-5-2`-Anzeige und `hexzone:<canonical>`-URIs.

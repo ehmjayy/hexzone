@@ -34,6 +34,7 @@ import {
   buildFullPath,
   type ResourceSectionId,
 } from "../routes.ts";
+import { SPEC_VERSION_TAG } from "../version.ts";
 
 interface ResourcesPageProps {
   section: ResourceSectionId;
@@ -452,7 +453,7 @@ export function ResourcesPage({
       }
     });
     return () => window.cancelAnimationFrame(timer);
-  }, [section, hashAnchor]);
+  }, [section, hashAnchor, markdownSource]);
 
   const handleNavClick = (ev: MouseEvent<HTMLAnchorElement>, path: string) => {
     if (ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.altKey || ev.button !== 0) {
@@ -509,7 +510,7 @@ export function ResourcesPage({
             <div className="resources-overview">
               <header className="resources-hero">
                 <div className="article-breadcrumbs">
-                  <span className="article-badge mono">v0.1.2</span>
+                  <span className="article-badge mono">{SPEC_VERSION_TAG}</span>
                   <span className="article-repo-path">{t("resources.heroPath")}</span>
                 </div>
                 <h1 className="resources-h1">{t("resources.heroTitle")}</h1>

@@ -1,9 +1,9 @@
 # متجهات الاختبار المعيارية لـ Hexzone v1
 
-متجهات اختبار مشتركة ومستقلة عن اللغة تتحقق من المطابقة مع [SPEC.md](../SPEC.md) §5 و[REQUIREMENTS.md](../REQUIREMENTS.md) **V-2**.
+متجهات اختبار مشتركة ومستقلة عن اللغة تتحقق من المطابقة مع [SPEC.md](../../../SPEC.md) §5 و[REQUIREMENTS.md](../../../REQUIREMENTS.md) **V-2**.
 
 - **إصدار المخطط:** `1.0`
-- **المولّد:** [generate.py](generate.py) (مكتبة Python القياسية فقط، بذور ثابتة حتمية)
+- **المولّد:** [generate.py](../../../test-vectors/generate.py) (مكتبة Python القياسية فقط، بذور ثابتة حتمية)
 
 ## بنية الملفات
 
@@ -40,12 +40,12 @@
 | `{"special": "-0.0"}` | IEEE 754 `-0.0` |
 
 ### 3. تأكيدات الصفر غير السالب في المخرجات
-وفقًا لـ [SPEC.md](../SPEC.md) §2.2، تضيف الصيغ العكسية `+ 0.0` إلى كل مكون إخراج حتى لا يُصدر `-0.0` أبدًا (مثل خط الاستواء `lat == +0.0` و`z == +0.0`، أو القمة القطبية `lon == +0.0`). تتطلب الحالات الموسومة بـ `"assert_no_negative_zero": true` التحقق من الإشارة الموجبة لكل مكون صفري (Python: `math.copysign(1.0, v) > 0`، JavaScript: `!Object.is(v, -0)`).
+وفقًا لـ [SPEC.md](../../../SPEC.md) §2.2، تضيف الصيغ العكسية `+ 0.0` إلى كل مكون إخراج حتى لا يُصدر `-0.0` أبدًا (مثل خط الاستواء `lat == +0.0` و`z == +0.0`، أو القمة القطبية `lon == +0.0`). تتطلب الحالات الموسومة بـ `"assert_no_negative_zero": true` التحقق من الإشارة الموجبة لكل مكون صفري (Python: `math.copysign(1.0, v) > 0`، JavaScript: `!Object.is(v, -0)`).
 
 ### 4. فئات الأخطاء في `invalid.json`
 تحمل كل حالة غير صالحة `"error": "value_error"` أو `"error": "type_error"`. تتحقق اختبارات Python من فئة الاستثناء الدقيقة (`ValueError` مقابل `TypeError`)، وعلى اللغات الأخرى التأكد من رفض المدخل بخطأ واضح.
 
-## التسامحات ([SPEC.md](../SPEC.md) §5)
+## التسامحات ([SPEC.md](../../../SPEC.md) §5)
 
 | نوع الإخراج | المتطلب |
 | --- | --- |
@@ -56,28 +56,28 @@
 
 ## التحقق المستقل (Node.js)
 
-[verify.mjs](verify.mjs) مدقق ES module بدون تبعيات نُفّذ مباشرةً من [SPEC.md](../SPEC.md) (دون نقل التطبيق المرجعي في Python) لتحقيق **NFR-1** وفحص كل متجه معياري في بيئة تشغيل ثانية:
+[verify.mjs](../../../test-vectors/verify.mjs) مدقق ES module بدون تبعيات نُفّذ مباشرةً من [SPEC.md](../../../SPEC.md) (دون نقل التطبيق المرجعي في Python) لتحقيق **NFR-1** وفحص كل متجه معياري في بيئة تشغيل ثانية:
 
 ```sh
-node test-vectors/verify.mjs
+just vectors::verify
 ```
 
 يتحقق من الملفات الخمسة (`coordinates.json`، `geometry.json`، `neighbors.json`، `codec.json`، `invalid.json`)، ويؤكد تغطية `p = 1..16`، ويعرض أقصى الفروق المرصودة في `(lat, lon)` و`(x, y, z)`، ويخرج بالرمز `0` إذا نجحت جميع الفحوص فقط.
 
 ## إعادة التوليد
 
-من جذر المستودع (باستخدام مفسر Python 3.10+):
+من جذر المستودع (أو `just generate` داخل `test-vectors/`):
 
 ```sh
-python test-vectors/generate.py
+just vectors::generate
 ```
 
-على Windows باستخدام المفسر المدار عبر uv في هذا المستودع:
+إذا لم يكن `python` على المسار `PATH`، مرّر المتغير `PYTHON`:
 
-```powershell
-& "C:\Users\txagg\AppData\Roaming\uv\python\cpython-3.14.7-windows-x86_64-none\python.exe" test-vectors/generate.py
+```sh
+PYTHON=/path/to/python just vectors::generate
 ```
 
 يستخدم `generate.py` بذور `random.Random` ثابتة ونهايات أسطر LF وترميز ASCII، لذا فإن إعادة تشغيله تنتج ملفات مطابقة بايت ببايت.
 
-> **حالة التحقق عبر اللغات:** تم فحص ملفات المتجهات الخمسة بشكل مستقل باستخدام [verify.mjs](verify.mjs) (Node.js `v26.15.1`)، واجتازت **3672/3672** فحصًا بفروق قصوى أقل بكثير من حدود [SPEC.md](../SPEC.md) §5 (`7.105e-15` درجة لخط العرض، و`0.000e+0` درجة لخط الطول، و`1.110e-16` للإحداثيات الديكارتية `xyz`).
+> **حالة التحقق عبر اللغات:** تم فحص ملفات المتجهات الخمسة بشكل مستقل باستخدام [verify.mjs](../../../test-vectors/verify.mjs) (Node.js `v26.15.1`)، واجتازت **7354/7354** فحصًا بفروق قصوى أقل بكثير من حدود [SPEC.md](../../../SPEC.md) §5 (`7.105e-15` درجة لخط العرض، و`0.000e+0` درجة لخط الطول، و`1.110e-16` للإحداثيات الديكارتية `xyz`).

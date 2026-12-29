@@ -171,8 +171,8 @@ function sampleBoundaryUvs(
 /**
  * Encode spherical `(lat, lon)` degrees at `precision` (`>= 1`) into a canonical Hexzone code.
  *
- * Deterministic across IEEE 754 `float64` implementations for `precision = 1..16`;
- * above `16`, operates best-effort (practical `float64` ceiling is around `p = 26`).
+ * Deterministic across IEEE 754 `float64` implementations for `precision = 1..16`.
+ * Above `16`, operates best-effort (practical `float64` ceiling is around `p = 26`).
  * Normalizes `lon === +180` to `-180`.
  */
 export function fromLatLon(lat: number, lon: number, precision: number): string {

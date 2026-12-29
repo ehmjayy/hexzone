@@ -179,7 +179,197 @@ describe("hexzone-edge worker", () => {
       ctx,
     );
     assert.equal(res.status, 502);
+    assert.equal(res.headers.get("Cache-Control"), "no-store");
     const body = await res.text();
     assert.equal(body.includes("top-secret-xyz"), false);
+  });
+
+  it("rejects upstream HTTP 200 non-image error payloads without caching", async () => {
+    const cache = createMemoryCache();
+    const handler = createEdgeHandler({
+      cache,
+      fetchImpl: async () =>
+        new Response(JSON.stringify({ error: { code: 498, message: "Invalid Token" } }), {
+          status: 200,
+          headers: { "Content-Type": "application/json; charset=utf-8" },
+        }),
+    });
+    const { ctx, pending } = createTestContext();
+    const res = await handler(
+      new Request("https://tiles.hexzone.org/tiles/2/1/1", {
+        headers: { Origin: "https://hexzone.org" },
+      }),
+      { ARCGIS_API_KEY: "secret-key" },
+      ctx,
+    );
+    await Promise.all(pending);
+
+    assert.equal(res.status, 502);
+    assert.equal(res.headers.get("Cache-Control"), "no-store");
+    assert.equal(cache.store.size, 0);
+  });
+
+  it("handles OPTIONS preflight, HEAD, and 405 Method Not Allowed", async () => {
+    const cache = createMemoryCache();
+    const handler = createEdgeHandler({
+      cache,
+      fetchImpl: async () =>
+        new Response(new Uint8Array([9, 8, 7]), {
+          status: 200,
+          headers: { "Content-Type": "image/jpeg" },
+        }),
+    });
+    const { ctx, pending } = createTestContext();
+    const env = { ARCGIS_API_KEY: "secret-key" };
+    const headers = { Origin: "https://hexzone.org" };
+
+    const optRes = await handler(
+      new Request("https://tiles.hexzone.org/tiles/1/0/0", { method: "OPTIONS", headers }),
+      env,
+      ctx,
+    );
+    assert.equal(optRes.status, 204);
+    assert.equal(optRes.headers.get("Access-Control-Allow-Origin"), "https://hexzone.org");
+    assert.equal(optRes.headers.get("Access-Control-Allow-Methods"), "GET, HEAD, OPTIONS");
+    assert.equal(optRes.headers.get("Access-Control-Max-Age"), "86400");
+
+    const postRes = await handler(
+      new Request("https://tiles.hexzone.org/tiles/1/0/0", { method: "POST", headers }),
+      env,
+      ctx,
+    );
+    assert.equal(postRes.status, 405);
+    assert.equal(postRes.headers.get("Allow"), "GET, HEAD, OPTIONS");
+
+    const healthPost = await handler(
+      new Request("https://tiles.hexzone.org/health", { method: "POST" }),
+      env,
+      ctx,
+    );
+    assert.equal(healthPost.status, 405);
+    assert.equal(healthPost.headers.get("Allow"), "GET, HEAD");
+
+    const headRes = await handler(
+      new Request("https://tiles.hexzone.org/tiles/1/0/0", { method: "HEAD", headers }),
+      env,
+      ctx,
+    );
+    await Promise.all(pending);
+    assert.equal(headRes.status, 200);
+    assert.equal(headRes.headers.get("Content-Type"), "image/jpeg");
+    assert.equal((await headRes.arrayBuffer()).byteLength, 0);
+  });
+
+  it("maps upstream 404, 5xx, and network errors cleanly without caching", async () => {
+    const { ctx } = createTestContext();
+    const env = { ARCGIS_API_KEY: "secret-key" };
+    const headers = { Origin: "https://hexzone.org" };
+
+    const h404 = createEdgeHandler({
+      cache: null,
+      fetchImpl: async () => new Response("missing", { status: 404 }),
+    });
+    const r404 = await h404(new Request("https://tiles.hexzone.org/tiles/1/0/0", { headers }), env, ctx);
+    assert.equal(r404.status, 404);
+    assert.equal(r404.headers.get("Cache-Control"), "no-store");
+
+    const h500 = createEdgeHandler({
+      cache: null,
+      fetchImpl: async () => new Response("boom", { status: 503 }),
+    });
+    const r500 = await h500(new Request("https://tiles.hexzone.org/tiles/1/0/0", { headers }), env, ctx);
+    assert.equal(r500.status, 502);
+    assert.equal(r500.headers.get("Cache-Control"), "no-store");
+
+    const hNet = createEdgeHandler({
+      cache: null,
+      fetchImpl: async () => {
+        throw new TypeError("network failure");
+      },
+    });
+    const rNet = await hNet(new Request("https://tiles.hexzone.org/tiles/1/0/0", { headers }), env, ctx);
+    assert.equal(rNet.status, 502);
+    assert.equal(rNet.headers.get("Cache-Control"), "no-store");
+  });
+
+  it("supports custom ALLOWED_ORIGINS, z=19 bounds, and AbortSignal timeout", async () => {
+    let seenSignal: AbortSignal | null | undefined;
+    const handler = createEdgeHandler({
+      cache: null,
+      fetchImpl: async (_input, init) => {
+        seenSignal = init?.signal;
+        return new Response(new Uint8Array([1]), {
+          status: 200,
+          headers: { "Content-Type": "image/png" },
+        });
+      },
+    });
+    const { ctx } = createTestContext();
+    const env = {
+      ARCGIS_API_KEY: "secret-key",
+      ALLOWED_ORIGINS: "https://preview.example.com, not-a-url",
+    };
+
+    const blocked = await handler(
+      new Request("https://tiles.hexzone.org/tiles/19/524287/524287", {
+        headers: { Origin: "https://hexzone.org" },
+      }),
+      env,
+      ctx,
+    );
+    assert.equal(blocked.status, 403);
+
+    const allowed = await handler(
+      new Request("https://tiles.hexzone.org/tiles/19/524287/524287", {
+        headers: { Origin: "https://preview.example.com" },
+      }),
+      env,
+      ctx,
+    );
+    assert.equal(allowed.status, 200);
+    assert.equal(allowed.headers.get("Access-Control-Allow-Origin"), "https://preview.example.com");
+    assert.ok(seenSignal instanceof AbortSignal);
+
+    const oob = await handler(
+      new Request("https://tiles.hexzone.org/tiles/19/524288/0", {
+        headers: { Origin: "https://preview.example.com" },
+      }),
+      env,
+      ctx,
+    );
+    assert.equal(oob.status, 400);
+  });
+
+  it("enforces TILE_RATE_LIMITER when bound and returns uncached 429", async () => {
+    const seenKeys: string[] = [];
+    const handler = createEdgeHandler({
+      cache: null,
+      fetchImpl: async () => {
+        throw new Error("should not call upstream when rate limited");
+      },
+    });
+    const { ctx } = createTestContext();
+    const res = await handler(
+      new Request("https://tiles.hexzone.org/tiles/2/1/1", {
+        headers: {
+          Origin: "https://hexzone.org",
+          "CF-Connecting-IP": "203.0.113.10",
+        },
+      }),
+      {
+        ARCGIS_API_KEY: "secret-key",
+        TILE_RATE_LIMITER: {
+          async limit({ key }) {
+            seenKeys.push(key);
+            return { success: false };
+          },
+        },
+      },
+      ctx,
+    );
+    assert.equal(res.status, 429);
+    assert.equal(res.headers.get("Cache-Control"), "no-store");
+    assert.equal(res.headers.get("Retry-After"), "60");
+    assert.deepEqual(seenKeys, ["203.0.113.10"]);
   });
 });
