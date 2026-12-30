@@ -8,7 +8,7 @@ import "errors"
 const SpecVersion = "1.0.0-rc.1"
 
 // Version is the semantic version of this Go SDK package.
-const Version = "1.0.0" // x-release-please-version
+const Version = "1.0.1" // x-release-please-version
 
 // LatLon represents a spherical latitude and longitude pair in degrees.
 type LatLon struct {
