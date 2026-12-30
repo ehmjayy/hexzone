@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.0.1](https://github.com/ehmjayy/hexzone/compare/ts-v1.0.0...ts-v1.0.1) (2026-12-30)
+
+
+### Documentation
+
+* add live package registry links to web app and SDK READMEs ([#66](https://github.com/ehmjayy/hexzone/issues/66)) ([aa5cc94](https://github.com/ehmjayy/hexzone/commit/aa5cc94e640b7c984302af5884b567f3034b73c8))
+
 ## [1.0.0](https://github.com/ehmjayy/hexzone/compare/ts-v1.0.0-rc.1...ts-v1.0.0) (2026-12-30)
 
 
