@@ -209,7 +209,7 @@ jobs:
 
       - name: Attest build provenance
         if: steps.kind.outputs.upload == 'true'
-        uses: actions/attest-build-provenance@e8998f949152b193b063cb0ec769d9d929409be # v2
+        uses: actions/attest-build-provenance@e8998f949152b193b063cb0ec769d9d929409bee # v2
         with:
           subject-path: "artifacts/*"
 
