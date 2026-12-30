@@ -174,7 +174,7 @@ jobs:
           just rust::artifacts "${{ github.workspace }}/artifacts"
           just artifacts-checksum "$TAG"
 
-      - uses: actions/setup-go@40f1582b2485089dde7abd97c1529aa768e1baff # v5
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
         if: steps.kind.outputs.upload == 'true' && matrix.package == 'implementations/go'
         with:
           go-version-file: implementations/go/go.mod
