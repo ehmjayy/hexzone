@@ -4,7 +4,7 @@ Zero-dependency Go implementation of the [Hexzone specification](https://github.
 
 - **Module path:** `github.com/ehmjayy/hexzone/implementations/go`
 - **Import path:** `github.com/ehmjayy/hexzone/implementations/go/hexzone`
-- **Package version:** `1.0.0-rc.1` <!-- x-release-please-version -->
+- **Package version:** `1.0.0` <!-- x-release-please-version -->
 - **Spec version:** `1.0.0-rc.1`
 - **Go tag format:** `implementations/go/vX.Y.Z` (submodule path prefix required by Go tooling)
 
