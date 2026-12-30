@@ -1268,13 +1268,20 @@ def _write_json(filename: str, payload: dict[str, Any], out_dir: Path = OUT_DIR)
 
 
 def main() -> None:
+    global SPEC_VERSION
     out_dir = OUT_DIR
     args = sys.argv[1:]
-    if len(args) == 2 and args[0] == "--out-dir":
-        out_dir = Path(args[1])
-        out_dir.mkdir(parents=True, exist_ok=True)
-    elif args:
-        raise SystemExit("Usage: generate.py [--out-dir <path>]")
+    idx = 0
+    while idx < len(args):
+        if args[idx] == "--out-dir" and idx + 1 < len(args):
+            out_dir = Path(args[idx + 1])
+            out_dir.mkdir(parents=True, exist_ok=True)
+            idx += 2
+        elif args[idx] == "--spec-version" and idx + 1 < len(args):
+            SPEC_VERSION = args[idx + 1]
+            idx += 2
+        else:
+            raise SystemExit("Usage: generate.py [--out-dir <path>] [--spec-version <ver>]")
     files = {
         "coordinates.json": _build_coordinates(),
         "geometry.json": _build_geometry(),

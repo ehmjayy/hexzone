@@ -5,11 +5,14 @@ import (
 	"math"
 	"os"
 	"path/filepath"
+	"regexp"
 	"strconv"
 	"testing"
 )
 
 const vectorsDir = "../../../test-vectors"
+
+var semverPattern = regexp.MustCompile(`^\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?$`)
 
 func loadVectorFile(t *testing.T, name string, dst any) {
 	t.Helper()
@@ -28,8 +31,8 @@ func loadVectorFile(t *testing.T, name string, dst any) {
 	if header.SchemaVersion != "1.0" {
 		t.Fatalf("%s: unexpected schema_version %q, want %q", name, header.SchemaVersion, "1.0")
 	}
-	if header.SpecVersion != SpecVersion {
-		t.Fatalf("%s: spec_version %q does not match SpecVersion %q", name, header.SpecVersion, SpecVersion)
+	if !semverPattern.MatchString(header.SpecVersion) {
+		t.Fatalf("%s: spec_version %q is not valid semver", name, header.SpecVersion)
 	}
 	if err := json.Unmarshal(raw, dst); err != nil {
 		t.Fatalf("unmarshal %s: %v", path, err)

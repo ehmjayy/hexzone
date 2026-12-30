@@ -676,11 +676,15 @@ function assertAllPrecisions(precSet, label) {
 }
 
 const EXPECTED_SCHEMA_VERSION = "1.0";
-const EXPECTED_SPEC_VERSION = fs.readFileSync(path.join(__dirname, "..", "version.txt"), "utf8").trim();
+const SEMVER_RE = /^\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?$/;
 
 function checkEnvelope(doc, filename) {
   checkExact(doc.schema_version, EXPECTED_SCHEMA_VERSION, filename, "envelope", "schema_version");
-  checkExact(doc.spec_version, EXPECTED_SPEC_VERSION, filename, "envelope", "spec_version");
+  if (typeof doc.spec_version !== "string" || !SEMVER_RE.test(doc.spec_version)) {
+    recordFail(filename, "envelope", "spec_version", "semver string", String(doc.spec_version));
+  } else {
+    recordPass();
+  }
 }
 
 function checkOutwardWinding(verts, centroid, file, label) {

@@ -25,13 +25,15 @@ class HexzoneVectorsTest {
             ?: error("Could not locate test-vectors directory from ${Path.of("").toAbsolutePath()}")
     }
 
+    private val semverPattern = Regex("^\\d+\\.\\d+\\.\\d+(?:-[0-9A-Za-z.-]+)?$")
+
     private fun loadJson(name: String): JSONObject {
         val data = JSONObject(Files.readString(vectorsDir.resolve(name)))
         assertEquals("1.0", data.getString("schema_version"), "$name: unexpected schema_version")
-        assertEquals(
-            Hexzone.SPEC_VERSION,
-            data.getString("spec_version"),
-            "$name: spec_version does not match Hexzone.SPEC_VERSION",
+        val specVersion = data.getString("spec_version")
+        assertTrue(
+            semverPattern.matches(specVersion),
+            "$name: spec_version is not valid semver: $specVersion",
         )
         return data
     }

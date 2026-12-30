@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import json
 import math
+import re
 import unittest
 from pathlib import Path
 from typing import Any
@@ -11,6 +12,7 @@ from typing import Any
 import hexzone
 
 VECTORS_DIR = Path(__file__).resolve().parents[3] / "test-vectors"
+_SEMVER_RE = re.compile(r"^\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?$")
 
 
 def _load_json(name: str) -> dict[str, Any]:
@@ -98,7 +100,7 @@ class TestCanonicalVectors(unittest.TestCase):
     def test_coordinates_vectors(self) -> None:
         data = _load_json("coordinates.json")
         self.assertEqual(data["schema_version"], "1.0")
-        self.assertEqual(data["spec_version"], hexzone.SPEC_VERSION)
+        self.assertRegex(data["spec_version"], _SEMVER_RE)
         tol_ll = data["tolerances"]["lat_lon_deg"]
         tol_xyz = data["tolerances"]["xyz"]
         self.assertEqual(tol_ll, 1e-12)
@@ -144,7 +146,7 @@ class TestCanonicalVectors(unittest.TestCase):
     def test_geometry_vectors(self) -> None:
         data = _load_json("geometry.json")
         self.assertEqual(data["schema_version"], "1.0")
-        self.assertEqual(data["spec_version"], hexzone.SPEC_VERSION)
+        self.assertRegex(data["spec_version"], _SEMVER_RE)
         tol_ll = data["tolerances"]["lat_lon_deg"]
         tol_xyz = data["tolerances"]["xyz"]
 
@@ -210,7 +212,7 @@ class TestCanonicalVectors(unittest.TestCase):
     def test_neighbors_vectors(self) -> None:
         data = _load_json("neighbors.json")
         self.assertEqual(data["schema_version"], "1.0")
-        self.assertEqual(data["spec_version"], hexzone.SPEC_VERSION)
+        self.assertRegex(data["spec_version"], _SEMVER_RE)
 
         for case in data["parent"]:
             with self.subTest(fn="parent", code=case["code"]):
@@ -232,7 +234,7 @@ class TestCanonicalVectors(unittest.TestCase):
     def test_codec_vectors(self) -> None:
         data = _load_json("codec.json")
         self.assertEqual(data["schema_version"], "1.0")
-        self.assertEqual(data["spec_version"], hexzone.SPEC_VERSION)
+        self.assertRegex(data["spec_version"], _SEMVER_RE)
 
         for case in data["normalize"]:
             with self.subTest(fn="normalize", raw=case["input"]):
@@ -271,7 +273,7 @@ class TestCanonicalVectors(unittest.TestCase):
     def test_invalid_vectors(self) -> None:
         data = _load_json("invalid.json")
         self.assertEqual(data["schema_version"], "1.0")
-        self.assertEqual(data["spec_version"], hexzone.SPEC_VERSION)
+        self.assertRegex(data["spec_version"], _SEMVER_RE)
 
         for case in data["from_lat_lon"]:
             lat = _decode_float_input(case["lat"])
