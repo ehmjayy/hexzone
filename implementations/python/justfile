@@ -28,8 +28,7 @@ check-dist outdir='dist':
 # Test, install build tooling, and build release artifacts into outdir
 artifacts outdir='dist': test build-setup
     mkdir -p "{{outdir}}"
-    "{{python}}" -m build --outdir "{{outdir}}"
-    "{{python}}" -m twine check "{{outdir}}"/*.whl "{{outdir}}"/*.tar.gz
+    tmp="$(mktemp -d)" && trap 'rm -rf "$tmp"' EXIT && "{{python}}" -m build --outdir "$tmp" && "{{python}}" -m twine check "$tmp"/*.whl "$tmp"/*.tar.gz && mv "$tmp"/*.whl "$tmp"/*.tar.gz "{{outdir}}/"
 
 # Remove Python build and packaging outputs
 clean:
