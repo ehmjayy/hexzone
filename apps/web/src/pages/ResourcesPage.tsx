@@ -36,6 +36,13 @@ import {
 } from "../routes.ts";
 import { SPEC_VERSION_TAG } from "../version.ts";
 
+const REGISTRY_LINKS: Partial<Record<ResourceSectionId, { label: string; url: string }>> = {
+  ts: { label: "npm", url: "https://www.npmjs.com/package/hexzone" },
+  python: { label: "PyPI", url: "https://pypi.org/project/hexzone/" },
+  rust: { label: "crates.io", url: "https://crates.io/crates/hexzone" },
+  go: { label: "pkg.go.dev", url: "https://pkg.go.dev/github.com/ehmjayy/hexzone/implementations/go/hexzone" },
+};
+
 interface ResourcesPageProps {
   section: ResourceSectionId;
   hashAnchor: string;
@@ -686,16 +693,29 @@ export function ResourcesPage({
                   </span>
                   <span className="article-repo-path mono">{activeRoute.repoPath}</span>
                 </div>
-                <a
-                  href={`${GITHUB_TREE_BASE}/${
-                    activeRoute.repoPath?.replace(/\/README\.md$/, "") ?? ""
-                  }`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="article-source-link"
-                >
-                  {t("resources.browseOnGithub")}
-                </a>
+                <div className="article-meta-links">
+                  {REGISTRY_LINKS[section] && (
+                    <a
+                      href={REGISTRY_LINKS[section]!.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="article-source-link"
+                      dir="ltr"
+                    >
+                      {REGISTRY_LINKS[section]!.label} ↗
+                    </a>
+                  )}
+                  <a
+                    href={`${GITHUB_TREE_BASE}/${
+                      activeRoute.repoPath?.replace(/\/README\.md$/, "") ?? ""
+                    }`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="article-source-link"
+                  >
+                    {t("resources.browseOnGithub")}
+                  </a>
+                </div>
               </div>
 
               {section === "test-vectors" && (

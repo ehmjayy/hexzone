@@ -1,11 +1,11 @@
 # Hexzone Go SDK
 
-Zero-dependency Go implementation of the [Hexzone specification](https://github.com/ehmjayy/hexzone/blob/main/SPEC.md) (`v1.0.0-rc.1`), using only the Go standard library (`float64`, `uint64`, explicit `(value, error)` returns, and iterative neighbor traversal).
+Zero-dependency Go implementation of the [Hexzone specification](https://github.com/ehmjayy/hexzone/blob/main/SPEC.md) (`v1.0.0`), using only the Go standard library (`float64`, `uint64`, explicit `(value, error)` returns, and iterative neighbor traversal). Docs on [pkg.go.dev](https://pkg.go.dev/github.com/ehmjayy/hexzone/implementations/go/hexzone).
 
 - **Module path:** `github.com/ehmjayy/hexzone/implementations/go`
 - **Import path:** `github.com/ehmjayy/hexzone/implementations/go/hexzone`
 - **Package version:** `1.0.0` <!-- x-release-please-version -->
-- **Spec version:** `1.0.0-rc.1`
+- **Spec version:** `1.0.0`
 - **Go tag format:** `implementations/go/vX.Y.Z` (submodule path prefix required by Go tooling)
 
 ## Installation

@@ -4,7 +4,15 @@ Zero-dependency, browser-safe TypeScript implementation of the [Hexzone specific
 
 Uses erasable TypeScript syntax (`erasableSyntaxOnly: true`, explicit `.ts` relative imports) with **zero runtime dependencies** and **zero Node.js imports inside `src/`**, so it runs cleanly in browsers, Vite, Node.js (v22.18+ native type-stripping, verified on `v26.15.1`), Deno, and Bun.
 
-> **Status:** Package version `1.0.0` <!-- x-release-please-version -->, conforming to Hexzone Spec `v1.0.0-rc.1`. Licensed under Apache-2.0.
+> **Status:** Package version `1.0.0` <!-- x-release-please-version -->, conforming to Hexzone Spec `v1.0.0`. Licensed under Apache-2.0.
+
+## Installation
+
+Install from [npm](https://www.npmjs.com/package/hexzone):
+
+```sh
+npm install hexzone
+```
 
 ## Usage
 

@@ -1,6 +1,6 @@
 # Hexzone Rust SDK
 
-Zero-dependency Rust implementation of the [Hexzone specification](https://github.com/ehmjayy/hexzone/blob/main/SPEC.md) (`v1.0.0-rc.1`).
+Zero-dependency Rust implementation of the [Hexzone specification](https://github.com/ehmjayy/hexzone/blob/main/SPEC.md) (`v1.0.0`), published on [crates.io](https://crates.io/crates/hexzone).
 
 - Pure Rust using only the Rust standard library (`std`-only), with `#![forbid(unsafe_code)]` and zero runtime or dev dependencies.
 - Native IEEE 754 `f64` math with non-negative zero normalization on outputs.
@@ -11,11 +11,11 @@ Zero-dependency Rust implementation of the [Hexzone specification](https://githu
 
 ## Quick Start
 
-Add `hexzone` as a dependency in your `Cargo.toml`:
+Add `hexzone` from [crates.io](https://crates.io/crates/hexzone) to your `Cargo.toml` (or run `cargo add hexzone`):
 
 ```toml
 [dependencies]
-hexzone = "0.1"
+hexzone = "1.0"
 ```
 
 Example usage:
