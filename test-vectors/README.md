@@ -3,7 +3,7 @@
 Shared, language-agnostic test vectors validating conformance with [SPEC.md](../SPEC.md) §5 and [REQUIREMENTS.md](../REQUIREMENTS.md) **V-2**.
 
 - **Schema version:** `1.0`
-- **Spec version:** Recorded in every vector envelope as `"spec_version"` (matching [version.txt](../version.txt))
+- **Spec version:** Recorded in every vector envelope as `"spec_version"` (the spec release that generated the vectors, synced when regenerating via `just vectors::generate`)
 - **JSON Schemas:** [schemas/](schemas/) (Draft 2020-12 schema for each vector file)
 - **Generator:** [generate.py](generate.py) (Python standard library only, deterministic fixed seeds)
 - **Independent Oracles:** [oracle.py](oracle.py) (60-digit `decimal` and exact `fractions` oracle plus schema validator) and [verify.mjs](verify.mjs) (zero-dependency Node.js verifier)

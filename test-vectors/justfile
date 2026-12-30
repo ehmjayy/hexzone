@@ -26,8 +26,9 @@ check:
     set -eu; \
     tmp_dir="$(mktemp -d)"; \
     trap 'rm -rf "$tmp_dir"' EXIT; \
-    "{{python}}" generate.py --out-dir "$tmp_dir/run1"; \
-    "{{python}}" generate.py --out-dir "$tmp_dir/run2"; \
+    spec_ver="$(node -e "console.log(JSON.parse(require('fs').readFileSync('coordinates.json','utf8')).spec_version)")"; \
+    "{{python}}" generate.py --out-dir "$tmp_dir/run1" --spec-version "$spec_ver"; \
+    "{{python}}" generate.py --out-dir "$tmp_dir/run2" --spec-version "$spec_ver"; \
     diff -ru "$tmp_dir/run1" "$tmp_dir/run2"; \
     for f in neighbors.json codec.json invalid.json; do \
       diff -u "$f" "$tmp_dir/run1/$f"; \

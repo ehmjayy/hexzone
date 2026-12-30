@@ -6,16 +6,35 @@ use std::path::PathBuf;
 
 use support::Json;
 
+fn is_semver(value: &str) -> bool {
+    let (core, pre) = match value.split_once('-') {
+        Some((c, p)) => (c, Some(p)),
+        None => (value, None),
+    };
+    let mut parts = core.split('.');
+    let valid_core = parts.clone().count() == 3
+        && parts.all(|part| !part.is_empty() && part.bytes().all(|b| b.is_ascii_digit()));
+    let valid_pre = match pre {
+        None => true,
+        Some(p) => {
+            !p.is_empty()
+                && p.bytes()
+                    .all(|b| b.is_ascii_alphanumeric() || b == b'.' || b == b'-')
+        }
+    };
+    valid_core && valid_pre
+}
+
 fn assert_vector_header(data: &Json, name: &str) {
     assert_eq!(
         data.get("schema_version").as_str(),
         "1.0",
         "{name}: unexpected schema_version"
     );
-    assert_eq!(
-        data.get("spec_version").as_str(),
-        hexzone::SPEC_VERSION,
-        "{name}: spec_version does not match hexzone::SPEC_VERSION"
+    let spec_version = data.get("spec_version").as_str();
+    assert!(
+        is_semver(spec_version),
+        "{name}: spec_version is not valid semver: {spec_version:?}"
     );
 }
 

@@ -448,7 +448,10 @@ def _load_json(path: Path) -> Any:
     return json.loads(path.read_text(encoding="utf-8"))
 
 
-def _compare_values(committed: Any, generated: Any, path: str) -> list[str]:
+_SEMVER_RE = re.compile(r"^\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?$")
+
+
+def _compare_values(committed: Any, generated: Any, path: str, *, root: bool = False) -> list[str]:
     if type(committed) is not type(generated):
         return [f"{path}: type {type(committed).__name__} != {type(generated).__name__}"]
     if isinstance(committed, float):
@@ -467,6 +470,8 @@ def _compare_values(committed: Any, generated: Any, path: str) -> list[str]:
             return [f"{path}: keys {sorted(committed)} != {sorted(generated)}"]
         errs = []
         for key in committed:
+            if root and key == "spec_version":
+                continue
             errs.extend(_compare_values(committed[key], generated[key], f"{path}.{key}"))
         return errs
     if committed != generated:
@@ -509,14 +514,15 @@ def main() -> int:
             for e in schema_errs[:10]:
                 failures.append(f"[schema:{vec_name}] {e}")
         checks += 1
-        if doc.get("spec_version") != expected_spec_version:
+        sv = doc.get("spec_version")
+        if not isinstance(sv, str) or not _SEMVER_RE.fullmatch(sv):
             failures.append(
-                f"[version:{vec_name}] spec_version={doc.get('spec_version')!r} != {expected_spec_version!r}"
+                f"[version:{vec_name}] spec_version={sv!r} is not a valid semver string"
             )
         if compare_dir is not None:
             checks += 1
             gen_doc = _load_json(compare_dir / vec_name)
-            drift = _compare_values(doc, gen_doc, vec_name)
+            drift = _compare_values(doc, gen_doc, vec_name, root=True)
             if drift:
                 for d in drift[:10]:
                     failures.append(f"[drift:{vec_name}] {d}")
