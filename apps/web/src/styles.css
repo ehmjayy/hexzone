@@ -2061,6 +2061,13 @@ body,
   color: var(--text-muted);
 }
 
+.article-meta-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px;
+}
+
 .article-source-link {
   text-decoration: none;
   font-size: 12px;

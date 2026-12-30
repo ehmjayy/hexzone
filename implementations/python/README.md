@@ -4,6 +4,14 @@ Zero-dependency (Python standard library only) reference implementation of the [
 
 Requires Python 3.10+.
 
+## Installation
+
+Install from [PyPI](https://pypi.org/project/hexzone/):
+
+```sh
+pip install hexzone
+```
+
 ## Usage
 
 ```python
