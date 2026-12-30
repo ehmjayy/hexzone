@@ -16,7 +16,7 @@ function loadJson<T>(filename: string): T {
   const data = JSON.parse(fs.readFileSync(path.join(VECTORS_DIR, filename), "utf8")) as Record<string, unknown>;
   assert.equal(data.schema_version, "1.0", `${filename}: unexpected schema_version`);
   assert.equal(typeof data.spec_version, "string", `${filename}: missing spec_version`);
-  assert.match(data.spec_version, SEMVER_RE, `${filename}: invalid spec_version semver`);
+  assert.match(data.spec_version as string, SEMVER_RE, `${filename}: invalid spec_version semver`);
   return data as T;
 }
 
